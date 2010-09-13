@@ -1,5 +1,5 @@
 <div style="background:#ffeeee; border:1px solid #f30; padding:4px">
-*{color:red}Note: these instructions are for OSX 10.5 or earlier, Intel and PPC (unless otherwise stated).*
+*{color:red}Note: these instructions are for OSX 10.5 or earlier, Intel and PPC (unless otherwise stated). Check out "this page for 10.6":http://wiki.github.com/shoes/shoes/building-shoes-64-bit-for-snow-leopard*
 </div>
 
 Beware, these instructions are pretty long. First, try the [[BuildingShoes]] page for the quicker route to your own nightly build. Also, note that these instructions build to a temporary directory (may not remain when re-booting) so you may want to zip up the files when complete and move to another location.
