@@ -15,7 +15,7 @@ h3. Tracker items in Ditz assigned for this release:
 * todo.
 
 h3. Post _why desiderata
-* Finish Ruby 1.9.1 support
+* Finish Ruby 1.9.1 support (could actually fall under the "upgrade dependencies" item above)
 * Fix the cross-platform compiler/installer
 
 h1. Murder
