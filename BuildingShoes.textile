@@ -74,7 +74,7 @@ git clone git://github.com/shoes/shoes.git
 cd shoes 
 rake VIDEO=0
 </code></pre>
-You may have apt-get errors with portaudio19-dev on older Ubuntu's so try libportaudio19-dev
+Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously known as libportaudio19-dev
 
 To Run a script from the built shoes:
 <pre><code>cd shoes/dist 
