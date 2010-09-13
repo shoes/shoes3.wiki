@@ -44,7 +44,7 @@ Here’s the quick way to use our prebuilt deps to get a fast nightly Universal 
    # Check out shoes using Git: <code>git clone git://github.com/shoes/shoes.git</code>
    # <code>cd shoes</code>
    # Download the appropriate deps tarball above.
-   # <code>tar xvf deps.tar.gz</code>
+   # <code>tar xvf deps.tar.bz2</code>
    # <code>source use-deps</code>
    # <code>rake</code>
 
