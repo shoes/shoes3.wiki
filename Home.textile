@@ -33,7 +33,7 @@ h3. Further reading
     * A fundamental concept: [[StacksAndFlows]].
     * [[Tutorials]] from blogs around the world.
     * Don't forget the built in manual in Shoes.
-    * Delicious tags: "shoes toolkit":http://del.icio.us/tag/shoes+toolkit or "shoes ruby":http://del.icio.us/tag/shoes+toolkit tags on del.icio.us.
+    * Delicious tags: "shoes toolkit":http://del.icio.us/tag/shoes+toolkit or "shoes ruby":http://del.icio.us/tag/shoes+toolkit
 
 h2. Contribute to Shoes
 
@@ -47,13 +47,15 @@ h3. Keep Track of Development
 
 h3. Mailing List (For developers and users)
 
-The mailing list is now on "Librelist.com":http://librelist.com/, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
+The mailing list is on "Librelist.com":http://librelist.com/, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
 
-h4. Old Mailing Lists
+h4. Archived Mailing Lists
 
-A Google group, "Shoooes":http://groups.google.com/group/shoooes, was initially set-up to replace the Shoes Adventurer list. During the transition to LIbrelist cross-posting was accepted (so if you find a post on the Google group with no answers, that is likely because it was  answered on Librelist)
+No longer used, but useful for searching for information
 
-The original Shoes Adventurer mailing list is archived at: "gmane.comp.lib.shoes":http://news.gmane.org/gmane.comp.lib.shoes. Useful for searching for information.
+# The "Shoooes Google group":http://groups.google.com/group/shoooes
+# The original "Shoes Adventurer mailing list":http://news.gmane.org/gmane.comp.lib.shoes. 
+
 <hr />
 
-The Shoes IRC channel is still available <code> #shoes</code> on irc.freenode.net, but is not actively monitored. If you need support or help with Shoes you will get a better response from the mailing list.
+_The Shoes IRC channel is still available <code> #shoes</code> on irc.freenode.net, but is not actively monitored. If you need support or help with Shoes you will get a better response from the mailing list._
