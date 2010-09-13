@@ -33,7 +33,7 @@ If you don’t have Visual Studio and are looking for a great way to compile on 
 
     * See [[BuildingShoesWithWindowsDdk]] for *the recommended approach*.
     * Or [[BuildingShoesWithVcToolkit]] for an alternate, possibly flawed approach.
-    * Or http://www.holymonkey.com/building-shoes-in-windows for a 1.9 mingw approach
+    * Or using "mingw":http://www.holymonkey.com/building-shoes-in-windows
 
 If, however, you’re a pro and you have VS.NET 2003 installed, you can simply checkout from Github and run the Rakefile and it should sniff out your Visual Studio installation.
 
