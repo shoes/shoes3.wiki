@@ -1,16 +1,11 @@
-I have started a new Shoes website "here":http://shoes.heroku.com.
+The Shoes website "http://shoes.heroku.com":http://shoes.heroku.com. (source published on github: "devyn/shoes-web":http://github.com/devyn/shoes-web)
 
-I am attempting to replace the original.
-
-So far, contributors are:
-
+Contributors:
+Devyn Cairns (devyn)
 Sarah Allen (ultrasaurus)
 Saurabh Bhatia (saurabhbhatia)
 Anuj Dutta (anujdutta)
 
-If you would like access of any kind besides forking on GitHub, please "email me":mailto:devyn.cairns@gmail.com.
+If you would like access of any kind besides forking on GitHub, please "email devyn":mailto:devyn.cairns@gmail.com.
 
 At the moment, you can just sign up at http://shoes.heroku.com/signup for CMS access, however, that is likely to change.
-
----
-~devyn
