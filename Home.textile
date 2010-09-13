@@ -41,11 +41,13 @@ h3. Further reading
 
 h3. Mailing List
 
-The preferred mailing list is on "Librelist.com":http://librelist.com/, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
+The mailing list is now on "Librelist.com":http://librelist.com/, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
 
-However, we also use a Google group: "Shoooes":http://groups.google.com/group/shoooes. Cross posting to both lists is accepted; if you find a post on the Google group with no answers, that is likely because it has been answered on librelist.
+h4. Old Mailing Lists
 
-The old Shoes Adventurer mailing list is archived at: "gmane.comp.lib.shoes":http://news.gmane.org/gmane.comp.lib.shoes.
+A Google group, "Shoooes":http://groups.google.com/group/shoooes, was initially set-up to replace the Shoes Adventurer list. During the transition to LIbrelist cross-posting was accepted (so if you find a post on the Google group with no answers, that is likely because it was  answered on Librelist)
+
+The original Shoes Adventurer mailing list is archived at: "gmane.comp.lib.shoes":http://news.gmane.org/gmane.comp.lib.shoes. Useful for searching for information.
 <hr />
 
 The Shoes IRC channel is still available <code> #shoes</code> on irc.freenode.net, but is not actively monitored. If you need support or help with Shoes you will get a better response from the mailing list.
