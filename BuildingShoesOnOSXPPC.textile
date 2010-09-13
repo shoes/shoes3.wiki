@@ -3,6 +3,7 @@ PPC maybe old hat now, but you can still easily build and run Shoes!
 # "Install Git":http://help.github.com/mac-git-installation/
 # Check out Shoes: <code>$ git clone git://github.com/shoes/shoes.git</code>
 # Get this "use-deps":http://github.com/i5m/shoes/blob/osxppc/use-deps file (modified to allow build on PPC) to replace the one in the main Shoes
+# Get this "Rakefile":http://github.com/i5m/shoes/blob/osxppc/Rakefile to replace the one in the main Shoes.
 # Download the "PPC dependencies":http://cloud.github.com/downloads/i5m/shoes/shoes-deps-osxppc-ruby-1.9.1.zip.
 # Unzip the above download, moving the deps folder into your shoes checked out directory. (Leaving you with a <code>shoes/deps</code> folder.)
 # In the Shoes directory type <code>$ source use-deps</code>
