@@ -63,4 +63,4 @@ Height should be specified in two cases:
     * You want a scroll bar inside a stack or flow.
     * You want an element to vertically fill its container.
 
-Further details on stack and flows can be found in the "Slots":http://help.shoooes.net/Slots.html section of the reference.
+Further details on stack and flows can be found in the "Slots":http://shoes.heroku.com/manual/Slots.html section of the reference.
