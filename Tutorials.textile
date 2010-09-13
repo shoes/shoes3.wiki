@@ -12,7 +12,7 @@ h2. Starting Off
 
 h2. Linking Tutorials
 
-    * "HyperShoes":http://hackety.org/2007/08/17/hypershoes.html on hackety.org, a brief explanation of the storybook sample.
+    * [[HyperShoes]], a brief explanation of the storybook sample.
 
 h2. Layout Tutorials
 
