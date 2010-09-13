@@ -73,27 +73,17 @@ If we learn what happens when shoes initializes then we learn a lot (but not too
 
 All C programs start with the main() function which is in bin/main.c - Actually Microsoft programs start WinMain() but that is the main.c file too. Basically there are some init call to get win32 or osx setup and then main builds a string of Ruby code that will be evaluated later, adjusts some of the argv around. And calls
 
-@	 RUBY_INIT_STACK
+@    RUBY_INIT_STACK@
 @    ruby_init();@
 @    rb_eval_string(bootup);@
 @    return ruby_run_node(ruby_options(argc, argv));@
 
-RUBY_INIT_STACK is a C macro. Odds are it gets some stack space for the Ruby.
-ruby_init() which is in shoes/shoes/world.c. Odds are high it sets up the ruby
-interpreter. rb_eval_string is a call to the ruby interpreter so that string
-might be useful to understand because it is setting up the ruby level paths.
-Then it call ruby_options with the argc, argb and pass that into a call to
-ruby_run_node. ruby_options is in shoes/shoes/world.c
+RUBY_INIT_STACK is a C macro. Odds are it gets some stack space for the Ruby. ruby_init() which is in shoes/shoes/world.c. Odds are high it sets up the ruby interpreter. rb_eval_string is a call to the ruby interpreter so that string might be useful to understand because it is setting up the ruby level paths. Then it call ruby_options with the argc, argb and pass that into a call to ruby_run_node. ruby_options is in shoes/shoes/world.c
 
-I'm stumped finding ruby_run_node. Can anyone Help?
+*I'm stumped finding ruby_run_node. Can anyone Help?*
 
-Lets scan world.h and world.c. world.h defines a new C type, shoes_world_t which
-happens to be structure with pointers to interesting things and defines some
-function prototypes (in world.c). It's important to know that some of the code
-in world.c is not used or only used in odd circumstances. Basically shoes_init()
-is all about setting up the shoes_world_t and getting ruby prepped to become
-Shoes. Lots of interesting things here are worth exploring, but for this tutorial
-wewant look at
+Lets scan world.h and world.c. world.h defines a new C type, shoes_world_t which happens to be structure with pointers to interesting things and defines some function prototypes (in world.c). It's important to know that some of the code in world.c is not used or only used in odd circumstances. Basically shoes_init() is all about setting up the shoes_world_t and getting ruby prepped to become Shoes. Lots of interesting things here are worth exploring, but for this tutorial we want look at
+
 @shoes_native_init();@
 @rb_const_set(cShoes, rb_intern("FONTS"), shoes_font_list());@
 
@@ -190,11 +180,14 @@ lib/shoes/minitar can't handle soft links properly and Linux lives on soft
 links pointing to libraries and this and that, here and there. 
 
 
-h3. Shoes Manual
+h3. How the cool Shoes Manual works
+
 To be written
 
-h3. Rakefiles
+h3. Rakefiles and how to compile Shoes
+
 To be written
 
 h3. Creating an new Shoes version
+
 To be written
