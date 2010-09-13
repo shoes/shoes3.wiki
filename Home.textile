@@ -10,7 +10,7 @@ h2. Project Management
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"mental":http://github.com/mental|MenTaLguY|mental (at) rydia (dot) net|MenTaLguY||
-|"greatseth":http://github.com/greatseth|Seth Rasmussen||loincloth||
+|"greatseth":http://github.com/greatseth|Seth Thomas Rasmussen|sethrasmussen (at) gmail (dot) com|loincloth||
 
 h2. Web Site
 
