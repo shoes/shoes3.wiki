@@ -36,7 +36,7 @@ h2. Windows Port/Builds
 h2. OS X Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp|Building Shoes from scratch on OS X and it works on my machine. Need to find a way to package it to be used seamlessly. Also, reading the source code.|
+|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp|Found a way to package it. Voila! Someone needs to test it. Also, reading the source code.|
 |"drernie":http://github.com/drernie |Ernest Prabhakar|ernest.prabhakar@gmail.com|drernie|Mostly lurking.|
 |"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Not super active, will try building on OSX PPC when I have time, maybe minor bug fixes|
 
