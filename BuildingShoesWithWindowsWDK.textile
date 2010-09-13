@@ -18,8 +18,6 @@ h2. Installing WDK
 h2. Building Shoes:
 
    # Check out Shoes: <code>$ git clone git://github.com/shoes/shoes.git</code>
-   # _Option 1)_ Replace the Rakefile with the one from here: "github.com/i5m/shoes":http://github.com/i5m/shoes/blob/master/Rakefile. This is modified to recognised the mingw Ruby version that comes with the new RubyInstallers.
-      _Option 2)_ Nothing else required.
    # Download these "win32 dependencies":http://cloud.github.com/downloads/i5m/shoes/shoes-deps-win32-ruby-1.9.1.zip (These differ from the old ones and include Ruby 1.9.1)
    # Unzip the above download, moving the deps folder into your shoes checked out directory. (Leaving you with a <code>shoes/deps</code> folder.)
   # Open the Windows XP x86 build environment: *Start Menu → Windows Driver Kits → WDK → Build Environments → Windows XP → Windows XP Free Build Environment*
