@@ -29,13 +29,7 @@ To install Git on Windows and OSX platforms check "Installing Git":http://book.g
 
 h2. Building on Windows
 
-If you don’t have Visual Studio and are looking for a great way to compile on Windows for free:
-
-    * See [[BuildingShoesWithWindowsWDK]] for *the recommended approach*.
-    * Or [[BuildingShoesWithVcToolkit]] for an alternate, possibly flawed approach.
-    * Or using "mingw":http://www.holymonkey.com/building-shoes-in-windows
-
-If, however, you’re a pro and you have VS.NET 2003 installed, you can simply checkout from Github and run the Rakefile and it should sniff out your Visual Studio installation.
+Please see [[BuildingShoesOnWindows]]
 
 h2. Building on OSX
 
