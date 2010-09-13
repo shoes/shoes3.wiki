@@ -35,7 +35,7 @@ h3. Intel
    # Check out shoes using Git: <code>git clone git://github.com/shoes/shoes.git</code>
    # <code>cd shoes</code>
    # Download the "Intel deps":http://cloud.github.com/downloads/andhapp/shoes/deps-osx-intel.tar.bz2.
-   # <code>tar xvf deps.tar.bz2</code>
+   # <code>tar xvf deps-osx-intel.tar.bz2</code>
    # <code>source use-deps</code>
    # <code>rake</code>
    # Your build will then be in <code>Shoes.app</code>. Double-click on the Shoes icon and all will be go.
