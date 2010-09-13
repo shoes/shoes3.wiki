@@ -1,7 +1,1 @@
-_Q: I have been following why/shoes for nine months or so and would like to make a contribution to the project._
-
-_I am unfortunately commercially chained to m$ platforms but have successfully built shoes from the command line thanks to help from [[BuildingShoesWithWindowsDdk]] and other sources._
-
-_Does anyone have a project file for a GUI IDE based on the MinGW tool chain that will give me call chart/object hierarchy view of the source code that I can use to debug and develop potential enhancements?_
-
-A: See [[BuildingShoes]] and/or mailing list [?]
+Redundant wiki. See [[BuildingShoesWithWindowsDDK]] and [[BuildingShoesWithWindowsWDK]]
