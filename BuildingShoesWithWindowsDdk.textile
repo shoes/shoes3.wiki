@@ -1,3 +1,7 @@
+<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
+*{color:red}These instructions are now depreciated in favour of [[BuildingShoesWithWindowsWDK]].* 
+</div>
+
 Using the Windows DDK to build Shoes is a wonderful, free alternative to using Visual Studio. The Windows DDK is a development kit for building software drivers, so it doesn’t contain all of the bulky IDE and its tools. Still, it contains a platform SDK up to Windows 2003. Since we’re building for Windows XP and up, this works great!
 
 So, here are the steps:
