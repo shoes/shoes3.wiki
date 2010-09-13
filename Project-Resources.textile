@@ -1,4 +1,3 @@
-h1. Project Resources
 
 * *website*: "http://shoes.heroku.com":http://shoes.heroku.com
 * *chat*: #shoes on freenode IRC (irc.freenode.net)
