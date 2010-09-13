@@ -54,22 +54,24 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 $ git clone git://github.com/shoes/shoes.git ${SHOES_DIR} $ cd ${SHOES_DIR} $ sudo yum install -y giflib-devel cairo-devel libpixman-devel pango-devel libjpeg-devel \ gtk2-devel libcurl-devel ruby-devel $ rake
 
 h3. Building on Debian
-
-$ git clone git://github.com/shoes/shoes.git ${SHOES_DIR} $ cd ${SHOES_DIR} $ apt-get install libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev \ libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev portaudio19-dev ruby1.8-dev rake $ rake
-
+<pre><code>git clone git://github.com/shoes/shoes.git ${SHOES_DIR} 
+cd ${SHOES_DIR} 
+sudo apt-get install libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev portaudio19-dev ruby1.8-dev rake 
+rake
+</code></pre>
 h3. Building on Ubuntu
-
-$ sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev libportaudio19-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake rubygems
-$ git clone git://github.com/shoes/shoes.git 
-$ cd shoes 
-$ rake VIDEO=1
-
+<pre><code>sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev libportaudio19-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake rubygems
+git clone git://github.com/shoes/shoes.git 
+cd shoes 
+rake VIDEO=1
+</code></pre>
 Maybe you must replace libportaudio19-dev with portaudio19-dev (at least for newest Ubuntu).
 
 To Run a script from the built shoes:
-
-$ cd shoes/dist $ ./shoes samples/timer.rb
+<pre><code>cd shoes/dist 
+./shoes samples/timer.rb
+</code></pre>
 
 To quickly see all samples, running the next one after the previous has quit:
 
-$ for i in samples/*.rb; do echo $i; ./shoes $i; done 
+<code>for i in samples/*.rb; do echo $i; ./shoes $i; done</code>
