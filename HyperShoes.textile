@@ -15,7 +15,7 @@ And making a page of links becomes as simple as it is on the web. Here’s "samp
 
 However, even though I’m using URLs, I’m not using HTTP methods like GET or POST. I’m not sure if they have their place yet. I know these verbs are a big deal right now, but I’m not sure I see them being as potent in Shoes, you know?
 
-Now begin the comments …
+*Now begin the comments …*
 
 h2. 12 comments
 
@@ -116,5 +116,7 @@ h3. MenTaLguY
 _said on August 18th 19:48_
 
 If _why can merely create the HyperCard of the 2000s, he will have the gratefulness of so many. But he’s doing more besides!
+
+<hr />
 
 Comments are closed for this entry.
