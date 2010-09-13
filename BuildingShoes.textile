@@ -31,7 +31,7 @@ h2. Building on Windows
 
 Please see [[BuildingShoesOnWindows]]
 
-h2. Building on OSX
+h2. Building on OSX (pre-10.6)
 
 Here’s the quick way to use our prebuilt deps to get a fast nightly Universal build. This assumes OSX Intel.
 
@@ -47,6 +47,16 @@ _Please see these instructions for building on OSX PPC rather than Intel: [[Buil
 Your build will then be in <code>Shoes.app</code>. Double-click on the Shoes icon and all will be go.
 
 For full instructions on building Shoes and its dependencies all the way from scratch, see [[BuildingShoesOnOsx]].
+
+h2. Building on OSX 10.6
+
+Right now, we can only get 32 bit working for 10.6. 64 bit is coming soon! For now, we'll use "homebrew":http://github.com/mxcl/homebrew to set up a 32 bit environment.
+
+To make homebrew build in 32 bit, after line 37 in Library/Homebrew/install.rb, insert "ENV.m32"
+
+You'll need to "brew install" all of these: libjpeg.62, libpng, libgif, pango, and cairo.
+
+All of these exist except for cairo. Add "this file":http://gist.github.com/346340 to Library/Formula.
 
 h2. Building on Fedora
 
