@@ -1,8 +1,8 @@
 Currently the only supported platform is Windows XP. Build status on Vista and Windows 7 is unknown.
 
-This is the recommended build methods:
+This is the recommended build method:
 
-    * [[BuildingShoesWithMinGW]] <-- work in progress
+    * [[BuildingShoesWithMinGW]]
 
 These are older build methods that are depreciated / non-preferred:
 
