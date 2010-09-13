@@ -47,7 +47,7 @@ h3. Keep Track of Development
 
 h3. Mailing List (For developers and users)
 
-The mailing list is on "Librelist.com":http://librelist.com/, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
+The "mailing list":http://librelist.com/browser/shoes/ is on "Librelist.com":http://librelist.com, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
 
 h4. Archived Mailing Lists
 
