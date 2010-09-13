@@ -1,5 +1,5 @@
 <div style="background:#ffeeee; border:1px solid #f30; padding:4px">
-*{color:red}Please note: heya, kids, you don’t _need_ to build Shoes to try it out. See the "Downloads":http://github.com/shoes/shoes/downloads page for the latest builds for win32, osx and linux. Besides, Shoes is undergoing some intense hacking and things may not build and you won’t even know what’s the deal, guys.* 
+*{color:red}Please note: heya, kids, you don’t _need_ to build Shoes to try it out. See the "Downloads":http://github.com/shoes/shoes/downloads page for builds for win32, osx and linux.* 
 </div>
 
 
