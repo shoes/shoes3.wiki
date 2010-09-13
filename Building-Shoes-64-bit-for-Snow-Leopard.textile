@@ -14,7 +14,7 @@ h2. Build Dependencies
 
 h3. Manual build
 
-After building gettext, you need to build libiconv. (at the time of writing, "libiconv-1.13.1":http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.13.1.tar.gz
+After building gettext, you need to build libiconv. (at the time of writing, "libiconv-1.13.1":http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.13.1.tar.gz)
 
 <pre><code>cd /tmp/shoes-build-deps
 curl -O http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.13.1.tar.gz
