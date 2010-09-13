@@ -14,8 +14,8 @@ h3. _why's plans as stated in the main "project" file in Ditz:
 h3. Tracker items in Ditz assigned for this release:
 * todo.
 
-h3. Post _why desiderata
-* Finish Ruby 1.9.1 support (could actually fall under the "upgrade dependencies" item above)
+h3. Post _why plans:
+* Finish the Ruby 1.9.1 support (could actually fall under the "upgrade dependencies" item above)
 * Fix the cross-platform compiler/installer
 
 h1. Murder
@@ -28,7 +28,7 @@ h3. _why's plans as stated in the main "project" file in Ditz:
 h3. Tracker items in Ditz assigned for this release:
 * todo.
 
-h3. Post _why desiderata:
+h3. Post _why plans:
 
 h1. Feinstein
 
@@ -39,4 +39,4 @@ h3. _why's plans as stated in the main "project" file in Ditz:
 h3. Tracker items in Ditz assigned for this release:
 * todo.
 
-h3. Post _why desiderata:
+h3. Post _why plans:
