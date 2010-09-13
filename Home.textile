@@ -1,0 +1,3 @@
+This is a forked repository. Have a look at
+        "greatseth's shoes wiki":/greatseth/shoes
+        for more information.
