@@ -4,7 +4,7 @@
 
 h1. Shoes, a Tiny Toolkit
 
-Welcome to the Shoes development wiki. The Shoes home page is actually at "shoooes.heroku.com":http://shoes.heroku.com/ and these pages are for folks who want to get into developing the code behind Shoes.
+Welcome to the Shoes development wiki. The Shoes home page is actually at "shoes.heroku.com":http://shoes.heroku.com/ and these pages are for folks who want to get into developing the code behind Shoes.
 
 Now then. Shoes is a very informal graphics and windowing toolkit. It’s for making regular old apps that run on Windows, Mac OS X and Linux. It’s a blend of my favorite things from the Web, some Ruby style, and a sprinkling of cross-platform widgets. (More in the "README":http://wiki.github.com/whymirror/shoes/tree/master/README.)
 
