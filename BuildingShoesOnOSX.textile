@@ -12,67 +12,116 @@ h2. General Instructions
 * Follow specific instructions required for each dependency
 
 h2. Build Dependencies
-
+<pre><code>mkdir /tmp/shoes-build-deps
+</code></pre>
    # Build "pkg-config":http://ftp.gtk.org/pub/gtk/v2.10/dependencies (at time of writing "pkg-config-0.20.tar.gz":http://ftp.gtk.org/pub/gtk/v2.10/dependencies/pkg-config-0.20.tar.gz)
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-$ export MACOSX_DEPLOYMENT_TARGET=10.4
-$ export PATH=/tmp/dep/bin:$PATH
-$ export CFLAGS=-I/tmp/dep/include
-$ export LDFLAGS=-L/tmp/dep/lib
-$ export PKG_CONFIG_PATH=/tmp/dep/lib/pkgconfig
+<pre><code>cd ~/Documents/shoes-build
+curl -O http://ftp.gtk.org/pub/gtk/v2.10/dependencies/pkg-config-0.20.tar.gz
+tar -xvf pkg-config-0.20.tar.gz
+cd pkg-config-0.20
+./configure --prefix=/tmp/dep
+make && make install
+export MACOSX_DEPLOYMENT_TARGET=10.4
+export PATH=/tmp/dep/bin:$PATH
+export CFLAGS=-I/tmp/dep/include
+export LDFLAGS=-L/tmp/dep/lib
+export PKG_CONFIG_PATH=/tmp/dep/lib/pkgconfig
 </code></pre>
    # Build "libpng":http://www.libpng.org/pub/png/libpng.html (at time of writing "libpng-1.4.1.tar.gz":http://hivelocity.dl.sourceforge.net/project/libpng/01-libpng-master/1.4.1/libpng-1.4.1.tar.gz)
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "libjpeg":http://www.ijg.org/ (at time of writing "jpegsrc.v8a.tar.gz":http://www.ijg.org/files/jpegsrc.v8a.tar.gz)
-<pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
-$ make && make install
-</code></pre>
-   # Build "giflib":http://sourceforge.net/project/showfiles.php?group_id=102202&package_id=119585 (at the time of writing "giflib-4.1.6.tar.gz":http://downloads.sourceforge.net/project/giflib/giflib%204.x/giflib-4.1.6/giflib-4.1.6.tar.gz?use_mirror=freefr)
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "gettext":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/ (at the time of writing "gettext-0.17.tar.gz":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/gettext-0.17.tar.gz)
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "glib":http://ftp.gtk.org/pub/glib/ (at the time of writing "glib-2.24.0.tar.gz":http://ftp.gtk.org/pub/glib/2.24/glib-2.24.0.tar.gz)
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "pixman":http://cairographics.org/releases/ (at the time of writing "pixman-0.18.0.tar.gz":http://cairographics.org/releases/pixman-0.18.0.tar.gz)
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "cairo":http://cairographics.org/releases/  (at the time of writing "cairo-1.8.10.tar.gz":http://cairographics.org/releases/cairo-1.8.10.tar.gz. To build on OSX, Cairo must have Quartz and CGFont support enabled)
-<pre><code>$ ./configure --prefix=/tmp/dep --enable-quartz=yes --enable-quartz-font=yes --enable-xlib=no
-$ make && make install
-</code></pre>
-   # Build "pango":http://ftp.gnome.org/pub/gnome/sources/pango/ (at the time of writing "pango-1.28.0.tar.gz":http://ftp.gnome.org/pub/gnome/sources/pango/1.28/pango-1.28.0.tar.gz. BE SURE CAIRO IS BUILT WITH THE FLAGS ABOVE BEFORE PROCEEDING!)
-<pre><code>$ ./configure --prefix=/tmp/dep --with-x=no
-$ make && make install
-</code></pre>
-  # Build "Port Audio":http://www.portaudio.com/download.html (at the time of writing used latest "pa_snapshot.tgz":http://www.portaudio.com/archives/pa_snapshot.tgz. NOTE: Port Audio builds as Universal by default, however on PPC this would fail to build so it is necessary to use the flag @--disable-mac-universal@. In order to do this you "must use a later release than pa_stable_v19_20071207 release":http://www.portaudio.com/trac/wiki/TutorialDir/Compile/MacintoshCoreAudio. Also note that @make install@ is required.)
-<pre><code> ./configure --disable-mac-universal --prefix=/tmp/dep
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://hivelocity.dl.sourceforge.net/project/libpng/01-libpng-master/1.4.1/libpng-1.4.1.tar.gz
+tar -xvf libpng-1.4.1.tar.gz
+cd libpng-1.4.1
+./configure --prefix=/tmp/dep
 make && make install
 </code></pre>
-  # Build "ruby":http://ftp.ruby-lang.org/pub/ruby/ (at the time of writing "ruby-1.9.1-p378.tar.gz":http://ftp.ruby-lang.org/pub/ruby/ruby-1.9.1-p378.tar.gz. Build with shared library)
-<pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
-$ make && make install
+   # Build "libjpeg":http://www.ijg.org/ (at time of writing "jpegsrc.v8a.tar.gz":http://www.ijg.org/files/jpegsrc.v8a.tar.gz)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://www.ijg.org/files/jpegsrc.v8a.tar.gz
+tar -xvf jpegsrc.v8a.tar.gz
+cd jpeg-8a
+./configure --prefix=/tmp/dep --enable-shared
+make && make install
 </code></pre>
-  # Install "RubyGems":http://rubyforge.org/frs/?group_id=126. (at the time of writing "rubygems-1.3.6.tgz":http://rubyforge.org/frs/download.php/69365/rubygems-1.3.6.tgz)
-<pre><code>$ /tmp/dep/bin/ruby setup.rb
+   # Build "giflib":http://sourceforge.net/project/showfiles.php?group_id=102202&package_id=119585 (at the time of writing "giflib-4.1.6.tar.gz":http://downloads.sourceforge.net/project/giflib/giflib%204.x/giflib-4.1.6/giflib-4.1.6.tar.gz?use_mirror=freefr)
+<pre><code>cd /tmp/shoes-build-deps
+curl -L -o giflib-4.1.6.tar.gz http://sourceforge.net/projects/giflib/files/giflib%204.x/giflib-4.1.6/giflib-4.1.6.tar.gz/download
+tar -xvf giflib-4.1.6.tar.gz
+cd giflib-4.1.6
+./configure --prefix=/tmp/dep
+make && make install
+</code></pre>
+   # Build "gettext":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/ (at the time of writing "gettext-0.17.tar.gz":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/gettext-0.17.tar.gz)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/gettext-0.17.tar.gz
+tar -xvf gettext-0.17.tar.gz
+cd gettext-0.17
+./configure --prefix=/tmp/dep
+make && make install
+</code></pre>
+   # Build "glib":http://ftp.gtk.org/pub/glib/ (at the time of writing "glib-2.24.0.tar.gz":http://ftp.gtk.org/pub/glib/2.24/glib-2.24.0.tar.gz)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://ftp.gtk.org/pub/glib/2.24/glib-2.24.0.tar.gz
+tar -xvf glib-2.24.0.tar.gz
+cd glib-2.24.0
+./configure --prefix=/tmp/dep
+make && make install
+</code></pre>
+   # Build "pixman":http://cairographics.org/releases/ (at the time of writing "pixman-0.18.0.tar.gz":http://cairographics.org/releases/pixman-0.18.0.tar.gz)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://cairographics.org/releases/pixman-0.18.0.tar.gz
+tar -xvf pixman-0.18.0.tar.gz
+cd pixman-0.18.0
+./configure --prefix=/tmp/dep
+make && make install
+</code></pre>
+   # Build "cairo":http://cairographics.org/releases/  (at the time of writing "cairo-1.8.10.tar.gz":http://cairographics.org/releases/cairo-1.8.10.tar.gz. To build on OSX, Cairo must have Quartz and CGFont support enabled)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://cairographics.org/releases/cairo-1.8.10.tar.gz
+tar -xvf cairo-1.8.10.tar.gz
+cd cairo-1.8.10
+./configure --prefix=/tmp/dep --enable-quartz=yes --enable-quartz-font=yes --enable-xlib=no
+make && make install
+</code></pre>
+   # Build "pango":http://ftp.gnome.org/pub/gnome/sources/pango/ (at the time of writing "pango-1.28.0.tar.gz":http://ftp.gnome.org/pub/gnome/sources/pango/1.28/pango-1.28.0.tar.gz. BE SURE CAIRO IS BUILT WITH THE FLAGS ABOVE BEFORE PROCEEDING!)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://caesar.acc.umu.se/pub/gnome/sources/pango/1.28/pango-1.28.0.tar.gz
+tar -xvf pango-1.28.0.tar.gz
+cd pango-1.28.0
+./configure --prefix=/tmp/dep --with-x=no
+make && make install
+</code></pre>
+  # Build "Port Audio":http://www.portaudio.com/download.html (at the time of writing used latest "pa_snapshot.tgz":http://www.portaudio.com/archives/pa_snapshot.tgz. NOTE: Port Audio builds as Universal by default, however on PPC this would fail to build so it is necessary to use the flag @--disable-mac-universal@. In order to do this you "must use a later release than pa_stable_v19_20071207 release":http://www.portaudio.com/trac/wiki/TutorialDir/Compile/MacintoshCoreAudio. Also note that @make install@ is required.)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://www.portaudio.com/archives/pa_snapshot.tgz
+tar -xvf pa_snapshot.tgz
+cd portaudio
+./configure --disable-mac-universal --prefix=/tmp/dep
+make && make install
+</code></pre>
+  # Build "ruby":http://ftp.ruby-lang.org/pub/ruby/ (at the time of writing "ruby-1.9-stable.tar.gz":http://ftp.ruby-lang.org/pub/ruby/ruby-1.9-stable.tar.gz. Build with shared library)
+<pre><code>cd /tmp/shoes-build-deps
+curl -O http://ftp.ruby-lang.org/pub/ruby/ruby-1.9-stable.tar.gz
+tar -xvf ruby-1.9-stable.tar.gz
+cd ruby-1.9-stable
+./configure --prefix=/tmp/dep --enable-shared
+make && make install
+</code></pre>
+  # Install "RubyGems":http://rubyforge.org/frs/?group_id=126. (at the time of writing "rubygems-1.3.7.tgz":http://rubyforge.org/frs/download.php/70696/rubygems-1.3.7.tgz)
+<pre><code>cd /tmp/shoes-build-deps
+curl -L -O http://rubyforge.org/frs/download.php/70696/rubygems-1.3.7.tgz
+tar -xvf rubygems-1.3.7.tgz
+cd rubygems-1.3.7
+/tmp/dep/bin/ruby setup.rb
 </code></pre>
   # Install rake.
-<pre><code>$ /tmp/dep/bin/gem install rake
+<pre><code>/tmp/dep/bin/gem install rake
 </code></pre>
 
 h2. Build Shoes
 
 # "Install Git":http://help.github.com/mac-git-installation/ if not already installed
-# Check out Shoes: <code>$ git clone git://github.com/shoes/shoes.git</code>
+# Clone Shoes: <code>git clone git://github.com/shoes/shoes.git</code>
 # Get this "use-tmp-dep":http://github.com/i5m/shoes/blob/osxppc/use-tmp-dep file to use instead of the @use-dep@ one in the main Shoes (this just points to the @/tmp/dep/@ location we've built the deps in.)
 # Get this "Rakefile":http://github.com/i5m/shoes/blob/osxppc/Rakefile to replace the one cloned from Shoes/Shoes (this is slightly altered to reflect more recent versions of the dependencies).
 # In the Shoes directory @source use-tmp-dep@
