@@ -22,7 +22,6 @@ h2. Documentation
 h2. Packaging System
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"darktatka":http://github.com/darktatka|Vojtěch Šalbaba|darktatka@gmail.com|DarkTatka||
 |"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Interested in packaging, but anything outside of ruby code likely to be above my head|
 
 h2. Windows Port/Builds
