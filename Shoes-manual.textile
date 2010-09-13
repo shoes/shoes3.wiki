@@ -1,0 +1,7 @@
+The distribution includes a manual. Try `shoes -m` on the command line, or (assuming Mac) cmd + m when in Shoes.
+
+The source for the manual can be found in 
+<pre>
+static/manual-en.txt
+static/manual-ja.txt
+</pre>
