@@ -1,1 +1,1 @@
-Redundant wiki. See [[BuildingShoesWithWindowsDDK]] and [[BuildingShoesWithWindowsWDK]]
+Redundant wiki entry. See [[BuildingShoesWithWindows]]
