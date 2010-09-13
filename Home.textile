@@ -22,6 +22,7 @@ h2. Web Site
 h2. Documentation
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"greatseth":http://github.com/greatseth|Seth Thomas Rasmussen|sethrasmussen (at) gmail (dot) com|loincloth||
 
 h2. Packaging System
 
