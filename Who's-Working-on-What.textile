@@ -44,5 +44,5 @@ h2. Linux Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
-|"evanfarrar":http://github.com/evanfarrar|Evan Farrar|evanfarrar@gmail.com|basically knows how to make a deb.|
+|"evanfarrar":http://github.com/evanfarrar|Evan Farrar|evanfarrar@gmail.com||basically knows how to make a deb.|
 |"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| I use Slax every so often. Can't build, but can try running Shoes.run builds|
