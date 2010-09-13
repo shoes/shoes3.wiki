@@ -1,0 +1,7 @@
+Okay, here’s the sketchy directions on how to do this:
+
+   # Install "VCToolkitSetup.exe":http://google.com/search?q=VCToolkitSetup.exe+%22parent+directory%22 (or you can probably just use Microsoft Visual Studio .NET 2003)
+      Size: 32948392 / MD5: 90d8b963ca196aa9855b2ca6c3174c14
+   # Install the "Platform SDK":http://www.microsoft.com/downloads/details.aspx?FamilyId=A55B6B43-E24F-4EA3-A93E-40C0EC4F68E5&displaylang=en.
+   # Download the windows deps (see the table at the top of the [[BuildingShoes]] page and unzip into your shoes folder.
+   # Run <code>rake</code>.
