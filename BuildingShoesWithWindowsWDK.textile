@@ -1,0 +1,30 @@
+h2. Blurb
+
+These instructions replace the older ones for [[BuildingShoesWithWindowsDDK]] and have been tested on Windows XP.
+
+h2. Prerequisites
+
+# _Option 1)_ "Install Ruby":http://rubyforge.org/frs/?group_id=167 (the RubyInstaller 1.9.1 Technology Preview(2)). (_Note requires a modified Rakefile, see below_).
+   _Option 2)_ Use a 1.9.1 binary or compile from source from the "Ruby-Lang.org download page":http://www.ruby-lang.org/en/downloads/.
+# Update rake: <code>gem install rake</code> (This step may be unnecessary)
+# Install git. (See "Installing Git":http://book.git-scm.com/2_installing_git.html.). Be sure to select the “Run Git from Windows Command Prompt” option otherwise Rake will fail to work.
+
+h2. Installing WDK
+
+   # Download the "Windows Driver Kit":http://www.microsoft.com/whdc/Devtools/wdk/default.mspx (it’s an ISO, 612.2 MB).
+   # Burn the ISO to CD (or "mount the ISO as a drive":http://download.microsoft.com/download/7/b/6/7b6abd84-7841-4978-96f5-bd58df02efa2/winxpvirtualcdcontrolpanel_21.exe, or extract it) and run <code>KitSetup.exe</code>
+   # When you get to the screen in the installer that has all the checkboxes, you only need to check “Build Environments”. 
+
+h2. Building Shoes:
+
+   # Check out Shoes: <code>$ git clone git://github.com/shoes/shoes.git</code>
+   # _Option 1)_ Replace the Rakefile with the one from here: "github.com/i5m/shoes":http://github.com/i5m/shoes/blob/master/Rakefile. This is modified to recognised the mingw Ruby version that comes with the new RubyInstallers.
+      _Option 2)_ Nothing else required.
+   # Download these "win32 dependencies":http://cloud.github.com/downloads/i5m/shoes/shoes-deps-win32-ruby-1.9.1.zip (These differ from the old ones and include Ruby 1.9.1)
+   # Unzip the above download, moving the deps folder into your shoes checked out directory. (Leaving you with a <code>shoes/deps</code> folder.)
+  # Open the Windows XP x86 build environment: *Start Menu → Windows Driver Kits → WDK → Build Environments → Windows XP → Windows XP Free Build Environment*
+  # _Option 1)_ In that window, source the ruby commands by pasting "C:\Ruby19\bin\setrbvars.bat" (taken from the "Start command prompt with Ruby" shortcut.
+    _Option 2)_ Make sure your Ruby install is in your path.
+  # In that window, <code>cd</code> to your Shoes checkout directory and run: <code>rake</code>.
+
+And you will be left with a build in the <code>dist</code> folder.
