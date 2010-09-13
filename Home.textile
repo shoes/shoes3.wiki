@@ -8,14 +8,14 @@ h1. Who's Working on What
 h2. Project Management
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"mental":http://github.com/mental|MenTaLguY|mental (at) rydia (dot) net|MenTaLguY|
-|"greatseth":http://github.com/greatseth|Seth Rasmussen||loincloth|
+|"mental":http://github.com/mental|MenTaLguY|mental (at) rydia (dot) net|MenTaLguY||
+|"greatseth":http://github.com/greatseth|Seth Rasmussen||loincloth||
 
 h2. Web Site
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"devyn":http://github.com/devyn|Devyn Cairns|||
-|"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen|||
+|"devyn":http://github.com/devyn|Devyn Cairns||||
+|"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen||||
 
 h2. Windows Port/Builds
 
