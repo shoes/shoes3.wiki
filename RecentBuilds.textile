@@ -1,0 +1,95 @@
+<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
+*{color:red}Please note: Hi there Shoooers, have you noticed our cool "downloads page?":http://github.com/whymirror/shoes/downloads It’s the place the recent builds live for the moment!*
+</div>
+
+[If anyone has any of these builds it would be great to get them on the Downloads page...]
+
+The following builds are unpolished (perhaps untested) builds that may or may not work for you. I offer them so that you can try the latest features in Shoes and help me debug the upcoming version.
+
+h2. 0.r1243 Builds
+
+|Platform| 	Video 	|Size 	|Link 	|Updated|
+|Windows XP/Vista 	|No 	|4.5MB 	|shoes-0.r1243.exe 	|2009 May 14|
+|md5:	|\4. a3d0a90a3c017d252c1623499eb18c65|
+|Mac OS X (Intel) 	|No 	|7.5MB 	|shoes-0.r1243.dmg 	|2009 May 14|
+|md5: 	|\4. 7e8c81b82899e5f6b17a87d401bb120a|
+|Linux (i686) 	|No 	|4.5MB 	|shoes-0.r1243.run 	|2009 May 14|
+|md5: 	|\4. 1a81b34c7fc13ce2cefc468a9467af21|
+|Source 	|Sure 	|1.4M 	|shoes-0.r1243.tar.gz 	|2009 May 4|
+|md5: 	|\4. ba89d80d3732cd6b5ed656b9f4fd1fb5|
+
+h2. Shoes 2 (Raisins) Builds
+
+|Platform 	|Video 	|Size 	|Link 	|Updated|
+|Windows XP/Vista 	|Yes 	|8.5MB 	|shoes-0.r1123.exe 	|2008 Dec 4|
+|md5: 	|\4. 05aa2e17fc3cc6c861707091e72dcff7|
+|Windows XP/Vista 	|No 	|3.5MB 	|shoes-0.r1123-novideo.exe 	|2008 Dec 4|
+|md5: 	|\4. a5597c9e3179f43254bf4c833e16ee81|
+|Mac OS X (Intel) 	|Yes 	|8.1MB 	|shoes-0.r1123-intel.dmg 	|2008 Dec 4|
+|md5: 	|\4. ce0f5bbc42676fe80d57126a866adaee|
+|Mac OS X (Intel) 	|No 	|4.0MB 	|shoes-0.r1123-intel-novideo.dmg 	|2008 Dec 4|
+|md5: 	|\4. b18b993e6fc67669eb667d318b3d5cac|
+|Mac OS X (PowerPC) 	|No 	|6.2MB 	|shoes-0.r1123-ppc-novideo.dmg 	|2008 Dec 4|
+|md5: 	|\4. e231d735932e6bcc162c16e3f1dbd1b4|
+|Linux (i686) 	|No 	|3.3MB 	|shoes-0.r1123.run 	|2008 Dec 4|
+|md5: 	|\4. bf0f4c9b7dcfbe887ba744cf078c1a54|
+|Source 	|Sure 	|1.0M 	|shoes-0.r1123.tar.gz 	|2008 Dec 4|
+|md5: 	|\4. 052b4b9771b27cccd226e85fe508540a|
+
+h2. 0.r1091 Builds
+
+|Platform| 	Video 	|Size 	|Link 	|Updated|
+|Windows XP/Vista 	|Yes 	|8.4MB 	|shoes-0.r1091.exe 	|2008 Nov 17|
+|md5: 	|\4. 6e20e90f7fb79d5b6881d97efc95e57e|
+|Windows XP/Vista 	|No 	|3.4MB 	|shoes-0.r1091-novideo.exe 	|2008 Nov 17|
+|md5: 	|\4. 2ff22a7c44aa50b4f0c0ddd740157f99|
+|Mac OS X (Intel) 	|Yes 	|8.0MB 	|shoes-0.r1091-intel.dmg 	|2008 Nov 17|
+|md5: 	|\4. 54fa5db2e06d0245297cb304d9bb1977|
+|Mac OS X (Intel) 	|No 	|4.0MB 	|shoes-0.r1091-intel-novideo.dmg 	|2008 Nov 17|
+|md5: 	|\4. 9246c636c048d0932598b498ab278377|
+|Mac OS X (PowerPC) 	|No 	|6.1MB 	|shoes-0.r1091-ppc-novideo.dmg 	|2008 Nov 17|
+|md5: 	|\4. 786c116734c3c760c14b1f6a3ea0c05f|
+|Linux (i686) 	|No 	|3.1MB 	|shoes-0.r1091.run 	|2008 Nov 17|
+|md5: 	|\4. 3f3d032a928715db51b46e85d33108da|
+|Source 	|Sure 	|1.0M 	|shoes-0.r1091.tar.gz 	|2008 Nov 17|
+|md5: 	|\4. 50f1f0b5360b13bf6e443a6f54e52609|
+
+h2. 0.r1057 Builds
+
+|Platform| 	Video 	|Size 	|Link 	|Updated|
+|Windows XP/Vista 	|Yes 	|8.3MB 	|shoes-0.r1057.exe 	|2008 Oct 15|
+|md5: 	|\4. 852828a14c3fcdc29b8e65f1db83b034|
+|Windows XP/Vista 	|No 	|3.3MB 	|shoes-0.r1057-novideo.exe 	|2008 Oct 15|
+|md5: 	|\4. e37cbd0fd70501f16d010ae36e448cd4|
+|Mac OS X (Intel) 	|Yes 	|7.9MB 	|shoes-0.r1057-intel.dmg 	|2008 Oct 15|
+|md5: 	|\4. 6d4e93f8185ad32adb5cbd547f6ca205|
+|Mac OS X (Intel) 	|No 	|3.9MB 	|shoes-0.r1057-intel-novideo.dmg 	|2008 Oct 15|
+|md5: 	|\4. c4d94aa114612d33cb5f87c2e865cf5d|
+|Mac OS X (PowerPC) 	|No 	|6.0MB 	|shoes-0.r1057-ppc-novideo.dmg 	|2008 Oct 15|
+|md5: 	|\4. c3a35695eea4017bcfdd5cbdb153c525|
+|Linux (i686) 	|No 	|3.3MB 	|shoes-0.r1057.run 	|2008 Oct 15|
+|md5: 	|\4. 4ef90a04bc1f669d90b99808951239ac|
+|Source 	|Sure 	|883KB 	|shoes-0.r1057.tar.gz 	|2008 Oct 15|
+|md5: 	|\4. a384b90ba863ee36d7fc6f5b8c5d803b|
+
+h2. 0.r970 Builds
+
+|Platform| 	Video 	|Size 	|Link 	|Updated|
+|Windows XP/Vista 	|Yes 	|8.2MB 	|shoes-0.r970.exe 	|2008 Sep 13|
+|Windows XP/Vista |No 	|3.2MB 	|shoes-0.r970-novideo.exe 	|2008 Sep 13|
+|Mac OS X (Intel) 	|Yes 	|8.3MB 	|shoes-0.r970-intel.dmg 	|2008 Sep 13|
+|Mac OS X (Intel) 	|No 	|3.8MB 	|shoes-0.r970-intel-novideo.dmg 	|2008 Sep 13|
+|Mac OS X (PowerPC) 	|No 	|6.0MB 	|shoes-0.r970-ppc-novideo.dmg 	|2008 Sep 13|
+|Linux (i686) 	|No 	|3.3MB 	|shoes-0.r970.run 	|2008 Sep 13|
+|Source 	|Sure 	|845KB 	|shoes-0.r970.tar.gz 	|2008 Sep 13|
+
+h2. 0.r905 Builds
+
+|Platform| 	Video 	|Size 	|Link 	|Updated|
+|Windows XP/Vista 	|Yes 	|7.4MB 	|shoes-0.r905.exe 	|2008 Jul 31|
+|Windows XP/Vista 	|No 	|2.6MB 	|shoes-0.r905-novideo.exe 	|2008 Jul 31|
+|Mac OS X (Intel) 	|Yes 	|8.0MB 	|shoes-0.r905-intel.dmg 	|2008 Jul 31|
+|Mac OS X (Intel) 	|No 	|3.5MB 	|shoes-0.r905-intel-novideo.dmg 	|2008 Jul 31|
+|Mac OS X (PowerPC) 	|No 	|5.6MB 	|shoes-0.r905-ppc-novideo.dmg 	|2008 Jul 31|
+|Linux (i686) 	|No 	|2.9MB 	|shoes-0.r905.run 	|2008 Jul 31|
+|Source 	|Sure 	|674KB 	|shoes-0.r905.tar.gz 	|2008 Jul 31|
