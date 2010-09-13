@@ -20,11 +20,7 @@ h3. Applications Built with Shoes
 
 The next place to go is "The Shoebox":http://www.the-shoebox.org/. Fan supported, this is a repository of different games and hacks written for Shoes. Check it out!
 
-h2. Contribute to Shoes
-
-If you’re an advanced user who wants to try the latest stuff, see the [[BuildingShoes]] page to get the source code for Shoes and hack it up!
-
-h2. Get Help
+h2. Learn Shoes
 
 h3. The Official Manual
 
@@ -39,7 +35,17 @@ h3. Further reading
     * Don't forget the built in manual in Shoes.
     * Delicious tags: "shoes toolkit":http://del.icio.us/tag/shoes+toolkit or "shoes ruby":http://del.icio.us/tag/shoes+toolkit tags on del.icio.us.
 
-h3. Mailing List
+h2. Contribute to Shoes
+
+If you’re an advanced user who wants to try the latest stuff, see the [[BuildingShoes]] page to get the source code for Shoes and hack it up!
+
+h3. Keep Track of Development
+
+1. Check the "Shoe's Github network":http://github.com/shoes/shoes/network
+2. There is no specifc Shoes twitter feed, but Shoes is often "tweeted about":http://search.twitter.com/search?q=&ands=shoes&phrase=&ors=&nots=&tag=&lang=all&from=ashbb+OR+steveklabnik+OR+devynci+OR+i5m&to=&ref=&near=&within=15&units=mi&since=&until=&rpp=15
+3 .Follow developer blogs: "ashbb":http://vgoff.blogspot.com/search/label/Shoes
+
+h3. Mailing List (For developers and users)
 
 The mailing list is now on "Librelist.com":http://librelist.com/, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
 
@@ -51,5 +57,3 @@ The original Shoes Adventurer mailing list is archived at: "gmane.comp.lib.shoes
 <hr />
 
 The Shoes IRC channel is still available <code> #shoes</code> on irc.freenode.net, but is not actively monitored. If you need support or help with Shoes you will get a better response from the mailing list.
-
-
