@@ -20,7 +20,7 @@ $ export PKG_CONFIG_PATH=/tmp/dep/lib/pkgconfig
 <pre><code>$ ./configure --prefix=/tmp/dep
 $ make && make install
 </code></pre>
-   # Build "libjpeg":http://www.ijg.org/files/
+   # Build "libjpeg":ftp://ftp.gtk.org/pub/gtk/v2.10/dependencies/
 <pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
 $ ln -s `which glibtool` ./libtool
 $ make && make install
