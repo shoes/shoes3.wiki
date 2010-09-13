@@ -1,6 +1,8 @@
-== Raisins ==
+h1. Raisins 
+
 The current release of Shoes
 
-== Policeman ==
+h1. Policeman 
+
 The next planned release of Shoes
 Ruby 1.9.1
