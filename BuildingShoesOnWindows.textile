@@ -3,7 +3,7 @@ Currently the only supported platform is Windows XP. Build status on Vista and W
 These are the recommended build methods:
 
     * [[BuildingShoesWithWindowsWDK]]
-    * [[BuildingShoesWithMINGW]] <-- Todo
+    * [[BuildingShoesWithMinGW]] <-- Todo
 
 These are depreciated / non-preferred:
 
