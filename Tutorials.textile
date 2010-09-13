@@ -18,7 +18,7 @@ h2. Layout Tutorials
 
     * [[Your Foot Can Pay Homage]], if stacks and flows were shoelaces.
     * [[Picture Shoes]], laying out background images.
-    * "Yeah, Shoes Has Just a Few Simple Controls":http://hackety.org/2007/08/06/yeahShoesHasJustAFewSimpleControls.html on hackety.org, how to use buttons and edit_lines.
+    * -"Yeah, Shoes Has Just a Few Simple Controls":http://hackety.org/2007/08/06/yeahShoesHasJustAFewSimpleControls.html- on hackety.org, how to use buttons and edit_lines.
 
 h2. Drawing Tutorials
 
@@ -28,4 +28,4 @@ h2. Drawing Tutorials
     * "Colorfy":http://www.juixe.com/techknow/index.php/2007/10/23/running-with-shoes-colorfy/ on juixe.com, how to use colors!
     * "Transform":http://www.juixe.com/techknow/index.php/2007/10/23/running-with-shoes-transform/ on juixe.com, draw a rotating star.
     * "Show Me More":http://www.juixe.com/techknow/index.php/2007/10/24/running-with-shoes-show-me-more/ on juixe.com, more masks and transparency.
-    * "Cut Holes In Shoes and Get a Mask":http://hackety.org/2007/08/28/cutHolesInShoesAndGetAMask.html on hackety.org, a very simple text masking sample.
+    * [[Cut Holes In Shoes and Get a Mask]], a very simple text masking sample.
