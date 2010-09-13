@@ -3,7 +3,7 @@
 </div>
 
 
-First, here’s a list of our prebuilt deps. [If anyone has the deps packages it would be great to get on the downloads page]
+First, here’s a list of our prebuilt deps.
 
 |<b>Platform</b>| 	|<b>Video</b>| 	|<b>Size</b>| 	|<b>Link (cairo and pango versions)</b>|
 |Windows| 	|Yes| 	|19MB| 	|"shoes-deps-win32-ruby-1.9.1.zip":http://cloud.github.com/downloads/i5m/shoes/shoes-deps-win32-ruby-1.9.1.zip|
@@ -31,7 +31,7 @@ h2. Building on Windows
 
 If you don’t have Visual Studio and are looking for a great way to compile on Windows for free:
 
-    * See [[BuildingShoesWithWindowsDdk]] for *the recommended approach*.
+    * See [[BuildingShoesWithWindowsWDK]] for *the recommended approach*.
     * Or [[BuildingShoesWithVcToolkit]] for an alternate, possibly flawed approach.
     * Or using "mingw":http://www.holymonkey.com/building-shoes-in-windows
 
@@ -39,7 +39,7 @@ If, however, you’re a pro and you have VS.NET 2003 installed, you can simply c
 
 h2. Building on OSX
 
-Here’s the quick way to use our prebuilt deps to get a fast nightly Universal build.
+Here’s the quick way to use our prebuilt deps to get a fast nightly Universal build. This assumes OSX Intel.
 
    # Check out shoes using Git: <code>git clone git://github.com/shoes/shoes.git</code>
    # <code>cd shoes</code>
@@ -47,6 +47,8 @@ Here’s the quick way to use our prebuilt deps to get a fast nightly Universal 
    # <code>tar xvf deps.tar.bz2</code>
    # <code>source use-deps</code>
    # <code>rake</code>
+
+_Please see these instructions for building on OSX PPC rather than Intel: [[BuildingShoesOnOSXPPC]]_
 
 Your build will then be in <code>Shoes.app</code>. Double-click on the Shoes icon and all will be go.
 
