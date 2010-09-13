@@ -10,7 +10,7 @@ h2. Web Site
 |"devyn":http://github.com/devyn|Devyn Cairns|devyn.cairns@gmail.com|devyn||
 |"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen|sarah@ultrasaurus.com|||
 |"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp||
-|"saurabhbhatia":http://github.com/saurabhbhatia|Saurabh Bhatia|saurabh.a.bhatia@gmail.com|||
+|"saurabhbhatia":http://github.com/saurabhbhatia|Saurabh Bhatia|saurabh.a.bhatia@gmail.com|saurabh_|highly active In free time|
 
 h2. Documentation
 
