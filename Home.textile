@@ -1,9 +1,30 @@
+h1. Project Resources
+
+* *website*: "http://shoes.hikaru.com":http://shoes.hikaru.com
+* *chat*: #shoes on freenode
+
 h1. Areas of Responsibility
 
 h2. Project Management
-* "mental":http://github.com/mental (MenTaLguY)
-* "greatseth":http://github.com/greatseth (Seth Rasmussen)
+
+|_. github account|_. name|_. email|_. freenode nick|
+|"mental":http://github.com/mental|MenTaLguY|mental (at) rydia (dot) net|MenTaLguY|
+|"greatseth":http://github.com/greatseth|Seth Rasmussen||loincloth|
 
 h2. Web Site
-* "devyn":http://github.com/devyn (Devyn Cairns)
-* "ultrasaurus":http://github.com/ultrasaurus (Sarah Allen)
+
+|_. github account|_. name|_. email|_. freenode nick|
+|"devyn":http://github.com/devyn|Devyn Cairns|||
+|"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen|||
+
+h2. Windows Port/Builds
+
+|_. github account|_. name|_. email|_. freenode nick|
+
+h2. OS X Port/Builds
+
+|_. github account|_. name|_. email|_. freenode nick|
+
+h2. Linux Port/Builds
+
+|_. github account|_. name|_. email|_. freenode nick|
