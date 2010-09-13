@@ -28,7 +28,7 @@ h3. builddeps.sh
 
 I got sick of building dependancies all the time, so I built a script to do it. To use:
 
-* Grab all of the .tar.gz's from the links provided. Put them all in /usr/local/src.
+* Grab all of the .tar.gz's from the links provided. Put them all in @/usr/local/src@.
 * unzip them all. Easiest way is <pre>cd /usr/local/src && tar xf *.tar.gz</pre>
 * Go back to your shoes directory 
 <pre>cd -</pre>
