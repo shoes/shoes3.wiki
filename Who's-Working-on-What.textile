@@ -7,9 +7,10 @@ h2. Project Management
 h2. Web Site
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"devyn":http://github.com/devyn|Devyn Cairns||||
-|"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen||||
+|"devyn":http://github.com/devyn|Devyn Cairns|devyn.cairns@gmail.com|devyn||
+|"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen|sarah@ultrasaurus.com|||
 |"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp||
+|"saurabhbhatia":http://github.com/saurabhbhatia|Saurabh Bhatia|saurabh.a.bhatia@gmail.com|||
 
 h2. Documentation
 
