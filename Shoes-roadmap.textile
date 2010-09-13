@@ -24,7 +24,7 @@ h3. _why's plans as stated in the main "project" file in Ditz:
 * Basic menuing
 * An `audio` object
 * The `image` block syntax
-* Text selection and copying from TextBlocks (might require "move away from Pango":http://thread.gmane.org/gmane.comp.lib.shoes/1982/focus=1984)
+* "Text selection":http://article.gmane.org/gmane.comp.lib.shoes/630/match=text+selection and copying from TextBlocks (might require "move away from Pango":http://thread.gmane.org/gmane.comp.lib.shoes/1982/focus=1984)
 
 h3. Tracker items in Ditz assigned for this release:
 * todo.
