@@ -44,6 +44,8 @@ Join the Google group set up to replace the original mailing list:
 
 "Shoooes":http://groups.google.com/group/shoooes (thanks to loincloth on irc)
 
+and/or the "librelist.com":http://librelist.com/ mailing list: Shoes. Both are used at the moment for Shoes correspondence.
+
 The old Shoes Adventurer mailing list is archived at: "gmane":http://news.gmane.org/gmane.comp.lib.shoes.
 <hr />
 The Shoes IRC channel is <code> #shoes</code> on irc.freenode.net.
