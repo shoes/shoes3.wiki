@@ -1,0 +1,4 @@
+To enable the ability to run your shoes application from the command line by being able to do <code>shoes file.rb</code>.
+
+All you need to do is <code>mate ~/.bash_profile</code>. Then add 
+<code>export PATH="$PATH:/Applications/Shoes.app/Contents/MacOS"</code>. Now you can run all your shoes files from the command line and not have to open the shoes application and open the file using your mouse anymore.
