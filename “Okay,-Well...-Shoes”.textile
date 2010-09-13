@@ -24,7 +24,8 @@ end
 </pre>
 
 More as the week goes on.
-Now begin the comments …
+
+*Now begin the comments …*
 
 h2. 9 comments
 
