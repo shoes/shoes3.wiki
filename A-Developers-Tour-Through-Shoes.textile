@@ -21,11 +21,9 @@ When all the above is pushed aside, we have something that kind of looks like a 
 |req/|The code for Shoes builtin Gems|
 |shoes/|The C code that is the Shoes application|
 
-Shoes is a C application that embeds or
-contains its own Ruby *interpreter*. It is *not* textbook Ruby although it
-resembles it.
+Shoes is a C application that embeds or contains its own Ruby *interpreter*. It is *not* textbook Ruby although it resembles it.
 
-There are built in gems (binary extensions that look like gems) in req/
+There are built in gems (binary extensions that act like gems) in req/
 
 |_. Subdir|_. Purpose|
 |binject|Used to package scripts and Shoes together for one click install|
@@ -36,9 +34,7 @@ There are built in gems (binary extensions that look like gems) in req/
 |json|Someone else can fill this in|
 |sqlite3|A simple SQL database, if SQL can be called simple|
 
-These are binary gems (C code) that are in every Shoes. They are built like
-normal native gems with extconf.rb and makefiles. If you go into the req/ you
-need to know it is all about gem building in there. Gem rules apply.
+These are binary gems (C code) that are in every Shoes. They are built like normal native gems with extconf.rb and makefiles. If you go into the req/ you need to know it is all about gem building in there. Gem rules apply.
 
 So whats in lib/ ?
 
@@ -46,21 +42,11 @@ So whats in lib/ ?
 |shoes.rb|What the C code runs in _its_ Ruby interpreter. First screen you see|
 |shoes/|The Ruby code to connect to the built in gems in ext/|
 
-Everything above above is more or less Ruby normal practices
-(if you build binary gems)
-That leaves us with the shoes/shoes/ directory (we covered lib/shoes/ above)
-There we find the C code that makes Shoes an application on Windows, OSX and
-Linux. The heart and brain of Shoes and perhaps the soul. It's all .c and .h
-So we have change our mindset and be C programmers.
+Everything above above is more or less Ruby normal practices (if you build binary gems). That leaves us with the shoes/shoes/ directory (we covered lib/shoes/ above) There we find the C code that makes Shoes an application on Windows, OSX and Linux. The heart and brain of Shoes and perhaps the soul. It's all .c and .h So we have change our mindset and be C programmers.
 
-For every.c file there is likely to be an every.h file. The .h declares the
-functions and constants that will be exposed by the every.c file. Usually
-every.c includes it's matching every.h along with other .h files that point to
-the native functions that it will be called. It gets stitched up when the object code is
-linked into a executable.
+For every.c file there is likely to be an every.h file. The .h declares the functions and constants that will be exposed by the every.c file. Usually every.c includes it's matching every.h along with other .h files that point to the native functions that it will be called. It gets stitched up when the object code is linked into a executable.
 
-So what is in shoes/shoes/? Please remember that some of the C is cross platform
-has complex  OO abstraction. 
+So what is in shoes/shoes/? Please remember that some of the C has cross platform Macros and #includes for a veneer of OO abstraction.  It's not OO or C++. Just stuff that is needed to make C happy and do the right thing.
 
 |_. Files|_. Functionality|
 |app.c, app.h|Code to manage the Shoes windows and events as defined by Shoes|
@@ -77,24 +63,15 @@ has complex  OO abstraction.
 |version.h|Created for you, somehow|
 |world.c,world.h|Cross platform helpers|
 
-Basically the above sets up a cross platform abstraction in C with functions or
-Macros that the native/ files fulfill. There are Ruby macros and embedding calls
-and Shoes macros and for each platform there are other macros and functions
-for each platform that have to be realized in the C code that native/ C code.
+Basically the above sets up a cross platform abstraction in C with functions or Macros that the native/ files fulfill. There are Ruby macros and embedding calls and Shoes macros and for each platform there are other macros and functions for each platform that have to be realized in the C code that native/ C code.
 
-Complicated? Yes! A fire hose of macros and subdirectories in psuedo OO? Yes!
-If you want to add a widget or method to Shoes or fix a widget in Shoes, you
-need to know ruby.h, ruby.c and all three platforms in native/
+Complicated? Yes! A fire hose of macros and subdirectories in psuedo OO? Yes! If you want to add a widget or method to Shoes or fix a widget in Shoes, you need to know ruby.h, ruby.c and all three platforms in native/
 
 h3. Startup
 
-If we learn what happens when shoes initializes then we learn a lot but not
-too much about Shoes internals.
+If we learn what happens when shoes initializes then we learn a lot (but not too much) about Shoes internals.
 
-All C programs start with the main() function which is in bin/main.c - Actually
-Microsoft programs start WinMain() but that is the main.c file too. Basically
-there are some init call to get win32 or osx setup and then main
-builds a string of Ruby code that will be evaluated later, adjusts some of the
+All C programs start with the main() function which is in bin/main.c - Actually Microsoft programs start WinMain() but that is the main.c file too. Basically there are some init call to get win32 or osx setup and then main builds a string of Ruby code that will be evaluated later, adjusts some of the
 argv around. And calls
 @	 RUBY_INIT_STACK@
 @    ruby_init();@
@@ -158,6 +135,7 @@ after all of the above setup.
 This has been your quick tour of Shoes (in C)
 
 h3. Shoes Packager
+
 The idea behind Packager is that a Shoes script writer should be able to bundle
 up his Shoes script and all the files and directories it requires into one file
 (think zip.files) and pass it around. Shoes calls that a .shy file. It works
