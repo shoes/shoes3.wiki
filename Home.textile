@@ -1,3 +1,9 @@
-This is a forked repository. Have a look at
-        "greatseth's shoes wiki":/greatseth/shoes
-        for more information.
+h1. Areas of Responsibility
+
+h2. Project Management
+* "mental":http://github.com/mental (MenTaLguY)
+* "greatseth":http://github.com/greatseth (Seth Rasmussen)
+
+h2. Web Site
+* "devyn":http://github.com/devyn (Devyn Cairns)
+* "ultrasaurus":http://github.com/ultrasaurus (Sarah Allen)
