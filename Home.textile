@@ -1,7 +1,3 @@
-<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
-*{color:red}The [[Project Resources]] page has moved*
-</div>
-
 h1. Shoes, a Tiny Toolkit
 
 Welcome to the Shoes development wiki. The Shoes home page is actually at "shoes.heroku.com":http://shoes.heroku.com/ and these pages are for folks who want to get into developing the code behind Shoes.
