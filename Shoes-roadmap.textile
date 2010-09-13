@@ -5,4 +5,35 @@ The current release of Shoes
 h1. Policeman 
 
 The next planned release of Shoes
-Ruby 1.9.1
+
+h3. _why's plans as stated in the main "project" file in Ditz:
+* Stability: fewer crashes, faster painting and text layout.
+* Upgrade all the dependencies to the latest.
+* Focus on Windows and OS X improvements.
+
+h3. Tracker items in Ditz assigned for this release:
+* Fetch me!
+h3. Post _why desiderata
+* Finish Ruby 1.9.1 support
+* Fix the cross-platform compiler/installer
+
+h1. Murder
+
+h3. _why's plans as stated in the main "project" file in Ditz:
+* Basic menuing
+* An `audio` object
+* The `image` block syntax
+
+h3. Tracker items in Ditz assigned for this release:
+
+h3. Post _why desiderata:
+
+h1. Feinstein
+
+h3. _why's plans as stated in the main "project" file in Ditz:
+* Shy installer / builder.
+* Completion of the manual.
+
+h3. Tracker items in Ditz assigned for this release:
+
+h3. Post _why desiderata:
