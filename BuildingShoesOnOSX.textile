@@ -73,8 +73,8 @@ h2. Build Shoes
 
 # "Install Git":http://help.github.com/mac-git-installation/ if not already installed
 # Check out Shoes: <code>$ git clone git://github.com/shoes/shoes.git</code>
-# Get this "use-tmp-dep":http://github.com/i5m/shoes/blob/osxppc/use-tmp-dep file (*{color:red}file doesn't exist yet, need to push changes*) to use instead of the @use-dep@ one in the main Shoes (this just points to the @/tmp/dep/@ location we've built the deps in.)
-# Get this "Rakefile":http://github.com/i5m/shoes/blob/osxppc/Rakefile (*{color:red}Rakefile not yet correct, need to push changes*) to replace the one cloned from Shoes/Shoes (this is slightly altered to reflect more recent versions of the dependencies).
+# Get this "use-tmp-dep":http://github.com/i5m/shoes/blob/osxppc/use-tmp-dep file to use instead of the @use-dep@ one in the main Shoes (this just points to the @/tmp/dep/@ location we've built the deps in.)
+# Get this "Rakefile":http://github.com/i5m/shoes/blob/osxppc/Rakefile to replace the one cloned from Shoes/Shoes (this is slightly altered to reflect more recent versions of the dependencies).
 # In the Shoes directory @source use-tmp-dep@
 # Then @rake@
 # Shoes.app will appear in the Shoes directory.
