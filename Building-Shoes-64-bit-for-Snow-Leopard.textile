@@ -1,0 +1,36 @@
+The most current work on Snow Leopard is being done on "steveklabnik's fork":http://github.com/steveklabnik/shoes
+
+<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
+*{color:red}Note: these instructions are for OSX 10.6 64 bit only.*
+</div>
+
+Note that these instructions build to a temporary directory (may not remain when re-booting) so you may want to zip up the files when complete and move to another location.
+
+h2. General Instructions
+
+Follow "Building Shoes on OSX":http://wiki.github.com/shoes/shoes/buildingshoesonosx, with the following changes:
+
+h2. Build Dependencies
+
+h3. Manual build
+
+After building gettext, you need to build libiconv. (at the time of writing, "libiconv-1.13.1":http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.13.1.tar.gz
+
+<pre<code>./configure --prefix=/tmp/dep
+make && make install
+</code></pre>
+
+h3. builddeps.sh
+
+I got sick of building dependancies all the time, so I built a script to do it. To use:
+
+* Grab all of the .tar.gz's from the links provided. Put them all in /usr/local/src.
+* unzip them all. Easiest way is <pre>cd /usr/local/src && tar xf *.tar.gz</pre>
+* Go back to your shoes directory 
+<pre>cd -</pre>
+and run 
+<pre>./builddeps.sh</pre>
+* You now have all the dependancies built in /tmp/dep.
+* Get "this version of use-tmp-deps":http://github.com/i5m/shoes/blob/osxppc/use-tmp-dep, and <pre>source use-tmp-deps</pre>
+* <pre>rake</pre>
+* Enjoy!
