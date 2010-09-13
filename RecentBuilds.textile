@@ -13,5 +13,5 @@ h2. Shoes 2 (Raisins) Release
 |Windows XP/Vista 	|No 	|3.8MB 	|"shoes-0.r1134-novideo.exe":http://github.com/downloads/shoes/shoes/shoes-0.r1134-novideo.exe |
 |Mac OS X (Intel) 	|Yes 	|8.4MB 	|"shoes2.dmg":http://github.com/downloads/shoes/shoes/shoes2.dmg 	|
 |Mac OS X (Intel) 	|No 	|? 	|Missing 	|
-|Mac OS X (PowerPC) 	|No 	|? 	|Missing 	|
+|Mac OS X (PowerPC) 	|No 	|? 	|"ShoesRaisinsPPC_CopyOfOfficialBuild.zip":http://github.com/downloads/AnthonBerg/shoes/ShoesRaisinsPPC_CopyOfOfficialBuild.zip|
 |Linux (i686?) 	|No 	|3.6MB 	|"shoes2.run":http://github.com/downloads/shoes/shoes/shoes2.run 	|
