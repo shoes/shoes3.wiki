@@ -21,7 +21,7 @@ h2. Documentation
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 
-h2. Documentation
+h2. Packaging System
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 ||||DarkTatka||
