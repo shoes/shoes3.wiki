@@ -1,0 +1,12 @@
+[Taken from Google Cache. Shows "Last edited by why, September 12, 2008"]
+
+h2. Console
+
+NKS doesn’t seem to tell you about the all-important debug Console.
+
+Having inexplicable errors? Try hitting Alt-/ to bring up the Console window.
+
+h2. p. 42 (“Hilary the Exerciser presents Smooth Corner Cuts”)
+
+Curved rectangles are now parameterized using :curve instead of :radius. The example now becomes:
+stack :width => 300, :height => 350 do background “murky.seas.png”, :curve => 12 para "This one’s got the smooth ", “corner cuts.”, :stroke => white end 
