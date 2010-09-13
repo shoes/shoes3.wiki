@@ -17,6 +17,11 @@ h2. Web Site
 |"devyn":http://github.com/devyn|Devyn Cairns||||
 |"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen||||
 
+h2. General Packaging
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+||||DarkTatka||
+
 h2. Windows Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
