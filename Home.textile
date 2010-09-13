@@ -2,56 +2,52 @@ h1. Shoes, a Tiny Toolkit
 
 Welcome to the Shoes development wiki. The Shoes home page is actually at "shoes.heroku.com":http://shoes.heroku.com/ and these pages are for folks who want to get into developing the code behind Shoes.
 
-Now then. Shoes is a very informal graphics and windowing toolkit. It’s for making regular old apps that run on Windows, Mac OS X and Linux. It’s a blend of my favorite things from the Web, some Ruby style, and a sprinkling of cross-platform widgets. (More in the "README":http://wiki.github.com/shoes/shoes/tree/master/README.)
+Now then. Shoes is a very informal graphics and windowing toolkit. It’s for making regular old apps that run on Windows, Mac OS X and Linux. It’s a blend of the best things from the Web, some Ruby style, and a sprinkling of cross-platform widgets (it uses Cairo and Pango to do its drawing and text layout - More in the "README":http://wiki.github.com/shoes/shoes/tree/master/README.). Shoes is also the soul of the new "Hackety Hack":http://hacketyhack.heroku.com/!
 
-Here’s a trivial little button app (compare with -"these":http://hackety.org/2007/05/09/soGooeyCanYouSeeTheButton.html-):
-
-Shoes.app { button(“Press Me”) { alert(“You pressed me”) } }
-
-h3. The Official Manual
-
--"NKS cover":http://hackety.org/press/-
-
-<b>Nobody Knows Shoes</b>
-Free at -"The Hackety Org Press":http://hackety.org/press/- Github: "Nobody Knows Shows":http://cloud.github.com/downloads/shoes/shoes/nks.pdf
-
-([[NobodyKnowsShoesErrata]] here.)
-
-A few other samples can be found in "samples":http://wiki.github.com/shoes/shoes/tree/master/samples.
-
-h2. Hey, Welcome to Shoes
+h2. Download Shoes
 
 To start off, "download Shoes":http://github.com/shoes/shoes/downloads for Mac OS X, Windows and Linux. That link will give you the latest stable installer. This wiki also offers some other [[RecentBuilds]].
 
+h2. Use Shoes
+
+Here’s a trivial little button app:
+
+<code>Shoes.app { button(“Press Me”) { alert(“You pressed me”) } }</code>
+
+A few other examples can be found in "samples":http://wiki.github.com/shoes/shoes/tree/master/samples.
+
+h3. Applications Built with Shoes
+
 The next place to go is "The Shoebox":http://www.the-shoebox.org/. Fan supported, this is a repository of different games and hacks written for Shoes. Check it out!
+
+h2. Contribute to Shoes
 
 If you’re an advanced user who wants to try the latest stuff, see the [[BuildingShoes]] page to get the source code for Shoes and hack it up!
 
-h2. Shoes Knowledge
+h2. Get Help
+
+h3. The Official Manual
+
+"Nobody Knows Shows":http://cloud.github.com/downloads/shoes/shoes/nks.pdf (PDF)
+
+([[NobodyKnowsShoesErrata]] here.)
+
+h3. Further reading
 
     * A fundamental concept: [[StacksAndFlows]].
-    * -"The Entirety of Shoes":http://code.whytheluckystiff.net/entirety/-, a complete map.
     * [[Tutorials]] from blogs around the world.
+    * Don't forget the built in manual in Shoes.
+    * Delicious tags: "shoes toolkit":http://del.icio.us/tag/shoes+toolkit or "shoes ruby":http://del.icio.us/tag/shoes+toolkit tags on del.icio.us.
 
-Also, try typing <code>shoes --manual</code> to open up the built-in docs.
+h3. Mailing List
 
+The preferred mailing list is on "Librelist.com":http://librelist.com/, send a mail to "shoes@librelist.com":mailto:shoes@librelist.com to join.
 
-h2. Beyond Shoes
+However, we also use a Google group: "Shoooes":http://groups.google.com/group/shoooes. Cross posting to both lists is accepted; if you find a post on the Google group with no answers, that is likely because it has been answered on librelist.
 
-Another great place to find links are the "shoes toolkit":http://del.icio.us/tag/shoes+toolkit or "shoes ruby":http://del.icio.us/tag/shoes+toolkit tags on del.icio.us.
+The old Shoes Adventurer mailing list is archived at: "gmane.comp.lib.shoes":http://news.gmane.org/gmane.comp.lib.shoes.
 <hr />
-Join the Google group set up to replace the original mailing list:
 
-"Shoooes":http://groups.google.com/group/shoooes (thanks to loincloth on irc)
+The Shoes IRC channel is still available <code> #shoes</code> on irc.freenode.net, but is not actively monitored. If you need support or help with Shoes you will get a better response from the mailing list.
 
-and/or the "librelist.com":http://librelist.com/ mailing list: Shoes. Both are used at the moment for Shoes correspondence.
 
-The old Shoes Adventurer mailing list is archived at: "gmane":http://news.gmane.org/gmane.comp.lib.shoes.
-<hr />
-The Shoes IRC channel is <code> #shoes</code> on irc.freenode.net.
-
-h2. Tell Me More About Shoes!
-
-Well, you see, Shoes is the soul of the new -"Hackety Hack":http://code.whytheluckystiff.net/hacketyhack/-! At first, I was using Mozilla to build HH, but it was just too unwieldy for me. Shoes uses Cairo and Pango to do its drawing and text layout. And it manipulates Windows, OSX and GTK directly from there.
-
-As a result, a lot of Shoes news and experiments happens at -"Hackety Org":http://hackety.org/-.
