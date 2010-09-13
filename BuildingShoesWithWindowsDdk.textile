@@ -1,0 +1,17 @@
+Using the Windows DDK to build Shoes is a wonderful, free alternative to using Visual Studio. The Windows DDK is a development kit for building software drivers, so it doesn’t contain all of the bulky IDE and its tools. Still, it contains a platform SDK up to Windows 2003. Since we’re building for Windows XP and up, this works great!
+
+So, here are the steps:
+
+   # Download the "2003 DDK":http://www.microsoft.com/whdc/DevTools/ddk/default.mspx (it’s an ISO).
+   # Burn the ISO to CD (or mount the ISO as a drive, or extract it) and run <code>setup.exe</code>
+   # When you get to the screen in the installer that has all the checkboxes, you only need to check “Build Environments”. In fact, you can just cut it down to just the first two checkboxes and the Windows XP checkboxes.
+   # Install git. (See "Installing Git":http://book.git-scm.com/2_installing_git.html.). Be sure to select the “Run Git from Windows Command Prompt” option otherwise Rake will fail to work.
+   # "Install Ruby":http://rubyforge.org/frs/?group_id=167 (the Windows one-click).
+   # Update rake: <code>gem install rake</code>
+   # Check out Shoes: <code>$ git clone git://github.com/why/shoes.git</code>
+   # Download the win32 dependencies. (See the table at the top of the [[BuildingShoes]] page.)
+   # Unzip the above download, moving the deps folder into your shoes checked out directory. (Leaving you with a <code>shoes/deps</code> folder.)
+  # Open the Windows XP x86 build environment: *Start Menu → Development Kits → DDK → Build Environments → Windows XP → Windows XP Free Build Environment*
+  # In that window, <code>cd</code> to your Shoes checkout directory and run: <code>rake</code>
+
+And you will be left with a build in the <code>dist</code> folder.
