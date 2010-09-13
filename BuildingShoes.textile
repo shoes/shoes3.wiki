@@ -44,6 +44,10 @@ h3. PPC
 
 Please see: [[BuildingShoesOnOSXPPC]]
 
+h2. Building on OSX10.6
+
+Please see [[Building Shoes 64 bit for Snow Leopard]].
+
 h2. Building on Linux
 
 Linux users should install dependencies through the distro’s package manager.
