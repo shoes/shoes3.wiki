@@ -1,3 +1,7 @@
+<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
+*{color:red}These instructions are now depreciated in favour of [[BuildingShoesWithMinGW]].* 
+</div>
+
 h2. Blurb
 
 These instructions replace the older ones for [[BuildingShoesWithWindowsDDK]] and have been tested on Windows XP.
