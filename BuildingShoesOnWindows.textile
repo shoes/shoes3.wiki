@@ -1,12 +1,12 @@
 Currently the only supported platform is Windows XP. Build status on Vista and Windows 7 is unknown.
 
-These are the recommended build methods:
+This is the recommended build methods:
 
-    * [[BuildingShoesWithWindowsWDK]]
-    * [[BuildingShoesWithMinGW]] <-- Todo
+    * [[BuildingShoesWithMinGW]] <-- work in progress
 
-These are depreciated / non-preferred:
+These are older build methods that are depreciated / non-preferred:
 
+    * -[[BuildingShoesWithWindowsWDK]]-
     * -[[BuildingShoesWithVCToolkit]]-
     * -[[BuildingShoesWithWindowsDDK]]-
     * -Using VS.NET 2003 you can simply checkout from Github and run the Rakefile and it should sniff out your Visual Studio installation.-
