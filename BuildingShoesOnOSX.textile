@@ -1,7 +1,8 @@
 [Taken from Google Cache. Shows "Last edited by why, May 08, 2009"]
 
 <div style="background:#ffeeee; border:1px solid #f30; padding:4px">
-*{color:red}Note: these instructions are for OSX 10.5 or earlier.* 
+*{color:red}Note: these instructions are for OSX 10.5 or earlier.
+libportaudio is missing from these instructions, needs adding in as required for current Rakefile* 
 </div>
 
 Beware, these instructions are pretty long. First, try the [[BuildingShoes]] page for the quicker route to your own nightly build.
@@ -59,11 +60,10 @@ $ make && make install
 <pre><code>$ /tmp/dep/bin/gem install rake
 </code></pre>
   # Run rake.
+     (Need to add some notes about doing a git clone of shoes and creating a use-deps file that points to /tmp/dep)
 <pre><code>$ /tmp/dep/bin/rake@
 </code></pre>
 
-h2. Cross-Compiling for PowerPC
+h2. Compiling for PowerPC
 
-To build all of the above for Mac OS X 10.3 (and higher) on PowerPC, run the @configure@ script with some environment variable (as described in "Technical Note TN2137":http://developer.apple.com/technotes/tn2005/tn2137.html.)
-
-$ env CFLAGS=“-O -g -isysroot /Developer/SDKs/MacOSX10.3.9.sdk -arch ppc” \ LDFLAGS=“-arch ppc” ./configure —prefix=/tmp/dep —disable-dependency-tracking
+Above instructions work fine on OSX PPC. No other settings required.
