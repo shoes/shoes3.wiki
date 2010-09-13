@@ -1,10 +1,12 @@
 <div style="background:#ffeeee; border:1px solid #f30; padding:4px">
-*{color:red}Currently only Windows builds of Policeman are being made available for distribution*
+*{color:red}Currently only Windows and OSX PPC builds of Policeman are being made available for distribution*
 </div>
 
 h2. Shoes 3 (Policeman) Builds
 
-Currently the only builds being produced and made available for distribution are for "Windows":http://www.rin-shun.com/shoes/
+* "Recent Windows Builds":http://www.rin-shun.com/shoes/
+* "Recent OSX PPC Build":http://github.com/downloads/i5m/shoes/Shoes.r1292.osx-ppc.22-Apr-2010.zip
+
 
 h2. Shoes 2 (Raisins) Release
 
