@@ -16,6 +16,7 @@ h2. Documentation
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"greatseth":http://github.com/greatseth|Seth Thomas Rasmussen|sethrasmussen (at) gmail (dot) com|loincloth||
+|"iamwilhelm":http://github.com/iamwilhelm|Wilhelm|iamwil att gmail com|iamwil/iamwilhelm|interested in both helping out with documentation and commiting code.  Don't yet know what part to help with.  Lemme know.|
 
 h2. Packaging System
 
