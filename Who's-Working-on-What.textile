@@ -9,7 +9,7 @@ h2. Web Site
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"devyn":http://github.com/devyn|Devyn Cairns||||
 |"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen||||
-|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp||
+|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj (at) andhapp.com|andhapp||
 
 h2. Documentation
 
@@ -19,7 +19,7 @@ h2. Documentation
 h2. Packaging System
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"darktatka":http://github.com/darktatka|Vojtěch Šalbaba|darktatka@gmail.com|DarkTatka||
+|"darktatka":http://github.com/darktatka|Vojtěch Šalbaba|darktatka (at) gmail (dot) com|DarkTatka||
 
 h2. Windows Port/Builds
 
@@ -30,8 +30,8 @@ h2. Windows Port/Builds
 h2. OS X Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp|Moderately active.|
-|"drernie":http://github.com/drernie |Ernest Prabhakar|ernest.prabhakar@gmail.com|drernie|Mostly lurking.|
+|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj (at) andhapp (dot) com|andhapp|Moderately active.|
+|"drernie":http://github.com/drernie |Ernest Prabhakar|ernest.prabhakar (at) gmail (dot) com|drernie|Mostly lurking.|
 
 h2. Linux Port/Builds
 
