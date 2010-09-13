@@ -30,7 +30,7 @@ h2. Windows Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
-|"ashbb":http://github.com/ashbb|Satoshi Asakawa|ashbbb at gmail.com|ashbb|Started reading source code. :)||
+|"ashbb":http://github.com/ashbb|Satoshi Asakawa|ashbbb at gmail.com|ashbb|"progress":http://github.com/ashbb/shoes_hack_note/blob/master/md/hack006.md||
 |"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Not super active, can try building, maybe minor bug fixes|
 
 h2. OS X Port/Builds
