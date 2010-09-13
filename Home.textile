@@ -1,46 +1,59 @@
-h1. Project Resources
+<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
+*{color:red}The [[Project Resources]] page has moved*
+</div>
 
-* *website*: "http://shoes.heroku.com":http://shoes.heroku.com
-* *chat*: #shoes on freenode IRC (irc.freenode.net)
-* *mailing list*: "shoooes on Google Groups":http://groups.google.com/group/shoooes/
+h1. Shoes, a Tiny Toolkit
 
-h1. Who's Working on What
+Welcome to the Shoes development wiki. The Shoes home page is actually at "shoooes.heroku.com":http://shoes.heroku.com/ and these pages are for folks who want to get into developing the code behind Shoes.
 
-h2. Project Management
+Now then. Shoes is a very informal graphics and windowing toolkit. It’s for making regular old apps that run on Windows, Mac OS X and Linux. It’s a blend of my favorite things from the Web, some Ruby style, and a sprinkling of cross-platform widgets. (More in the "README":http://wiki.github.com/whymirror/shoes/tree/master/README.)
 
-|_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"mental":http://github.com/mental|MenTaLguY|mental (at) rydia (dot) net|MenTaLguY||
-|"greatseth":http://github.com/greatseth|Seth Thomas Rasmussen|sethrasmussen (at) gmail (dot) com|loincloth||
+Here’s a trivial little button app (compare with -"these":http://hackety.org/2007/05/09/soGooeyCanYouSeeTheButton.html-):
 
-h2. Web Site
+Shoes.app { button(“Press Me”) { alert(“You pressed me”) } }
 
-|_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"devyn":http://github.com/devyn|Devyn Cairns||||
-|"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen||||
-|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp||
+h3. The Official Manual
 
-h2. Documentation
+-"NKS cover":http://hackety.org/press/-
 
-|_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"greatseth":http://github.com/greatseth|Seth Thomas Rasmussen|sethrasmussen (at) gmail (dot) com|loincloth||
+<b>Nobody Knows Shoes</b>
+Free at -"The Hackety Org Press":http://hackety.org/press/- Github: "Nobody Knows Shows":http://cloud.github.com/downloads/whymirror/shoes/nks.pdf
 
-h2. Packaging System
+([[NobodyKnowsShoesErrata]] here.)
 
-|_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"darktatka":http://github.com/darktatka|Vojtěch Šalbaba|darktatka@gmail.com|DarkTatka||
+A few other samples can be found in "samples":http://wiki.github.com/whymirror/shoes/tree/master/samples.
 
-h2. Windows Port/Builds
+h2. Hey, Welcome to Shoes
 
-|_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
-|"ashbb":http://github.com/ashbb|Satoshi Asakawa|ashbbb at gmail.com|ashbb|Started reading source code. :)||
+To start off, "download Shoes":http://github.com/whymirror/shoes/downloads for Mac OS X, Windows and Linux. That link will give you the latest stable installer. This wiki also offers some other [[RecentBuilds]].
 
-h2. OS X Port/Builds
+The next place to go is "The Shoebox":http://www.the-shoebox.org/. Fan supported, this is a repository of different games and hacks written for Shoes. Check it out!
 
-|_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp|Moderatly active.|
+If you’re an advanced user who wants to try the latest stuff, see the [[BuildingShoes]] page to get the source code for Shoes and hack it up!
 
-h2. Linux Port/Builds
+h2. Shoes Knowledge
 
-|_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
+    * A fundamental concept: [[StacksAndFlows]].
+    * -"The Entirety of Shoes":http://code.whytheluckystiff.net/entirety/-, a complete map.
+    * [[Tutorials]] from blogs around the world.
+
+Also, try typing <code>shoes --manual</code> to open up the built-in docs.
+
+
+h2. Beyond Shoes
+
+Another great place to find links are the "shoes toolkit":http://del.icio.us/tag/shoes+toolkit or "shoes ruby":http://del.icio.us/tag/shoes+toolkit tags on del.icio.us.
+<hr />
+Join the Google group set up to replace the original mailing list:
+
+"Shoooes":http://groups.google.com/group/shoooes (thanks to loincloth on irc)
+
+The old Shoes Adventurer mailing list is archived at: "gmane":http://news.gmane.org/gmane.comp.lib.shoes.
+<hr />
+The Shoes IRC channel is <code> #shoes</code> on irc.freenode.net.
+
+h2. Tell Me More About Shoes!
+
+Well, you see, Shoes is the soul of the new -"Hackety Hack":http://code.whytheluckystiff.net/hacketyhack/-! At first, I was using Mozilla to build HH, but it was just too unwieldy for me. Shoes uses Cairo and Pango to do its drawing and text layout. And it manipulates Windows, OSX and GTK directly from there.
+
+As a result, a lot of Shoes news and experiments happens at -"Hackety Org":http://hackety.org/-.
