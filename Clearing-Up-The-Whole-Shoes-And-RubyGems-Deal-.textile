@@ -33,7 +33,7 @@ Yes, well, and for Ruby scripts that aren’t in a gem: no sweat. Just drop thos
 
 Oh, also: the SQLite lib comes with Shoes since about a week ago. See, sometimes I need these gems, too.
 
-Now begin the comments …
+*Now begin the comments …*
 
 h2. 12 comments
 
