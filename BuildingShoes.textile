@@ -6,14 +6,17 @@ h2. General Build Instructions
 
 To build Shoes, after you’ve got your environment set up, you basically just checkout Shoes and build it using Rake:
 
-$ git clone git://github.com/shoes/shoes.git $ cd shoes $ rake
+<pre><code> $ git clone git://github.com/shoes/shoes.git
+ $ cd shoes
+ $ rake
+</code></pre>
 
 The Shoes distro will then be in the <code>dist</code> folder.
 
 You can also use the following build options:
 
     * <code>rake DEBUG=1</code> to get a build that outputs helpful debug info.
-    * <code>rake VIDEO=1</code> to get a build with video support.
+    * <code>rake VIDEO=1</code> to get a build with video support. (_Video not supported on all platforms, current status in Policeman unknown_)
 
 <b>Now, let’s get your environment set up</b>. See the sections for each platform below.
 
@@ -25,26 +28,21 @@ Please see [[BuildingShoesOnWindows]]
 
 h2. Building on OSX (pre-10.6)
 
-First, here’s a list of our prebuilt deps.
+_For full instructions on building Shoes and its dependencies all the way from scratch, see [[BuildingShoesOnOsx]]._
 
-|<b>Platform</b>| 	|<b>Video</b>| 	|<b>Size</b>| 	|<b>Link (cairo and pango versions)</b>|
-|Mac OS X (Intel)| 	|Yes| 	|39MB| 	|"deps-osx-intel.tar.bz2":http://cloud.github.com/downloads/andhapp/shoes/deps-osx-intel.tar.bz2|
-|Mac OS X (PPC)| 	|No| 	|23MB| 	|"shoes-deps-osxppc-ruby-1.9.1.zip":http://cloud.github.com/downloads/i5m/shoes/shoes-deps-osxppc-ruby-1.9.1.zip|
-
-Here’s the quick way to use our prebuilt deps to get a fast nightly Universal build. This assumes OSX Intel.
+h3. Intel
 
    # Check out shoes using Git: <code>git clone git://github.com/shoes/shoes.git</code>
    # <code>cd shoes</code>
-   # Download the appropriate deps tarball above.
+   # Download the "Intel deps":http://cloud.github.com/downloads/andhapp/shoes/deps-osx-intel.tar.bz2.
    # <code>tar xvf deps.tar.bz2</code>
    # <code>source use-deps</code>
    # <code>rake</code>
+   # Your build will then be in <code>Shoes.app</code>. Double-click on the Shoes icon and all will be go.
 
-_Please see these instructions for building on OSX PPC rather than Intel: [[BuildingShoesOnOSXPPC]]_
+h3. PPC
 
-Your build will then be in <code>Shoes.app</code>. Double-click on the Shoes icon and all will be go.
-
-For full instructions on building Shoes and its dependencies all the way from scratch, see [[BuildingShoesOnOsx]].
+Please see: [[BuildingShoesOnOSXPPC]]
 
 h2. Building on Linux
 
