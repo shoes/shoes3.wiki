@@ -3,7 +3,7 @@ h1. Project Resources
 * *website*: "http://shoes.heroku.com":http://shoes.heroku.com
 * *chat*: #shoes on freenode IRC (irc.freenode.net)
 
-h1. Areas of Responsibility
+h1. Who's Working on What
 
 h2. Project Management
 
