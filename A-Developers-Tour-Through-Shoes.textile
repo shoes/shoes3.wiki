@@ -1,40 +1,20 @@
 h2. A Developers Tour Through Shoes
 
-This not everything you need to know as a C developer or a Ruby developer that
-wants to learn the C inside Shoes. It's only a modest attempt to guide both through the
-source code that is Shoes.
+This not everything you need to know as a C developer or a Ruby developer that wants to learn the C inside Shoes. It's only a modest attempt to guide both through the source code that is Shoes.
 
-First I show how the source code tree is set up. then I attempt to guide you
-through how Shoes starts up (avoid sucking on a fire hose of C headers and
-Macros). But eventually, you'll have to deal with them. Then I talk a little bit
-about some features the really make Shoes extra cool. Stuff like packaging and
-the built in manual and the details of the rakefile. If your eyes don't glaze
-over and fall out, there is a section about how to release a new version of
-shoes.
+First I show how the source code tree is set up. then I attempt to guide you through how Shoes starts up (avoid sucking on a fire hose of C headers and Macros). But eventually, you'll have to deal with them. Then I talk a little bit about some features the really make Shoes extra cool. Stuff like packaging and the built in manual and the details of the rakefile. If your eyes don't glaze
+over and fall out, there is a section about how to release a new version of shoes.
 
-Reading this won't make you a clued in developer. At best, I hope to show you
-how and where the pieces parts fit together so you can explore Shoes with an
-'I'm not lost yet" composure. Sadly, you will become lost. There is a lot going
-on under the hood of Shoes but maybe this guide will be the bread crumbs that
-will get you back from the twisty passages.
+Reading this won't make you a clued in developer. At best, I hope to show you how and where the pieces parts fit together so you can explore Shoes with an 'I'm not lost yet" composure. Sadly, you will become lost. There is a lot going on under the hood of Shoes but maybe this guide will be the bread crumbs that will get you back from the twisty passages.
 
 h3. File Layout
 
-First we need to learn a little bit about the file and directory tree that
-is Shoes. Lets look in the top level directory (my example is Linux). 
-dist/ is where the new shoes is compiled into. CHANGELOG, COPYING, README and
-bugs/ are out of date. There are a bunch of files for getting shoes to compile
-or build or distribute shoes another version of Shoes, like the Rakefile and
-rakefile*, use-dep, make, app.yaml.
+First we need to learn a little bit about the file and directory tree that is Shoes. Lets look in the top level directory (my example is Linux and I'm cd in the top level directory, so its relative paths from here on).  dist/ is where the new shoes is compiled into. CHANGELOG, COPYING, README and bugs/ are out of date. There are a bunch of files for getting shoes to compile or build or distribute shoes another version of Shoes, like the Rakefile and rakefile*, use-dep, make, app.yaml.
 
-samples/ is just that -- samples of Shoes code (useful for testing) /fonts we
-don't care about at this point. static/, is mostly images although static/stubs/
-is a concern for developers, as is platform/. Those get used in building/packaging
-Shoes. 
+samples/ is just that -- samples of Shoes code (useful for testing) /fonts we don't care about at this point. static/, is mostly images although static/stubs/ is a concern for developers, as is platform/. Those get used in building/packaging Shoes. 
 
-When all the above is pushed aside, we have something that kind of
-looks like a Ruby gem project and a C project. Because that's what it is. It's
-neither Ruby nor C, it's both! Two in one!
+When all the above is pushed aside, we have something that kind of looks like a Ruby gem project and a C project. Because that's what it is. It's neither Ruby nor C, it's both! Two in one!
+
 |_. Subdir|_. Purpose|
 |bin/|The shoes main.c lives here|
 |lib/|Where the Ruby code of Shoes lives|
@@ -46,6 +26,7 @@ contains its own Ruby *interpreter*. It is *not* textbook Ruby although it
 resembles it.
 
 There are built in gems (binary extensions that look like gems) in req/
+
 |_. Subdir|_. Purpose|
 |binject|Used to package scripts and Shoes together for one click install|
 |bloopsaphone|Might run on your system|
@@ -60,6 +41,7 @@ normal native gems with extconf.rb and makefiles. If you go into the req/ you
 need to know it is all about gem building in there. Gem rules apply.
 
 So whats in lib/ ?
+
 |_. Contents|_. Purpose|
 |shoes.rb|What the C code runs in _its_ Ruby interpreter. First screen you see|
 |shoes/|The Ruby code to connect to the built in gems in ext/|
@@ -79,6 +61,7 @@ linked into a executable.
 
 So what is in shoes/shoes/? Please remember that some of the C is cross platform
 has complex  OO abstraction. 
+
 |_. Files|_. Functionality|
 |app.c, app.h|Code to manage the Shoes windows and events as defined by Shoes|
 |appwin32.h,appwin32.rc|Windows requirements|
