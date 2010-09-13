@@ -10,6 +10,10 @@ h2. Starting Off
     * [[“Okay, Well... Shoes”]], the very first announcement.
     * "Shoes for Lightweight GUIs":http://www.infoq.com/news/2007/09/ruby-shoes at infoq.com, a simple animation program and a longer link-driven program. (Also available in "Japanese":http://www.infoq.com/jp/news/2007/09/ruby-shoes.)
 
+h2. Comprehensive Tutorials
+
+    * [[Shoes Tutorial Note]], lots of sample codes for the Shoes app cookie creators.
+
 h2. Linking Tutorials
 
     * [[HyperShoes]], a brief explanation of the storybook sample.
