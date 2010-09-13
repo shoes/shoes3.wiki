@@ -69,7 +69,7 @@ rake
 </code></pre>
 
 h3. Building on Ubuntu
-<pre><code>sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev libportaudio-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake rubygems
+<pre><code>sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev libportaudio19-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake rubygems
 git clone git://github.com/shoes/shoes.git 
 cd shoes 
 rake VIDEO=1
