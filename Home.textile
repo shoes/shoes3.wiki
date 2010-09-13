@@ -1,7 +1,7 @@
 h1. Project Resources
 
 * *website*: "http://shoes.hikaru.com":http://shoes.hikaru.com
-* *chat*: #shoes on freenode
+* *chat*: #shoes on freenode IRC (irc.freenode.net)
 
 h1. Areas of Responsibility
 
