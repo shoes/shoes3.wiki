@@ -1,5 +1,5 @@
 <div style="background:#ffeeee; border:1px solid #f30; padding:4px">
-*{color:red}Please note: Hi there Shoooers, have you noticed our cool "downloads page?":http://github.com/whymirror/shoes/downloads It’s the place the recent builds live for the moment!*
+*{color:red}Please note: Hi there Shoooers, have you noticed our cool "downloads page?":http://github.com/shoes/shoes/downloads It’s the place the recent builds live for the moment!*
 </div>
 
 [If anyone has any of these builds it would be great to get them on the Downloads page...]
