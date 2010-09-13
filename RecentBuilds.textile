@@ -6,7 +6,7 @@ h2. Shoes 3 (Policeman) Builds
 
 * "Recent Windows Builds":http://www.rin-shun.com/shoes/
 * "Recent OSX PPC Build":http://github.com/downloads/i5m/shoes/Shoes.r1292.osx-ppc.22-Apr-2010.zip
-* "Recent OSX(10.5) Intel Build":http://www.summitpush.com/files/shoes_policeman.tgz
+* "Recent OSX Intel Build":http://www.summitpush.com/files/shoes_policeman.tgz
 
 
 h2. Shoes 2 (Raisins) Release
