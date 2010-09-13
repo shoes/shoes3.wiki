@@ -17,7 +17,7 @@ h2. Documentation
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"iamwilhelm":http://github.com/iamwilhelm|Wilhelm|iamwil att gmail com|iamwil/iamwilhelm|interested in both helping out with documentation and commiting code.  Don't yet know what part to help with.  Lemme know.|
 |"pygy":http://github.com/pygy|Pierre-Yves Gérardy|pygy79 (at) gmail (dot) com|pygy|Worknig on a doumetation editor, written in Shoes, and possibly interfacing with GitHub|
-|"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Github wikis. Archiving relevant Hackety.org Shoes posts.|
+|"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Maintaining and updating Github wikis.|
 
 h2. Packaging System
 
