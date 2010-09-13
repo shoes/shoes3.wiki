@@ -39,16 +39,4 @@ fn1. Use this script in IRB to make downloading easier:
     end
 </code></pre>
 
-At the time of writing, the following files are incorrect: 
-
-* binutils-2.17.50-20060824-1.tar.gz
-* gcc-core-3.4.5-20060117-3.tar.gz
-* gcc-g++-3.4.5-20060117-3.tar.gz
-* mingw-runtime-3.14.tar.gz
-* mingw-utils-0.3.tar.gz
-* w32api-3.11.tar.gz
-* pa_snapshot.tgz
-
-These are actually just "Tar" files. Until this notice is removed you should rename all to "*.tar" and use "7zip":http://www.7-zip.org/ to compress them to Gzip files. Then rename the @pa_snapshot@ one to ".tgz" (won't work if it's left as ".tar.gz").
-
 fn2. If you get "no such file to load -- ftools" then this is because you need to update the rubyzip gem. This will be because you've previously installed Ruby using an older version of RubyInstaller.
