@@ -7,7 +7,7 @@ First, here’s a list of our prebuilt deps. [If anyone has the deps packages it
 
 |<b>Platform</b>| 	|<b>Video</b>| 	|<b>Size</b>| 	|<b>Link (cairo and pango versions)</b>|
 |Windows| 	|Yes| 	|16MB| 	|"deps-win32-1.6.4-1.20.5+vlc":http://cloud.github.com/downloads/shoes/shoes/deps-win32-1.6.4-1.20.5_vlc.zip|
-|Mac OS X (Intel)| 	|Yes| 	|38MB| 	|"deps-osx-intel-2.tar.bz2":http://cloud.github.com/downloads/shoes/shoes/deps-osx-intel-2.tar.bz2|
+|Mac OS X (Intel)| 	|Yes| 	|38MB| 	|"deps-osx-intel.tar.bz2":http://cloud.github.com/downloads/andhapp/shoes/deps-osx-intel.tar.bz2|
 |Mac OS X (PPC)| 	|No| 	|17MB| 	|-"ppc-1.6.4-1.20.2":http://code.whytheluckystiff.net/deps/deps-osx-intel-1.6.4-1.20.2.tar.gz-|
 
 Linux users should install dependencies through the distro’s package manager.
