@@ -1,0 +1,74 @@
+<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
+*{color:red}Please note: heya, kids, you don’t _need_ to build Shoes to try it out. See the "Downloads":http://github.com/whymirror/shoes/downloads page for the latest builds for win32, osx and linux. Besides, Shoes is undergoing some intense hacking and things may not build and you won’t even know what’s the deal, guys.* 
+</div>
+
+
+First, here’s a list of our prebuilt deps. [If anyone has the deps packages it would be great to get on the downloads page]
+
+|<b>Platform</b>| 	|<b>Video</b>| 	|<b>Size</b>| 	|<b>Link (cairo and pango versions)</b>|
+|Windows| 	|Yes| 	|16MB| 	|"deps-win32-1.6.4-1.20.5+vlc":http://cloud.github.com/downloads/whymirror/shoes/deps-win32-1.6.4-1.20.5_vlc.zip|
+|Mac OS X (Intel)| 	|Yes| 	|26MB| 	|"deps-osx-intel":http://cloud.github.com/downloads/whymirror/shoes/deps-osx-intel.tar.bz2|
+|Mac OS X (PPC)| 	|No| 	|17MB| 	|-"ppc-1.6.4-1.20.2":http://code.whytheluckystiff.net/deps/deps-osx-intel-1.6.4-1.20.2.tar.gz-|
+
+Linux users should install dependencies through the distro’s package manager.
+
+To build Shoes, after you’ve got your environment set up, you basically just checkout Shoes and build it using Rake:
+
+$ git clone git://github.com/why/shoes.git $ cd shoes $ rake
+
+The Shoes distro will then be in the <code>dist</code> folder.
+
+You can also use the following build options:
+
+    * <code>rake DEBUG=1</code> to get a build that outputs helpful debug info.
+    * <code>rake VIDEO=1</code> to get a build with video support.
+
+<b>Now, let’s get your environment set up</b>. See the sections for each platform below.
+
+To install Git on Windows and OSX platforms check "Installing Git":http://book.git-scm.com/2_installing_git.html in the Git Community Book.
+
+h2. Building on Windows
+
+If you don’t have Visual Studio and are looking for a great way to compile on Windows for free:
+
+    * See [[BuildingShoesWithWindowsDdk]] for *the recommended approach*.
+    * Or [[BuildingShoesWithVcToolkit]] for an alternate, possibly flawed approach.
+    * Or http://www.holymonkey.com/building-shoes-in-windows for a 1.9 mingw approach
+
+If, however, you’re a pro and you have VS.NET 2003 installed, you can simply checkout from Github and run the Rakefile and it should sniff out your Visual Studio installation.
+
+h2. Building on OSX
+
+Here’s the quick way to use our prebuilt deps to get a fast nightly Universal build.
+
+   # Check out shoes using Git: <code>git clone git://github.com/why/shoes.git</code>
+   # <code>cd shoes</code>
+   # Download the appropriate deps tarball above.
+   # <code>tar xzvf deps.tar.gz</code>
+   # <code>source use-deps</code>
+   # <code>rake</code>
+
+Your build will then be in <code>Shoes.app</code>. Double-click on the Shoes icon and all will be go.
+
+For full instructions on building Shoes and its dependencies all the way from scratch, see [[BuildingShoesOnOsx]].
+
+h2. Building on Fedora
+
+The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v5 and RHEL5 as well:
+$ git clone git://github.com/why/shoes.git ${SHOES_DIR} $ cd ${SHOES_DIR} $ sudo yum install -y giflib-devel cairo-devel libpixman-devel pango-devel libjpeg-devel \ gtk2-devel libcurl-devel ruby-devel $ rake
+
+h2. Building on Debian
+
+$ git clone git://github.com/why/shoes.git ${SHOES_DIR} $ cd ${SHOES_DIR} $ apt-get install libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev \ libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev portaudio19-dev ruby1.8-dev rake $ rake
+
+h2. Building on Ubuntu
+
+$ sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev \ libjpeg62-dev libgtk2.0-dev vlc libvlc0-dev libportaudio-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake $ git clone git://github.com/why/shoes.git $ cd shoes $ rake VIDEO=1
+
+To Run a script from the built shoes:
+
+$ cd shoes/dist $ ./shoes samples/timer.rb
+
+To quickly see all samples, running the next one after the previous has quit:
+
+$ for i in samples/*.rb; do echo $i; ./shoes $i; done 
