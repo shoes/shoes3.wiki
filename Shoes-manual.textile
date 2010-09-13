@@ -6,3 +6,12 @@ The source for the manual can be found in:
 static/manual-en.txt
 static/manual-ja.txt
 </pre>
+
+Reasons to keep the offline manual:
+* It's a good example Shoes app.
+* It has runnable code examples, although not all of them work.. but
+that is a good feature of it.
+* It has search.
+* Believe it or not there are some classrooms in San Francisco without Internet connectivity.  I imagine it is worse in some parts of  
+Kansas (or somewhere)  Shoes should be stand-alone.  Even though you  *can* install both the docs and the manual.  The single-executable with everything in it helps to get a class up and running
+* If a new version of Shoes is released while I'm in the middle of a 4 week class series or, worst case, the night before I teach my first  class, after I have put in days of prep, I will use the old version.  I will not want folks referring to the old docs on the web and I don't  think we want to be maintaining multiple versions of the docs at this  point. 
