@@ -23,21 +23,25 @@ h2. Packaging System
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"darktatka":http://github.com/darktatka|Vojtěch Šalbaba|darktatka@gmail.com|DarkTatka||
+|"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Interested in packaging, but anything outside of ruby code likely to be above my head|
 
 h2. Windows Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
 |"ashbb":http://github.com/ashbb|Satoshi Asakawa|ashbbb at gmail.com|ashbb|Started reading source code. :)||
+|"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Not super active, can try building, maybe minor bug fixes|
 
 h2. OS X Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp|Building Shoes from scratch on OS X and it works on my machine. Need to find a way to package it to be used seamlessly. Also, reading the source code.|
 |"drernie":http://github.com/drernie |Ernest Prabhakar|ernest.prabhakar@gmail.com|drernie|Mostly lurking.|
+|"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| Not super active, will try building on OSX PPC when I have time, maybe minor bug fixes|
 
 h2. Linux Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
 |"evanfarrar":http://github.com/evanfarrar|Evan Farrar|evanfarrar@gmail.com|basically knows how to make a deb.|
+|"i5m":http://github.com/i5m| i5m| i5ivem at gmail| i5m| I use Slax every so often. Can't build, but can try running Shoes.run builds|
