@@ -1,4 +1,4 @@
-A number of tutorials are found in the official handbook "Nobody Knows Shoes":http://hackety.org/press/nks.html. It’s full of sample programs and explanations and illustrations. Too easy. You can acquire a paper copy from "Lulu":http://www.lulu.com/content/1365064 or it available here freely in "HTML or PDF":http://hackety.org/press/.
+A number of tutorials are found in the official handbook "Nobody Knows Shoes":http://cloud.github.com/downloads/shoes/shoes/nks.pdf. It’s full of sample programs and explanations and illustrations. Too easy. You can acquire a paper copy from "Lulu":http://www.lulu.com/content/1365064.
 
 Aside from that, you can pick up a lot of stuff from the web and the mailing list.
 
@@ -7,7 +7,7 @@ h2. Starting Off
     * "Jogging the Memory with Shoes":http://bytecodex.wordpress.com/2007/11/29/jogging-the-memory-with-shoes/, a little background on Shoes and a sample cheat sheet app.
     * "Running With Shoes":http://www.juixe.com/techknow/index.php/2007/08/27/running-with-shoes-a-mini-gui/, a nice and short start.
     * "Getting Started with Shoes on OS X":http://www.lethain.com/entry/2007/oct/15/getting-started-shoes-os-x/ on lethain.com, a nice guide to running Shoes on OS X. Includes a simple drawing/animation program.
-    * "Okay, Well Shoes":http://hackety.org/2007/07/30/okayWellShoes.html on hackety.org, the very first announcement.
+    * [[“Okay, Well... Shoes”]], the very first announcement.
     * "Shoes for Lightweight GUIs":http://www.infoq.com/news/2007/09/ruby-shoes at infoq.com, a simple animation program and a longer link-driven program. (Also available in "Japanese":http://www.infoq.com/jp/news/2007/09/ruby-shoes.)
 
 h2. Linking Tutorials
