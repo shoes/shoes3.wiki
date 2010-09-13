@@ -18,7 +18,7 @@ h3. Post _why plans:
 * Finish the Ruby 1.9.1 support (could actually fall under the "upgrade dependencies" item above)
 * Fix the cross-platform compiler/installer
 
-h1. Murder
+h1. Mustard
 
 h3. _why's plans as stated in the main "project" file in Ditz:
 * Basic menuing
