@@ -1,0 +1,3 @@
+Placeholder entry. Progress has been made at building Shoes using MINGW and this probably will become the preferred approach.
+
+See here: "Building Shoes with MinGW":http://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md for now
