@@ -33,6 +33,7 @@ h2. Windows Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
+|"ashbb":http://github.com/ashbb|Satoshi Asakawa|ashbbb at gmail.com|ashbb|Started reading source code. :)||
 
 h2. OS X Port/Builds
 
