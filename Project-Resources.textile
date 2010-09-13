@@ -1,0 +1,46 @@
+h1. Project Resources
+
+* *website*: "http://shoes.heroku.com":http://shoes.heroku.com
+* *chat*: #shoes on freenode IRC (irc.freenode.net)
+* *mailing list*: "shoooes on Google Groups":http://groups.google.com/group/shoooes/
+
+h1. Who's Working on What
+
+h2. Project Management
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"mental":http://github.com/mental|MenTaLguY|mental (at) rydia (dot) net|MenTaLguY||
+|"greatseth":http://github.com/greatseth|Seth Thomas Rasmussen|sethrasmussen (at) gmail (dot) com|loincloth||
+
+h2. Web Site
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"devyn":http://github.com/devyn|Devyn Cairns||||
+|"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen||||
+|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp||
+
+h2. Documentation
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"greatseth":http://github.com/greatseth|Seth Thomas Rasmussen|sethrasmussen (at) gmail (dot) com|loincloth||
+
+h2. Packaging System
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"darktatka":http://github.com/darktatka|Vojtěch Šalbaba|darktatka@gmail.com|DarkTatka||
+
+h2. Windows Port/Builds
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
+|"ashbb":http://github.com/ashbb|Satoshi Asakawa|ashbbb at gmail.com|ashbb|Started reading source code. :)||
+
+h2. OS X Port/Builds
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp|Moderatly active.|
+
+h2. Linux Port/Builds
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"tdapple":http://github.com/tdapple|Tim Apple|tim at tdapple.com|tdapple|Not super active but participates when time allows.|
