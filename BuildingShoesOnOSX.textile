@@ -1,4 +1,6 @@
-[Taken from Google Cache. Shows "Last edited by why, May 08, 2009"]
+<div style="background:#ffeeee; border:1px solid #f30; padding:4px">
+*{color:red}Taken from Google Cache. Shows "Last edited by why, May 08, 2009". Note these instructions are out of date* 
+</div>
 
 Beware, these instructions are pretty long. First, try the [[BuildingShoes]] page for the quicker route to your own nightly build.
 
