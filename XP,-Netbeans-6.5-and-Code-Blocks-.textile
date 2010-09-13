@@ -1,7 +1,1 @@
-I am looking to contribute to shoes open source but I am stuck with Win XP. I have followed the guides to building shoes successfully using MinGW but I am looking for a project file that will allow me to build and debug ruby and C.
-
-I have been using netbeans as a debug environment for some time. Works great although quite slow. Does anyone have any netbeans project files that will build Shoes uning the MinGw tool chain?
-
-Also what about a Code Blocks project files?
-
-might want to ask on the shoes mailing list: http://hackety.org/press/nks-27.html
+Redundant wiki entry.
