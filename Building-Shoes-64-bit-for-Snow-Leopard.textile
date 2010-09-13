@@ -19,7 +19,6 @@ After building gettext, you need to build libiconv. (at the time of writing, "li
 <pre><code>cd /tmp/shoes-build-deps
 curl -O http://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.13.1.tar.gz
 tar -xvf libiconv-1.13.1.tar.gz
-rm libiconv-1.13.1.tar.gz
 cd libiconv-1.13.1
 ./configure --prefix=/tmp/dep
 make && make install
