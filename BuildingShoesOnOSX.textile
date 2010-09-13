@@ -1,0 +1,77 @@
+[Taken from Google Cache. Shows "Last edited by why, May 08, 2009"]
+
+Beware, these instructions are pretty long. First, try the [[BuildingShoes]] page for the quicker route to your own nightly build.
+
+   # Build "pkg-config":ftp://ftp.gtk.org/pub/gtk/v2.10/dependencies
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+$ export MACOSX_DEPLOYMENT_TARGET=10.3
+$ export PATH=/tmp/dep/bin:$PATH
+$ export CFLAGS=-I/tmp/dep/include
+$ export LDFLAGS=-L/tmp/dep/lib
+$ export PKG_CONFIG_PATH=/tmp/dep/lib/pkgconfig
+</code></pre>
+   # Build "libpng":ftp://ftp.simplesystems.org/pub/png/src >= 1.2.15.
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "libjpeg":http://www.ijg.org/files/jpegsrc.v6b.tar.gz.
+<pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
+$ ln -s `which glibtool` ./libtool
+$ make && make install
+</code></pre>
+   # Build "giflib":http://sourceforge.net/project/showfiles.php?group_id=102202&package_id=119585.
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "gettext":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/.
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "glib":ftp://ftp.gtk.org/pub/glib/.
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "pixman":http://cairographics.org/releases/.
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "cairo":http://cairographics.org/releases/ >= 1.5.18. (To build on OSX, Cairo must have Quartz and CGFont support enabled:)
+<pre><code>./configure --prefix=/tmp/dep --enable-quartz=yes --enable-quartz-font=yes --enable-xlib=no
+make && make install
+</code></pre>
+   # Build "pango":http://ftp.gnome.org/pub/gnome/sources/pango/. (BE SURE CAIRO IS BUILT WITH THE FLAGS ABOVE BEFORE PROCEEDING!)
+<pre><code>./configure --prefix=/tmp/dep --with-x=no
+make && make install
+</code></pre>
+  # Build "ruby":ftp://ftp.ruby-lang.org/pub/ruby/ >= 1.9.1 (with shared lib.)
+<pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
+$ make && make install
+</code></pre>
+  # Install "RubyGems":http://rubyforge.org/frs/?group_id=126.
+<pre><code>$ /tmp/dep/bin/ruby setup.rb
+</code></pre>
+  # Install rake.
+<pre><code>$ /tmp/dep/bin/gem install rake
+</code></pre>
+  # Run rake.
+<pre><code>$ /tmp/dep/bin/rake@
+</code></pre>
+
+h2. Cross-Compiling for PowerPC
+
+To build all of the above for Mac OS X 10.3 (and higher) on PowerPC, run the @configure@ script with some environment variable (as described in "Technical Note TN2137":http://developer.apple.com/technotes/tn2005/tn2137.html.)
+
+$ env CFLAGS=“-O -g -isysroot /Developer/SDKs/MacOSX10.3.9.sdk -arch ppc” \ LDFLAGS=“-arch ppc” ./configure —prefix=/tmp/dep —disable-dependency-tracking
+
+h2. Building on OSX with MacPorts
+
+Installing the dependencies using MacPorts is an alternative to the other methods. However, please keep in mind it isn’t officially supported.
+
+First you have to install "MacPorts":http://www.macports.org/.
+
+$ sudo port install glib2-devel $ sudo port install libungif $ sudo port install jpeg $ sudo port install cairo +no_x11 $ sudo port install pango +no_x11 $ sudo port install ruby rb-rubygems $ sudo gem install rake —include-dependencies
+
+Now you have your dependencies set up and you can build Shoes.
+
+$ cd shoes $ rake $ Shoes.app/Contents/MacOS/shoes samples/simple-timer.rb
