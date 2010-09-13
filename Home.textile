@@ -2,7 +2,7 @@ h1. Shoes, a Tiny Toolkit
 
 Welcome to the Shoes development wiki. The Shoes home page is actually at "shoes.heroku.com":http://shoes.heroku.com/ and these pages are for folks who want to get into developing the code behind Shoes.
 
-Now then. Shoes is a very informal graphics and windowing toolkit. It’s for making regular old apps that run on Windows, Mac OS X and Linux. It’s a blend of my favorite things from the Web, some Ruby style, and a sprinkling of cross-platform widgets. (More in the "README":http://wiki.github.com/whymirror/shoes/tree/master/README.)
+Now then. Shoes is a very informal graphics and windowing toolkit. It’s for making regular old apps that run on Windows, Mac OS X and Linux. It’s a blend of my favorite things from the Web, some Ruby style, and a sprinkling of cross-platform widgets. (More in the "README":http://wiki.github.com/shoes/shoes/tree/master/README.)
 
 Here’s a trivial little button app (compare with -"these":http://hackety.org/2007/05/09/soGooeyCanYouSeeTheButton.html-):
 
@@ -13,15 +13,15 @@ h3. The Official Manual
 -"NKS cover":http://hackety.org/press/-
 
 <b>Nobody Knows Shoes</b>
-Free at -"The Hackety Org Press":http://hackety.org/press/- Github: "Nobody Knows Shows":http://cloud.github.com/downloads/whymirror/shoes/nks.pdf
+Free at -"The Hackety Org Press":http://hackety.org/press/- Github: "Nobody Knows Shows":http://cloud.github.com/downloads/shoes/shoes/nks.pdf
 
 ([[NobodyKnowsShoesErrata]] here.)
 
-A few other samples can be found in "samples":http://wiki.github.com/whymirror/shoes/tree/master/samples.
+A few other samples can be found in "samples":http://wiki.github.com/shoes/shoes/tree/master/samples.
 
 h2. Hey, Welcome to Shoes
 
-To start off, "download Shoes":http://github.com/whymirror/shoes/downloads for Mac OS X, Windows and Linux. That link will give you the latest stable installer. This wiki also offers some other [[RecentBuilds]].
+To start off, "download Shoes":http://github.com/shoes/shoes/downloads for Mac OS X, Windows and Linux. That link will give you the latest stable installer. This wiki also offers some other [[RecentBuilds]].
 
 The next place to go is "The Shoebox":http://www.the-shoebox.org/. Fan supported, this is a repository of different games and hacks written for Shoes. Check it out!
 
