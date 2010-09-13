@@ -1,4 +1,4 @@
-A number of tutorials are found in the official handbook "Nobody Knows Shoes":http://cloud.github.com/downloads/shoes/shoes/nks.pdf. It’s full of sample programs and explanations and illustrations. Too easy. You can acquire a paper copy from "Lulu":http://www.lulu.com/content/1365064.
+A number of tutorials are found in the official handbook "Nobody Knows Shoes":http://cloud.github.com/downloads/shoes/shoes/nks.pdf. It’s full of sample programs and explanations and illustrations. Too easy. You used to be able to acquire a paper copy from "Lulu":http://www.lulu.com/content/1365064.
 
 Aside from that, you can pick up a lot of stuff from the web and the mailing list.
 
