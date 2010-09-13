@@ -21,6 +21,11 @@ h2. Documentation
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 
+h2. Documentation
+
+|_. github account|_. name|_. email|_. freenode nick|_. remarks|
+||||DarkTatka||
+
 h2. Windows Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
