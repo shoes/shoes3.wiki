@@ -3,6 +3,7 @@ h2. Shoes 3 (Policeman) Builds
 * "Recent Windows and Linux Builds":http://www.rin-shun.com/shoes/
 * "Recent OSX 10.5 PPC Build":http://github.com/downloads/i5m/shoes/Shoes.r1298.osx-ppc.17-May-2010.zip
 * "Recent OSX 10.5 Intel Build":http://www.summitpush.com/files/shoes_policeman.tgz
+* "Recent OSX 10.6 Snow Leopard 64 bit Build":http://github.com/downloads/steveklabnik/shoes/shoes-snow-leopard.dmg
 
 
 h2. Shoes 2 (Raisins) Release
