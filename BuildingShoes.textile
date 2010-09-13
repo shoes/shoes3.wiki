@@ -68,6 +68,8 @@ $ git clone git://github.com/shoes/shoes.git
 $ cd shoes 
 $ rake VIDEO=1
 
+Maybe you must replace libportaudio19-dev with portaudio19-dev (at least for newest Ubuntu).
+
 To Run a script from the built shoes:
 
 $ cd shoes/dist $ ./shoes samples/timer.rb
