@@ -1,4 +1,4 @@
-The most current work on Snow Leopard is being done on "steveklabnik's fork":http://github.com/steveklabnik/shoes
+The most current work on Snow Leopard is being done on "steveklabnik's fork":http://github.com/steveklabnik/shoes.
 
 <div style="background:#ffeeee; border:1px solid #f30; padding:4px">
 *{color:red}Note: these instructions are for OSX 10.6 64 bit only.*
