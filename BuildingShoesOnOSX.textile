@@ -15,7 +15,7 @@ h2. Build Dependencies
 <pre><code>mkdir /tmp/shoes-build-deps
 </code></pre>
    # Build "pkg-config":http://ftp.gtk.org/pub/gtk/v2.10/dependencies (at time of writing "pkg-config-0.20.tar.gz":http://ftp.gtk.org/pub/gtk/v2.10/dependencies/pkg-config-0.20.tar.gz)
-<pre><code>cd ~/Documents/shoes-build
+<pre><code>cd /tmp/shoes-build-deps
 curl -O http://ftp.gtk.org/pub/gtk/v2.10/dependencies/pkg-config-0.20.tar.gz
 tar -xvf pkg-config-0.20.tar.gz
 cd pkg-config-0.20
