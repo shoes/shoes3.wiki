@@ -16,7 +16,7 @@ h2. Linking Tutorials
 
 h2. Layout Tutorials
 
-    * "Your Foot Can Pay Homage":http://hackety.org/2007/11/02/yourFootCanPayHomage.html on hackety.org, if stacks and flows were shoelaces.
+    * [[Your Foot Can Pay Homage]], if stacks and flows were shoelaces.
     * "Picture Shoes":http://hackety.org/2007/08/09/pictureShoes.html on hackety.org, laying out background images.
     * "Yeah, Shoes Has Just a Few Simple Controls":http://hackety.org/2007/08/06/yeahShoesHasJustAFewSimpleControls.html on hackety.org, how to use buttons and edit_lines.
 
