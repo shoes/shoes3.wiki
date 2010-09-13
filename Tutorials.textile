@@ -12,7 +12,7 @@ h2. Starting Off
 
 h2. Comprehensive Tutorials
 
-    * "Shoes Tutorial Note":http://github.com/ashbb/shoes_tutorial_html, lots of sample codes for the Shoes app cookie creators.
+    * "Shoes Tutorial Note":http://shoes-tutorial-note.heroku.com/, lots of sample codes for the Shoes app cookie creators.
 
 h2. Linking Tutorials
 
