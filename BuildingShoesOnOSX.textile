@@ -1,69 +1,80 @@
-[Taken from Google Cache. Shows "Last edited by why, May 08, 2009"]
-
 <div style="background:#ffeeee; border:1px solid #f30; padding:4px">
-*{color:red}Note: these instructions are for OSX 10.5 or earlier.
-libportaudio is missing from these instructions, needs adding in as required for current Rakefile* 
+*{color:red}Note: these instructions are for OSX 10.5 or earlier, Intel and PPC (unless otherwise stated).*
 </div>
 
-Beware, these instructions are pretty long. First, try the [[BuildingShoes]] page for the quicker route to your own nightly build.
+Beware, these instructions are pretty long. First, try the [[BuildingShoes]] page for the quicker route to your own nightly build. Also, note that these instructions build to a temporary directory (may not remain when re-booting) so you may want to zip up the files when complete and move to another location.
 
-   # Build "pkg-config":ftp://ftp.gtk.org/pub/gtk/v2.10/dependencies
+h2. General Instructions
+
+* Download the dependency (doesn't really matter where). 
+* Use @tar -xvzf name-of-dep.tar.gz@ to extract it. 
+* @cd@ into the created directory. 
+* Follow specific instructions required for each dependency
+
+h2. Build Dependencies
+
+   # Build "pkg-config":http://ftp.gtk.org/pub/gtk/v2.10/dependencies (at time of writing "pkg-config-0.20.tar.gz":http://ftp.gtk.org/pub/gtk/v2.10/dependencies/pkg-config-0.20.tar.gz)
 <pre><code>$ ./configure --prefix=/tmp/dep
 $ make && make install
-$ export MACOSX_DEPLOYMENT_TARGET=10.3
+$ export MACOSX_DEPLOYMENT_TARGET=10.4
 $ export PATH=/tmp/dep/bin:$PATH
 $ export CFLAGS=-I/tmp/dep/include
 $ export LDFLAGS=-L/tmp/dep/lib
 $ export PKG_CONFIG_PATH=/tmp/dep/lib/pkgconfig
 </code></pre>
-   # Build "libpng":ftp://ftp.simplesystems.org/pub/png/src >= 1.2.15.
+   # Build "libpng":http://www.libpng.org/pub/png/libpng.html (at time of writing "libpng-1.4.1.tar.gz":http://hivelocity.dl.sourceforge.net/project/libpng/01-libpng-master/1.4.1/libpng-1.4.1.tar.gz)
 <pre><code>$ ./configure --prefix=/tmp/dep
 $ make && make install
 </code></pre>
-   # Build "libjpeg":ftp://ftp.gtk.org/pub/gtk/v2.10/dependencies/
-<pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
-$ ln -s `which glibtool` ./libtool
-$ make && make install
-</code></pre>
-   # Build "giflib":http://sourceforge.net/project/showfiles.php?group_id=102202&package_id=119585.
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "gettext":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/.
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "glib":ftp://ftp.gtk.org/pub/glib/.
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "pixman":http://cairographics.org/releases/.
-<pre><code>$ ./configure --prefix=/tmp/dep
-$ make && make install
-</code></pre>
-   # Build "cairo":http://cairographics.org/releases/ >= 1.5.18. (To build on OSX, Cairo must have Quartz and CGFont support enabled:)
-<pre><code>./configure --prefix=/tmp/dep --enable-quartz=yes --enable-quartz-font=yes --enable-xlib=no
-make && make install
-</code></pre>
-   # Build "pango":http://ftp.gnome.org/pub/gnome/sources/pango/. (BE SURE CAIRO IS BUILT WITH THE FLAGS ABOVE BEFORE PROCEEDING!)
-<pre><code>./configure --prefix=/tmp/dep --with-x=no
-make && make install
-</code></pre>
-  # Build "ruby":ftp://ftp.ruby-lang.org/pub/ruby/ >= 1.9.1 (with shared lib.)
+   # Build "libjpeg":http://www.ijg.org/ (at time of writing "jpegsrc.v8a.tar.gz":http://www.ijg.org/files/jpegsrc.v8a.tar.gz)
 <pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
 $ make && make install
 </code></pre>
-  # Install "RubyGems":http://rubyforge.org/frs/?group_id=126.
+   # Build "giflib":http://sourceforge.net/project/showfiles.php?group_id=102202&package_id=119585 (at the time of writing "giflib-4.1.6.tar.gz":http://downloads.sourceforge.net/project/giflib/giflib%204.x/giflib-4.1.6/giflib-4.1.6.tar.gz?use_mirror=freefr)
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "gettext":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/ (at the time of writing "gettext-0.17.tar.gz":http://ftp.gnu.mirrors.hoobly.com/gnu/gettext/gettext-0.17.tar.gz)
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "glib":http://ftp.gtk.org/pub/glib/ (at the time of writing "glib-2.24.0.tar.gz":http://ftp.gtk.org/pub/glib/2.24/glib-2.24.0.tar.gz)
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "pixman":http://cairographics.org/releases/ (at the time of writing "pixman-0.18.0.tar.gz":http://cairographics.org/releases/pixman-0.18.0.tar.gz)
+<pre><code>$ ./configure --prefix=/tmp/dep
+$ make && make install
+</code></pre>
+   # Build "cairo":http://cairographics.org/releases/  (at the time of writing "cairo-1.8.10.tar.gz":http://cairographics.org/releases/cairo-1.8.10.tar.gz. To build on OSX, Cairo must have Quartz and CGFont support enabled)
+<pre><code>$ ./configure --prefix=/tmp/dep --enable-quartz=yes --enable-quartz-font=yes --enable-xlib=no
+$ make && make install
+</code></pre>
+   # Build "pango":http://ftp.gnome.org/pub/gnome/sources/pango/ (at the time of writing "pango-1.28.0.tar.gz":http://ftp.gnome.org/pub/gnome/sources/pango/1.28/pango-1.28.0.tar.gz. BE SURE CAIRO IS BUILT WITH THE FLAGS ABOVE BEFORE PROCEEDING!)
+<pre><code>$ ./configure --prefix=/tmp/dep --with-x=no
+$ make && make install
+</code></pre>
+  # Build "Port Audio":http://www.portaudio.com/download.html (at the time of writing used latest "pa_snapshot.tgz":http://www.portaudio.com/archives/pa_snapshot.tgz. NOTE: Port Audio builds as Universal by default, however on PPC this would fail to build so it is necessary to use the flag @--disable-mac-universal@. In order to do this you "must use a later release than pa_stable_v19_20071207 release":http://www.portaudio.com/trac/wiki/TutorialDir/Compile/MacintoshCoreAudio. Also note that @make install@ is required.)
+<pre><code> ./configure --disable-mac-universal --prefix=/tmp/dep
+make && make install
+</code></pre>
+  # Build "ruby":http://ftp.ruby-lang.org/pub/ruby/ (at the time of writing "ruby-1.9.1-p378.tar.gz":http://ftp.ruby-lang.org/pub/ruby/ruby-1.9.1-p378.tar.gz. Build with shared library)
+<pre><code>$ ./configure --prefix=/tmp/dep --enable-shared
+$ make && make install
+</code></pre>
+  # Install "RubyGems":http://rubyforge.org/frs/?group_id=126. (at the time of writing "rubygems-1.3.6.tgz":http://rubyforge.org/frs/download.php/69365/rubygems-1.3.6.tgz)
 <pre><code>$ /tmp/dep/bin/ruby setup.rb
 </code></pre>
   # Install rake.
 <pre><code>$ /tmp/dep/bin/gem install rake
 </code></pre>
-  # Run rake.
-     (Need to add some notes about doing a git clone of shoes and creating a use-deps file that points to /tmp/dep)
-<pre><code>$ /tmp/dep/bin/rake@
-</code></pre>
 
-h2. Compiling for PowerPC
+h2. Build Shoes
 
-Above instructions work fine on OSX PPC. No other settings required.
+# "Install Git":http://help.github.com/mac-git-installation/ if not already installed
+# Check out Shoes: <code>$ git clone git://github.com/shoes/shoes.git</code>
+# Get this "use-tmp-dep":http://github.com/i5m/shoes/blob/osxppc/use-tmp-dep file (*{color:red}file doesn't exist yet, need to push changes*) to use instead of the @use-dep@ one in the main Shoes (this just points to the @/tmp/dep/@ location we've built the deps in.)
+# Get this "Rakefile":http://github.com/i5m/shoes/blob/osxppc/Rakefile (*{color:red}Rakefile not yet correct, need to push changes*) to replace the one cloned from Shoes/Shoes (this is slightly altered to reflect more recent versions of the dependencies).
+# In the Shoes directory @source use-tmp-dep@
+# Then @rake@
+# Shoes.app will appear in the Shoes directory.
