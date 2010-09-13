@@ -24,7 +24,7 @@ h2. Documentation
 h2. Packaging System
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
-|"darktatka":http://github.com/darktaka|Vojtěch Šalbaba|darktatka@gmail.com|DarkTatka||
+|"darktatka":http://github.com/darktatka|Vojtěch Šalbaba|darktatka@gmail.com|DarkTatka||
 
 h2. Windows Port/Builds
 
