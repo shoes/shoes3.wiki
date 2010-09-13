@@ -63,7 +63,9 @@ $ git clone git://github.com/shoes/shoes.git ${SHOES_DIR} $ cd ${SHOES_DIR} $ ap
 
 h2. Building on Ubuntu
 
-$ sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev \ libjpeg62-dev libgtk2.0-dev vlc libvlc0-dev libportaudio-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake $ git clone git://github.com/shoes/shoes.git $ cd shoes $ rake VIDEO=1
+$ sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev \ libjpeg62-dev libgtk2.0-dev vlc libvlc0-dev libportaudio-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake 
+$ git clone git://github.com/shoes/shoes.git 
+$ cd shoes $ rake VIDEO=1
 
 To Run a script from the built shoes:
 
