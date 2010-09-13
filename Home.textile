@@ -17,6 +17,7 @@ h2. Web Site
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
 |"devyn":http://github.com/devyn|Devyn Cairns||||
 |"ultrasaurus":http://github.com/ultrasaurus|Sarah Allen||||
+|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp||
 
 h2. Documentation
 
@@ -35,6 +36,7 @@ h2. Windows Port/Builds
 h2. OS X Port/Builds
 
 |_. github account|_. name|_. email|_. freenode nick|_. remarks|
+|"andhapp":http://github.com/andhapp|Anuj Dutta|anuj@andhapp.com|andhapp|Moderatly active.|
 
 h2. Linux Port/Builds
 
