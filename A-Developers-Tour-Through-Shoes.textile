@@ -91,7 +91,7 @@ Lets scan world.h and world.c. world.h defines a new C type, shoes_world_t which
 bc. shoes_native_init();
 rb_const_set(cShoes, rb_intern("FONTS"), shoes_font_list());
 
-at the end of shoes_init(). The later line sets up a Ruby constant "FONTS" in the cShoes (must be or name/ptr to all the embedded ruby context being initialized. The constant is filled from shoes_font_list() which is platform specific. I'll bet native.h and the files in native/ are going to be interesting.
+at the end of shoes_init(). The later line sets up a Ruby constant "FONTS" in the cShoes (must be or name/ptr to all the embedded ruby context being initialized). The constant is filled from shoes_font_list() which is platform specific. I'll bet native.h and the files in native/ are going to be interesting.
 
 Indeed. native.h defines the interface that any GUI toolkit (windows, mac, linux, something-new) must implement  along with the shoes_native_init and shoes_font_list and many more.
 
