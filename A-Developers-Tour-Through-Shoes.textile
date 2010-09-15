@@ -17,7 +17,7 @@ When all the above is pushed aside, we have something that kind of looks like a 
 |_. Subdir|_. Purpose|
 |bin/|The shoes main.c lives here|
 |lib/|Where the Ruby code of Shoes lives|
-|req/|The code for Shoes builtin Gems|
+|req/|The code for Shoes built-in Gems|
 |shoes/|The C code that is the Shoes application|
 
 Shoes is a C application that embeds or contains its own Ruby *interpreter*. It is *not* textbook Ruby although it resembles it.
@@ -26,11 +26,11 @@ There are built in gems (binary extensions that act like gems) in req/
 
 |_. Subdir|_. Purpose|
 |binject|Used to package scripts and Shoes together for one click install|
-|bloopsaphone|Might run on your system|
+|[[bloopsaphone|http://github.com/mental/bloopsaphone]]|Ruby binding for writing chiptune-style songs|
 |chipmunk|Ruby binding for [[Chipmunk Physics|http://github.com/ashbb/shoes_hack_note/blob/master/md/hack029.md]]|
-|ftsearch|I have no idea. Used by the Shoes Manual?|
-|hpricot|An XML parser|
-|json|Someone else can fill this in|
+|ftsearch|Used by _Try search_ on built-in Shoes Manual ([[a tiny note|http://github.com/ashbb/shoes_hack_note/blob/master/md/hack010.md]])|
+|[[hpricot|http://github.com/hpricot/hpricot]]|An XML parser|
+|json|[[JSON|http://flori.github.com/json/]] implementation for Ruby. Not used in Shoes so far, but just included.|
 |sqlite3|A simple SQL database, if SQL can be called simple|
 
 These are binary gems (C code) that are in every Shoes. They are built like normal native gems with extconf.rb and makefiles. If you go into the req/ you need to know it is all about gem building in there. Gem rules apply.
@@ -110,7 +110,7 @@ The idea behind Packager is that a Shoes script writer should be able to bundle 
 
 Shoes also goes one step farther. You can bundle up your script and directory *and* Shoes and ruby code together so the the user doesn't even have install Shoes if they have a Windows or Mac and it might work in Linux. But wait there's more. You can bundle or _package_ your Shoes app so that it downloads Shoes when/if the user needs it. That's the promise and it really did work, once. Some of it still does.
 
-The Ruby code lives in lib/shoes/ in pack.rb and shy*.rb which calls the builtin gem 'pack' and which is 'C' code in in req/binject/ext/binject_c. The C code is an psuedo gem. It's build in to Shoes and nowhere else. A .shy file is really just
+The Ruby code lives in lib/shoes/ in pack.rb and shy*.rb which calls the built-in gem 'pack' and which is 'C' code in in req/binject/ext/binject_c. The C code is an psuedo gem. It's build in to Shoes and nowhere else. A .shy file is really just
 minimalist tar ball build with the lib/shoes/minitar.rb 'binject.c' is called to create more complex installers for windows, mac, and linux, but conceptually it creates a tar ball/zip to hold the script and the installer code and if asked, all the Ruby and Shoes code and libraries to run the Shoes script. All packageup in an exe or dmg that can be double click like the installers we are used to. One could even tell the packager to create an much smaller exe or dmg that downloaded the Shoes and ruby libraries from the network. I could package up myscript on my Linux box and Windows or Apples users could just double click the
 download icon/package. A Windows user could do the same thing. An OSX user could do the same thing. Freaking cool if it wasn't in disrepair.
 
