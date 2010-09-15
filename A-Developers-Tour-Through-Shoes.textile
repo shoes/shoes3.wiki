@@ -79,7 +79,7 @@ ruby_init();
 rb_eval_string(bootup);
 return ruby_run_node(ruby_options(argc, argv));
 
-RUBY_INIT_STACK is a C macro. Odds are it gets some stack space for the Ruby. ruby_init() which is in shoes/shoes/world.c. Odds are high it sets up the ruby interpreter. rb_eval_string is a call to the ruby interpreter so that string might be useful to understand because it is setting up the ruby level paths. Then it call ruby_options with the argc, argb and pass that into a call to ruby_run_node. ruby_options is in shoes/shoes/world.c
+RUBY_INIT_STACK is a C macro. Odds are it gets some stack space for the Ruby. ruby_init() which is in shoes/shoes/world.c. Odds are high it sets up the ruby interpreter. rb_eval_string is a call to the ruby interpreter so that string might be useful to understand because it is setting up the ruby level paths. Then it call ruby_options with the argc, argv and pass that into a call to ruby_run_node. ruby_options is in shoes/shoes/world.c
 
 *I'm stumped finding ruby_run_node. Can anyone Help?*
 
