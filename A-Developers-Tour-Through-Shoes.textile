@@ -27,7 +27,7 @@ There are built in gems (binary extensions that act like gems) in req/
 |_. Subdir|_. Purpose|
 |binject|Used to package scripts and Shoes together for one click install|
 |bloopsaphone|Might run on your system|
-|chipmunk|I have no idea what is is for|
+|chipmunk|Ruby binding for [[Chipmunk Physics:http://github.com/ashbb/shoes_hack_note/blob/master/md/hack029.md]]|
 |ftsearch|I have no idea. Used by the Shoes Manual?|
 |hpricot|An XML parser|
 |json|Someone else can fill this in|
