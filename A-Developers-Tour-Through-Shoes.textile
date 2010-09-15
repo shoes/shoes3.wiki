@@ -79,9 +79,12 @@ ruby_init();
 rb_eval_string(bootup);
 return ruby_run_node(ruby_options(argc, argv));
 
-RUBY_INIT_STACK is a C macro. Odds are it gets some stack space for the Ruby. ruby_init() which is in shoes/shoes/world.c. Odds are high it sets up the ruby interpreter. rb_eval_string is a call to the ruby interpreter so that string might be useful to understand because it is setting up the ruby level paths. Then it call ruby_options with the argc, argv and pass that into a call to ruby_run_node. ruby_options is in shoes/shoes/world.c
+RUBY_INIT_STACK is a C macro. Odds are it gets some stack space for the Ruby. ruby_init() which is in shoes/shoes/world.c. Odds are high it sets up the ruby interpreter. rb_eval_string is a call to the ruby interpreter so that string might be useful to understand because it is setting up the ruby level paths. Then it call ruby_options with the argc, argv and pass that into a call to ruby_run_node. 
 
-*I'm stumped finding ruby_run_node. Can anyone Help?*
+ruby_run_node and ruby_options are C functions (apis) of ruby interpreter.
+
+- ruby_run_node runs ruby interpreter (used to ruby_run in ruby 1.8)
+- ruby_options parses command line options for ruby interpreter
 
 Lets scan world.h and world.c. world.h defines a new C type, shoes_world_t which happens to be structure with pointers to interesting things and defines some function prototypes (in world.c). It's important to know that some of the code in world.c is not used or only used in odd circumstances. Basically shoes_init() is all about setting up the shoes_world_t and getting ruby prepped to become Shoes. Lots of interesting things here are worth exploring, but for this tutorial we want look at
 
