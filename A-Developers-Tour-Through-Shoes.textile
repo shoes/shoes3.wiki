@@ -109,6 +109,21 @@ Our startup init() tour ends with lib/shoes.rb where the command line args (if a
 
 This has been your quick tour of Shoes (in C)
 
+Well, one more trivial information to learn Shoes startup. 
+This is the Minimum Shoes (lib/shoes.rb).
+
+bc. # shoes.rb
+ class Shoes
+   def self.run path
+     [nil]
+   end
+   def self.args!
+    Shoes.app do
+      para 'Hello world!'
+    end
+  end
+ end
+
 h3. Shoes Packager
 
 The idea behind Packager is that a Shoes script writer should be able to bundle up his Shoes script and all the files and directories it requires into one file (think zip.files) and pass it around. Shoes calls that a .shy file. It works anywhere Shoes is already installed.
