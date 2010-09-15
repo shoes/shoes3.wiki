@@ -2,8 +2,7 @@ h2. A Developers Tour Through Shoes
 
 This not everything you need to know as a C developer or a Ruby developer that wants to learn the C inside Shoes. It's only a modest attempt to guide both through the source code that is Shoes.
 
-First I show how the source code tree is set up. then I attempt to guide you through how Shoes starts up (avoid sucking on a fire hose of C headers and Macros). But eventually, you'll have to deal with them. Then I talk a little bit about some features the really make Shoes extra cool. Stuff like packaging and the built in manual and the details of the rakefile. If your eyes don't glaze
-over and fall out, there is a section about how to release a new version of shoes.
+First I show how the source code tree is set up. then I attempt to guide you through how Shoes starts up (avoid sucking on a fire hose of C headers and Macros). But eventually, you'll have to deal with them. Then I talk a little bit about some features the really make Shoes extra cool. Stuff like packaging and the built in manual and the details of the rakefile. If your eyes don't glaze over and fall out, there is a section about how to release a new version of shoes.
 
 Reading this won't make you a clued in developer. At best, I hope to show you how and where the pieces parts fit together so you can explore Shoes with an 'I'm not lost yet" composure. Sadly, you will become lost. There is a lot going on under the hood of Shoes but maybe this guide will be the bread crumbs that will get you back from the twisty passages.
 
