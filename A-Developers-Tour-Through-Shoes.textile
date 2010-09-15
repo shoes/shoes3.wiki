@@ -56,7 +56,7 @@ So what is in shoes/shoes/? Please remember that some of the C has cross platfor
 |code.h|Defines some Shoes Error codes|
 |config.h|Macros that Shoes C uses. Pay attention|
 |effects.c,effects.h|Cairo drawing effects|
-|HTTP/ http.h|Platform Specific downloading|
+|HTTP/, http.h|Platform Specific downloading|
 |image.c|Load images into Cairo|
 |internal.c,internal.h|Some stuff that some C compilers don't provide|
 |native/,native.h|See below|
