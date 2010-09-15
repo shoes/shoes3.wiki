@@ -118,9 +118,7 @@ bc. # shoes.rb
      [nil]
    end
    def self.args!
-    Shoes.app do
-      para 'Hello world!'
-    end
+    Shoes.app{ para 'Hello world!' }
   end
  end
 
