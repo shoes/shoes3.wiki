@@ -39,9 +39,11 @@ So whats in lib/ ?
 
 |_. Contents|_. Purpose|
 |shoes.rb|What the C code runs in _its_ Ruby interpreter. First screen you see|
-|shoes/|The Ruby code to connect to the built in gems in ext/|
+|shoes/|The Ruby code to connect to the built in gems in ext/ and to expand some Shoes features (*1)|
 
-Everything above above is more or less Ruby normal practices (if you build binary gems). That leaves us with the shoes/shoes/ directory (we covered lib/shoes/ above) There we find the C code that makes Shoes an application on Windows, OSX and Linux. The heart and brain of Shoes and perhaps the soul. It's all .c and .h So we have change our mindset and be C programmers.
+*1: ex. class Widget, built-in manual, Shoes.url, complete list of styles, Shoes::LogWindow, cache download files, etc.
+
+Everything above is more or less Ruby normal practices (if you build binary gems). That leaves us with the shoes/shoes/ directory (we covered lib/shoes/ above) There we find the C code that makes Shoes an application on Windows, OSX and Linux. The heart and brain of Shoes and perhaps the soul. It's all .c and .h So we have change our mindset and be C programmers.
 
 For every.c file there is likely to be an every.h file. The .h declares the functions and constants that will be exposed by the every.c file. Usually every.c includes it's matching every.h along with other .h files that point to the native functions that it will be called. It gets stitched up when the object code is linked into a executable.
 
