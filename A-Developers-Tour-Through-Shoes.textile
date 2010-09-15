@@ -143,6 +143,11 @@ Linux is a special case. When all is said and done, The Linux packing (into a.ru
 
 h3. How the cool Shoes Manual works
 
+Shoes built-in manual is written in English and is translated to Japanese so far.
+You can select by setting the environment variable like this:
+
+bc. SHOES_LANG = en_EN.UTF-8  or SHOES_LANG = ja_JP.UTF-8
+
 To be written
 
 h3. Rakefiles and how to compile Shoes
