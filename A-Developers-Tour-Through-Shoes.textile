@@ -1,14 +1,14 @@
 h2. A Developers Tour Through Shoes
 
-This not everything you need to know as a C developer or a Ruby developer that wants to learn the C inside Shoes. It's only a modest attempt to guide both through the source code that is Shoes.
+This is not everything you need to know as a C developer or a Ruby developer that wants to learn the C inside Shoes. It's only a modest attempt to guide you both through the source code that is Shoes.
 
-First I show how the source code tree is set up. then I attempt to guide you through how Shoes starts up (avoid sucking on a fire hose of C headers and Macros). But eventually, you'll have to deal with them. Then I talk a little bit about some features the really make Shoes extra cool. Stuff like packaging and the built in manual and the details of the rakefile. If your eyes don't glaze over and fall out, there is a section about how to release a new version of shoes.
+First I show how the source code tree is set up. Then I attempt to guide you through how Shoes starts up (without sucking on a fire hose of C headers and Macros). But eventually, you'll have to deal with them. Then I talk a little bit about some features the really make Shoes extra cool. Stuff like packaging and the built in manual and the details of the rakefile. If your eyes don't glaze over and fall out, there is a section about how to release a new version of shoes.
 
-Reading this won't make you a clued in developer. At best, I hope to show you how and where the pieces parts fit together so you can explore Shoes with an 'I'm not lost yet" composure. Sadly, you will become lost. There is a lot going on under the hood of Shoes but maybe this guide will be the bread crumbs that will get you back from the twisty passages.
+Reading this won't make you a clued in developer. At best, I hope to show you how and where the pieces parts fit together so you can explore Shoes with an 'I'm not lost yet" composure. Sadly, you might become lost. There is a lot going on under the hood of Shoes but maybe this guide will be the bread crumbs that will get you back from the twisty passages.
 
 h3. File Layout
 
-First we need to learn a little bit about the file and directory tree that is Shoes. Lets look in the top level directory (my example is Linux and I'm cd in the top level directory, so its relative paths from here on).  dist/ is where the new shoes is compiled into. CHANGELOG, COPYING, README and bugs/ are out of date. There are a bunch of files for getting shoes to compile or build or distribute shoes another version of Shoes, like the Rakefile and rakefile*, use-dep, make, app.yaml.
+First we need to learn a little bit about the file and directory tree that is Shoes. Lets look in the top level directory (my example is Linux and I'm cd'd into the top level directory, so its relative paths from here on).  dist/ is where the new shoes is compiled into, installed or run from. CHANGELOG, COPYING, README and bugs/ are out of date. There are a bunch of files for getting shoes to compile or build or distribute another version of Shoes, files like the Rakefile and rakefile*, use-dep, make, app.yaml.
 
 samples/ is just that -- samples of Shoes code (useful for testing) /fonts we don't care about at this point. static/, is mostly images although static/stubs/ is a concern for developers, as is platform/. Those get used in building/packaging Shoes. 
 
@@ -28,26 +28,26 @@ There are built in gems (binary extensions that act like gems) in req/
 |binject|Used to package scripts and Shoes together for one click install|
 |[[bloopsaphone|http://github.com/mental/bloopsaphone]]|Ruby binding for writing chiptune-style songs|
 |chipmunk|Ruby binding for [[Chipmunk Physics|http://github.com/ashbb/shoes_hack_note/blob/master/md/hack029.md]]|
-|ftsearch|Used by _Try search_ on built-in Shoes Manual ([[a tiny note|http://github.com/ashbb/shoes_hack_note/blob/master/md/hack010.md]])|
+|ftsearch|Used by _Try search_ in the built-in Shoes Manual ([[a tiny note|http://github.com/ashbb/shoes_hack_note/blob/master/md/hack010.md]])|
 |[[hpricot|http://github.com/hpricot/hpricot]]|An XML parser|
 |json|[[JSON|http://flori.github.com/json/]] implementation for Ruby. Not used in Shoes so far, but just included.|
 |sqlite3|A simple SQL database, if SQL can be called simple|
 
-These are binary gems (C code) that are in every Shoes. They are built like normal native gems with extconf.rb and makefiles. If you go into the req/ you need to know it is all about gem building in there. Gem rules apply.
+These are binary gems (C code) that are in every Shoes. They are built like normal native gems with extconf.rb and Makefiles. If you go into the req/ you need to know it is all about gem building in there. Binary Gem conventions apply.
 
 So whats in lib/ ?
 
 |_. Contents|_. Purpose|
-|shoes.rb|What the C code runs in _its_ Ruby interpreter. First screen you see|
+|shoes.rb|What the C code runs in _its_ Ruby interpreter. The startup up screen (menu) of Shoes.
 |shoes/|The Ruby code to connect to the built in gems in ext/ and to expand some Shoes features (*1)|
 
 *1: ex. class Widget, built-in manual, Shoes.url, complete list of styles, Shoes::LogWindow, cache download files, etc.
 
 Everything above is more or less Ruby normal practices (if you build binary gems). That leaves us with the shoes/shoes/ directory (we covered lib/shoes/ above) There we find the C code that makes Shoes an application on Windows, OSX and Linux. The heart and brain of Shoes and perhaps the soul. It's all .c and .h So we have change our mindset and be C programmers.
 
-For every.c file there is likely to be an every.h file. The .h declares the functions and constants that will be exposed by the every.c file. Usually every.c includes it's matching every.h along with other .h files that point to the native functions that it will be called. It gets stitched up when the object code is linked into a executable.
+For every.c file there is likely to be an every.h file. The .h declares the functions and constants that will be exposed by the every.c file. Usually every.c includes it's matching every.h along with other .h files that point to other native functions that it will be called. It gets stitched up when the object code is linked into a executable.
 
-So what is in shoes/shoes/? Please remember that some of the C has cross platform Macros and #includes for a veneer of OO abstraction.  It's not OO or C++. Just stuff that is needed to make C happy and do the right thing.
+So what is in shoes/shoes/? Please remember that the Shoes C code has cross platform Macros and #includes.   It is not OO or C++.  C macros are textual substitutions with the barest support for macro arguments possible.  They depend on C level environment variables and the selective inclusion of other *.h files.
 
 |_. Files|_. Functionality|
 |app.c, app.h|Code to manage the Shoes windows and events as defined by Shoes|
@@ -64,15 +64,15 @@ So what is in shoes/shoes/? Please remember that some of the C has cross platfor
 |version.h|Created for you, somehow|
 |world.c,world.h|Cross platform helpers|
 
-Basically the above sets up a cross platform abstraction in C with functions or Macros that the native/ files fulfill. There are Ruby macros and embedding calls and Shoes macros and for each platform there are other macros and functions for each platform that have to be realized in the C code that native/ C code.
+Basically the above sets up a cross platform abstraction/contract in C with functions or Macros that the native/ files have to fulfill. There are Ruby macros and embedding calls and Shoes macros and for each platform there are other macros and functions for each platform that have to be realized in the C code that native/ C code.
 
 Complicated? Yes! A fire hose of macros and subdirectories in psuedo OO? Yes! If you want to add a widget or method to Shoes or fix a widget in Shoes, you need to know ruby.h, ruby.c and all three platforms in native/
 
 h3. Startup
 
-If we learn what happens when shoes initializes then we learn a lot (but not too much) about Shoes internals.
+If we learn what happens when shoes initializes then we will learn a lot  about Shoes internals (not everything but enough to explore with knowledge later)
 
-All C programs start with the main() function which is in bin/main.c - Actually Microsoft programs start WinMain() but that is the main.c file too. Basically there are some init call to get win32 or osx setup and then main builds a string of Ruby code that will be evaluated later, adjusts some of the argv around. And calls
+All C programs start with the main() function which is in bin/main.c - Actually Microsoft programs start WinMain() but that is the main.c file too. Basically there are some init calls to get win32 or osx setup and then main builds a string of Ruby code that will be evaluated later, and it adjusts some of the argv around. And calls
 
 bc. RUBY_INIT_STACK
 ruby_init();
