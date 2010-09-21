@@ -109,8 +109,9 @@ Our startup init() tour ends with lib/shoes.rb where the command line args (if a
 
 This has been your quick tour of Shoes (in C)
 
-Well, one more trivial information to learn Shoes startup. 
-This is the Minimum Shoes (lib/shoes.rb).
+There is one more part of the startup puzzle:  The lib/shoes.rb (with support from the C code) does something you might not expect.
+
+This is the Minimal Shoes ( vs. lib/shoes.rb) instead of the Shoes with the fancy startup screen and menus. No, you do not want to replace lib/shoes.rb with with the following, this is for illustration purposes. 
 
 bc. # shoes.rb
  class Shoes
@@ -122,11 +123,15 @@ bc. # shoes.rb
   end
  end
 
+You need to think about what's going on in there and the Rubinations that make that different from opening the Shoes class and what looks like a monkey patch override of the run and args methods. Took me a while to see that '!'  in the def self.args! and it totally freaks me out the whole scheme is run out of a args! define.  Tis the magic of Shoes! 
+
+I'll be the C code to handle args! is worthy of study. 
+
 h3. Shoes Packager
 
 The idea behind Packager is that a Shoes script writer should be able to bundle up his Shoes script and all the files and directories it requires into one file (think zip.files) and pass it around. Shoes calls that a .shy file. It works anywhere Shoes is already installed.
 
-Shoes also goes one step farther. You can bundle up your script and directory *and* Shoes and ruby code together so the user doesn't even have install Shoes if they have a Windows or Mac and it might work in Linux. But wait there's more. You can bundle or _package_ your Shoes app so that it downloads Shoes when/if the user needs it. That's the promise and it really did work, once. Some of it still does.
+Shoes also goes one step farther. You can bundle up your script and directory *and* Shoes and Ruby code together so the user doesn't even have install Shoes if they have a Windows or Mac (might work in Linux).  But wait there's more. You can bundle or _package_ your Shoes app so that it downloads Shoes and Ruby  when/if the user needs it. That's the promise and it really did work, once. Some of it still does.
 
 The Ruby code lives in lib/shoes/ in pack.rb and shy*.rb which calls the built-in gem 'pack' and which is 'C' code in req/binject/ext/binject_c. The C code is an psuedo gem. It's build in to Shoes and nowhere else. A .shy file is really just minimalist tar ball build with the lib/shoes/minitar.rb 'binject.c' is called to create more complex installers for windows, mac, and linux, but conceptually it creates a tar ball/zip to hold the script and the installer code and if asked, all the Ruby and Shoes code and libraries to run the Shoes script. All packageup in an exe or dmg that can be double click like the installers we are used to. One could even tell the packager to create an much smaller exe or dmg that downloaded the Shoes and ruby libraries from the network. I could package up myscript on my Linux box and Windows or Apples users could just double click the download icon/package. A Windows user could do the same thing. An OSX user could do the same thing. Freaking cool if it wasn't in disrepair.
 
