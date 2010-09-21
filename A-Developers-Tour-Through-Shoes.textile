@@ -125,7 +125,7 @@ bc. # shoes.rb
 
 You need to think about what's going on in there and the Rubinations that make that different from opening the Shoes class and what looks like a monkey patch override of the run and args methods. Took me a while to see that '!'  in the def self.args! and it totally freaks me out the whole scheme is run out of a args! define.  Tis the magic of Shoes! 
 
-I'll be the C code to handle args! is worthy of study. 
+I'll bet the C code to handle args! is worthy of your study. 
 
 h3. Shoes Packager
 
