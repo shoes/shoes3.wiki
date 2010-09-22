@@ -123,9 +123,10 @@ bc. # shoes.rb
   end
  end
 
-You need to think about what's going on in there and the Rubinations that make that different from opening the Shoes class and what looks like a monkey patch override of the run and args methods. Took me a while to see that '!'  in the def self.args! and it totally freaks me out the whole scheme is run out of a args! define.  Tis the magic of Shoes! 
+You need to think about what's going on in there and the Rubinations that make that different from opening the Shoes class and what looks like a monkey patch override of the run and args methods. Took me a while to see that '!'  in the def self.args!  I'll bet the C code to handle args! is worthy of some understanding
 
-I'll bet the C code to handle args! is worthy of your study. 
+There are other tricks Shoes does to be not-the-Ruby-you-know. Please see http://shoes.heroku.com/manual/Rules.html. It's important info if you want to understand how then Ruby and C code work.
+
 
 h3. Shoes Packager
 
@@ -152,6 +153,10 @@ Shoes built-in manual is written in English and is translated to Japanese so far
 You can select by setting the environment variable like this:
 
 bc. SHOES_LANG = en_EN.UTF-8  or SHOES_LANG = ja_JP.UTF-8
+
+To be written
+
+h3. The Shoes Console
 
 To be written
 
