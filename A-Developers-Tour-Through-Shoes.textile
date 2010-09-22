@@ -127,6 +127,33 @@ You need to think about what's going on in there and the Rubinations that make t
 
 There are other tricks Shoes does to be not-the-Ruby-you-know. Please see [[Rules of Shoes|http://shoes.heroku.com/manual/Rules.html]]. It's important info if you want to understand how then Ruby and C code work.
 
+h3. Command line
+
+Developers and users who use the command line can do every thing that the Shoes GUI does (shoes/Shoes.rb) and a lot more. When you run Shoes, you get three mutually exclusive choice -- Open the manual, Open (run) a script or bring up the packager.
+These are the command line equivalents.
+
+If you compiled shoes but didn't install it as the system wide  Shoes then the compiled version is in dist/
+.bc $ dist/shoes -h 
+Usage: shoes [options] (app.rb or app.shy)
+    -m, --manual                     Open the built-in manual.
+    -p, --package                    Package a Shoes app for Windows, OS X and Linux.
+    -g, --gem                        Passes commands to RubyGems.
+        --manual-html DIRECTORY      Saves the manual to a directory as HTML.
+        --install MODE SRC DEST      Installs a file.
+        --nolayered                  No WS_EX_LAYERED style option.
+    -v, --version                    Display the version info.
+    -h, --help                       Show this message
+
+You can render the manual to html in a directory of your choosing.  I have no idea what --install really does for every OS. It's not something to play with unless you know more. -g  allows you to install or manipulate the gems in the *Shoes*. This can be _very useful_. Perhaps there is a binary gem that is not cross plaftorm and you don't care if your script runs everywhere. Maybe Shoes.setup doesn't work for you or the error messages vanished when attempting to build a binary gem for your platform. 
+
+(need link to what shoes.setup does)
+
+If you have multiple versions of Ruby installed be very careful. That Shoes you compiled into dist/ is a different Ruby which may or may not put it's gems in the same place as another version of Shoes compiled with a different version of Ruby.  But for example only, you want the iTunes client gem
+.bc $ dist/shoes -g install daapclient
+
+(it fails to compile for me, but back the old days it did. It's only an example. I also have a decent error message to pursue by install it with -g.  If it did work, the Shoes script would
+.bc require 'rubygems'
+require 'net/daap'
 
 h3. Shoes Packager
 
@@ -149,7 +176,8 @@ Linux is a special case. When all is said and done, The Linux packing (into a.ru
 
 h3. How the cool Shoes Manual works
 
-Shoes built-in manual is written in English and is translated to Japanese so far.
+Shoes built-in manual is written in English with a translation to Japanese. The text lives in static/manual-en.txt or manual-ja.txt along with the .png images.  The text files use a markup language (?which one?)  that is converted to html/css (see static/manual.css)  and displayed with the help of the code_highlighter*.js files in some situations. I haven't looked into this magic very deeply. 
+
 You can select by setting the environment variable like this:
 
 bc. SHOES_LANG = en_EN.UTF-8  or SHOES_LANG = ja_JP.UTF-8
