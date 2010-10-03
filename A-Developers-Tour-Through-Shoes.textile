@@ -173,6 +173,7 @@ At the time I write this, the shoes website doesn't offer an OSX to be included 
 
 Linux is a special case. When all is said and done, The Linux packing (into a.run) only knows about Net_install and it's only going to work if the user happens to be running Ubuntu 32 bit Linux. But if they do, it works. There's no point in creating a 7MB linux download that includes all the Shoes and Ruby code  for every version of Linux out there. Also, in the pesky reality, lib/shoes/minitar.rb can't handle soft links properly and Linux lives on soft links pointing to libraries and this and that, here and there. 
 
+
 .h3 Why can't I install binary gems from Shoes scripts?
 
 Please read [[_why's description of gems|http://github.com/shoes/shoes/wiki/Clearing-Up-The-Whole-Shoes-And-RubyGems-Deal-]] for background
