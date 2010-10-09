@@ -36,6 +36,7 @@ h3. Further reading
     * [[Tutorials]] from blogs around the world.
     * Don't forget the built in manual in Shoes.
     * Delicious tags: "shoes toolkit":http://del.icio.us/tag/shoes+toolkit or "shoes ruby":http://del.icio.us/tag/shoes+toolkit
+    * [[A Developers Tour Through Shoes ]]
 
 h2. Contribute to Shoes
 
