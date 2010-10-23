@@ -1,4 +1,4 @@
-.h3 Packaging and Installing - A lesson in confusion.
+h3. Packaging and Installing - A lesson in confusion.
 
 These can be confusing because they are related, in subtle ways. Installing is what happens when you download Shoes for your system (or the user does it for their system).
 Interesting questions to answer: how does the download work?, what is downloaded for each operating system, what does it do to the users system.  and how was it built and put on the website. That's installing. A developer thing. 
