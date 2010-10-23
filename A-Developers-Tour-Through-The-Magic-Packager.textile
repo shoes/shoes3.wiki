@@ -17,7 +17,7 @@ There is another feature of Shoes install or packaging/install that really makes
 
 So, packaging and installing are capabilites that can not be separated, they depend on each other and they depend on the website delivering the Shoes install at the time the script was packaged (include Shoes) or the Shoes at the website when the script is double clicked (net install)
 
-.h3 Install
+h3. Install
 
 What's in a Shoes install that is downloaded (one way or another)? Its binary C Shoes libraries and all the Ruby libraries (so/dll/dyld) and binary extenstions like sqlite3 and some Ruby scripts. Every thing in the developers dist/ directory. The Shoes start up code, both C and Ruby expect and keep everything in the sandbox that is a Shoes install. You can't load dlls or .so  or gems that aren't in Shoes' directories. User A, B, C can't either.
 
@@ -25,7 +25,7 @@ All that stuff gets packed up into a platform specific container format. Tar for
 
 That bit of native code has to create the directories in the users directory, unpack the files in the download and put them in the proper place in the user's (not system) directory , install an icon on the desktop and whatever OS specific magic is needed to make the install double clickable. Then you the Shoes developer, put that up on the website for download. Exe, dmg will need to be done separately on Windows and OSX systems. 
 
-.h3 Packaging.
+h3. Packaging.
 
 It's almost like what the rakefile does for creating a Shoes install "rake package" and script package are different - do not be confused by similar names). Instead of a rakefile to compile and massage binaries, the Shoes packager code takes the specified script/directory and bundles it up in a formatted file (tar, dmg, zip?) along with a exe/dmg/sh to be run when double clicked. Depending on options chosen by the user (A, B, C), they might include the shoes install with their script.
 
@@ -34,15 +34,15 @@ That exe/app in a packaged script is not the same as the one that used in creati
 Oddly enough, in the Shoes source code they live in separate directories because they serve different goals. Once the packager used code is compiled to exe/app and is working and it can download the installer from the website if needed, it doesn't need to be compiled again not matter what how Shoes changes. Those bits of compiled code live in static/stubs and they'll but part of any Shoes on any platform. 
 
 
-.h3 Where is the installer code then?
+h3. Where is the installer code then?
 
 In platform/{msw|mac|nix} is the source code to create the exe/app/dmg in static/stubs but it also contains native code needed to create the installer bit.  Confusing? Yes, but I'm not sure I'd do it better if starting from a clean slate.
 
-.h3 Containers
+h3. Containers
 
   You keep talking about Containers. What are they?
 It depends on your Operating System. It looks like one file to users. It's got an Shoes icon and its double clickable so its an application. It also includes encoded information that the application has to extract so its like a zip or dmg or tar ball. Of course it is both.
 
-.h3 Minitar.rb
+h3. Minitar.rb
 
-.h3 binject
+h3. binject
