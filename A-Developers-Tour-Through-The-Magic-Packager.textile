@@ -1,11 +1,11 @@
 h3. Packaging and Installing - Twisty Passages
 
-Remember when you discovered that "Twisty passages all alike" and "Twisty passages all different" were two different mazes in Adventure? Well, I remember feeling pretty stupid.  You might know this stuff already, or maybe this will be your hint.
+Remember when you discovered that "Twisty passages all alike" and "Twisty passages all different" were two different mazes in Adventure? Well, I remember feeling pretty stupid.  
 
-Packaging and Installed are like "Twisting passage"  because they are related, in too many ways. Installing is what happens when you download Shoes for your system (or the user does it for their system).
-Interesting questions to answer: how does the download work?, what is downloaded for each operating system, what does it do to the users system.  and how was it built and put on the website. That's installing. A developer thing. 
+Packaging and Installing Shoes are like the  "Twisting passages"  because they are related, in too many ways but they are different. Installing is what happens when you download Shoes for your system (or the user does it for their system).
+Interesting questions to answer: how does the download work?, what is downloaded for each operating system, what does it do to the users system?  How was it built and put on the website. That's installing.  A developer thing. 
 
-Packaging is just slightly more complicated. The user selects a Shoes script (or directory of stuff) and selects which OS platforms and options to to create. Then the user uploads the file(s) created to a website of their own, writes a post "Look at my Cool Shoes" app. Another user downloads the packaged Shoes script and double clicks it. I guess we have to give them names. User A packages a script and shares it. User B downloads and runs "packaged script" What happens at User B's system then? 
+Packaging is just slightly more different. The user selects a Shoes script (or directory of stuff) and selects which OS platforms and options to to create. Then the user uploads the file(s) created to a website of their own, writes a post "Look at my Cool Shoes" app. Another user downloads the packaged Shoes script and double clicks it. I guess we have to give them names. User A packages a script and shares it. User B downloads and runs "packaged script" What happens at User B's system then? 
 
 The short answer is that Shoes is installed on User B's system and the script in run that Shoes.
 
