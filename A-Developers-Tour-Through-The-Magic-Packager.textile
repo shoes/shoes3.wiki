@@ -43,8 +43,24 @@ In platform/{msw|mac|nix} is the source code to create the exe/app/dmg in static
 h3. Containers
 
   You keep talking about Containers. What are they?
-It depends on your Operating System. It looks like one file to users. It's got an Shoes icon and its double clickable so its an application. It also includes encoded information that the application has to extract so its like a zip or dmg or tar ball. Of course it is both.
+It depends on your Operating System.  It's file with a bunch of other files and directories. It might include application code.  It's got an Shoes icon and its double clickable so its an application or will start one to process the container. Zip or dmg or tar ball.
 
 h3. Minitar.rb
 
+This bit of code lives in the lib/shoes directory. Looks like a gem. IT USED to be a gem at RubyForge. Why is it not a gem now, you might ask? Why would Shoes have a private copy? For one, it's an ancient unmaintained gem. It's a few minor keystrokes different that the latest (but old public gem).  You could say it's an unmaintained gem. I would agree. That's why its in the Shoes code. Someone has to maintain it.
+
+It also has some coded added to deal with Windows and Shoes.  It's not the ancient, unmaintained Gem. 
+
+Minitar is a Ruby implementation of tar. It creates tars  or extracts tars. You can't depend on windows having a tar to call, so it's built into Shoes.  As tar implementations go, it is minimal. It can handle directories and files with the posix info -name, dates, some permissions. Minimal. 
+
+A .shy file is a directory or just a single  file packaged up with minitar. Since the person  using the .shy has Shoes and Shoes has minitar the directory and files can be extracted.  There appears to be some Hacketyhack meta data added to the .shy.
+
+Minitar is also used to create packages for Linux. At this time, it fails because Minitar can't copy or create hard or symbolic links and the Rakefiles that create a Linux Shoes installation, create two symbolic link to shared libraries.  Might be easy to fix in the Rakefiles, but Linux really is a build from source proposition so who cares? 
+
+The Ruby code in minitar.rb is a bit not completely fricking obvious and somewhere in there it treats the file sh_install differently if its Windows.  I think it sets execute permissions in a Windows unique way and started to gag at the implications and stopped reading.
+
+From the outside, the API that is called from pack.rb to create a .shy makes perfect sense and that's where you should start in understanding minitar - look at the calls into it, for what purpose.
+
 h3. binject
+
+Caution! I haven't figured this out. There are two paths into this code. One for creating Windows things of which I know little and another path for creating OSX dmg's which I kind of used to know. Start with the pack.rb code and it's pretty obvious what the binject code is supposed to do. Create in memory (or disk) images for the Windows or OSX containers (see I said it again). Disk images means it has to mirror FAT/NTFS/HFS/whatever pieces parts which may need the help of zlib compression library calls.  There are C stdio disk ops in there which might be a thread problem for Ruby. There maybe call backs from C into Ruby to report progress to a Shoes progress bar. Those are death to thread in Ruby 1.9.x. They might be commented out.
