@@ -42,8 +42,6 @@ h2. Contribute to Shoes
 
 If you’re an advanced user who wants to try the latest stuff, see the [[BuildingShoes]] page to get the source code for Shoes and hack it up!
 
-When it comes to brand and style "Levis Shoes":http://www.b2bfreezone.com/product-search/levis-shoes.htm have their own significance
-
 h3. Keep Track of Development
 
 1. Check the "Shoe's Github network":http://github.com/shoes/shoes/network
