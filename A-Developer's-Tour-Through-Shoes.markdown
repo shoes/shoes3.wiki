@@ -47,19 +47,19 @@ There are built in gems (binary extensions that act like gems) in req/
 <td>binject</td><td>Used to package scripts and Shoes together for one click install</td>
 </tr>
 <tr>
-<td>[bloopsaphone](http://github.com/mental/bloopsaphone)</td><td>Ruby binding for writing chiptune-style songs</td>
+<td><a href="http://github.com/mental/bloopsaphone">bloopsaphone</a></td><td>Ruby binding for writing chiptune-style songs</td>
 </tr>
 <tr>
-<td>chipmunk</td><td>Ruby binding for [Chipmunk Physics](http://github.com/ashbb/shoes_hack_note/blob/master/md/hack029.md)</td>
+<td>chipmunk</td><td>Ruby binding for <a href="http://github.com/ashbb/shoes_hack_note/blob/master/md/hack029.md">Chipmunk Physics</a></td>
 </tr>
 <tr>
-<td>ftsearch</td><td>Used by _Try search_ in the built-in Shoes Manual ([a tiny note](http://github.com/ashbb/shoes_hack_note/blob/master/md/hack010.md))</td>
+<td>ftsearch</td><td>Used by Try search in the built-in Shoes Manual (<a href="http://github.com/ashbb/shoes_hack_note/blob/master/md/hack010.md">a tiny note</a>)</td>
 </tr>
 <tr>
-<td>[hpricot](http://github.com/hpricot/hpricot)</td><td>An XML parser</td>
+<td><a href="http://github.com/hpricot/hpricot">hpricot</a></td><td>An XML parser</td>
 </tr>
 <tr>
-<td>json</td><td>[JSON](http://flori.github.com/json/) implementation for Ruby. Not used in Shoes so far, but just included.</td>
+<td>json</td><td><a href="http://flori.github.com/json/">JSON</a> implementation for Ruby. Not used in Shoes so far, but just included.</td>
 </tr>
 <tr>
 <td>sqlite3</td><td>A simple SQL database, if SQL can be called simple</td>
