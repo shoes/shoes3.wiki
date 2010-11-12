@@ -15,6 +15,8 @@ Awesome! We'd love to have you help out with Shoes. Here's some resources you're
 * The [Shoes issue tracker](http://github.com/shoes/shoes/issues), where bug reports go.
 * You can join the Shoes mailing list by sending an email to shoes@librelist.com
 * [[The Future of Shoes]]
+* [[A Developer's Tour Through Shoes]]
+* [[A Developer's Tour Through The Magic Packager]]
 
 ## I want to help, but I don't know what to do!
 
