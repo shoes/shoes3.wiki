@@ -32,6 +32,7 @@ When all the above is pushed aside, we have something that kind of looks like a 
 <tr>
 <td>shoes/</td><td>The C code that is the Shoes application</td>
 </tr>
+</table>
 
 Shoes is a C application that embeds or contains its own Ruby *interpreter*. It is *not* textbook Ruby although it resembles it.
 
