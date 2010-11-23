@@ -1,5 +1,8 @@
 Note that these instructions build to a temporary directory (may not remain when re-booting) so you may want to zip up the files when complete and move to another location.
 
+## Ruby versions
+
+A quick note: Shoes has to be built with Ruby 1.9!
 
 ## Clone Shoes
 
