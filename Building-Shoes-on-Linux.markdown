@@ -1,6 +1,10 @@
 Building Shoes on Linux
 =======================
 
+## Ruby versions
+
+A quick note: Shoes has to be built with Ruby 1.9!
+
 Linux users should install dependencies through the distro’s package manager.
 
 ## Building on Fedora
