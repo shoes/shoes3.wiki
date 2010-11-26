@@ -31,3 +31,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
     rake VIDEO=0
 
 Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously known as libportaudio19-dev.
+
+## Building on Arch Linux
+
+There is a package available in [AUR](http://aur.archlinux.org/packages.php?ID=16598).
