@@ -3,7 +3,7 @@ Building Shoes on Linux
 
 ## Ruby versions
 
-A quick note: Shoes has to be built with Ruby 1.9!
+A quick note: Shoes has to be built with Ruby 1.9.1.  Shoes no longer supports video so building with VIDEO will fail.
 
 Linux users should install dependencies through the distro’s package manager.
 
@@ -28,7 +28,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
     sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake rubygems makeself curl
     git clone git://github.com/shoes/shoes.git 
     cd shoes 
-    rake VIDEO=0
+    rake
 
 Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously known as libportaudio19-dev.
 
