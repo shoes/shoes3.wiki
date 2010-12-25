@@ -25,7 +25,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 
 ## Building on Ubuntu
 
-    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev ruby1.8-dev rake rubygems makeself curl
+    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev ruby1.9-dev rake rubygems makeself curl
     git clone git://github.com/shoes/shoes.git 
     cd shoes 
     rake
