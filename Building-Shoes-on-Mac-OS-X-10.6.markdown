@@ -15,7 +15,7 @@ A quick note: Shoes has to be built with Ruby 1.9!
 
 I got sick of building dependancies all the time, so I built a script to do it. To use:
 
-* Grab all of the .tar.gz's from the links provided. Put them all in `/usr/local/src`.
+* Grab all of the .tar.gz's from the first few lines of [this script](https://github.com/shoes/shoes/blob/develop/builddeps.sh). Put them all in `/usr/local/src`.
 * unzip them all. Easiest way is <pre>cd /usr/local/src && for file in `ls *.tar.gz *.tgz`; do tar -xzf $file; done && cd -</pre>
 * Then run the following in the shoes source directory: 
 `./builddeps.sh`
