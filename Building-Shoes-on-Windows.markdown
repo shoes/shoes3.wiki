@@ -8,7 +8,7 @@ Building Shoes on Windows
 
 ## Prerequisites
 
-* Download and install Ruby 1.9.1 from [RubyInstaller.org](http://http://rubyinstaller.org/downloads/)
+* Download and install Ruby 1.9.1 from [RubyInstaller.org](http://rubyinstaller.org/downloads/)
 * Download and install Git from [MSysGit](http://code.google.com/p/msysgit/downloads/list)  (Be sure to select "Run Git from Windows Command Prompt" option otherwise Rake will fail to work.)
 
 ## Creating Build Environment / Building Dependencies for Shoes
