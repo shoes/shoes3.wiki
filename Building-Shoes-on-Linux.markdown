@@ -13,7 +13,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 
     git clone git://github.com/shoes/shoes.git ${SHOES_DIR}
     cd ${SHOES_DIR} 
-    sudo yum install -y giflib-devel cairo-devel libpixman-devel pango-devel libjpeg-devel gtk2-devel libcurl-devel ruby-devel
+    sudo yum install -y giflib-devel cairo-devel libpixman-devel pango-devel libjpeg-devel gtk2-devel libcurl-devel ruby-devel portaudio-devel
     rake
 
 ## Building on Debian
