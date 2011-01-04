@@ -27,3 +27,4 @@ This list is large right now, because many of them may go away during the transi
 * Shoes apps should have access to keypresses made outside of the app, like "Bring my app to the front."
 * Some way to programmatically minimize a window
  * edit_box should respect :font, but doens't.
+* shoes and gems with native extensions
