@@ -1,44 +1,127 @@
-Building Shoes on Windows
-=========================
+(taken from [here](https://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md))
 
-## Primary Texts
+Building Shoes for Windows
+====================
 
-* [Building Shoes for Windows: Building Shoes with MinGW](http://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md) by ashbb.
-* [A guide for building Shoes with MinGW](http://www.holymonkey.com/building-shoes-in-windows) by holymonkey.
+- [A guide for building Shoes with MinGW](http://www.holymonkey.com/building-shoes-in-windows) by holymonkey.
 
-## Prerequisites
+About a year ago, I've attempted to follow this guide. But I didn't understand anything. So, I couldn't build Shoes with MinGW. xx-P
 
-* Download and install Ruby 1.9.1 from [RubyInstaller.org](http://rubyinstaller.org/downloads/)
-* Download and install Git from [MSysGit](http://code.google.com/p/msysgit/downloads/list)  (Be sure to select "Run Git from Windows Command Prompt" option otherwise Rake will fail to work.)
+But now I realized **it works!** :-D
 
-## Creating Build Environment / Building Dependencies for Shoes
+**The following is the latest guide for Building Shoes with MinGW.**
 
-* Use the "Start Command Prompt with Ruby" for the version of Ruby you've installed
-* Ensure the directory you are working in does not have spaces in the path name.
-* `git clone git://github.com/ashbb/rubyinstaller.git`
-* Make a `downloads` directory within `rubyinstaller` and download[1] all [these files](http://www.rin-shun.com/shoes/MinGW/downloads/) into the `downloads` folder. 
-* From the `rubyinstaller` directory, `rake`. (See Known Issues[2]).
-* Place files from the [Cairo deps](http://www.rin-shun.com/shoes/MinGW/deps/) into `rubyinstaller\sandbox\deps_cairo_1.8.10`
+The previous note is [here](http://github.com/ashbb/shoes_hack_note/tree/master/md/hack019_old.md).
 
-## Building Shoes
 
-* From the `sandbox` directory, `git clone git://github.com/ashbb/shoes.git`
-* From the `rubyinstaller` directory, `rake interpreter:shoes:compile`
-* That's it! The `rubyinstaller\sandbox\shoes\dist\shoes.exe` is there. :-D
+Install Ruby 1.9 [i386-mingw32]
+-------------------------------
 
-## Footnotes
+- download and execute [rubyinstaller-1.9.1](http://rubyinstaller.org/downloads/) (Now [p430](http://rubyforge.org/frs/download.php/72075/rubyinstaller-1.9.1-p430.exe) is the latest)
 
-fn1. Use this script in IRB to make downloading easier:
 
-    require 'mechanize'
-    url = "http://www.rin-shun.com/shoes/MinGW/downloads/"
-    a = WWW::Mechanize.new
-    page = a.get(url)
-    page.links.each do |link|
-        a.get(link.href).save
-    end
+Install MSysGit
+---------------
 
-Rake may fail to extract some of the downloads. If this happens it is because the file format is incorrect. For example: you may have downloaded the file "example.tar.gz" which is actually just a "Tar" file. You can use [7zip](http://www.7-zip.org/) to check whether this is the case and also to fix the problem. Rename the problem file to "*.tar" and use 7zip to compress them to Gzip files. 
+- download and execute [msysGit](http://code.google.com/p/msysgit/downloads/list) ([Git-1.7.1-preview20100612.exe](http://code.google.com/p/msysgit/downloads/detail?name=Git-1.7.1-preview20100612.exe&can=2&q=) or [msysGit-netinstall-1.7.1-preview20100612.exe ](http://code.google.com/p/msysgit/downloads/detail?name=msysGit-netinstall-1.7.1-preview20100612.exe&can=2&q=))
 
-fn2. If you get "no such file to load -- ftools" then this is because you need to update the rubyzip gem. This will be because you've previously installed Ruby using an older version of RubyInstaller.
 
+Creat c:\shoes_dev directory
+----------------------------
+
+- open Windows' console window
+- cd c:\
+- git clone git://github.com/ashbb/rubyinstaller.git shoes_dev
+
+
+Creat c:\shoes_dev\sandbox directory
+------------------------------------
+
+- cd c:\shoes_dev
+- mkdir downloads
+- download [all files](http://www.rin-shun.com/shoes/MinGW/downloads/) into c:\shoes_dev\downloads
+- cd c:\shoes_dev
+- rake
+
+Note: Updated the above [dependencies list](http://www.rin-shun.com/shoes/MinGW/downloads/). Now you can build Shoes on both Windows XP and 7!
+
+Creat c:\shoes_dev\sandbox\deps_cairo_1.8.10 directory
+------------------------------------------------------
+
+- cd c:\shoes_dev\sandbox
+- mkdir deps_cairo_1.8.10
+- download [deps_cairo_1.8.10.zip](http://www.rin-shun.com/shoes/MinGW/deps/) file and unzip that into c:\shoes_dev\sandbox\deps_cairo_1.8.10
+
+
+Creat c:\shoes_dev\sandbox\deps_vlc_0.8 directory
+------------------------------------------------------
+
+- cd c:\shoes_dev\sandbox
+- mkdir deps_vlc_0.8
+- download [deps_vlc_0.8.zip](http://www.rin-shun.com/shoes/MinGW/deps/) file and unzip that into c:\shoes_dev\sandbox\deps_vlc_0.8
+
+Note: If you have [deps-win32-1.6.4-1.20.5_vlc.zip](http://github.com/downloads/shoes/shoes/deps-win32-1.6.4-1.20.5_vlc.zip). The vlc subdirectory is the same as deps_vlc_0.8.
+
+
+Build Shoes with Video support
+------------------------------
+
+- cd c:\shoes_dev\sandbox
+- git clone git://github.com/ashbb/shoes.git
+- cd c:\shoes_dev
+- rake interpreter:shoes:compile VIDEO=1
+
+That's it! The c:\shoes_dev\sandbox\shoes\dist\shoes.exe is there. :-D
+
+**NOTE**: When you use Policeman with Video support on Windows XP, launch with `--nolayered` option like this: `shoes --nolayered`
+
+
+Build Shoes without Video support
+---------------------------------
+
+- cd c:\shoes_dev\sandbox
+- git clone git://github.com/ashbb/shoes.git
+- cd c:\shoes_dev
+- rake interpreter:shoes:compile
+
+That's it! The c:\shoes_dev\sandbox\shoes\dist\shoes.exe is there. :-D
+
+
+Package Shoes
+-------------
+
+- cd c:\shoes_dev\sandbox\shoes
+- set NSIS=C:\Program Files\NSIS  (See also [this](http://github.com/ashbb/shoes_hack_note/tree/master/md/hack006.md))
+- rake installer
+
+That's it! The C:\shoes_dev\sandbox\shoes\pkg\shoes-0.r1488.exe is there.   
+You can install Shoes just one click. ;-)
+
+
+Snapshot
+--------
+
+![building-shoes-with-mingw.png](http://github.com/ashbb/shoes_hack_note/raw/master/img/building-shoes-with-mingw-1.png)
+
+<pre>
+Shoes.app :title => 'Building Shoes with MinGW', 
+  :width => 330, :height => 200 do
+  
+  background hotpink..orange, :angle => 90
+  style Shoes::Caption, :stroke => white
+  stack do
+    caption strong("RELEASE_NAME: #{Shoes::RELEASE_NAME}")
+    caption strong("RELEASE_ID: #{Shoes::RELEASE_ID}")
+    caption strong("REVISION: #{Shoes::REVISION}")
+    caption strong("RUBY_PLATFORM: #{Shoes::RUBY_PLATFORM}")
+    caption strong("RUBY_VERSION: #{Shoes::RUBY_VERSION}")
+  end
+end
+</pre>
+
+Note
+----
+- add Shoes icon ... done!
+- launch Shoes without Windows' console
+- merge the latest Shoes code ... done!
+- update dependencies ... done! (Ruby 1.9.1p378 and libjpeg v8, so far)
