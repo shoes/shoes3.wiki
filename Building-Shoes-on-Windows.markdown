@@ -15,8 +15,10 @@ Install MSysGit
 - download and execute [msysGit](http://code.google.com/p/msysgit/downloads/list) ([Git-1.7.1-preview20100612.exe](http://code.google.com/p/msysgit/downloads/detail?name=Git-1.7.1-preview20100612.exe&can=2&q=) or [msysGit-netinstall-1.7.1-preview20100612.exe ](http://code.google.com/p/msysgit/downloads/detail?name=msysGit-netinstall-1.7.1-preview20100612.exe&can=2&q=))
 
 
-Creat c:\shoes_dev directory
+Create c:\shoes_dev directory
 ----------------------------
+
+Right now, C:\shoes_dev is hardcoded in the rakefile, so it has to go here.
 
 - open Windows' console window
 - cd c:\
