@@ -3,17 +3,6 @@
 Building Shoes for Windows
 ====================
 
-- [A guide for building Shoes with MinGW](http://www.holymonkey.com/building-shoes-in-windows) by holymonkey.
-
-About a year ago, I've attempted to follow this guide. But I didn't understand anything. So, I couldn't build Shoes with MinGW. xx-P
-
-But now I realized **it works!** :-D
-
-**The following is the latest guide for Building Shoes with MinGW.**
-
-The previous note is [here](http://github.com/ashbb/shoes_hack_note/tree/master/md/hack019_old.md).
-
-
 Install Ruby 1.9 [i386-mingw32]
 -------------------------------
 
