@@ -25,7 +25,7 @@ Right now, C:\shoes_dev is hardcoded in the rakefile, so it has to go here.
 - git clone git://github.com/ashbb/rubyinstaller.git shoes_dev
 
 
-Creat c:\shoes_dev\sandbox directory
+Create c:\shoes_dev\sandbox directory
 ------------------------------------
 
 - cd c:\shoes_dev
@@ -34,9 +34,19 @@ Creat c:\shoes_dev\sandbox directory
 - cd c:\shoes_dev
 - rake
 
+Note: If the rake command fails with an error that looks like this:
+
+<pre>
+"C:/shoes_dev/sandbox/extract_utils/7z.exe" x -y -o"C:/shoes_dev/sandbox/portaudio"  "c:/temp/extract_sandbox_4892/pa_snapshot.tar" > NUL
+rake aborted!
+Command failed with status (2): ["C:/shoes_dev/sandbox/extract_utils/7z.exe...]
+</pre>
+
+see the Troubleshooting section below.
+
 Note: Updated the above [dependencies list](http://www.rin-shun.com/shoes/MinGW/downloads/). Now you can build Shoes on both Windows XP and 7!
 
-Creat c:\shoes_dev\sandbox\deps_cairo_1.8.10 directory
+Create c:\shoes_dev\sandbox\deps_cairo_1.8.10 directory
 ------------------------------------------------------
 
 - cd c:\shoes_dev\sandbox
@@ -44,7 +54,7 @@ Creat c:\shoes_dev\sandbox\deps_cairo_1.8.10 directory
 - download [deps_cairo_1.8.10.zip](http://www.rin-shun.com/shoes/MinGW/deps/) file and unzip that into c:\shoes_dev\sandbox\deps_cairo_1.8.10
 
 
-Creat c:\shoes_dev\sandbox\deps_vlc_0.8 directory
+Create c:\shoes_dev\sandbox\deps_vlc_0.8 directory
 ------------------------------------------------------
 
 - cd c:\shoes_dev\sandbox
@@ -109,6 +119,32 @@ Shoes.app :title => 'Building Shoes with MinGW',
   end
 end
 </pre>
+
+Troubleshooting
+------------------------
+If, when you do "rake", you get an error that looks like:
+
+<pre>
+"C:/shoes_dev/sandbox/extract_utils/7z.exe" x -y -o"c:/temp/extract_sandbox_xxxx" "C:/shoes_dev/downloads/pa_snapshot.tar.gz" > NUL
+"C:/shoes_dev/sandbox/extract_utils/7z.exe" x -y -o"C:/shoes_dev/sandbox/portaudio" "c:/temp/extract_sandbox_xxxx/pa_snapshot.tar" > NUL
+rake aborted!
+Command failed with status (2): ["C:/shoes_dev/sandbox/extract_utils/7z.exe...]
+</pre>
+
+(where xxxx is your temp directory's number) and C:/shoes_dev/sandbox/portaudio is empty, and instead of C:/temp/extract_sandbox_xxxx/pa_snapshot.tar you have C:/temp/extract_sandbox_xxxx/portaudio/ that contains uncompressed files, zip that directory:
+
+<pre>
+> "C:/shoes_dev/sandbox/extract_utils/7z.exe" a -tzip portaudio.zip "C:/temp/extract_sandbox_xxxx/portaudio"
+</pre>
+
+and put the resulting portaudio.zip in C:/shoes_dev/downloads, then change C:/shoes_dev/config/ruby_installer.rb line 257 to say:
+
+<pre>
+ :files => ['portaudio.zip']
+</pre>
+ 
+and try running rake again.
+
 
 Note
 ----
