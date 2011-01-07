@@ -6,7 +6,7 @@ Building Shoes for Windows
 Install Ruby 1.9 [i386-mingw32]
 -------------------------------
 
-- download and execute [rubyinstaller-1.9.1](http://rubyinstaller.org/downloads/) (Now [p430](http://rubyforge.org/frs/download.php/72075/rubyinstaller-1.9.1-p430.exe) is the latest)
+- download and execute [rubyinstaller-1.9.2](http://rubyinstaller.org/downloads/) (Now [p136](http://rubyforge.org/frs/download.php/73722/rubyinstaller-1.9.2-p136.exe) is the latest)
 
 
 Install MSysGit
