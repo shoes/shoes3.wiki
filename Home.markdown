@@ -31,4 +31,4 @@ If you're interested in Shoes, but don't know where to start, here's some handy 
 We could also really use some help on two fronts:
 
 * Someone who knows Mac OS 10.5 well. Nobody on Team Shoes has access to Leopard, so we're only supporting Snow Leopard for now.
-* Someone who's smooth with Windows 7/Vista. Same sort of deal: we have some access, but most of our Windows expertise is on XP.
+* Someone who's smooth with Windows 7/Vista. Same sort of deal: we have some access, but most of our Windows expertise is on XP...
