@@ -44,6 +44,6 @@ This process kinda sucks, and we're working on improvements. If you have any ide
 ### Build Shoes
 
 * Make sure you're `cd`d into the Shoes project folder.
-* `source use-tmp-deps`
+* `source use-tmp-dep`
 * `rake`
 * Enjoy your new pair of Shoes!
