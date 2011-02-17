@@ -7,3 +7,6 @@ Shoes was started by _why, long ago. It was originally part of Hackety Hack, and
 So, to this end, there are a few pure Ruby Shoes variants popping up. They're experiments, to see if such an idea is viable. You can find out more about them [in these blog posts](http://blog.shoesrb.com/tagged/Rainbowshoes). But it's the intention that if such things work out, one of them will end up replacing the main Shoes codebase someday.
 
 Until that day, we're still improving the classic, "Red" Shoes. But eventually, we'll put them away.
+
+
+Can we put shoes on JAVASCRIPT? That is gonna be a revolution!
