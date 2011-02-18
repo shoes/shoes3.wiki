@@ -12,4 +12,3 @@ Until that day, we're still improving the classic, "Red" Shoes. But eventually, 
 
 
 
-Can we put shoes on JAVASCRIPT? That is gonna be a revolution!
