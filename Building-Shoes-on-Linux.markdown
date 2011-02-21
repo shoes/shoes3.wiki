@@ -3,9 +3,16 @@ Building Shoes on Linux
 
 ## Ruby versions
 
-A quick note: Shoes has to be built with Ruby 1.9.1.  Shoes no longer supports video so building with VIDEO will fail.
+A quick note: Shoes has to be built with Ruby 1.9.1.  Shoes no longer supports video so building with VIDEO will fail. RVM is a good choice for getting multiple ruby versions set up and can be installed by following the instructions at [[http://ryanbigg.com/2010/12/ubuntu-ruby-rvm-rails-and-you/]]. Once set up run
 
-Linux users should install dependencies through the distro’s package manager.
+    rvm install 1.9.1
+    rvm use 1.9.1
+
+Then you should be able to carry through with the rest of the instructions here without issue. 
+
+One should note that in the following, ```${SHOES_HOME}``` is just wherever you want to install your shoes installation to. If you are unsure what to use, just use ```~/shoes``` here.
+
+Linux users should install dependencies through the distro’s package manager (these are the yum, apt-get and so on commands you will see below).
 
 ## Building on Fedora
 
@@ -38,3 +45,9 @@ Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously
 ## Building on Arch Linux
 
 There is a package available in [AUR](http://aur.archlinux.org/packages.php?ID=16598).
+
+# How to Run
+
+Once installed (wherever you set ```#{SHOES_HOME}``` to), you can run shoes by entering the command ```#{SHOES_HOME}/dist/shoes```. 
+
+If you would prefer a desktop link that will start shoes for you, you can create a custom application launcher which points to this command. In Ubuntu, you can do this by right clicking on the desktop and selecting "Create Launcher" from the drop-down. Enter in "Shoes" for the name and the command ```#{SHOES_HOME}/dist/shoes``` into the "command" section. Note though that if you use a ```~``` in ```#{SHOES_NAME}```, you must replace that with the actual location of your _home folder_. If your username is ```bob``` on the computer, then you would replace ```~``` with ```/home/bob/``` in the command you enter into this field. Once you click "OK" you should be able to run shoes straight from your desktop. (You can also go through a similar process in order to make the application launchable from you Applications Menu).
