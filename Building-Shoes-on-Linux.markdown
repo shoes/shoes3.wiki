@@ -1,15 +1,6 @@
 Building Shoes on Linux
 =======================
 
-## Ruby versions
-
-A quick note: Shoes has to be built with Ruby 1.9.1.  Shoes no longer supports video so building with VIDEO will fail. RVM is a good choice for getting multiple ruby versions set up and can be installed by following the instructions at [[http://ryanbigg.com/2010/12/ubuntu-ruby-rvm-rails-and-you/]]. Once set up run
-
-    rvm install 1.9.1
-    rvm use 1.9.1
-
-Then you should be able to carry through with the rest of the instructions here without issue. 
-
 One should note that in the following, ```${SHOES_HOME}``` is just wherever you want to install your shoes installation to. If you are unsure what to use, just use ```~/shoes``` here.
 
 Linux users should install dependencies through the distro’s package manager (these are the yum, apt-get and so on commands you will see below).
