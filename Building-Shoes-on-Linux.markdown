@@ -48,7 +48,11 @@ Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously
 
 ## Building on Arch Linux
 
-There is a package available in [AUR](http://aur.archlinux.org/packages.php?ID=16598).
+There is a package available in [AUR](http://aur.archlinux.org/packages.php?ID=16598). If you have `yaourt` installed, just 
+
+    $ yaourt -S shoes-git
+
+Otherwise, build it like any other package from the AUR.
 
 # How to Run
 
