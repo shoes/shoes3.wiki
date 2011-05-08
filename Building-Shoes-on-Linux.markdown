@@ -1,6 +1,12 @@
 Building Shoes on Linux
 =======================
 
+## Note on Ruby versions
+
+You should build Shoes with 1.9.1 or 1.9.2, 1.8.7 may work, but isn't guaranteed right now.
+
+## Some other details
+
 One should note that in the following, ```${SHOES_HOME}``` is just wherever you want to install your shoes installation to. If you are unsure what to use, just use ```~/shoes``` here.
 
 Linux users should install dependencies through the distro’s package manager (these are the yum, apt-get and so on commands you will see below).
