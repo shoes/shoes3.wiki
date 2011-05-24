@@ -27,7 +27,7 @@ I got sick of building dependancies all the time, so I built a script to do it. 
   * [http://cairographics.org/releases/cairo-1.8.10.tar.gz](http://cairographics.org/releases/cairo-1.8.10.tar.gz)
   * [http://ijg.org/files/jpegsrc.v8a.tar.gz](http://ijg.org/files/jpegsrc.v8a.tar.gz)
   * [http://ftp.gnome.org/pub/gnome/sources/glib/2.24/glib-2.24.0.tar.gz](http://ftp.gnome.org/pub/gnome/sources/glib/2.24/glib-2.24.0.tar.gz)
-  * [ftp://ftp.ruby-lang.org//pub/ruby/1.9/ruby-1.9.1-p378.tar.gz](ftp://ftp.ruby-lang.org//pub/ruby/1.9/ruby-1.9.1-p378.tar.gz)
+  * [http://ftp.ruby-lang.org/pub/ruby/1.9/ruby-1.9.1-p378.tar.gz](http://ftp.ruby-lang.org/pub/ruby/1.9/ruby-1.9.1-p378.tar.gz)
   * [http://production.cf.rubygems.org/rubygems/rubygems-1.3.6.tgz](http://production.cf.rubygems.org/rubygems/rubygems-1.3.6.tgz)
 
 
