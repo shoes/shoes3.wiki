@@ -32,6 +32,24 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 ## Building on Ubuntu
 
     sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev makeself curl
+    gem install bundler
+    git clone git://github.com/shoes/shoes.git ${SHOES_DIR} 
+    cd ${SHOES_DIR} 
+    rake
+
+### Ubuntu notes
+
+- Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously known as libportaudio19-dev.
+- Ubuntu 11.04 added some architecture-specific directories in /usr/lib that may require manual intervention. For a 32-bit install:
+
+        sudo ln -s /usr/lib/i386-linux-gnu/libjpeg.so /usr/lib/libjpeg.so
+        sudo ln -s /usr/lib/i386-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
+
+    On a 64-bit install, try (untested):
+
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libjpeg.so /usr/lib/libjpeg.so 
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
+
 
 ## Generically:
 
@@ -40,8 +58,6 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
     gem install bundler
     gem install mechanize
     rake
-
-Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously known as libportaudio19-dev.
 
 ## Building on Arch Linux
 
