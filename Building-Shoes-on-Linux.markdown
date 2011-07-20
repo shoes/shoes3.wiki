@@ -31,10 +31,30 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 
 ## Building on Ubuntu
 
-    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev makeself curl
+    # Install dependencies
+    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libgif-dev libjpeg-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev makeself curl
+
+    # If using Ubuntu 11.04, fix some path issues (see note below for 64-bit path)
+    sudo ln -s /usr/lib/i386-linux-gnu/libjpeg.so /usr/lib/libjpeg.so
+    sudo ln -s /usr/lib/i386-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
+    
+    # Install RVM (see https://rvm.beginrescueend.com/rvm/install/ for detailed instruction) 
+    bash < <(curl -s https://rvm.beginrescueend.com/install/rvm)
+    echo '[[ -s "$HOME/.rvm/scripts/rvm" ]] && . "$HOME/.rvm/scripts/rvm" # Load RVM function' >> ~/.bash_profile
+    source ~/.bash_profile
+    
+    # Test RVM install (should output 'rvm is a function')
+    type rvm | head -1
+    
+    # Install ruby and required gems
+    rvm install 1.9.2
+    rvm use 1.9.2
     gem install bundler
-    git clone git://github.com/shoes/shoes.git ${SHOES_DIR} 
-    cd ${SHOES_DIR} 
+    
+    # Clone Shoes source and build
+    git clone git://github.com/shoes/shoes.git ${SHOES_DIR}
+    cd ${SHOES_DIR}
+    rvm use 1.9.2
     rake
 
 ### Ubuntu notes
