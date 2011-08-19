@@ -65,7 +65,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
         sudo ln -s /usr/lib/i386-linux-gnu/libjpeg.so /usr/lib/libjpeg.so
         sudo ln -s /usr/lib/i386-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
 
-    On a 64-bit install, try (untested):
+    On a 64-bit install:
 
         sudo ln -s /usr/lib/x86_64-linux-gnu/libjpeg.so /usr/lib/libjpeg.so 
         sudo ln -s /usr/lib/x86_64-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
