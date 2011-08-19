@@ -1,6 +1,8 @@
-## Note about Lion
+### A Note about Lion
 
 We're still shaking out 10.7 support. Bug reports very welcome!
+
+## Building
 
 Here's what you have to do to build shoes:
 
