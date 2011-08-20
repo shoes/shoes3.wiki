@@ -1,0 +1,1 @@
+This doesn't yet work! Nobody on core Shoes has a 10.5 machine. Could you give the instructions over at [[Building Shoes on Mac OS X 10.6 and 10.7]] and email steve@steveklabnik.com and let him know? Thanks!
