@@ -3,7 +3,7 @@ Building Shoes on Linux
 
 ## Note on Ruby versions
 
-You should build Shoes with 1.9.1 or 1.9.2, 1.8.7 may work, but isn't guaranteed right now.
+You should build Shoes with 1.9.2.
 
 ## Some other details
 
