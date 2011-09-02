@@ -10,7 +10,8 @@ Here's what you have to do to build shoes:
 2. Make sure to run a `brew update`! Even if you just installed homebrew. It makes some git directories that are important. :)
 3. `git clone https://github.com/shoes/shoes.git`
 4. `cd shoes`
-5. `rake osx:deps:install`
-6. `rake`
+5. `bundle install`
+6. `rake osx:deps:install`
+7. `rake`
 
 Aaaand you should end up with a .app!
