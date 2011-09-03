@@ -2,7 +2,7 @@
 
 We're still shaking out 10.7 support. Bug reports very welcome! [We've got a bug tracker thread](https://github.com/shoes/shoes/issues/125) about it already.
 
-You will need to have installed Xcode to build shoes. Attempting to build shoes (really pang and glib) will fail if you try to use the [osx-gcc-installer](https://github.com/kennethreitz/osx-gcc-installer).
+You will need to have installed Xcode to build shoes. Attempting to build shoes (really pango and glib) will fail if you try to use the [osx-gcc-installer](https://github.com/kennethreitz/osx-gcc-installer).
 
 ## Building
 
