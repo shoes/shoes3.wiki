@@ -8,7 +8,7 @@ You will need to have installed Xcode to build shoes. Attempting to build shoes 
 
 Here's what you have to do to build shoes:
 
-1. make sure you have [homebrew](https://github.com/mxcl/homebrew/wiki) and git installed. And a Ruby, 1.9.2 seems fine.
+1. make sure you have [homebrew](https://github.com/mxcl/homebrew/wiki) and git installed. And a Ruby, 1.9.2 seems fine, with the [Bundler gem](http://gembundler.com/) installed.
 2. Make sure to run a `brew update`! Even if you just installed homebrew. It makes some git directories that are important. :)
 3. `git clone https://github.com/shoes/shoes.git`
 4. `cd shoes`
