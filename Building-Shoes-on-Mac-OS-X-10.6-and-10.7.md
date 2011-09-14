@@ -24,10 +24,10 @@ Some people have already made the choice to use [macports](http://macports.org) 
 
 1. First, make sure all of the dependencies are satisfied.
 
-    % sudo port install cairo +quartz
-    % sudo port install pango jpeg giflib portaudio gettext
-
-2. Edit the Shoes Rakefile to point the environment variables to macports (by default at /opt/local). Search for DYLD_LIBRARY_PATH. You should see code similar to this:
+    `% sudo port install cairo +quartz`   
+    `% sudo port install pango jpeg giflib portaudio gettext`
+   
+2. Edit the Shoes Rakefile to point the environment variables to macports (by default at /opt/local). Search for DYLD_LIBRARY_PATH. You should see code similar to this:   
 
     ENV['DYLD_LIBRARY_PATH'] = '/usr/local/Cellar/cairo/1.10.2/lib:/usr/local/Cellar/cairo/1.10.2/include/cairo'
     ENV['LD_LIBRARY_PATH'] = '/usr/local/Cellar/cairo/1.10.2/lib:/usr/local/Cellar/cairo/1.10.2/include/cairo'
@@ -45,18 +45,18 @@ Yes, use DYLD_FALLBACK_LIBRARY_PATH instead of DYLD_LIBRARY_PATH otherwise the l
 
 3. Edit another line in the same Rakefile. Search for 'pango.modules' in the code.
 
-    dylibs << '/usr/local/etc/pango/pango.modules'
+     dylibs << '/usr/local/etc/pango/pango.modules'
 
 Replace with:
 
-    dylibs << '/opt/local/etc/pango/pango.modules'
+     dylibs << '/opt/local/etc/pango/pango.modules'
 
 4. Run rake to build.
 
-    % rake
+    `% rake`
 
 5. There will be a lot of warnings printed. Repair of these warnings is an open project (patches welcome) but for now they can be ignored. The build takes about 60 seconds to complete. It should place a Shoes.app file in the top directory of the git clone.
 
 6. Open shoes.
 
-    % open Shoes.app
+    `% open Shoes.app`
