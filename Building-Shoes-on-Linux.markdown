@@ -74,6 +74,15 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
         sudo ln -s /usr/lib/x86_64-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
 
 
+- Ubuntu 11.10 added some more (in addition to the 11.04 stuff) architecture-specific directories in /usr/lib that may require manual intervention. For a 32-bit install:
+
+        sudo ln -s /usr/lib/i386-linux-gnu/libcurl.so /usr/lib/libcurl.so
+        
+    On a 64-bit install:
+
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libcurl.so /usr/lib/libjpeg.so 
+
+
 ## Generically:
 
     git clone git://github.com/shoes/shoes.git 
