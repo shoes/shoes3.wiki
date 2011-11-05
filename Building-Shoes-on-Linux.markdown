@@ -81,7 +81,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
         
     On a 64-bit install:
 
-        sudo ln -s /usr/lib/x86_64-linux-gnu/libcurl.so /usr/lib/libjpeg.so
+        sudo ln -s /usr/lib/x86_64-linux-gnu/libcurl.so /usr/lib/libcurl.so
         sudo ln -s /usr/lib/x86_64-linux-gnu/libssl.so /usr/lib/libssl.so.0.9.8
 
 
