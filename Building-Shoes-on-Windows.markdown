@@ -31,6 +31,7 @@ Create c:\shoes_dev\sandbox directory
 - cd c:\shoes_dev
 - mkdir downloads
 - download [all files](http://www.rin-shun.com/shoes/MinGW/downloads/) into c:\shoes_dev\downloads
+-- You can do this by typing `$ cd c:/shoes_dev/downloads && wget -cm -nd http://www.rin-shun.com/shoes/MinGW/downloads/`
 - cd c:\shoes_dev
 - rake
 
