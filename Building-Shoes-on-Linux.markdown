@@ -27,7 +27,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
     git clone git://github.com/shoes/shoes.git ${SHOES_DIR} 
     cd ${SHOES_DIR} 
     gem install bundler
-    sudo apt-get install libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev portaudio19-dev ruby1.9.1-all rake 
+    sudo apt-get install libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev portaudio19-dev ruby1.9.1-full rake 
     bundle install
     rake
 
