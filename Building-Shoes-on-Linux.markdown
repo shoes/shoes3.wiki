@@ -36,9 +36,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
     # Install dependencies
     sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libgif-dev libjpeg-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev libxslt1-dev makeself curl
 
-    # If using Ubuntu 11.04, fix some path issues (see note below for 64-bit path)
-    sudo ln -s /usr/lib/i386-linux-gnu/libjpeg.so /usr/lib/libjpeg.so
-    sudo ln -s /usr/lib/i386-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
+   
     
     # Install RVM (see https://rvm.beginrescueend.com/rvm/install/ for detailed instruction) 
     bash < <(curl -s https://rvm.beginrescueend.com/install/rvm)
@@ -63,25 +61,13 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 ### Ubuntu notes
 
 - Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously known as libportaudio19-dev.
-- Ubuntu 11.04 added some architecture-specific directories in /usr/lib that may require manual intervention. For a 32-bit install:
 
-        sudo ln -s /usr/lib/i386-linux-gnu/libjpeg.so /usr/lib/libjpeg.so
-        sudo ln -s /usr/lib/i386-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
+- Ubuntu 11.10/12.04 added some architecture-specific directories in /usr/lib that may require manual intervention. For a 32-bit install:
 
-    On a 64-bit install:
-
-        sudo ln -s /usr/lib/x86_64-linux-gnu/libjpeg.so /usr/lib/libjpeg.so 
-        sudo ln -s /usr/lib/x86_64-linux-gnu/libsqlite3.so /usr/lib/libsqlite3.so
-
-
-- Ubuntu 11.10 added some more (in addition to the 11.04 stuff) architecture-specific directories in /usr/lib that may require manual intervention. For a 32-bit install:
-
-        sudo ln -s /usr/lib/i386-linux-gnu/libcurl.so /usr/lib/libcurl.so
         sudo ln -s /usr/lib/i386-linux-gnu/libssl.so /usr/lib/libssl.so.0.9.8
         
     On a 64-bit install:
 
-        sudo ln -s /usr/lib/x86_64-linux-gnu/libcurl.so /usr/lib/libcurl.so
         sudo ln -s /usr/lib/x86_64-linux-gnu/libssl.so /usr/lib/libssl.so.0.9.8
 
 
