@@ -62,14 +62,6 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 
 - Older Ubuntus may get  apt-get errors with portaudio19-dev, which was previously known as libportaudio19-dev.
 
-- Ubuntu 11.10/12.04 added some architecture-specific directories in /usr/lib that may require manual intervention. For a 32-bit install:
-
-        sudo ln -s /usr/lib/i386-linux-gnu/libssl.so /usr/lib/libssl.so.0.9.8
-        
-    On a 64-bit install:
-
-        sudo ln -s /usr/lib/x86_64-linux-gnu/libssl.so /usr/lib/libssl.so.0.9.8
-
 
 ## Generically:
 
