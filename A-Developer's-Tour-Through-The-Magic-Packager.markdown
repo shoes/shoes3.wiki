@@ -75,5 +75,14 @@ There are some Windows resources to set up and include in the container.  Binjec
 
 In Raisins (Shoes2, which worked just in pack.exe() ) if the file handle is not nil (i.e. Shoes is to be included with the script) then another resource is injected into the container - SHOES_SETUP, which contains the downloaded Shoes from the website - yes that makes for a large container).  Either way, net-install or Include Shoes in the container',  then exe.save() is called. It worked whether you call it from Windows, OSX or Linux.
 
-In Policeman, we went backwards (aka broke things). If the user chooses to package "with shoes" it works just like above. and the exe works just like Raisins did. If the user chooses "net install" for windows all of the above exe.new() and injects() are thrown away - without closing the file handles (boo) and it shells to run a Windows shoes-stub-inject. exe. That is a fail for Linux and OSX and  possibly even on some. Windows and can only be done on a Windows machine.  As best as I can tell shoes-stub-inject.exe does the same thing as the Raisins code did.
+In Policeman, we went backwards (aka broke things). If the user chooses to package "with shoes" it works just like above. and the exe works just like Raisins did. If the user chooses "net install" for windows all of the above exe.new() and injects() are thrown away - without closing the file handles (boo) and it shells to run a Windows shoes-stub-inject. exe. That is a fail for Linux and OSX and  possibly even on some  Windows and can only be done on a Windows machine.  As best as I can tell shoes-stub-inject.exe does the same thing as the Raisins code did.
 
+#### [January 10, 2012]
+
+Eric Watson <wasnotrice@gmail.com> found a [_why email](http://viewsourcecode.org/why/hackety.org/2008/06/19/stampingExesAndDmgs.html) that explains things in less words than I use. I thought I knew what was going on and that email says I'm not completely mistaken.  Eric is also planning to fix the OSX bugs so maybe I should try my hand fixing the Windows regressions on the packager functionality. Except I really hate typing things into the Windows terminal and all the C: and \syntax. If I could build on Linux that would be could. Turns out
+
+1. You can cross compile to mingw on linux.
+2. You can get the [Nullsoft nsis installer](http://www.xdevsoftware.com/blog/post/How-to-Install-the-Nullsoft-Installer-NSIS-on-Linux-.aspx) to package up a windows .exe from linux.
+3. You might be able to test with Wine.
+
+Even more [interesting links ](http://wiki.wxwidgets.org/Cross-Compiling_Under_Linux). If wxWidgets and C++ and do it, Shoes could to. Brave people with OSX/intel could probably do the same.
