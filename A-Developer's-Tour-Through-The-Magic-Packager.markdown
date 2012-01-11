@@ -1,3 +1,4 @@
+This page is under construction.  Expect loose metaphors and incomplete paragraphs. 
 ## Packaging and Installing - Twisty Passages
 
 Remember when you discovered that "Twisty passages all alike" and "Twisty passages all different" were two different mazes in Adventure? Well, I remember feeling pretty stupid. Packaging and Installing Shoes are like the  "Twisting passages"  because they are related, in too many ways but they are different. Installing is what happens when you download Shoes for your system (or the user does it for their system).
@@ -84,4 +85,3 @@ Eric Watson <wasnotrice@gmail.com> found a [_why email](http://viewsourcecode.or
 Even more [interesting links ](http://wiki.wxwidgets.org/Cross-Compiling_Under_Linux). If wxWidgets and C++ and do it, Shoes could to. Brave people with OSX/intel could probably do the same.
 
 ## Windows details
-If you want to packa
