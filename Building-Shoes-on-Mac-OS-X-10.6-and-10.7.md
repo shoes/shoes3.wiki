@@ -18,7 +18,7 @@ Here's what you have to do to build shoes:
 
 Aaaand you should end up with a .app!
 
-## Building with MacPorts
+### Building with MacPorts
 
 Some people have already made the choice to use [macports](http://macports.org) instead of brew. Both packaging systems are (at this writing) incompatible, so it isn't possible to use the usual instructions for building Shoes.
 
@@ -60,3 +60,17 @@ Replace with:
 6. Open shoes.
 
     `% open Shoes.app`
+
+## Packaging as a .dmg
+
+To make a disk image containing Shoes and lots of samples,
+
+`rake installer`
+
+Look for the `.dmg` file in the `pkg` directory. It will be named something like `shoes-0.r1761.dmg`. Mount it using the Finder, or from the command line,
+
+`open pkg/shoes-0.r1761.dmg`
+
+To build and package all at once,
+
+`rake package`
