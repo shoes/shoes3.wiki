@@ -23,4 +23,5 @@ When you pick mingw32 in Synaptic (check and apply) it installs the mingw stuff 
 
 Hopefully that gcc is current enough.  You might note that in ~/Projects/shoes3.1/ are two directories, shoes and mingx. The first one, shoes/ is where I build shoes (3.1) for linux by linux. Probably x64 by X64.
 The mingx/ directory was a `cp -r` of shoes/  In mingw/ is where all the damage will be inflicted.
-I created a mingw/make/crossmingw directory and cp -r from make/mingw to there. It's just a clone of Shoes except I `mv Rakefile crossmingw` and I tested that I can't just run `rake` in there. I need `rake -f crossmingw`. That reduces my chance of getting confused and raking without looking.
+I created a mingw/make/crossmingw directory and cp -r from make/mingw to there. It's just a clone of Shoes except I `mv Rakefile crossmingw` and I tested that I can't just run `rake` in there. I need `rake -f crossmingw`. That reduces my chance of getting confused and raking without looking. I also did a
+ `ccoupe@twb:~/Projects/shoes3.1/mingx/make/crossmingw$ cp dlls dlls.org` It's a list of all the dll's needed to be built by the cross compiled Shoes. Ick and I haven't gotten the ruby install or copy from windows hack.
