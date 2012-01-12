@@ -12,3 +12,15 @@ Since that rakefile will never build an OSX binary I can delete a lot of the mys
 Which it did before I even got around to modifying the rakefile! Don't you hate it when that happens?  
 I'll need the Ruby 1.9.2 source code built with the cross compiler so I'll have proper ruby dlls to sling about.  Now it's gotten complicated. The easy thing would be install the ruby-installer on my Windows VM and copy the Ruby dll's over to to Linux and use them for the link phase of shoes.  If that hack works then it might be worthwhile to cross compile ruby in mingw, maybe. I just want to fix one error in a windows stub program that doesn't even use Ruby.
 
+Already I'm gathering baggage and haven't done anything.
+
+## What I really did.
+When you pick mingw32 in Synaptic (check and apply) it installs the mingw stuff for compiling both 32 bit and 64 bit.  Even though I am running X64 I don't want to compile for 64 bit. So the CC to use in the rakefile(s) is /usr/bin/i586-mingw32msvc-cc 
+
+> `ccoupe@twb:~/Projects/shoes3.1/mingx$ /usr/bin/i586-mingw32msvc-cc --version
+> i586-mingw32msvc-cc (GCC) 4.4.4
+> `
+
+Hopefully that gcc is current enough.  You might note that in ~/Projects/shoes3.1/ are two directories, shoes and mingx. The first one, shoes/ is where I build shoes (3.1) for linux by linux. Probably x64 by X64.
+The mingx/ directory was a `cp -r` of shoes/  In mingw/ is where all the damage will be inflicted.
+I created a mingw/make/crossmingw directory and cp -r from make/mingw to there. It's just a clone of Shoes except I 'mv Rakefile crossmingw` and I tested that I can't just run 'rake' in there. I need `rake -f crossmingw`. That reduces my chance of getting confused and raking without looking.
