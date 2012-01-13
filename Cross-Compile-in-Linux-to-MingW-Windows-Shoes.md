@@ -32,4 +32,35 @@ It also means a butt load of source code to be maintained (copied from projects,
 
 I'm seriously leaning to future users of the cross compile system have an rvm installed source code tree for the version of ruby being built. Reduces the download requirement. Another thing to think about.
 
-Switching gears. Lets find the DLLs that should be cross built and copy them from Windows to a safe place on the linux box. I fired up the Windows VM and did a file search of Shoes and found some recent ones at `C:\Program Files\Common Files\Shoes\0.r1514`. I'll ftp them to the Linux at ~/Projects/shoes/mingdll (yes, ftp is faster than cranking up shares and virtual shared volumes). Unless you ftp wrong. Sigh, I really wish I was smart. And just to be mean, Windows is install some damn update at shutdown.
+Switching gears. Lets find the DLLs that should be cross built and copy them from Windows to a safe place on the linux box. I fired up the Windows VM and did a file search of Shoes and found some recent ones at `C:\Program Files\Common Files\Shoes\0.r1514`. I'll ftp them to the Linux at ~/Projects/shoes/mingdll (yes, ftp is faster than cranking up shares and virtual shared volumes). Unless you ftp wrong. Sigh, I really wish I was smart. And just to be mean, Windows is installing some damn update at shut down. 
+
+What are the .dlls ?
+
+* freetype6.dll
+* libcairo-2.dll
+* libeay32.dll
+* libexpat-1.dll
+* libfontconfig-1.dll
+* libgio-2.0-0.dll
+* libglib-2.0-0.dll
+* libgmodule-2.0-0.dll
+* libgobject-2.0-0.dll
+* libgthread-2.0-0.dll
+* libiconv2.dll
+* libjpeg-8.dll
+* libpango-1.0-0.dll
+* libpangocairo-1.0-0.dll
+* libpangoft2-1.0-0.dll
+* libpangowin32-1.0-0.dll
+* libpng14-14.dll
+* libportaudio-2.dll
+* libshoes.dll
+* libssl32.dll
+* libungif4.dll
+* msvcrt-ruby191.dll
+* readline5.dll
+* sqlite3.dll
+* zlib1.dll
+* zlib.dll
+
+Every fricking one of those has to be cross compiled eventually. Every last one needs a directory of source code and a modifcation to the Makefile/autoconf... Odds are they are used to being cross compiled but still it's a butt load of work. 
