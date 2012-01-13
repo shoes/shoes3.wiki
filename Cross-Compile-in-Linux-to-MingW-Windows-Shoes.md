@@ -63,4 +63,6 @@ What are the .dlls ?
 * zlib1.dll
 * zlib.dll
 
-Every fricking one of those has to be cross compiled eventually. Every last one needs a directory of source code and a modifcation to the Makefile/autoconf... Odds are they are used to being cross compiled but still it's a butt load of work. 
+Every fricking one of those has to be cross compiled eventually. Every last one needs a directory of source code and a modifcation to the Makefile/autoconf... Odds are high these packages are used to being cross compiled but still it's a butt load of work to find out. On the other hand, Shoes is mostly self contained and doesn't use external OS libraries other than basic C support and the GUI libraries. If Linux and OSX **developers** are willing to live with installing, compiling and linking against the Shoes-Dependencies project (assume it exists) and any new versions offered up by OS package manager are beyond the 'line in the sand that is not shoes'.  Until shoes developers decide what is the lowest common denominator platform and libraries of what Shoes should be, I'm not likely to to create the Shoes-Dependencies project. I don't think the community is ready for that kind of discipline.  
+
+If I can cross compile Shoes and link against those dll's . I'll be happy. It will be fragile and more fragile over the years. Proof of concept, at best.
