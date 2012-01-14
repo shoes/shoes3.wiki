@@ -38,14 +38,14 @@ What are the .dlls ? Any Ubuntu info are from my 11.04 system. There may be newe
 
 * freetype6.dll [Website](http://freetype.sourceforge.net/index2.html)
 * libcairo-2.dll [Website](http://cairographics.org/) Ubuntu: libcairo-gobject2
-* libeay32.dll  **Not on Ubuntu**
-* libexpat-1.dll  Ubuntu: libexpat1-dev
+* libeay32.dll  **Not on Ubuntu** Part of OpenSSL
+* libexpat-1.dll  [Website](http://expat.sourceforge.net/) Ubuntu: libexpat1-dev XML parser
 * libfontconfig-1.dll  [Website](http://www.freedesktop.org/wiki/Software/fontconfig) Ubuntu: libfontconfig1-dev
-* libgio-2.0-0.dll
-* libglib-2.0-0.dll
-* libgmodule-2.0-0.dll
-* libgobject-2.0-0.dll  Should be part if Cairo. Trust but verify.
-* libgthread-2.0-0.dll
+* libgio-2.0-0.dll  Part of glib2
+* libglib-2.0-0.dll [Website](http://developer.gnome.org/glib/)
+* libgmodule-2.0-0.dll  Part of glib
+* libgobject-2.0-0.dll  Should be part of Cairo. Trust but verify.
+* libgthread-2.0-0.dll  Part of glib.
 * libiconv2.dll
 * libjpeg-8.dll
 * libpango-1.0-0.dll
