@@ -34,17 +34,17 @@ I'm seriously leaning to future users of the cross compile system have an rvm in
 
 Switching gears. Lets find the DLLs that should be cross built and copy them from Windows to a safe place on the linux box. I fired up the Windows VM and did a file search of Shoes and found some recent ones at `C:\Program Files\Common Files\Shoes\0.r1514`. I'll ftp them to the Linux at ~/Projects/shoes/mingdll (yes, ftp is faster than cranking up shares and virtual shared volumes). Unless you ftp wrong. Sigh, I really wish I was smart. And just to be mean, Windows is installing some damn update at shut down. 
 
-What are the .dlls ?
+What are the .dlls ? Any Ubuntu info are from my 11.04 system. There may be newer version of the libraries.
 
-* freetype6.dll
-* libcairo-2.dll
-* libeay32.dll
-* libexpat-1.dll
-* libfontconfig-1.dll
+* freetype6.dll [Website](http://freetype.sourceforge.net/index2.html)
+* libcairo-2.dll [Website](http://cairographics.org/) Ubuntu: libcairo-gobject2
+* libeay32.dll  **Not on Ubuntu**
+* libexpat-1.dll  Ubuntu: libexpat1-dev
+* libfontconfig-1.dll  [Website](http://www.freedesktop.org/wiki/Software/fontconfig) Ubuntu: libfontconfig1-dev
 * libgio-2.0-0.dll
 * libglib-2.0-0.dll
 * libgmodule-2.0-0.dll
-* libgobject-2.0-0.dll
+* libgobject-2.0-0.dll  Should be part if Cairo. Trust but verify.
 * libgthread-2.0-0.dll
 * libiconv2.dll
 * libjpeg-8.dll
@@ -54,15 +54,14 @@ What are the .dlls ?
 * libpangowin32-1.0-0.dll
 * libpng14-14.dll
 * libportaudio-2.dll
-* libshoes.dll
+* libshoes.dll  This is built by Shoes
 * libssl32.dll
 * libungif4.dll
-* msvcrt-ruby191.dll
+* msvcrt-ruby191.dll - This is built from Ruby.
 * readline5.dll
-* sqlite3.dll
+* sqlite3.dll -- This should built in Shoes/ext but I won't bet that
 * zlib1.dll
 * zlib.dll
 
-Every fricking one of those has to be cross compiled eventually. Every last one needs a directory of source code and a modifcation to the Makefile/autoconf... Odds are high these packages are used to being cross compiled but still it's a butt load of work to find out. On the other hand, Shoes is mostly self contained and doesn't use external OS libraries other than basic C support and the GUI libraries. If Linux and OSX **developers** are willing to live with installing, compiling and linking against the Shoes-Dependencies project (assume it exists) and any new versions offered up by OS package manager are beyond the 'line in the sand that is not shoes'.  Until shoes developers decide what is the lowest common denominator platform and libraries of what Shoes should be, I'm not likely to to create the Shoes-Dependencies project. I don't think the community is ready for that kind of discipline.  
+Every fricking one of those has to be cross compiled eventually. Every last one needs a directory of source code and a modifcation to the Makefile/autoconf... Odds are high these packages are used to being cross compiled but still it's a butt load of work to find out. On the other hand, Shoes is mostly self contained and doesn't use external OS libraries other than basic C support and the GUI libraries. If Linux and OSX **developers** are willing to live with installing, compiling and linking against the Shoes-Dependencies project (assume it exists). 
 
-If I can cross compile Shoes and link against those dll's . I'll be happy. It will be fragile and more fragile over the years. Proof of concept, at best.
