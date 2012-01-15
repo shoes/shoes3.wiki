@@ -69,5 +69,14 @@ Not every fricking one of those has to be cross compiled, yet! Unless you want t
 
 I'm guessing they all use the autoconf stuff. You know, the ./configure; make; sudo make install. SUDO make install is absolutely a good way to litter a nicely running Linux with windows crappola. When dealing with cross compiled libraries, Make install should copy the .h and .so or .dll to the happy place where only them Mingw cross compiler will find them. For me I think ~/Projects/xmingw/[include|lib] is the place. in the same directory will be the ruby1.9.3/, pangox.y.z/. and any of the other source code projects needed by the Shoes crossrake. I'll need a test case to get the autoconf and cross compiler settings dialed in. Perhaps the zlib madness before I tackle cross compiling Ruby 1.9.3. Smart people would create a new Ubuntu account to do this in so that is no chance of a sudo FU. I'm probably not that smart. Time to compile something.
 
-That involves dealing with autoconf (./configure --options). There are many web pages to read but I found these[Glib cross compiling](http://developer.gnome.org/glib/2.30/glib-cross-compiling.html). Since I might have to build Glib and the instructions aren't that difficult, that will be the first test.
+That involves dealing with autoconf (./configure --options). There are many web pages to read but I found these[Glib cross compiling](http://developer.gnome.org/glib/2.30/glib-cross-compiling.html). Since I might have to build Glib and the instructions aren't that difficult, that will be the first test. No. Something doesn't look right. More web reading... It seems what [I really want is this](http://lists.gnu.org/archive/html/autoconf/2011-01/msg00026.html) replace his 'mips-elf' with appropriate values for mingw32. Seriously important is that clue about `ac_tool_prefix=mips-elf-`. Do not ignore that trailing '-'
+
+As is expected, this is a can of worms with a side of order whup-ass. Time to revisit the plan with new information. Surface from the deep dive.
+
+1. I want to cross compile Shoes with mingw (mostly the stubs) and get NSIS working so I can package a semi-new Shoes installer for Windows. The Shoes rake files can't handle that cross compile so I've set up my own rakefile structure. 
+2. I don't _have_ to rebuild all the DLL's or even any at this point I just have to link against them.
+3. Eventually, I want to build Ruby 1.9.3 and use that to compile and link shoes. At that time, I'll have to deal with autoconf/configure and Ruby's mkconfig.rb. 
+4. I may have to build all the other dependencies. But not until I done steps 1,2, and 3. 
+
+There are clues I picked up on the shallow dive into autoconf so that it is not wasted time. As much as I want to do everything at once, you have to start at step 1. Sadly autoconf and configure makes more sense than the Shoes rakefile.
 
