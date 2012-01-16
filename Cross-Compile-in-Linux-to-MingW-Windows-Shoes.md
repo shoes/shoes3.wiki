@@ -76,7 +76,14 @@ As is expected, this is a can of worms with a side of order whup-ass. Time to re
 1. I want to cross compile Shoes with mingw (mostly the stubs) and get NSIS working so I can package a semi-new Shoes installer for Windows. The Shoes rake files can't handle that cross compile so I've set up my own rakefile structure. 
 2. I don't _have_ to rebuild all the DLL's or even any at this point I just have to link against them.
 3. Eventually, I want to build Ruby 1.9.3 and use that to compile and link shoes. At that time, I'll have to deal with autoconf/configure and Ruby's mkconfig.rb. 
-4. I may have to build all the other dependencies. But not until I done steps 1,2, and 3. 
+4. I may have to build all the other dependencies. But not until I've done steps 1,2, and 3. 
 
 There are clues I picked up on the shallow dive into autoconf so that it is not wasted time. As much as I want to do everything at once, you have to start at step 1. Sadly autoconf and configure makes more sense than the Shoes rakefile.
+
+January 15, 2012
+I do not like the Rakefile re factoring in Shoes 3.1. It might make sense to someone but not to me. Even less sense for a cross compile.  There are no tests that will execute in that environment. Having to install the bundler gem and run it (and discover you need to apt-get libxslt-dev) is just a waste of effort. I'm sorely tempted to make a new rake file that doesn't include all the horse shit.  On the other hand I'm _that close_ to getting it to work. Real soon now...  
+
+Yes!  I've got something that doesn't fail on `rake -n -f crossming` That does not mean it works. It only means that rake isn't complaining. Now I can set CC, Include and lib to point to where it can really fail. And it will big time, since I don't have all the .h files needed in my includes directory that match the dlls in lib that cross compiled Shoes wants to link with. I should also mention there is no :stub task in the rakefile. **YET**. I can almost feel the hacking spirit waiting to grind me down, one .h file at a time.
+
+
 
