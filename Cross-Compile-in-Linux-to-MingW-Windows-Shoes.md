@@ -106,19 +106,21 @@ I'm having some problems with the Ruby build  in the recipes for cross compiling
 I managed to cross compile Ruby 1.9.3 !! Mostly. For some reason or bug it wanted to install binaries into /usr/local/bin. Good thing I wasn't su. It also failed to build some ext/ that I think Shoes should have. It failed to build curses, dbm, ffi, fiddle,  gdbm, iconv, openssl, yaml, psych, pty, readline, syslog, tk and friends and zlib.  Curses,pty, and tk don't concern me. fiddle and psych? ffi is probably not Shoes No idea what they do. The rest of them bother me. Some of those have dll's in the Windows 1.9.1 Shoes suggesting that yes, shoes does need them, or used to.
 
 I need to document what works this far. In the ruby-1.9.3-p0 directory in ~/Projects/xmingw I created a script crosscompile.sh with
-`#!/bin/sh`
-`env ac_cv_func_getpgrp_void=no \`
-`    ac_cv_func_setpgrp_void=yes \`
-`    rb_cv_negative_time_t=no \`
-`    ac_cv_func_memcmp_working=yes \`
-`    rb_cv_binary_elf=no \`
-`    ./configure \`
-`    --host=i586-mingw32msvc \`
-`    --build=i686-linux`
-`    --prefix=/home/ccoupe/Projects/xmingw`
-`make ruby`
-`make rubyw.exe`
-`make install`
+`    #!/bin/sh
+    env ac_cv_func_getpgrp_void=no \  
+         ac_cv_func_setpgrp_void=yes \  
+         rb_cv_negative_time_t=no \  
+         ac_cv_func_memcmp_working=yes \  
+         rb_cv_binary_elf=no \  
+         ./configure \  
+         --host=i586-mingw32msvc \  
+         --build=i686-linux \  
+         --prefix=/home/ccoupe/Projects/xmingw  
+     make ruby  
+     make rubyw.exe  
+     make install  `
+
+GRRR. I can't get a code block working in Markdown.  That's 30 minutes lost. GRRR
 
 A couple of points to note. --build and --host must be different to tell configure that it's cross compiling. --build is pretty much ignored (it guess what you are compile on) but something has to be specified. For me, the --host string is the prefix to finding where the cross compile tools live. Once configure finds them then things get build as i386-mingw32. Go figure. You'll also see some ruby libs/dlls are named with 1.9.1 instead of 1.9.3. `linking shared-library msvcrt-ruby191.dll' for example. That also happens on a Linux build for Linux. A well known sigh.
 
