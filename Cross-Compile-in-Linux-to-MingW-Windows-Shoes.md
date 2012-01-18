@@ -100,5 +100,32 @@ Since I've just willy nilly grabbed the latest GTK+ versions of includes and dll
 
 So I downloaded Ruby 1.9.3 source code and I'll [try this recipe](http://www.copiousfreetime.org/articles/2008/10/12/building-gems-for-windows.html) after adjusting for Linux instead of OSX and after reading the Install and Read me. Doesn't sound like I can avoid tinkering with Shoes' built in gems. 
 
-I'm having some problems with the Ruby build  in the recipes for cross compiling. In ubuntu I chose to install autoconf and autotools-dev. Those are blunt tools to be only used when you know WTF you're doing. It's best not go in those weeds half cocked. Been there before and this time I'm going to not go their. The ./configure almost works and then it links miniruby.exe and tries to run it. It also appears to use ruby 1.9.1 to do that. I will have to dig into the makefile to find where my configure has gone wrong. 
+I'm having some problems with the Ruby build  in the recipes for cross compiling. In ubuntu I chose to install autoconf and autotools-dev. Those are blunt tools to be only used when you know what you're doing. It's best not go in those weeds half cocked. Been there before and this time I'm going to not go there. The ./configure almost works and then it links miniruby.exe and tries to run it. It also appears to use ruby 1.9.1 to do that. I will have to dig to where my configure has gone wrong. 
 
+**January 17, 2012**
+I managed to cross compile Ruby 1.9.3 !! Mostly. For some reason or bug it wanted to install binaries into /usr/local/bin. Good thing I wasn't su. It also failed to build some ext/ that I think Shoes should have. It failed to build curses, dbm, ffi, fiddle,  gdbm, iconv, openssl, yaml, psych, pty, readline, syslog, tk and friends and zlib.  Curses,pty, and tk don't concern me. fiddle and psych? ffi is probably not Shoes No idea what they do. The rest of them bother me. Some of those have dll's in the Windows 1.9.1 Shoes suggesting that yes, shoes does need them, or used to.
+
+I need to document what works this far. In the ruby-1.9.3-p0 directory in ~/Projects/xmingw I created a script crosscompile.sh with
+`#!/bin/sh
+env ac_cv_func_getpgrp_void=no \
+    ac_cv_func_setpgrp_void=yes \
+    rb_cv_negative_time_t=no \
+    ac_cv_func_memcmp_working=yes \
+    rb_cv_binary_elf=no \
+    ./configure \
+    --host=i586-mingw32msvc \
+    --build=i686-linux
+    --prefix=/home/ccoupe/Projects/xmingw
+make ruby
+make rubyw.exe
+make install
+`
+A couple of points to note. --build and --host must be different to tell configure that it's cross compiling. --build is pretty much ignored (it guess what you are compile on) but something has to be specified. For me, the --host string is the prefix to finding where the cross compile tools live. Once configure finds them then things get build as i386-mingw32. Go figure. You'll also see some ruby libs/dlls are named with 1.9.1 instead of 1.9.3. `linking shared-library msvcrt-ruby191.dll' for example. That also happens on a Linux build for Linux. A well known sigh.
+
+Still, it's solid progress with two problems to solve.
+1. Make install
+2. The extensions not built.
+
+Turns out on my rvm installed Linux pysch isn't installed either and require 'yaml' complains in irb about pysch missing. That's a serious fail for 1.9.3-p0 (rvm). 1.9.2 has no problem with require 'yaml'. Turns out the might be a contentious issue of the ruby intelligentsia. You know the folks who that think the bleeding edge will solve problems and it's not really a bleeding edge knife gushing wound. "It's only a scratch," they say. "We'll fix it in the next patch release."  I know the pattern of wishful thinking.
+
+I also know the way forward is to build on things **that work now**! For me, I'm dropping back to Ruby 1.9.2 and see what cross compile errors that presents. Pysch might still be a problem even there for cross compiling. Suggestions are 'bundler' has a role to play in the mess.
