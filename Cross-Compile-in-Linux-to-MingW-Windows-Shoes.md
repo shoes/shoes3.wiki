@@ -108,17 +108,29 @@ I managed to cross compile Ruby 1.9.3 !! Mostly. For some reason or bug it wante
 I need to document what works this far. In the ruby-1.9.3-p0 directory in ~/Projects/xmingw I created a script crosscompile.sh with
 `#!/bin/sh
 env ac_cv_func_getpgrp_void=no \
+
     ac_cv_func_setpgrp_void=yes \
+
     rb_cv_negative_time_t=no \
+
     ac_cv_func_memcmp_working=yes \
+
     rb_cv_binary_elf=no \
+
     ./configure \
+
     --host=i586-mingw32msvc \
+
     --build=i686-linux
+
     --prefix=/home/ccoupe/Projects/xmingw
+
 make ruby
+
 make rubyw.exe
+
 make install
+
 `
 A couple of points to note. --build and --host must be different to tell configure that it's cross compiling. --build is pretty much ignored (it guess what you are compile on) but something has to be specified. For me, the --host string is the prefix to finding where the cross compile tools live. Once configure finds them then things get build as i386-mingw32. Go figure. You'll also see some ruby libs/dlls are named with 1.9.1 instead of 1.9.3. `linking shared-library msvcrt-ruby191.dll' for example. That also happens on a Linux build for Linux. A well known sigh.
 
