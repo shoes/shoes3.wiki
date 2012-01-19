@@ -132,6 +132,11 @@ Turns out on my rvm installed Linux pysch isn't installed either and require 'ya
 
 I also know the way forward is to build on things **that work now**! For me, I'm dropping back to Ruby 1.9.2 and see what cross compile errors that presents. Pysch might still be a problem even there for cross compiling. Suggestions are 'bundler' has a role to play in the mess. I removed the 1.9.3 source code directory and asked rvm to remove it.
 
-Yes, yes. Cross compiling 1.9.2 is so much more informative and it gets the pysch and slyck right and and maybe opensll and all other others. If you are using rvm, make sure it  matches the ruby you are trying cross compile.  Seems obvious but even an old ruby will work until it gets to building Rdoc/RI/. That said it still died trying to install into /usr/local/. On the Shining Hand it is seriously faster to build 1.9.2 compared to 1.9.3. I noticed that 1.9.3 build speed (lack of) when installing 1.9.3 with rvm so it's not my imagination or my cross compiling horseshit. 1.9.3p0 building is broken. Broken in rvm and broken for cross compile and seriously slow. 
+Yes, yes! Cross compiling 1.9.2 is so much more informative and it gets the pysch and slyck right and and maybe opensll and all other others. If you are using rvm, make sure it  matches the ruby you are trying cross compile.  Seems obvious but even an old ruby will work until it gets to building Rdoc/RI/. That said it still died trying to install into /usr/local/. On the Shining Hand it is seriously faster to build 1.9.2 compared to 1.9.3. I noticed that 1.9.3 build speed (lack of) when installing 1.9.3 with rvm so it's not my imagination or my cross compiling horseshit. 1.9.3p0 building is broken. Broken in rvm and broken for cross compile and seriously slow. 
 
-About the broken cross compile in 1.9.2 (.3?). Did you know you have to apt-get install libyaml-dev and bison to cross compile ruby? Bison? I didn't know that either. 
+About the broken cross compile in 1.9.2 (.3?). Did you know you have to apt-get install libyaml-dev and bison to cross compile ruby? Bison? 
+
+**January 18, 2012**
+I fixed the ruby install bug. Of course it was my typo.  I still don't know if my Ruby 1.9.2 is right for Shoes but it's time to build shoes and fix the rakefiles and then fix stub.c/blank.exe but first the rake files. I'm not going to document each fix here unless its a non obvious. 
+
+Now we have real problem to solve! `#include <winhttp.h>`  MingW32 doesn't have it. The winhttp.c code is only used in the stub but that winhttp.h file is included from all kinds of nested includes. I see what ashbb was dealing with when he made Shoes Policeman for Windows. 
