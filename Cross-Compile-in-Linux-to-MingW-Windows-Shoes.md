@@ -150,4 +150,8 @@ Some compiler success. I copied my linux .h files for gif_lib and jpeg (multiple
 
 Have I mentioned that I hate the Policeman re-factored rake files? I don't think they been tested with Windows. Much less a cross compiler. It gets worse for me because I don't understand linking in Windows and to fry my ass, winhttp is among the missing. Not really a surprise. I expected it because using the wine headers only gets the compile to work. I did not expect all the other link errors and the rakefile opacity. Let the cool kids sort it out if they can or care too. I'm calling it a fail because I fail to care enough about Windows. 
 
-My backup plan to replace winthttp (the part that Shoes needs) with a stripped down curl static lib still has merit but it would need to be done on a Window/MingW system to make testing easy and I'm just not up for that degree of pain. 
+My backup plan to replace winthttp (the part that Shoes needs) with a stripped down curl static lib still has merit but it would need to be done on a Window/MingW system to make testing easy and I'm just not up for that degree of pain.
+
+I've packaged up my rakefile, 'crossmingw' and it's dependent rake crud along with the crosscompile,sh script to invoke when you cross compile the dependent projects. [At my website](http://www.mvmanila.com/public/crossattempt.tar.gz) It's a teeny tiny archive that expands into ./crossattempt/ you are expected to understand where to move the files. They are only hints of what might work, except they don't.
+
+I grow weary about Shows/Windows. I gave it a shot. I'm going Walkabout on Shoes. Might be back, might not. 
