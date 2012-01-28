@@ -166,3 +166,5 @@ Assume I had a curl.dll for Windows. For the Shoes download command, I'd just us
 That leaves the stub.c or stub-inject.c, the thing that runs at net install time, that would need to have a curl library (static) inside when something is packaged. It would add to the .exe download size but that is probably not a big deal.
 
 It's time to _get right_with github. I'm not sure of the best way to do that.
+
+And then you run into [How to cross compile ](http://mingw-cross-env.nongnu.org/#introduction)
