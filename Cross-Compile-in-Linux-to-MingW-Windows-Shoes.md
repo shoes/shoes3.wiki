@@ -143,7 +143,7 @@ I fixed the ruby install bug. Of course it was my typo.  I still don't know if m
 
 I suspect the windows api glue does not exist in Mingw and there might be some licensing issues. I'll bet winhttp.c and h can be recoded in MingW friendly ways. Http over tcp has been done a lot of times and something open source friendly might fit in. After changing the Shoes includes and the rakefile when compiled by mingw. I believe ashbb did this when he reinvented his new stubs. But first, check the interwebs to see if it's been done before.
 
-January 19, 2012
+**January 19, 2012**
 I believe I have a solution for those Windows include files: Wine has them and I've got Wine installed. They are LGPL and any structs and constants would have to consisted with Windows otherwise Wine wouldn't work. It's worth trying. That means I'll uses the old Raisins stubs, updated of course to the the proper URL for Policeman. If that fails, it may be possible to build an stripped down curl library and use that.
 
 Some compiler success. I copied my linux .h files for gif_lib and jpeg (multiples). It got far enough to try linking libshoes.dll. Of course it died because libungif and libjepg aren't built. Cross compiling libungif was a bit confusing. I used my crosscompile.sh script to run the configure and make and make install. That died when it tried to build some .exe ? Turns out that project has subprojects and generated Makefiles. I cd into lib and did a make and make install and it built and installed the library which the Shoes build didn't choke on. I suspect there could be more work will be required with libungif. Libjpeg wasn't that difficult using my crosscompile.sh script. 
@@ -154,4 +154,15 @@ My backup plan to replace winthttp (the part that Shoes needs) with a stripped d
 
 I've packaged up my rakefile, 'crossmingw' and it's dependent rake crud along with the crosscompile,sh script to invoke when you cross compile the dependent projects. [At my website](http://www.mvmanila.com/public/crossattempt.tar.gz) It's a teeny tiny archive that expands into ./crossattempt/ you are expected to understand where to move the files. They are only hints of what might work, except they don't.
 
-I grow weary about Shows/Windows. I gave it a shot. I'm going Walkabout on Shoes. Might be back, might not. 
+I grow weary about Shows/Windows. I gave it a shot. I'm going Walkabout on Shoes. Might be back, might not.
+
+**Jan 27, 2012 **
+I hate quitting. You know, when you break up with a girl friend because you can't see a positive long term outcome by staying together? So just move on and then you call her a week later to make up and even then you don't believe it's really going to last? Perhaps that hasn't happened to you.  We'll thats me and Red Shoes and MingW.
+
+After a week of pretending I don't miss Shoes, I managed to get the link errors reduced to not having the winhttp.dll to link against (plus some warnings about the Ruby dll).  It's not like I haven't mentioned that old boyfriend Winhttp before. Winhttp is used in two places. The Shoes download command (for images or whatever) in in a Shoes script) and in the stub that downloads Shoes.exe on a net install.
+
+Assume I had a curl.dll for Windows. For the Shoes download command, I'd just use the native/linux code (or a copy of it) to compile and link against. The curl.dll compiled by Mingw does exist elsewhere so I can duplicate that. I Think. That would involve changes to the Shoes source code and not just my rake files. It would require Windows developers if there any, to compile curl with their MSYS/MingGW system. Assuming we can cross compile curl for Shoes purposes.  I think we can.
+
+That leaves the stub.c or stub-inject.c, the thing that runs at net install time, that would need to have a curl library (static) inside when something is packaged. It would add to the .exe download size but that is probably not a big deal.
+
+It's time to _get right_with github. I'm not sure of the best way to do that.
