@@ -168,3 +168,8 @@ That leaves the stub.c or stub-inject.c, the thing that runs at net install time
 It's time to _get right_with github. I'm not sure of the best way to do that.
 
 And then you run into [How to cross compile ](http://mingw-cross-env.nongnu.org/#introduction)
+
+**Jan 28, 2012**
+It turns out that replacing winhttp with Curl is not the easiest thing to do. It needs to be done eventually but just not right now. There are hints that I can create a winhttp.def and .a or something that is good enough to compile and link against and if done properly, will execute properly when run on a real Windows system. That involves wine and pexports.exe and dlltool and some hand editing of the .def. I almost understanding how that should work.  FYI, the ruby 1.9.2 build I did probably needs some dlltool love too but those are only warnings from 'ld'  
+
+Even now I know more than I wanted to about dll's and Windows.  It's kind of fun in a sad, sick way.
