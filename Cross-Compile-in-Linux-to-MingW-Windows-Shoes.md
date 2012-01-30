@@ -82,7 +82,8 @@ As is expected, this is a can of worms with a side of order whup-ass. Time to re
 
 There are clues I picked up on the shallow dive into autoconf so that it is not wasted time. As much as I want to do everything at once, you have to start at step 1. Sadly autoconf and configure makes more sense than the Shoes rakefile.
 
-January 15, 2012
+**January 15, 2012**
+
 I do not like the Rakefile re factoring in Shoes 3.1. It might make sense to someone but not to me. Even less sense for a cross compile.  There are no tests that will execute in that environment. Having to install the bundler gem and run it (and discover you need to apt-get libxslt-dev) is just a waste of effort. I'm sorely tempted to make a new rake file that doesn't include all the horse shit.  On the other hand I'm _that close_ to getting it to work. Real soon now...  
 
 Yes!  I've got something that doesn't fail on `rake -n -f crossming` That does not mean it works. It only means that rake isn't complaining. Now I can set CC, Include and lib to point to where it can really fail. And it will big time, since I don't have all the .h files needed in my includes directory that match the dlls in lib that cross compiled Shoes wants to link with. I should also mention there is no :stub task in the rakefile. **YET**. 
@@ -92,6 +93,7 @@ I need to get make/xmingw/env.rb sorted out first. I can almost feel the hacking
 Yes! It starts the cross compile and stumbles at the lack of a cairo.h (set your terminal pref to unlimited buffer). This is of course because I don't have cairo.h and now the devil meets the road.  I could copy a cairo.h from my running linux system or I could download and cross compile Cairo source which mostly depends on all all the other things being cross compiled. I might get away with using the linux cairo.h to compile and in an alternate universe filled with hopeium, it'll just work. Of course it won't for long, hopeium never does. On the third hand I got cross compiler error messages and my make/xmigw/env.rb hacks look more like insightful modifications and my rake file hacking hasn't been _hacking_ but a well controlled expansion of Shoes build capabilities.  Not all the mods have been made to my xmigw env.rb or tasks.rb but it is clear that cross compiling shoes/mingw really could be an achievable goal. 
 
 **January, 16, 2012**
+
 Time for me to download and cross compile all the dependencies and learn to love autoconf with a cross compiler and then I can get back to fixing the rakefiles in my xmingw sandbox. Or I can download and try the [GTK dev packages](http://www.gtk.org/download/win32.php). I think I'll try the GTK+ versions since I vaguely remember that's where the Shoes Windows developer ashbb got his. I downloaded the giant bundle offered. I got luck with unzip. I keep forgetting that zips rarely have a single parent directory like proper tarballs do. You need to be in the directory first, in my case that's /home/ccoupe/projects/xmingw. FWIW the dll's seem to be in /bin instead of lib/ 
 
 The first fix of my fixes is to not use the '~/' shortcut, use the absolute path.  I also had to set ENV['SHOES_DEPS_PATH']='/home/ccoupe/projects/xmingw' in the proper place in my the top level rakefile crossmingw. Have I mentioned I don't like the new rakefiles?  Now I'm failing because my system ruby (rvm installed1.9.1) doesn't have a ruby/win32.h called from ruby/defines.h.  If that file is the result of the ruby config process I'm not surprised.  It was always going to get down to cross building a Ruby that was Windows ready. Actually, I'm pleased with the progress I've made.
@@ -103,6 +105,7 @@ So I downloaded Ruby 1.9.3 source code and I'll [try this recipe](http://www.cop
 I'm having some problems with the Ruby build  in the recipes for cross compiling. In ubuntu I chose to install autoconf and autotools-dev. Those are blunt tools to be only used when you know what you're doing. It's best not go in those weeds half cocked. Been there before and this time I'm going to not go there. The ./configure almost works and then it links miniruby.exe and tries to run it. It also appears to use ruby 1.9.1 to do that. I will have to dig to where my configure has gone wrong. 
 
 **January 17, 2012**
+
 I managed to cross compile Ruby 1.9.3 !! Mostly. For some reason or bug it wanted to install binaries into /usr/local/bin. Good thing I wasn't su. It also failed to build some ext/ that I think Shoes should have. It failed to build curses, dbm, ffi, fiddle,  gdbm, iconv, openssl, yaml, psych, pty, readline, syslog, tk and friends and zlib.  Curses,pty, and tk don't concern me. fiddle and psych? ffi is probably not Shoes No idea what they do. The rest of them bother me. Some of those have dll's in the Windows 1.9.1 Shoes suggesting that yes, shoes does need them, or used to.
 
 I need to document what works this far. In the ruby-1.9.3-p0 directory in ~/Projects/xmingw I created a script crosscompile.sh with
@@ -137,6 +140,7 @@ Yes, yes! Cross compiling 1.9.2 is so much more informative and it gets the pysc
 About the broken cross compile in 1.9.2 (.3?). Did you know you have to apt-get install libyaml-dev and bison to cross compile ruby? Bison? 
 
 **January 18, 2012**
+
 I fixed the ruby install bug. Of course it was my typo.  I still don't know if my Ruby 1.9.2 is right for Shoes but it's time to build shoes and fix the rakefiles and then fix stub.c/blank.exe but first the rake files. I'm not going to document each fix here unless its a non obvious. 
 
 **Now we have real problem to solve!** `#include <winhttp.h>`  MingW32 doesn't have it. The winhttp.c code is only used in the stub but that winhttp.h file is included from all kinds of nested includes. I see what ashbb was dealing with when he made Shoes Policeman for Windows.  For the C unfamiliar the angle bracket includes only looks in the compilers defined directories. In this case, MingW system includes. In Microsoft compilers it will be where ever MSFT decides what is in the system includes. Since its Shoes code that includes this, the shoes code can be changed from angle brackets to quotes and change the name to avoid conflicts with shoes "winhttp.h". It's confusing but the angle bracket include could be change to a Shoes relative quote brackets include. 
@@ -144,6 +148,7 @@ I fixed the ruby install bug. Of course it was my typo.  I still don't know if m
 I suspect the windows api glue does not exist in Mingw and there might be some licensing issues. I'll bet winhttp.c and h can be recoded in MingW friendly ways. Http over tcp has been done a lot of times and something open source friendly might fit in. After changing the Shoes includes and the rakefile when compiled by mingw. I believe ashbb did this when he reinvented his new stubs. But first, check the interwebs to see if it's been done before.
 
 **January 19, 2012**
+
 I believe I have a solution for those Windows include files: Wine has them and I've got Wine installed. They are LGPL and any structs and constants would have to consisted with Windows otherwise Wine wouldn't work. It's worth trying. That means I'll uses the old Raisins stubs, updated of course to the the proper URL for Policeman. If that fails, it may be possible to build an stripped down curl library and use that.
 
 Some compiler success. I copied my linux .h files for gif_lib and jpeg (multiples). It got far enough to try linking libshoes.dll. Of course it died because libungif and libjepg aren't built. Cross compiling libungif was a bit confusing. I used my crosscompile.sh script to run the configure and make and make install. That died when it tried to build some .exe ? Turns out that project has subprojects and generated Makefiles. I cd into lib and did a make and make install and it built and installed the library which the Shoes build didn't choke on. I suspect there could be more work will be required with libungif. Libjpeg wasn't that difficult using my crosscompile.sh script. 
@@ -156,7 +161,8 @@ I've packaged up my rakefile, 'crossmingw' and it's dependent rake crud along wi
 
 I grow weary about Shows/Windows. I gave it a shot. I'm going Walkabout on Shoes. Might be back, might not.
 
-**Jan 27, 2012 **
+**Jan 27, 2012**
+
 I hate quitting. You know, when you break up with a girl friend because you can't see a positive long term outcome by staying together? So just move on and then you call her a week later to make up and even then you don't believe it's really going to last? Perhaps that hasn't happened to you.  We'll thats me and Red Shoes and MingW.
 
 After a week of pretending I don't miss Shoes, I managed to get the link errors reduced to not having the winhttp.dll to link against (plus some warnings about the Ruby dll).  It's not like I haven't mentioned that old boyfriend Winhttp before. Winhttp is used in two places. The Shoes download command (for images or whatever) in in a Shoes script) and in the stub that downloads Shoes.exe on a net install.
@@ -170,13 +176,15 @@ It's time to _get right_with github. I'm not sure of the best way to do that.
 And then you run into [How to cross compile ](http://mingw-cross-env.nongnu.org/#introduction)
 
 **Jan 28, 2012**
+
 It turns out that replacing winhttp with Curl is not the easiest thing to do. It needs to be done eventually but just not right now. There are hints that I can create a winhttp.def and .a or something that is good enough to compile and link against and if done properly, will execute properly when run on a real Windows system. That involves wine and pexports.exe and dlltool and some hand editing of the .def. I almost understanding how that should work.  FYI, the ruby 1.9.2 build I did probably needs some dlltool love too but those are only warnings from 'ld'  
 
 [Hints here](http://ibrokethedam.blogspot.com/2009/10/generating-mingw-libraries-from-windows.html)
 
 Now I know more than I wanted to about dll's and Windows.  It's kind of fun in a sad, sick way.
 
-Jan 29, 2012
+**Jan 29, 2012**
+
 Fortunately the linker reports the winhttp.dll entry points so I just put them in the winhttp.def in place of the existing entries from pexports.exe. Of course in the stub.c calls an entry that I haven't mocked up then I'll have to do this over. It's not hard to do and for linking purposes, it works! The libshoes.dll builds. Whee!
 
 There might be legal issues for distributing the winhttp.a built from a purloined winhttp.dll. Or not. Based on file sizes, the .a is just entry points to the .dll and not the code within the dll. As long as it works, I'm going to ignore the issue. 
