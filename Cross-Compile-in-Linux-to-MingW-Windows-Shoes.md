@@ -189,4 +189,8 @@ Fortunately the linker reports the winhttp.dll entry points so I just put them i
 
 There might be legal issues for distributing the winhttp.a built from a purloined winhttp.dll. Or not. Based on file sizes, the .a is just entry points to the .dll and not the code within the dll. As long as it works, I'm going to ignore the issue. 
 
-Now, it's time to fart around with the tasks.rb. make_resource needed some simple help to call the cross compiler' windres compiler. Simples. make_app() is where it gets interesting. make_so() will be fun and so will make_install (). Not to mention the missing make_stub. In make_app() are things things I don't understand. Oh, I understand them for Linux but not so much for Windows and and the cross compiling will introduce confusion.  On the other hand the cross compile is looking very doable. 
+Now, it's time to fart around with the tasks.rb. make_resource() needed some simple help to call the cross compiler' windres compiler. Simples. make_app() is where it gets interesting. make_so() will be fun and so will make_install (). Not to mention the missing make_stub. In make_app() are things things I don't understand. Oh, I understand them for Linux but not so much for Windows and and the cross compiling will introduce confusion.  I suspect there is a lot of useless crap happening for Windows or cross compiles to Windows in that rake file function/method.
+
+Tracking down my latest build failure gets me to make/make.rb common_build(). WTF? Jesus Christ so loved these rakefiles that he gave them me!?! This is where the Shoes gems/extensions get built using the make_so in the various rakefiles.  In Java it would be an abstract class that bites your nuts off if you don't know about it.
+
+Have I mentioned lately my admiration for the Shoes rakefiles?
