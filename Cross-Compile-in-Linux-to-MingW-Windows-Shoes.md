@@ -196,3 +196,9 @@ Tracking down my latest build failure gets me to make/make.rb common_build(). WT
 While I'm whining, how freaking hard would it to create some lists of at the main rakefile level that had the lists of gems and extensions to build? So you could drop bloopsaphone or add serialport. The make/make.rb hasn't been abstracted enough. **NOTICE.** There are two different compile paths for gems and extensions.
 
 Have I mentioned my admiration for the Shoes rakefiles lately? This page is the only documentation for the rakefiles. How sad is that?
+
+**Jan 30, 2012**
+
+I continue to work on my make/xmingw/tasks.rb file. I copied the common_build() code and modified it to do the right thing for me. Almost.  I had forgotten that extensions and some gems require that ruby is called (extconf.rb) to generate makefiles and of course any knowledge of the cross compiler to use is lost when the make files are created and they get built with my Linux compiler. There are two approaches to fixing this (google land doesn't have a lot of hints). I know which one I'll try first though.
+
+I did however add some badly needed comments to my rake file mess to better describe what is happening or going to happen. I don't know why people don't comment their build files. At worst, the build takes 1 millisecond longer to process the comments. The pain of uncommented build files can be measured in hours.
