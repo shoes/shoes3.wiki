@@ -209,5 +209,5 @@ _Ah binject, my old friend. It's nice to see you again._  Not really, it's just 
 
 mkmf is not well documented but I believe there is a way to tell it which Ruby to use in it's makefiles. In make file practice, once you have one from the bad Ruby, it's doesn't bother to create a new one.  With a little bit of handholding I was able to manually link a binject.dll. So, I just need to get my xextconf.rb to tell mkmf about the right Ruby. 
 
-It's actually decent progress. Slow progress but one I get the formula correct for climbing the hill the other hills will be easier.
+It's actually decent progress. Slow progress but once I get the formula correct for climbing the first hill the other hills will be easier. Having looked at the code in mkmf.rb that I need to manipulate my way, I'm going to stop complaining about the Shoes rakefiles. Oh, there is much to whine about in the Shoes rakes files but once you stare them down, they aren't as scary as mkmf.rb.
 
