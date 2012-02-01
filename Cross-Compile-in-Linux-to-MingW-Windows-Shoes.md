@@ -202,3 +202,12 @@ Have I mentioned my admiration for the Shoes rakefiles lately? This page is the 
 I continue to work on my make/xmingw/tasks.rb file. I copied the common_build() code and modified it to do the right thing for me. Almost.  I had forgotten that extensions and some gems require that ruby is called (extconf.rb) to generate makefiles and of course any knowledge of the cross compiler to use is lost when the make files are created and they get built with my Linux compiler. There are two approaches to fixing this (google land doesn't have a lot of hints). I know which one I'll try first though.
 
 I did however add some badly needed comments to my rake file mess to better describe what is happening or going to happen. I don't know why people don't comment their build files. At worst, the build takes 1 millisecond longer to process the comments. The pain of uncommented build files can be measured in hours.
+
+**Jan 31, 2012**
+
+_Ah binject, my old friend. It's nice to see you again._  Not really, it's just the first extension to compile and it's been a learning experience.  Rather than damage normal builds I decided to make xextconf.rb files and call those from my rake files. Damage, you might ask? Oh yeah. extconf.rb and the makefiles it generates don't really understand cross compiling.  It turns out the in extconf.rb file is a 'require mkmf' which effectively does a 'require rbconfig'. It needs to pick up the cross compiled Ruby's rbconfig.rb instead of the Ruby that is running the script. That's not TOO hard to fix, now that I know how.  Passing in the includes directory so the mingw cross compiler can find the zlib.h? That took longer than I'd like but it looks simple now. At this point I can compile binject.c  but it won't link because the the binject-i386-mingw32.def is defective. Who created that? The generated Makefile calls Ruby to build that two line file. Which Ruby is used? The cross compiled Ruby! Not the Ruby that is building things or works. Sigh.
+
+mkmf is not well documented but I believe there is a way to tell it which Ruby to use in it's makefiles. In make file practice, once you have one from the bad Ruby, it's doesn't bother to create a new one.  With a little bit of handholding I was able to manually link a binject.dll. So, I just need to get my xextconf.rb to tell mkmf about the right Ruby. 
+
+It's actually decent progress. Slow progress but one I get the formula correct for climbing the hill the other hills will be easier.
+
