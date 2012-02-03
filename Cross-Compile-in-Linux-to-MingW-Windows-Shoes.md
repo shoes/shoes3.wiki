@@ -221,4 +221,10 @@ Shoes's hackers know I'm just a tiny bit away from the last of the C cross compi
 
 I suspect it's all about Windows. Rumour is you can can't mix dll and static libs or you go to hell. In a sane world, your Shoes.exe wouldn't require 20+ dlls in the same directory, most of them would be statically included into Shoes.dll. Of course that would be a different world than reality. SQLite3 and his VLC thingy would drive a free spirit like _why into a funk of pragmatism vs. responsibility of immense code bases and syncing shoes with them. Multiple versions of Ruby, Sqlite3, VLC, ever changing API's into them and a butt load of cheerleaders without the time or skill to help in the details. I'd go walkabout too.
 
-Opps, back to reality instead of projections. I'm going to let the sqlite3 wait for a good think through. Some of the extconf.rb could be 'whatever works' hacks, some could be short sighted and some could be freaking brilliant. 
+Opps, back to reality instead of projections. I'm going to let the sqlite3 wait for a good think through. Some of the extconf.rb could be 'whatever works' hacks, some could be and some could be freaking brilliant. 
+
+**Feb 2, 2012**
+
+I understand more about what Shoes is trying to do with Sqlite3. First, I had to download and cross compile Sqlite3 and install in my Mingw deps library. I chose to modify a couple of xextconf.rb (binject, sqlite3) and the calling tasks.rb to be all little more mkmf friendly. I can actually compile and the Shoes/sqlite3 .c code. Linking took a bit more effort but that too works. So, I've built all the gems and extensions and the Shoes code. I can now tackle the Builder task of `copy_deps_to_dist`. That should be fun.
+
+But first I'll `git add` all my xextconf.rb files. So far, I haven't changed a bit of Shoes c or ruby code or the normal rakefiles.  
