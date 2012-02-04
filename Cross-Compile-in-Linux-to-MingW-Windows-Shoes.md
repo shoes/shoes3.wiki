@@ -233,4 +233,18 @@ Feb 3, 2012
 
 Copy_deps_to_dist. Seems simple. Mostly. I had to replace some rbconfig derived values with my own. That make/xmingw/dlls file could be more useful in several ways. It should be built by a rake preflight task that verifies you have all the dlls and headers before you start compiling anything Shoes related.
 
-I was caught with libungif. I don't have a dll. I'm not surprised. That was a strange autoconf build. I'll have to fix it.  There's also some duplicate #defines complaints arising out of jpeg (I suspect I have confused headers (like more than I want in two many directories) and I worry about that winhttp.h that I borrowed from Wine.  I expect another round of confusion when I get to the stub: task of building against winhttp.dll and nsis code but that's for another day. I'm not feeling all _Code God_ today. Might take a break.
+I was caught with libungif. I don't have a dll. I'm not surprised. That was a strange autoconf build. I'll have to fix it.  There's also some duplicate #defines complaints arising out of jpeg (I suspect I have confused headers (like more than I want in two many directories) and I worry about that winhttp.h that I borrowed from Wine.  I expect another round of confusion when I get to the stub: task of building against winhttp.dll and nsis code but that's for another day. 
+
+Libungif is a mess. I can't get it to make a dll and its seriously unique in the world of OSS.  For now I just copied the dll that came with the Shoes3 Windows. Now I'm missing portaudio. Or I don't realise what I'm doing. Roger that. I just dug a hole by copying the missing dlls. On the bright side Sqlite3 uses the same libtool that ungif does but now has a new name libsqlite3.dll so if that libtool worked, then ungif's should too. Right? Right? I'm also missing libssl32.dll in my deps. I don't expect cross compile love.
+
+I'd better start a list of deps that I've  ignored, just to get things **to almost run**.
+1. Libungif
+2. libportaudio
+3. libssl32
+4. libeay32
+5. readline5
+6. libiconv2
+
+That's the missing dlls from the static make/xmingw/dll file. Which ones are really needed to be build  or can they just be copied or they have different names (like sqlite3 did). I don't know. Think about it. I have enough of .h and .def and .lib to compile and link with. What is really missing?
+
+I'm not feeling all _Code God_ today. Might take a break.
