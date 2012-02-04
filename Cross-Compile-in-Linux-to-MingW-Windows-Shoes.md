@@ -225,6 +225,12 @@ Opps, back to reality instead of projections. I'm going to let the sqlite3 wait 
 
 **Feb 2, 2012**
 
-I understand more about what Shoes is trying to do with Sqlite3. First, I had to download and cross compile Sqlite3 and install in my Mingw deps library. I chose to modify a couple of xextconf.rb (binject, sqlite3) and the calling tasks.rb to be all little more mkmf friendly. I can actually compile and the Shoes/sqlite3 .c code. Linking took a bit more effort but that too works. So, I've built all the gems and extensions and the Shoes code. I can now tackle the Builder task of `copy_deps_to_dist`. That should be fun.
+I understand more about what Shoes is trying to do with Sqlite3. First, I had to download and cross compile Sqlite3 and install it in my Mingw deps library. I chose to modify a couple of xextconf.rb (binject, sqlite3) and the calling tasks.rb to be all little more mkmf friendly. I can actually compile the Shoes/sqlite3 .c code. Linking took a bit more effort but that too works. So, I've built all the gems and extensions and the Shoes code. I can now tackle the Builder task of `copy_deps_to_dist`. That should be fun.
 
-But first I'll `git add` all my xextconf.rb files. So far, I haven't changed a bit of Shoes c or ruby code or the normal rakefiles.  
+But first I'll `git add` all my xextconf.rb files. So far, I haven't changed a bit of Shoes c or ruby code or the normal rakefiles. Everything has been in new directories and farking with new files.
+
+Feb 3, 2012
+
+Copy_deps_to_dist. Seems simple. Mostly. I had to replace some rbconfig derived values with my own. That make/xmingw/dlls file could be more useful in several ways. It should be built by a rake preflight task that verifies you have all the dlls and headers before you start compiling anything Shoes related.
+
+I was caught with libungif. I don't have a dll. I'm not surprised. That was a strange autoconf build. I'll have to fix it.  There's also some duplicate #defines complaints arising out of jpeg (I suspect I have confused headers (like more than I want in two many directories) and I worry about that winhttp.h that I borrowed from Wine.  I expect another round of confusion when I get to the stub: task of building against winhttp.dll and nsis code but that's for another day. I'm not feeling all _Code God_ today. Might take a break.
