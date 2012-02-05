@@ -257,5 +257,7 @@ OK. I should have an exe somewhere right? Something I can feed to wine? Nope. Th
 
 That fail allows me to move on to the install task which amounts to getting NSIS to run in Linux and build the Shoes.exe that will be installed on users system (or downloaded for script packaging or later at net install -the later problem I hope to fix).  Maybe I can get NSIS to build an .exe that Wine likes. But first the NSIS stuff.  At first glance the language in their configure scripts resembles some kind of embedded FORTH. 
 
+Turns out nsis 2.46 (the latest) is available in Ubuntu synaptic/apt=get/apptitude. That makes things easier. Whether it includes or requires scons is not known, yet
+
 
  
