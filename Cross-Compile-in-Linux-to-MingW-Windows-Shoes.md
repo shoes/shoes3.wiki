@@ -257,7 +257,16 @@ OK. I should have an exe somewhere right? Something I can feed to wine? Nope. Th
 
 That fail allows me to move on to the install task which amounts to getting NSIS to run in Linux and build the Shoes.exe that will be installed on users system (or downloaded for script packaging or later at net install -the later problem I hope to fix).  Maybe I can get NSIS to build an .exe that Wine likes. But first the NSIS stuff.  At first glance the language in their configure scripts resembles some kind of embedded FORTH. 
 
-Turns out nsis 2.46 (the latest) is available in Ubuntu synaptic/apt=get/apptitude. That makes things easier. Whether it includes or requires scons is not known, yet
+Turns out nsis 2.46 (the latest) is available in Ubuntu synaptic/apt-get/apptitude. That makes things easier. Whether it includes or requires scons is not known. It also adds a few files to my mingw cross compilers directories (.h files, mostly). 
+
+A bit of fooling around in my tasks.rb  and after a `rake -f crossmingw package` I have:
+
+>`ccoupe@twb:~/Projects/shoes$ ls -l pkg/`
+
+>`-rw-r--r-- 1 ccoupe ccoupe 5497691 2012-02-04 23:12 shoes-0.r1527.exe`
+
+In theory, that will install Shoes when a Windows user downloads it.  If it runs at all, it will not, not, repeat **not** package windows scripts for net install. The 5.4MB size is about right. It needs to be downloaded and installed by patient Windows users.  FWIW (a lot?) the install runs in Wine and asks the right questions and the button clicks install it somewhere in Wine. That just means the NSIS code is Wine compatible but it's a good sign that NSIS works mostly OK.  I've uploaded the file to my website as [http://www.mvmanila.com/public/shoes-0.r1527.exe](http://www.mvmanila.com/public/shoes-0.r1527.exe)
+That file does install in Oraclebox VM XP2 but I can't tell if it's my shoes running or older shoes. I'm not that Windows savvy. Note to self, adding build and target info at the bottom of the splash screen would be a good idea. 
 
 
  
