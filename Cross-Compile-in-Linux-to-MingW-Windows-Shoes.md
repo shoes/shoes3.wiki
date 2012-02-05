@@ -238,13 +238,24 @@ I was caught with libungif. I don't have a dll. I'm not surprised. That was a st
 Libungif is a mess. I can't get it to make a dll and its seriously unique in the world of OSS.  For now I just copied the dll that came with the Shoes3 Windows. Now I'm missing portaudio. Or I don't realise what I'm doing. Roger that. I just dug a hole by copying the missing dlls. On the bright side Sqlite3 uses the same libtool that ungif does but now has a new name libsqlite3.dll so if that libtool worked, then ungif's should too. Right? Right? I'm also missing libssl32.dll in my deps. I don't expect cross compile love.
 
 I'd better start a list of deps that I've  ignored, just to get things **to almost run**.
-1. Libungif
-2. libportaudio
-3. libssl32
-4. libeay32
-5. readline5
-6. libiconv2
+1. Libungif -- PITA to cross compile. Not Done but their was a dll in the gtk bundle. 
+2. libportaudio -- 
+3. libssl32 -- PITA to cross compile. Not Done. Watch out for version numbers. 
+4. libeay32 -- part of libssl32 compile. [Interesting Patches here.](http://fossies.org/unix/privat/xca-0.9.1.tar.gz:a/xca-0.9.1/misc/openssl-0.9.8-mingw32-cross.patch)
+5. readline5 -- Is this really needed or is it a Ruby thing that probably isn't needed by Shoes? It also fails to link. Probably fixable but I suspect the presence of the dll is good enough for Shoes. 
+6. libiconv2 -- Builds with my crosscompile.sh script and why is the source code 1.14 and the dll 2? Opps. It didn't . 
 
-That's the missing dlls from the static make/xmingw/dll file. Which ones are really needed to be build  or can they just be copied or they have different names (like sqlite3 did). I don't know. Think about it. I have enough of .h and .def and .lib to compile and link with. What is really missing?
+That's the missing dlls from the static make/xmingw/dll file. Which ones are really needed to be build  or can they just be copied or they have different names (like sqlite3 did). I don't know. 
 
-I'm not feeling all _Code God_ today. Might take a break.
+**Feb 4, 2012**
+
+I cleaned up or attempted to get some missing deps built from source. See the list just above.  I'm just going to copy the libssl32,libeay32,readline5 dlls from a working Shoes.  Time to remember how I got here. At the beginning I download a few deps like libungif and tried to build them. Then I downloaded gtk+-bundle_2.24.8-20111122_win32.zip which had a lot of shoes dependencies (.h. and .dll) and then I compiled some others (ruby 1.9.2 in particular) that were missing from the gtk2 bundle.  
+
+Ideally I would download the source code for all the deps and cross compile it. Maybe some day the world will be perfect and I'll have a perfect cross compiling environment. (I did run across a web site that has scripts for that - they start with building their own gcc to do the mingw compiling and a long list of deps and apps that the download and cross compile. That would be fun if you're fan of cross compiling). Me ? I want to get the next phase of building Shoes which creates the exe. The rake file :build finishes.
+
+OK. I should have an exe somewhere right? Something I can feed to wine? Nope. There is a shell script /dist/shoes that might work for mingw/msys users on Windows to start up and test their new Windows shoes. Useless to me. FWIW, running that shell script in Linux is good way to test your Swap partition and patience. Type your ^C in fast or wait and wait. OK. Good to Know. Don't run that. Call that an **epic fail**. I'll not be using wine to test (it wasn't a good experience the first time). I think Wine should be able to test a Shoes.exe but without an exe that's going to be difficult.
+
+That fail allows me to move on to the install task which amounts to getting NSIS to run in Linux and build the Shoes.exe that will be installed on users system (or downloaded for script packaging or later at net install -the later problem I hope to fix).  Maybe I can get NSIS to build an .exe that Wine likes. But first the NSIS stuff.  At first glance the language in their configure scripts resembles some kind of embedded FORTH. 
+
+
+ 
