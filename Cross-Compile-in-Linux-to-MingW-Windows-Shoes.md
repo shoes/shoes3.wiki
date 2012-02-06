@@ -253,7 +253,7 @@ I cleaned up or attempted to get some missing deps built from source. See the li
 
 Ideally I would download the source code for all the deps and cross compile it. Maybe some day the world will be perfect and I'll have a perfect cross compiling environment. (I did run across a web site that has scripts for that - they start with building their own gcc to do the mingw compiling and a long list of deps and apps that the download and cross compile. That would be fun if you're fan of cross compiling). Me ? I want to get the next phase of building Shoes which creates the exe. The rake file :build finishes.
 
-OK. I should have an exe somewhere right? Something I can feed to wine? Nope. There is a shell script /dist/shoes that might work for mingw/msys users on Windows to start up and test their new Windows shoes. Useless to me. FWIW, running that shell script in Linux is good way to test your Swap partition and patience. Type your ^C in fast or wait and wait. OK. Good to Know. Don't run that. Call that an **epic fail**. I'll not be using wine to test (it wasn't a good experience the first time). I think Wine should be able to test a Shoes.exe but without an exe that's going to be difficult.
+OK. I should have an exe somewhere right? Something I can feed to wine? Nope. There is a shell script /dist/shoes that might work for mingw/msys users on Windows to start up and test their new Windows shoes. Useless to me. FWIW, running that shell script in Linux is good way to test your Swap partition and patience. Type your ^C in fast or wait and wait. OK. Good to Know. Don't run that. Call that an **epic fail**.  I think Wine should be able to test a Shoes.exe but without an exe that's going to be difficult.
 
 That fail allows me to move on to the install task which amounts to getting NSIS to run in Linux and build the Shoes.exe that will be installed on users system (or downloaded for script packaging or later at net install -the later problem I hope to fix).  Maybe I can get NSIS to build an .exe that Wine likes. But first the NSIS stuff.  At first glance the language in their configure scripts resembles some kind of embedded FORTH. 
 
@@ -267,6 +267,16 @@ A bit of fooling around in my tasks.rb  and after a `rake -f crossmingw package`
 
 In theory, that will install Shoes when a Windows user downloads it.  If it runs at all, it will not, not, repeat **not** package windows scripts for net install. The 5.4MB size is about right. It needs to be downloaded and installed by patient Windows users.  FWIW (a lot?) the install runs in Wine and asks the right questions and the button clicks install it somewhere in Wine. That just means the NSIS code is Wine compatible but it's a good sign that NSIS works mostly OK.  I've uploaded the file to my website as [http://www.mvmanila.com/public/shoes-0.r1527.exe](http://www.mvmanila.com/public/shoes-0.r1527.exe)
 That file does install in Oraclebox VM XP2 but I can't tell if it's my shoes running or older shoes. I'm not that Windows savvy. Note to self, adding build and target info at the bottom of the splash screen would be a good idea. 
+
+Feb 5, 2012
+
+OK, the shoes installer I distributed did not work. Oh, the installer part (NSIS) did fine but without shoes.exe in the payload there is nothing to run.  You may remember my wondering about that. It's pretty obvious where shoes.exe is linked, at make/xmingw/tasks.rb:make_app(). I fail to see how a real Windows user with Mingw/MSYS  would fix it up when making the installer but that's not my problem to solve. 
+
+So I fixed that code and now I have a dist/shoes.exe and Wine whines about missing dll's. Evidently that monster gtk bundle built some new dependencies in there . I was missing libfontconfig-1, freetype6, libpng14-14,libexpat-1 and intl so I added those to the make/xmingw/dll file, rebuilt shoes and I have a shoes.exe that wine doesn't complain about like it did before. Sadly it doesn't seem to do anything graphical. No error messages. That is unlike Wine's complaint about the normal shoes. 
+
+Sadly, it does nothing in Windows either. Installs fine but does nothing when asked to run so it's comparable to Wine ;^) Good to know that Wine can help me debug. Wine should at least put up the start screen like it did before. Something is not correct with my Shoes.exe. 
+
+I wonder if main.c and appwin32.c are confused about about things. There is a lot of #ifdefs that could go wrong if they think the target system is the build system.
 
 
  
