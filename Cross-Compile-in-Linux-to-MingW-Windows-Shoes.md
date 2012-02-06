@@ -276,7 +276,7 @@ So I fixed that code and now I have a dist/shoes.exe and Wine whines about missi
 
 Sadly, it does nothing in Windows either. Installs fine but does nothing when asked to run so it's comparable to Wine ;^) Good to know that Wine can help me debug. Wine should at least put up the start screen like it did before. Something is not correct with my Shoes.exe. 
 
-I wonder if main.c and appwin32.c are confused about about things. There is a lot of #ifdefs that could go wrong if they think the target system is the build system.
+I wonder if main.c and appwin32.c are confused about about things? There is a lot of #ifdefs that could go wrong if they think the target system is the build system. That looks clean at first glance. It could also be a ruby linking problem. In Linux, with a hand built Ruby you can get some odd startup problems. It might be time to learn about the Wine debugger (and not strip symbols)! Ick. Debuggers are better than hex coredumps though. 
 
 
  
