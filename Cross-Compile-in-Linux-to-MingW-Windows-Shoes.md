@@ -284,7 +284,9 @@ Turns out that ashbb put together a little script to replace lib/shoes.rb for te
 
 There is a 1.9.1p431 I could try (probably will). I did a comparison of win32.c between 1.9.1 and 1.9.2 and it's a massive amount of changes. Obviously 1.9.2 (or .3 if it worked) would be the better choice for debugging lib/shoes.rb. Presumably, 1.9.3 builds on 1.9.2.
 
-Sigh. 1.9.1p431 fails with the same problem. Just for giggles, I might try to fix it in win32.c. No, I was right, it's the road to hell. Frankly if Red Shoes has a future. 1.9.2 and 1.9.3 need to be handled by Windows (cross compiled or native compile) and lib/shoes.rb
+Sigh. 1.9.1p431 fails with the same problem. Just for giggles, I might try to fix it in win32.c. No, I was right, it's the road to hell. Frankly if Red Shoes has a future. 1.9.2 and 1.9.3 need to be handled by Windows (cross compiled or native compile) and lib/shoes.rb and that means a lot of work. I can't step through the ruby with gdb or winegdb and wine tosses up a critical section error if I try a $stdout.puts from ruby.
+
+Time for rethinking.
 
 
  
