@@ -278,5 +278,13 @@ Sadly, it does nothing in Windows either. Installs fine but does nothing when as
 
 I wonder if main.c and appwin32.c are confused about about things? There is a lot of #ifdefs that could go wrong if they think the target system is the build system. That looks clean at first glance. It could also be a ruby linking problem. In Linux, with a hand built Ruby you can get some odd startup problems. It might be time to learn about the Wine debugger (and not strip symbols)! Ick. Debuggers are better than hex coredumps though. 
 
+Feb 6,2012
+
+Turns out that ashbb put together a little script to replace lib/shoes.rb for testing purposes and yes, it runs on Windows and even runs on Wine. Which means lib/shoes.rb has platform and/or ruby version issues. I'm guessing both. Since Ruby 1.9.3 doesn't work on my Linux box (rvm build), I'm not going to cross compile that. I tried going backwards to build 1.9.1p376 and it wouldn't cross compile win32/win32.c -- it complains about a (const *) *buf += len where buf is defined as (void *). There is a special place in hell for debugging casts and I don't want go back in there. 
+
+There is a 1.9.1p431 I could try (probably will). I did a comparison of win32.c between 1.9.1 and 1.9.2 and it's a massive amount of changes. Obviously 1.9.2 (or .3 if it worked) would be the better choice for debugging lib/shoes.rb. Presumably, 1.9.3 builds on 1.9.2.
+
+Sigh. 1.9.1p431 fails with the same problem. Just for giggles, I might try to fix it in win32.c. No, I was right, it's the road to hell. Frankly if Red Shoes has a future. 1.9.2 and 1.9.3 need to be handled by Windows (cross compiled or native compile) and lib/shoes.rb
+
 
  
