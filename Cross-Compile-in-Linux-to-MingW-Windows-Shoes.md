@@ -286,7 +286,14 @@ There is a 1.9.1p431 I could try (probably will). I did a comparison of win32.c 
 
 Sigh. 1.9.1p431 fails with the same problem. Just for giggles, I might try to fix it in win32.c. No, I was right, it's the road to hell. Frankly if Red Shoes has a future. 1.9.2 and 1.9.3 need to be handled by Windows (cross compiled or native compile) and lib/shoes.rb and that means a lot of work. I can't step through the ruby with gdb or winegdb and wine tosses up a critical section error if I try a $stdout.puts from ruby.
 
-Time for rethinking.
+Time for some rethinking.
 
+_(A few hours later)_ The normal Shoes lib/shoes.rb does all kinds of stuff - it parses the command line and dispatches to gem (hmm) and packager (hmm) and manual. Ashbb's code snippet doesn't include all that. **That is a serious clue**. For debugging a Shoes loading problem in Windows/Wine all that fun stuff has to go dark. If it still fails to get a splash screen (or the expected Wine whines) then I'll know the problem isn't gem/packager/manual mixins and mixups.  In other words, make the smallest test case lib/shoes that works and then start addings things until the offender appears. Tonight, I'm guessing gem handling and load paths are misbehaving. But that's tonight. Might be something else tomorrow.  And yes it would be nice to log progress or debugging messages to Wine from ruby. 
+
+So I started by adding the #requires at the top of the regular lib/shoes.rb to the dist/lib/shoes.rb that ashbb wrote that works. Fail. Sweet! Just 10 lines of Shoes.rb causes a fail. Comment out the requires one by one in a skillful manner and it
+> `if Object.const_defined? :Shoes
+#  require 'shoes/image'
+end
+`
 
  
