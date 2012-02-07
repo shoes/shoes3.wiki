@@ -291,9 +291,14 @@ Time for some rethinking.
 _(A few hours later)_ The normal Shoes lib/shoes.rb does all kinds of stuff - it parses the command line and dispatches to gem (hmm) and packager (hmm) and manual. Ashbb's code snippet doesn't include all that. **That is a serious clue**. For debugging a Shoes loading problem in Windows/Wine all that fun stuff has to go dark. If it still fails to get a splash screen (or the expected Wine whines) then I'll know the problem isn't gem/packager/manual mixins and mixups.  In other words, make the smallest test case lib/shoes that works and then start addings things until the offender appears. Tonight, I'm guessing gem handling and load paths are misbehaving. But that's tonight. Might be something else tomorrow.  And yes it would be nice to log progress or debugging messages to Wine from ruby. 
 
 So I started by adding the #requires at the top of the regular lib/shoes.rb to the dist/lib/shoes.rb that ashbb wrote that works. Fail. Sweet! Just 10 lines of Shoes.rb causes a fail. Comment out the requires one by one in a skillful manner and it
-> `if Object.const_defined? :Shoes
-#  require 'shoes/image'
-end
-`
+
+> `if Object.const_defined? :Shoes`
+
+>`  require 'shoes/image'`
+
+>`end`
+
+
+Yes, it is shoes/image that fails. Comment out the require and the test script works. Leave in and  Wine (presumably Windows) doesn't run.  Why shoes needs to define constants in Object is a whine of my misunderstanding, but it does and shoes/image require fails in 1.9.2/Mingw/Wine. This finding does not mean those other commented out requires are good. It just means that `require 'shoes/images'` has a problem in 1.9.2. uncommenting `require 'open-uri'` causes a fail and that would certainly cascade down hill and it would certainly fit the issues of winhttp. But that could be confirmation bias. I know winhttp is going to be a problem and I'm looking for it where it doesn't exist. 
 
  
