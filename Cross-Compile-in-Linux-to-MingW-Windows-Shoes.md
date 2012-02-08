@@ -301,11 +301,15 @@ So I started by adding the #requires at the top of the regular lib/shoes.rb to t
 
 Yes, it is shoes/image that fails. Comment out the require and the test script works. Leave in and  Wine (presumably Windows) doesn't run.  Why shoes needs to define constants in Object is a whine of my misunderstanding, but it does and shoes/image require fails in 1.9.2/Mingw/Wine. This finding does not mean those other commented out requires are good. It just means that `require 'shoes/images'` has a problem in 1.9.2. uncommenting `require 'open-uri'` causes a fail and that would certainly cascade down hill and it  
 
-Feb 7, 2012
+**Feb 7, 2012**
 
 Turns out it is open-uri and Ruby 1.9.2 and it might be fixed if I had used a more up to date Shoes code base since later lib/shoes.rb appear to have fixes for `uninitialized constant Encoding::UTF_7`.  I'm going to commit my rakefiles to my git repo even though they are far from perfect. That way they can be shared. 
 
 Then I'll figure out how to get my repo synced with the current build.  I'll also build a newer version of the exe. 
+
+I built a newer version of Shoes.exe, 0.r1741. It fails on XP and Wine. The good news? Both throw up a failure dialogue. In a sick way, it is progress since I've managed to duplicate ashbb's complaint that Shoes/1.9.2/Windows doesn't work. That means the cross compile is successful (in a sick way). My effort is no longer proof of concept. Cross compiling does work and Wine is a useful test bed because Wine reports an access to location 0x0 and lots of thread dump info just like Linux does when Shoes hits a machine level exception buy using a null pointer. 
+
+I'll have to recompile ruby and shoes and not strip the debugging info and hope winedbg reports more info about the offending caller. If it is a threading issue, then gdb or winegdb can effect the timing (as in it won't fail reliably). That too would be good to know, if it happens. 
 
 
  
