@@ -299,6 +299,13 @@ So I started by adding the #requires at the top of the regular lib/shoes.rb to t
 >`end`
 
 
-Yes, it is shoes/image that fails. Comment out the require and the test script works. Leave in and  Wine (presumably Windows) doesn't run.  Why shoes needs to define constants in Object is a whine of my misunderstanding, but it does and shoes/image require fails in 1.9.2/Mingw/Wine. This finding does not mean those other commented out requires are good. It just means that `require 'shoes/images'` has a problem in 1.9.2. uncommenting `require 'open-uri'` causes a fail and that would certainly cascade down hill and it would certainly fit the issues of winhttp. But that could be confirmation bias. I know winhttp is going to be a problem and I'm looking for it where it doesn't exist. 
+Yes, it is shoes/image that fails. Comment out the require and the test script works. Leave in and  Wine (presumably Windows) doesn't run.  Why shoes needs to define constants in Object is a whine of my misunderstanding, but it does and shoes/image require fails in 1.9.2/Mingw/Wine. This finding does not mean those other commented out requires are good. It just means that `require 'shoes/images'` has a problem in 1.9.2. uncommenting `require 'open-uri'` causes a fail and that would certainly cascade down hill and it  
+
+Feb 7, 2012
+
+Turns out it is open-uri and Ruby 1.9.2 and it might be fixed if I had used a more up to date Shoes code base since later lib/shoes.rb appear to have fixes for `uninitialized constant Encoding::UTF_7`.  I'm going to commit my rakefiles to my git repo even though they are far from perfect. That way they can be shared. 
+
+Then I'll figure out how to get my repo synced with the current build.  I'll also build a newer version of the exe. 
+
 
  
