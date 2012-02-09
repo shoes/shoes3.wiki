@@ -311,5 +311,9 @@ I built a newer version of Shoes.exe, 0.r1741. It fails on XP and Wine. The good
 
 I'll have to recompile ruby and shoes and not strip the debugging info and hope winedbg reports more info about the offending caller. If it is a threading issue, then gdb or winegdb can effect the timing (as in it won't fail reliably). That too would be good to know, if it happens. 
 
+Feb 08, 2012
 
+Looking at the stack backtrace reported by Wine indicates that the null pointer exception happens early in the Shoes startup which would explain why ashbb's trick of replace lib/shoes.rb doesn't work for my r1741.exe. It's not getting that far. Which is pretty odd since its the same ruby and dlls.  
+
+You can do `winedbg shoes.exe` or `winedbg --gdb shoes.exe`. The --gdb variant shows the the loading of the dll's and Wine believes something from libshoes.dll is incorrectly calling `create_alpha_bitmap` via an unknown path. I'm disturbed by all the Shoes code that assumes a certain version **and patch level** of Ruby
  
