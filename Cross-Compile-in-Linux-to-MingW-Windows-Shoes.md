@@ -326,6 +326,16 @@ Assuming the error message to mean that an icon file is missing or malformed let
 
 What would Shoes or Ruby change that fails to load an icon. 1) get the path wrong or 2) call a Ruby internal API that has changed and Shoes didn't. 3) Both. 
 
+Feb 10, 2012
+
+Rat holes! You'd think I could detect them better after all these years. The cursor icon stuff appears to be a winedbg --gdb thing and less of a Shoe problem. Since it's the same ruby and dependencies dlls the only difference is the Shoes version that almost works and the Shoes version that completely doesn't and there is likely to be very few C level code changes between those two Shoes since no one is maintaining the Windows C code (or the other platform's C code). That means the error is likely to be in the lib/shoes.rb code. 
+
+So I went back to debugging why the -r15xx almost works. Bingo! I may have copied the Ruby library into the wrong place. I may have copied the Ruby std lib from the wrong place in my rake file. I like this. It puts the problem back on what I did and I can fix that instead of mysterious rat holes. 
+
+Indeed. A `make install` in the xmingw/ruby-1.9.2p290/ does some additional contortions or the libraries. Remember, that when I do a make install the destination is /home/ccoupe/Projects/xmingw/[includes|lib|bin| I should not copy from the ruby directory, I should copy from where the (cross compiled Ruby was 'installed'). ** Damn you subtle differences.**
+
+I'm not saying that will fix everything, but it's a good place to start and its my Rake file that gets fixed instead of the C or Ruby code. 
+
 
 
  
