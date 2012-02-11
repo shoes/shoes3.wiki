@@ -318,7 +318,7 @@ Looking at the stack backtrace reported by Wine indicates that the null pointer 
 You can do `winedbg shoes.exe` or `winedbg --gdb shoes.exe`. The --gdb variant shows the the loading of the dll's and Wine believes something from libshoes.dll is incorrectly calling `create_alpha_bitmap` via an unknown path path to cursoricon.c (part of Wine or Windows). 
 `693	cursoricon.c: No such file or directory`
 
-Feb 09, 2012
+**Feb 09, 2012**
 
 I'm certainly willing to believe that Shoes creates a cursor via Windows API's and there might be a missing file involved. But what happened in Ruby level Shoes code to cause this? Is this some sort of Ruby 1.9.1 vs Ruby 1.9.2 issue?.  An interesting note. rake clean doesn't remove the compiled object files in shoes/native. Boo.  They always get compiled, right? but...
 
@@ -326,15 +326,15 @@ Assuming the error message to mean that an icon file is missing or malformed let
 
 What would Shoes or Ruby change that fails to load an icon. 1) get the path wrong or 2) call a Ruby internal API that has changed and Shoes didn't. 3) Both. 
 
-Feb 10, 2012
+**Feb 10, 2012**
 
-Rat holes! You'd think I could detect them better after all these years. The cursor icon stuff appears to be a winedbg --gdb thing and less of a Shoe problem. Since it's the same ruby and dependencies dlls the only difference is the Shoes version that almost works and the Shoes version that completely doesn't and there is likely to be very few C level code changes between those two Shoes since no one is maintaining the Windows C code (or the other platform's C code). That means the error is likely to be in the lib/shoes.rb code. 
+Rat holes! You'd think I could detect them better after all these years. The cursor icon stuff appears to be a winedbg --gdb thing and less of a Shoe problem. Since it's the same ruby and dependencies dlls the only difference is the Shoes version that almost works and the Shoes version that completely doesn't work and there is likely to be very few C level code changes between those two Shoes since no one is maintaining the Windows C code (or the other platform's C code). That means the error is likely to be in the lib/shoes.rb code. 
 
 So I went back to debugging why the -r15xx almost works. Bingo! I may have copied the Ruby library into the wrong place. I may have copied the Ruby std lib from the wrong place in my rake file. I like this. It puts the problem back on what I did and I can fix that instead of mysterious rat holes. 
 
 Indeed. A `make install` in the xmingw/ruby-1.9.2p290/ does some additional contortions or the libraries. Remember, that when I do a make install the destination is /home/ccoupe/Projects/xmingw/[includes|lib|bin| I should not copy from the ruby directory, I should copy from where the (cross compiled Ruby was 'installed'). ** Damn you subtle differences.**
 
-I'm not saying that will fix everything, but it's a good place to start and its my Rake file that gets fixed instead of the C or Ruby code. 
+I'm not saying that will fix everything, but it's a good place to start and its my Rake files that get fixed instead of the C or Ruby code. Even if it doesn't work, my rake files still need some clean up from the hacking. One step back, two steps forward?
 
 
 
