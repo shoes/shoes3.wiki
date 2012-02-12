@@ -336,6 +336,9 @@ Indeed. A `make install` in the xmingw/ruby-1.9.2p290/ does some additional cont
 
 I'm not saying that will fix everything, but it's a good place to start and its my Rake files that get fixed instead of the C or Ruby code. Even if it doesn't work, my rake files still need some clean up from the hacking. One step back, two steps forward?
 
+**Feb 12, 2012**
+
+I'm deep into where Shoes expects ruby standard libraries (say bigdecimal) to be and where the Rakefiles put them. I'm certain that if any of them need a binary so/dll and many will, it's not going work. My standard Ruby Standard .so live in i386-mingw32 and not in mingw. Did I mention I'm very confused?
 
 
  
