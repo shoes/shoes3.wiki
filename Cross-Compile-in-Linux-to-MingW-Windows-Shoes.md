@@ -355,4 +355,10 @@ If you've assembled all that in your head, **know thee** that extension binary l
 
 I should look at the Shoes start up code before choosing.  Before then, I can get the rake files to build the dist/ruby/lib properly for either chose of arch names. I'm aware of the problem ahead and the knowledge I lack and I know where to look for the answers.  I hack with knowledge.  Getting shit to compile is not knowledge. Getting it to link is skilful. Getting it run? I'm going to fix getting  my rakefiles to build and copy to dist/ruby/lib either way.
 
+Silly me (or dumb shit me)? I have a copy of what is installed on a Windows system. In ruby/lib/ the subdirectory is `i386-mingw32`. Just like my build. Scurry to fix my rake files. I'm doing this with Shoes-r1527 (it's old, pre ruby 1.9.2), Pay attention, it going to get fun!
+
+'ccoupe@twb:~/Projects/shoes/dist$ wine shoes.exe` gets me the expected error. as in  nothing reported or working. Hey, failing gently is a sign of success in Windows. I put my windebug-lib-shoes.rb script in place of shoes.rb. I got the UTF_7 error, Expected. Good so far. I copied in a few lines of code from Shoe-1741 (?) that dealt with encoding but. Previously my Error trap went from UTF_7 whine to a 'file not found' on require 'open-uri'.
+
+Now it reports **no errors** for the require or the encoding  Oh holy shit! Dance for Joy! There is a a good chance my cross compile might work for Shoes-r1741. I'm not saying the job is done but I see the light at the end of the tunnel.
+
  
