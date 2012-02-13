@@ -332,13 +332,27 @@ Rat holes! You'd think I could detect them better after all these years. The cur
 
 So I went back to debugging why the -r15xx almost works. Bingo! I may have copied the Ruby library into the wrong place. I may have copied the Ruby std lib from the wrong place in my rake file. I like this. It puts the problem back on what I did and I can fix that instead of mysterious rat holes. 
 
-Indeed. A `make install` in the xmingw/ruby-1.9.2p290/ does some additional contortions or the libraries. Remember, that when I do a make install the destination is /home/ccoupe/Projects/xmingw/[includes|lib|bin| I should not copy from the ruby directory, I should copy from where the (cross compiled Ruby was 'installed'). ** Damn you subtle differences.**
+Indeed. A `make install` in the xmingw/ruby-1.9.2p290/ does some additional contortions or the libraries. Remember, that when I do a make install the destination is /home/ccoupe/Projects/xmingw/[includes|lib|bin| I should not copy from the ruby directory, I should copy from where the (cross compiled Ruby was 'installed'). 
+**Damn you subtle differences!**
 
 I'm not saying that will fix everything, but it's a good place to start and its my Rake files that get fixed instead of the C or Ruby code. Even if it doesn't work, my rake files still need some clean up from the hacking. One step back, two steps forward?
 
-**Feb 12, 2012**
+**Feb 11, 2012**
 
 I'm deep into where Shoes expects ruby standard libraries (say bigdecimal) to be and where the Rakefiles put them. I'm certain that if any of them need a binary so/dll and many will, it's not going work. My standard Ruby Standard .so live in i386-mingw32 and not in mingw. Did I mention I'm very confused?
 
+Feb 12, 2012
+
+I've got a Linux Shoes obviously and I _assume_ that MingW Shoes will have a similar layout in dist/ruby/* and that turns out to be surprisingly tricky to do, thank you _cp-r semantics_.  That can be sorted out. 
+
+This might be a good time to review what is in dist/ruby/. Only two directories gem/ and lib/. The gem/ contents include the **_Shoes gems_**: hpricot, json, sqlite3. Within those are the  ruby and compiled C glue binary lib to connect with the .so (or .dll) somewhere else.  That gems dir is created by the rakefiles and it appears they match between Linux and my cross compiled mingw Shoes. I'll move on.
+
+The dist/ruby/lib directory is where all the Ruby Standard Library lives. Many are just Ruby (.rb) code but some need binary support libraries (so/dll/...) and those binaries live in a subdirectory. These binaries get copied from the Ruby location. **Copied.** For my 64 bit Ubuntu box it's x86_64-linux/. For 32 bit Ubuntu it would have a different name.  For all the versions of OSX, there would be different names. For Windows there is ...?
+
+mingw and i386-mingw32. The first is where the distributed Windows compiled MingW Shoes looks. The second is where my cross compiled Ruby is going to look. I think. But who knows? Shoes could tell Ruby where to look and I suspect it does. I suspect it tells Ruby to look based on RUBY_PLATFORM in which case `mingw` is the place to copy things to. 
+
+If you've assembled all that in your head, **know thee** that extension binary libraries like binject.so need to be copied in there by the rake files. Stop and ponder that. It's one reason you can't expect to distribute a universal Linux binary.
+
+I should look at the Shoes start up code before choosing.  Before then, I can get the rake files to build the dist/ruby/lib properly for either chose of arch names. I'm aware of the problem ahead and the knowledge I lack and I know where to look for the answers.  I hack with knowledge.  Getting shit to compile is not knowledge. Getting it to link is skilful. Getting it run? I'm going to fix getting  my rakefiles to build and copy to dist/ruby/lib either way.
 
  
