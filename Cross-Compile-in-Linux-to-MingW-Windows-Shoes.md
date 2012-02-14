@@ -357,8 +357,14 @@ I should look at the Shoes start up code before choosing.  Before then, I can ge
 
 Silly me (or dumb shit me)? I have a copy of what is installed on a Windows system. In ruby/lib/ the subdirectory is `i386-mingw32`. Just like my build. Scurry to fix my rake files. I'm doing this with Shoes-r1527 (it's old, pre ruby 1.9.2), Pay attention, it going to get fun!
 
-'ccoupe@twb:~/Projects/shoes/dist$ wine shoes.exe` gets me the expected error. as in  nothing reported or working. Hey, failing gently is a sign of success in Windows. I put my windebug-lib-shoes.rb script in place of shoes.rb. I got the UTF_7 error, Expected. Good so far. I copied in a few lines of code from Shoe-1741 (?) that dealt with encoding but. Previously my Error trap went from UTF_7 whine to a 'file not found' on require 'open-uri'.
+'ccoupe@twb:~/Projects/shoes/dist$ wine shoes.exe` gets me the expected error. as in  nothing reported or working. Hey, failing gently is a sign of success in Windows. I put my windebug-lib-shoes.rb script in place of shoes.rb. I got the UTF_7 error, Expected. Good so far. I copied in a few lines of code from Shoe-1741 (?) that dealt with encoding Previously my Error trap went from UTF_7 whine to a 'file not found' on require 'open-uri'.
 
 Now it reports **no errors** for the require or the encoding  Oh holy shit! Dance for Joy! There is a a good chance my cross compile might work for Shoes-r1741. I'm not saying the job is done but I see the light at the end of the tunnel.
 
- 
+**Feb 13, 2012**
+
+I added a few more requires from shoes.rb (r1741) and then I got an error thrown from `require_relative 'shoes/cache'`, "code converter not found (UTF-16LE to ASCII-8BIT). Also of interest is an error message from Wine: `Z:/home/ccoupe/Projects/shoes/dist/ruby/lib/i386-mingw32/enc/utf_16le.so: warning: already initialized constant UTF_16LE`
+
+Up to now I've been using the Shoes (r1527) code for testing. Time to switch to the r1741 and see if that error shoes up.  So I switched. Compiles just fine of course and fails spectacularly with an impressive thread dump and backtrace. That old reference to 0x0000000.  That means something in Shoes between r1527 and r1741 is wrong for mingw.  Hmmm. I must ponder this.
+
+On one hand, its winedbg without symbolic support. Ugg. Or use an old version of Shoes and reinvent all changes made to 1.9.2 or ?
