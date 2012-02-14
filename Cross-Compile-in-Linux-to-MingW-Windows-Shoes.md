@@ -368,3 +368,7 @@ I added a few more requires from shoes.rb (r1741) and then I got an error thrown
 Up to now I've been using the Shoes (r1527) code for testing. Time to switch to the r1741 and see if that error shoes up.  So I switched. Compiles just fine of course and fails spectacularly with an impressive thread dump and backtrace. That old reference to 0x0000000.  That means something in Shoes between r1527 and r1741 is wrong for mingw.  Hmmm. I must ponder this.
 
 On one hand, its winedbg without symbolic support. Ugg. Or use an old version of Shoes and reinvent all changes made to 1.9.2 or ?
+
+Or do a diff on what changed from r1527 to r1741 in shoes.rb. Very little and most of it encoding related and conditional to linux or darwin which makes sense because I may be the first person to test this in mingw with a hand built Windows ruby 1.9.2 that didn't come from RubyInstaller. Note the caveats. Details matter. This not a good time to just hack till it works (unless I do). First I have to know what I'm hacking around in and I don't know this encoding thing.
+
+I also dislike the negative logic of 'unless' applied to long strings of code class creating code. I know, all the kool kids do it and I'm a fuddy duddy that is not up to the demands of post modern Rubyism. Then again, I'm the one in here fixing yrz codes. 
