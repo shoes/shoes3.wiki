@@ -371,4 +371,14 @@ On one hand, its winedbg without symbolic support. Ugg. Or use an old version of
 
 Or do a diff on what changed from r1527 to r1741 in shoes.rb. Very little and most of it encoding related and conditional to linux or darwin which makes sense because I may be the first person to test this in mingw with a hand built Windows ruby 1.9.2 that didn't come from RubyInstaller. Note the caveats. Details matter. This not a good time to just hack till it works (unless I do). First I have to know what I'm hacking around in and I don't know this encoding thing.
 
-I also dislike the negative logic of 'unless' applied to long strings of code class creating code. I know, all the kool kids do it and I'm a fuddy duddy that is not up to the demands of post modern Rubyism. Then again, I'm the one in here fixing yrz codes. 
+I also dislike the negative logic of 'unless' applied to long strings of code class creating code. I know, all the kool kids do it and I'm a fuddy duddy that is not up to the demands of post modern Rubyism. Then again, I'm the one in here fixing yrz codes and adding comments in case some other non-wizard wants to help in the future.  I think I'll get r1527 working in Wine and Windows and then the wizards can integrate those changes into the mainline when they get cross compile that and test it. I'd rather learn about Ruby 1.9.2 and encodings than deal with git. 
+
+Speaking of git. I committed and pushed my latest rake file changes that get the dist/libs correct enough.
+
+Oh Noes! I peeked at shoes/cache.rb! That may not be sufficiently cross platform for Wine and cross compiling. I don't know why it's called cache either because that caching is not going on in their. There is something disturbing in there that I haven't accommodated. Who knew? 
+
+This what happens, you get deep in the weeds, thinking about UTF encodings and ignored the obvious - look in the file that was pointed to as causing the problem. I'm not saying the Encoding errors I've mentioned don't play a part. A diff of what changed in in cache.rb from r1527 to r1741. Oh my. RUBY_PLATFORM is replaced with SHOES_RUBY_PLATFORM. If memory serves that was introduced for compiling multiple versions of OSX (10.5, 6, 7, 8). Whatever.  Except I'm trying to limp r1527 into working and cache.db is throwing the error about encodings.
+
+Some many errors. Deep hole running everywhere.
+
+Another entry for the The Developers Tour, Wiki entry. 
