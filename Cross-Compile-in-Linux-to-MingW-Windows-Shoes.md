@@ -379,8 +379,10 @@ Oh Noes! I peeked at shoes/cache.rb! That may not be sufficiently cross platform
 
 This is what happens, you get deep in the weeds, thinking about UTF encodings and ignored the obvious - look in the file that was pointed to as causing the problem. I'm not saying the Encoding errors I've mentioned don't play a part. A diff of what changed in in cache.rb from r1527 to r1741. Oh my. RUBY_PLATFORM is replaced with SHOES_RUBY_PLATFORM. If memory serves that was introduced for compiling multiple versions of OSX (10.5, 6, 7, 8). Whatever.  Except I'm trying to limp r1527 into working and cache.db is throwing the error about encodings.
 
-Feb 14, 2012
+**Feb 14, 2012**
 
 After inspection, there is no obvious reason why cache.rb should throw exceptions or even why it thinks something is UTF_16LE and needs converting and try to init a converter (.so) that's already initialised. I also have to consider that Wine could be confused. 
 
 FWIW, lib/shoes/shybuilder.rb will also trigger the same error. That file explicitly claims to need UTF-8. Oh my, there are other files in lib/shoes that set encodings at the top of the script. I really didn't want to know that.
+
+This will be fun. I modified my debugging shoes.rb to report __ENCODING__ along with the exception error message. US-ASCII appears to be the default from Wine/MingW/Shoes. On Linux (and I suspect OSX) UTF-8 is the default. That could explain the error, or be a red herring, but it's **one hell of a RED FLAG**. Now that I know some ruby files have the _magic encoding_ to UTF-8 someone saw this problem before and hacked around it.
