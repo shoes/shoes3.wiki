@@ -377,8 +377,10 @@ Speaking of git. I committed and pushed my latest rake file changes that get the
 
 Oh Noes! I peeked at shoes/cache.rb! That may not be sufficiently cross platform for Wine and cross compiling. I don't know why it's called cache either because that caching is not going on in their. There is something disturbing in there that I haven't accommodated. Who knew? 
 
-This what happens, you get deep in the weeds, thinking about UTF encodings and ignored the obvious - look in the file that was pointed to as causing the problem. I'm not saying the Encoding errors I've mentioned don't play a part. A diff of what changed in in cache.rb from r1527 to r1741. Oh my. RUBY_PLATFORM is replaced with SHOES_RUBY_PLATFORM. If memory serves that was introduced for compiling multiple versions of OSX (10.5, 6, 7, 8). Whatever.  Except I'm trying to limp r1527 into working and cache.db is throwing the error about encodings.
+This is what happens, you get deep in the weeds, thinking about UTF encodings and ignored the obvious - look in the file that was pointed to as causing the problem. I'm not saying the Encoding errors I've mentioned don't play a part. A diff of what changed in in cache.rb from r1527 to r1741. Oh my. RUBY_PLATFORM is replaced with SHOES_RUBY_PLATFORM. If memory serves that was introduced for compiling multiple versions of OSX (10.5, 6, 7, 8). Whatever.  Except I'm trying to limp r1527 into working and cache.db is throwing the error about encodings.
 
-Some many errors. Deep hole running everywhere.
+Feb 14, 2012
 
-Another entry for the The Developers Tour, Wiki entry. 
+After inspection, there is no obvious reason why cache.rb should throw exceptions or even why it thinks something is UTF_16LE and needs converting and try to init a converter (.so) that's already initialised. I also have to consider that Wine could be confused. 
+
+FWIW, lib/shoes/shybuilder.rb will also trigger the same error. That file explicitly claims to need UTF-8. Oh my, there are other files in lib/shoes that set encodings at the top of the script. I really didn't want to know that.
