@@ -386,3 +386,7 @@ After inspection, there is no obvious reason why cache.rb should throw exception
 FWIW, lib/shoes/shybuilder.rb will also trigger the same error. That file explicitly claims to need UTF-8. Oh my, there are other files in lib/shoes that set encodings at the top of the script. I really didn't want to know that.
 
 This will be fun. I modified my debugging shoes.rb to report __ENCODING__ along with the exception error message. US-ASCII appears to be the default from Wine/MingW/Shoes. On Linux (and I suspect OSX) UTF-8 is the default. That could explain the error, or be a red herring, but it's **one hell of a RED FLAG**. Now that I know some ruby files have the _magic encoding_ to UTF-8 someone saw this problem before and hacked around it.
+
+**Feb 15, 2012**
+
+Sigh, the encoding holes gets deeper. Windows XP reports that __ENCODING__ is US-ASCII so I can't blame Wine for that. Maybe Ruby could be cross compiled to do something else? It's all very confusing although [attempts to educate me](http://blog.grayproductions.net/articles/ruby_19s_three_default_encodings)
