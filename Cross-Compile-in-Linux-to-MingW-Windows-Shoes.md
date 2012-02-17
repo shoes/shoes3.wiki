@@ -392,3 +392,16 @@ This will be fun. I modified my debugging shoes.rb to report __ENCODING__ along 
 Sigh, the encoding holes gets deeper. Windows XP reports that __ENCODING__ is US-ASCII so I can't blame Wine for that. Maybe Ruby could be cross compiled to do something else? It's all very confusing although [attempts to educate me](http://blog.grayproductions.net/articles/ruby_19s_three_default_encodings)
 
 As it turns outs there a lots of magic comments that set the encoding within the Ruby libraries. Some call for US-ASCII, some for ASCII-8BIT. What a freaking mess!  Remember that the error message that it can't convert from UTF_16LE to ASCII-8BIT? I do.  If I understand correctly all the bits of strings, script code or file contents get converted to [probably] UTF_16LE (or 16BE, 32LE, 32BE for some people). Each new string (code or file contents) is tagged with what it came from and they all get converted to whatever what everever is asked for. I don't have a UTF_16LE internal to ASCII-8BIT external converter or much more likely I haven't mapped US-ASCII to be the same as ASCII-8BIT (because they aren't same) but for display purposes they probably are. Confused? What about the UTF-7 error I hacked around.? 
+
+**Feb 16, 2012**
+
+Grrr. Remember that UTF-7 problem and the Shoes fix in r1741 (create the class entry without any meat in the class).  That is not a fix, that is a _hack_. My UTF_16LE error is a reminder that hacks don't fix the underlying problem when a newer Ruby arrives. There is no reason that UTF_16LE or UTF_7 should be needed to convert anything at this point in Shoes startup. Maybe if you require json (or net/imap for UTF_7) and who would require json at start up?
+
+Oh! Might it be `ruby/gems/1.9.1/gems/json-shoes-1.1.3/lib/json/add/core.rb`?  Why does Shoes need it's own version of json when json is part of Ruby 1.9.x ?  Double double Grr. I know the answer. Some folks didn't want to live with the Gems or json versions included with 1.9.1 or 1.9.2 and they hacked it up in Shoes without testing on Windows (cross compiled or native). 
+
+Ironic aside: While researching the utf_16le problem with Google, I found a mailing list post by ashbb from Jan, 2011 reporting the same problem and that was about the time he stopped working on Red Shoes and put most of his efforts into Green Shoes. I think I know why. 
+
+I've replicated his error findings and I'm not happy about how far I'll have crawl back down the Shoes versions to find one that works in Windows.  Probably back to Raisins and Ruby 1.8.7 and I just fix things to download Raisins from new websites.
+
+
+
