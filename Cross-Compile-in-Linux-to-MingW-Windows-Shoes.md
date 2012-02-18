@@ -407,7 +407,7 @@ Feb, 17, 2012.
 
 I whined to the Mailing List.  I do that when I want to give up. One of these days, I really will. However Steve dropped a hint that caused me to step back a bit or pop the stack a few levels. That's what you need when you're in the maze and angry. 
 
-I think the problems is the '-' and '_' as later Shoes hacks almost accommodate. rgrep'ing UTF_16LE and UTF-16LE between MingW and Linux suggest that ruby 1.9.2 is not internally consistent with encoding names and the better hack would be to create an Encoding alias for whichever  -/_ variant is missing and do it up top where UTF-7 gets faked out before any 'requires'
+I think the problems is the '-' and '\_' as later Shoes hacks almost accommodate. rgrep'ing UTF\_16LE and UTF-16LE between MingW and Linux suggest that ruby 1.9.2 is not internally consistent with encoding names and the better hack would be to create an Encoding alias for whichever  -/_ variant is missing and do it up top where UTF-7 gets faked out before any 'requires'
 
 I'm not saying that will fix anything but it might and it's worth a try and it's something I can do.
 
