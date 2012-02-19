@@ -403,13 +403,34 @@ Ironic aside: While researching the utf_16le problem with Google, I found a mail
 
 I've replicated his error findings and I'm not happy about how far I'll have crawl back down the Shoes versions to find one that works in Windows.  Probably back to Raisins and Ruby 1.8.7 and I just fix things to download Raisins from new websites.
 
-Feb, 17, 2012.
+**Feb, 17, 2012**
 
 I whined to the Mailing List.  I do that when I want to give up. One of these days, I really will. However Steve dropped a hint that caused me to step back a bit or pop the stack a few levels. That's what you need when you're in the maze and angry. 
 
 I think the problems is the '-' and '\_' as later Shoes hacks almost accommodate. rgrep'ing UTF\_16LE and UTF-16LE between MingW and Linux suggest that ruby 1.9.2 is not internally consistent with encoding names and the better hack would be to create an Encoding alias for whichever  -/_ variant is missing and do it up top where UTF-7 gets faked out before any 'requires'
 
 I'm not saying that will fix anything but it might and it's worth a try and it's something I can do.
+
+**Feb 18, 2012**
+
+I'm learning, slowly.  Generally, Ruby Encoding _names_ don't use underscores. UTF-8 not UTF\_8.  There is no Encoding _object_ named UTF_16LE. For some reason there are Constants:
+
+> irb(main):010:0> Encoding::UTF_16LE
+> => #<Encoding:UTF-16LE>
+> irb(main):011:0> Encoding::UTF-16LE
+> SyntaxError: (irb):11: syntax error, unexpected tCONSTANT, expecting $end
+	from /home/ccoupe/.rvm/rubies/ruby-1.9.2-p290/bin/irb:17:in `<main>'
+> irb(main):009:0> Encoding::UTF_7
+> => #<Encoding:UTF-7 (dummy)>
+
+and a few ruby libs like uri and cgi use the Constants to get the encoding _objects_. I suspect they use the objects for comparison purposes. Perhaps a shit list of things to not use for transcoding uri and cgi things. Just my guess. 
+
+For Shoes purposes those Encoding::constants have to exist or some requires will fail. The first hack in Shoes.rb does that by creating an empty subclass with the \_ name (say UTF_7) within Encoding if its not a defined constant. This assumes that Encoding.new("UTF_7") will create the Encoding::UTF_7) constant. Perhaps it does. Assume it does because it is good enough for loading 'open-uri'. What would the Encoding::UTF_7 constant point to? Nil or your empty class? UTF-7 is a _dummy_ encoding. It's not supposed be used by regular people. I suspect there is some weird Ruby history with UTF-7 or UTF\_7. But, the first hack is good enough for open-uri. Just don't write an IMAP client in Shoes or a Shoes http cgi server until you understand UTF-7.
+
+But what about UTF_16LE and the others in the first hack? The correct class probably exists and the constants map properly.  
+
+Or, as tests suggest, I still don't understand what's happening.
+
 
 
 
