@@ -429,7 +429,15 @@ For Shoes purposes those Encoding::constants have to exist or some requires will
 
 But what about UTF_16LE and the others in the first hack? The correct class probably exists and the constants map properly.  
 
-Or, as tests suggest, I still don't understand what's happening.
+Or, as my tests suggest, I still don't understand what's happening.
+
+**Feb 20, 2012**
+
+It took me a while to build a shoes.rb replacement that has decent enough support for multiple error messages. If your have a Ruby typo or syntax error, neither Wine or Windows will give you an error message. That makes debugging the Encoding issues more difficult than they already are since I typo. Also I was deep in the woods trying to understand the shoes.rb encoding 'hacks' My little shoes.rb debugging script just lists the Encodings at start up. I copied to my Linux version of Shoes. **Big difference!** In Mingw/Wine/Windows/Shoes, there are only 3 encodings, ASCII-8BIT, UTF-8 and US-ASCII loaded at start up time and US-ASCII is the default. In Linux/Shoes the default is also US-ASCII and the next 3 on the list match Windows. And then the Linux version lists all large number  of available encodings including the offending UTF-7, the UTF-16LE and so many more. 
+
+My cross compiled ruby has all those .so files that Linux does so why are those encodings not available? Shoes or Ruby Problem? I'm guessing Ruby on Windows from Rubyintsaller or cross compiled doesn't include them it its list of font. I do remember building Ruby and it did compile the encodings and took some clock time to do it.  Might there be a setting in the Ruby autoconf stuff that tells Windows Ruby not to use the full set of encodings, even if they compiled them.  For a cross compiled embedded Ruby, that would not be unreasonable -- keeps the memory footprint low unless explicitly called for.
+
+It could also be a rbconfig.rb setting (which is created when compiling ruby). Shoes.rb shouldn't have to hack around it with platform specific Monkey patches. It's possible that the Shoes C init code fiddles with or doesn't accommodate the Encodings directories in a Windows/1.9.2 friendly way.  That would be the first place to look. On the bright side I now know of 3 possible places where Encodings go bad.
 
 
 
