@@ -450,6 +450,8 @@ It might be a good idea to move the Rubies out of ~/Projects/xmingw/[include|bin
 
 But, If I'm going to have to deal with multiple Rubies and I don't see how I can't, I'll bite the bullet. 
 
+A few minutes later: I closed all the old terminal windows and started a new terminal. I mv'd the ~/Projects/xmingw/ruby-1.9.2/* to ~/Projects/xruby/1.9.2. cd there. I did a rake clean. Instead of `make ruby` I just typed `make`. It barfed *way* down the line because I had not set my rvm ruby. My default is 1.8.7 . Oops, my bad. Switch to 1.9.2-p290. Make clean and make (**not `make ruby`**). I watched it build all the encodings. Hmmm is `make ruby; make install` different from `make; make install`? I think it might be. I can't tell until I remove the ruby artefacts  in ~/Projects/xminw and rebuild Shoes after fixing the Shoes cross compiling rake files. It could go all twisty passages again, count on it. But I _feel_ I'm getting closer.
+
 
 
 
