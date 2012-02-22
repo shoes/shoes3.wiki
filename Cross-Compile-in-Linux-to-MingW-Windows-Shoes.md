@@ -439,6 +439,18 @@ My cross compiled ruby has all those .so files that Linux does so why are those 
 
 It could also be a rbconfig.rb setting (which is created when compiling ruby). Shoes.rb shouldn't have to hack around it with platform specific Monkey patches. It's possible that the Shoes C init code fiddles with or doesn't accommodate the Encodings directories in a Windows/1.9.2 friendly way.  That would be the first place to look. On the bright side I now know of 3 possible places where Encodings go bad.
 
+**Feb 21, 2012**
+
+Here is how to confuse problem solving: Instead of seeing what went wrong with encodings in Ruby 1.9.2-p290 and the cross compiled Mingw of the same version. I installed 1.9.3-p125 on the Linux box using RVM. I'd read the CHANGELIST and there were some-things in there for Windows. p0 of 1.9.3 didn't install (yaml stuff) but p125 does and Shoe/Linux compiles and runs (I didn't do a lot of testing). I'm going to cross compile 1.9.3-p125 for  MingW. Not because I believe it will solve my encoding problems or thread dumps. It might but I don't expect it too. It will allow me to see if I can find the reason to Windows/Ruby/Encoding problems.
+
+In the cross compiled environment `make ruby` only builds the default encodings. That may also be true of the native compile. That makes sense. The `make install` task took a long time on native linux for 1.9.3-p125. It uses Ruby (fakeruby and/or  miniruby) to do some heavy lifting for installing). Before I do that and potentially pollute the xmingw deps with crappola, I'm going to look at what the install task does for ruby 1.9.2 where it gets to the extra encodings. Compiling ruby by hand or by rvm leaves a lot of config files, makefiles and logs behind. I'm going to pop the stack on 1.9.3 until I understand what's going on and find the reason that MingW targets don't get the full set of Encodings in 1.9.2. Still,
+it's good to know the cross compile works. Would `make install` work better in 1.9.3 instead of 1.9.2?
+
+It might be a good idea to move the Rubies out of ~/Projects/xmingw/[include|bin|dir] and fix my rakefiles to point to different rubies since the bulk of ~/Projects/xmingw isn't going to change. Decouple the deps and the ruby versions. Maybe ~/Projects/xruby[1.9.1|1.9.2|1.9.3] Those would be the prefix-dir for `make install` to install into or compile against so the would each have include/bin/lib/. Confused? Does it fix the Encoding problem? Not at all. But it would limit the damage I could do. Is that a cross compiler_ rvm like_ thing with additional perils? Yes.
+
+But, If I'm going to have to deal with multiple Rubies and I don't see how I can't, I'll bite the bullet. 
+
+
 
 
 
