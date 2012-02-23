@@ -238,6 +238,7 @@ I was caught with libungif. I don't have a dll. I'm not surprised. That was a st
 Libungif is a mess. I can't get it to make a dll and its seriously unique in the world of OSS.  For now I just copied the dll that came with the Shoes3 Windows. Now I'm missing portaudio. Or I don't realise what I'm doing. Roger that. I just dug a hole by copying the missing dlls. On the bright side Sqlite3 uses the same libtool that ungif does but now has a new name libsqlite3.dll so if that libtool worked, then ungif's should too. Right? Right? I'm also missing libssl32.dll in my deps. I don't expect cross compile love.
 
 I'd better start a list of deps that I've  ignored, just to get things **to almost run**.
+
 1. Libungif -- PITA to cross compile. Not Done but their was a dll in the gtk bundle. 
 2. libportaudio -- 
 3. libssl32 -- PITA to cross compile. Not Done. Watch out for version numbers. 
@@ -454,7 +455,9 @@ A few minutes later: I closed all the old terminal windows and started a new ter
 
 **Feb 22, 2012**
 
-I'll note that there **might** be some issues with the libiconv which I appear to have compiled. So, I've got another possible problem. But first the rakefiles changes to separate ruby from the deps. Sigh. That broke my fragile xextconf.rb.  Maybe I'll love extconf.rb and mkmf, someday. Not today.
+I've been reviewing all the might not work comments in the above. I'm guessing I found one or two of them.
+
+I'll note that there **might** be some issues with the libiconv which I appear to have compiled. So, I've got another possible problem. But first the rakefiles changes to separate ruby from the deps. Sigh. That broke my fragile xextconf.rb.  Maybe I'll love extconf.rb and mkmf someday. Just not today.
 
 
 
