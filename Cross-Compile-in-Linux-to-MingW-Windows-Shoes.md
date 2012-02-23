@@ -454,7 +454,7 @@ A few minutes later: I closed all the old terminal windows and started a new ter
 
 **Feb 22, 2012**
 
-I'll note that there **might** be some issues with the libiconv which I appear to have compiled. So, I've gots of options. First the rakefiles changes to separate ruby from the deps. Sigh. That broke my fragile xextconf.rb. 
+I'll note that there **might** be some issues with the libiconv which I appear to have compiled. So, I've got another possible problem. But first the rakefiles changes to separate ruby from the deps. Sigh. That broke my fragile xextconf.rb.  Maybe I'll love extconf.rb and mkmf, someday. Not today.
 
 
 
