@@ -455,9 +455,13 @@ A few minutes later: I closed all the old terminal windows and started a new ter
 
 **Feb 22, 2012**
 
-I've been reviewing all the might not work comments in the above. I'm guessing I found one or two of them.
+I've been reviewing all the 'might not work' comments in the above blather. I'm guessing I found one or two of them.
 
 I'll note that there **might** be some issues with the libiconv which I appear to have compiled. So, I've got another possible problem. But first the rakefiles changes to separate ruby from the deps. Sigh. That broke my fragile xextconf.rb.  Maybe I'll love extconf.rb and mkmf someday. Just not today.
+
+Feb 23. 2012
+
+OK. I got binject to compile and link with a tweak to my xextconf.rb. Json and Hpricot didn't need tweaks and then I have sqlite3. That's ones a bit tricky since the freaking msvcrt-ruby191.dll lives in {ruby}/bin instead of {ruby}/lib and mkmf isn't that smart about cross compiling. God bless Windows. Fixable, I'm sure.
 
 
 
