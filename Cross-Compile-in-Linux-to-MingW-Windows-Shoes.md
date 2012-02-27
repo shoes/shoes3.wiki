@@ -463,7 +463,11 @@ Feb 23. 2012
 
 OK. I got binject to compile and link with a tweak to my xextconf.rb. Json and Hpricot didn't need tweaks and then I have sqlite3. That's ones a bit tricky since the freaking msvcrt-ruby191.dll lives in {ruby}/bin instead of {ruby}/lib and mkmf isn't that smart about cross compiling. God bless Windows. Fixable, I'm sure.
 
+**Feb 26, 2012**
 
+Or not fixable. mkmf.rb has many limitations for cross compiling, lack of documentation being the biggest limitation. I don't waste any more time. I'm going to proceed by **documenting the requirement that no matter where your version of cross compiled Ruby lives, the msvcrt-ruby191.dll needs to be copied to your cross compiled /bin**  That's just something you have to do if you go from 1.9.2 to 1.9.3. (or the other way).
+
+And still the Encodings issues exist. Time to look into how iconv was compiled (the README is a bit opaque).
 
 
 
