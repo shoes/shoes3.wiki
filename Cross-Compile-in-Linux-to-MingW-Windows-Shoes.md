@@ -467,7 +467,10 @@ OK. I got binject to compile and link with a tweak to my xextconf.rb. Json and H
 
 Or not fixable. mkmf.rb has many limitations for cross compiling, lack of documentation being the biggest limitation. I don't waste any more time. I'm going to proceed by **documenting the requirement that no matter where your version of cross compiled Ruby lives, the msvcrt-ruby191.dll needs to be copied to your cross compiled /bin**  That's just something you have to do if you go from 1.9.2 to 1.9.3. (or the other way).
 
-And still the Encodings issues exist. Time to look into how iconv was compiled (the README is a bit opaque).
+And still the Encodings issues exist. Time to look into how iconv was compiled (the README is a bit opaque). I'll copy the dll from the Windows Policeman 3.0, it is different from the one I compiled. How different. Lets start with the name `libiconv2.dll` (old version) and `libiconv-2.dll` (my version). Mine has another 300KB of stuff. The older version didn't fix anything. _Even more odd_, removing all the libiconv*.dll in dist/ doesn't throw an error in Wine.  Neither one was invoked from Ruby or Shoes 
 
+Although my compile of Ruby built all kinds of Encodings, it might be possible that it never bothered to you know, like maybe link against. Perhaps it didn't find an libiconv* it liked (mine) so it ignore that and just included the basic UTF-8, US-ASCII and ASCII-8BIT (they don't seem to need encodings). Time to build ruby 1.9.2-p290 again and pay attention. But first, copy that older libiconv2.dll  to ~/Projects/xmingw/bin and rebuild Ruby and Shoes.
+
+No Change. It's looking more and more like a Ruby compile problem.
 
 
