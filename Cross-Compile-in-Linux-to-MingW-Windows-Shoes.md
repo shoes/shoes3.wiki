@@ -473,4 +473,17 @@ Although my compile of Ruby built all kinds of Encodings, it might be possible t
 
 No Change. It's looking more and more like a Ruby compile problem.
 
+**Feb 27, 2012**
+
+Aha! I found that `require 'tmpdir'` will throw the UTF_16LE error on Windows ruby and its probably a known bug in core Ruby. As well as shoes/cache.rb, it's needed by shoes/shy.rb and some of the gem handling code.  There are several possible workarounds: 
+
+1. Get all the encodings loaded in Windows ruby. This too may be an error in Ruby (MingW files).
+2. Monkey patch the Dir.tmpdir with my code and comment out all requires of tmpdir. Unpleasant.
+3. Provide an alternative tmpdir.rb and copy it to replace the normal Ruby file or load it before the normal ruby file. Maybe do a UTF-8 secret comment at the top or ASCII-8BIT comment. Still a hack.
+
+Either way, I need to look at Ruby's Dir and tmpdir code to find the source of the conflict.
+
+
+
+
 
