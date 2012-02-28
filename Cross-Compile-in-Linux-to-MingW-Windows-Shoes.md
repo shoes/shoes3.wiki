@@ -481,7 +481,10 @@ Aha! I found that `require 'tmpdir'` will throw the UTF_16LE error on Windows ru
 2. Monkey patch the Dir.tmpdir with my code and comment out all requires of tmpdir. Unpleasant.
 3. Provide an alternative tmpdir.rb and copy it to replace the normal Ruby file or load it before the normal ruby file. Maybe do a UTF-8 secret comment at the top or ASCII-8BIT comment. Still a hack.
 
-Either way, I need to look at Ruby's Dir and tmpdir code to find the source of the conflict.
+Either way, I need to look at Ruby's Dir and tmpdir code to find the source of the conflict before I hack or even fix it. So I looked at tmpdir.rb (line 15 is suggested to be failing in some forums). I can see how there might be some issues. It explicitly requires 'etc.so' and explicitly does nothing on a LoadError rescue. _Curious_. I have an etc.so. (both Linux and cross compiled) and loading it with Shoes/Wine appears to not trigger an exception. I'll de-construct line 15 to find where that UTF_16LE arrives. 
+
+Bingo! When I use Etc.systmpdir as a var I get the UTF-16LE encoding error. Shoe's default encoding is US-ASCII (fallback ASCII-8BIT). I haven't looked at the C code of etc.so but I'm guessing it picks file encoding based on LE and BE and 16/32 tests and assumes there is a translator 'up top'. In the case of MinGW compiled Rubies, there aren't those Encodings. Not so much a Ruby core problem as a MingW Ruby build problem. It compiles the Encodings but it blind to them when running.  There is no amount of Shoes.rb hacking that will fix that.
+
 
 
 
