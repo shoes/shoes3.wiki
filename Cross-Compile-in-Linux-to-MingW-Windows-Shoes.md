@@ -485,6 +485,16 @@ Either way, I need to look at Ruby's Dir and tmpdir code to find the source of t
 
 Bingo! When I use Etc.systmpdir as a var I get the UTF-16LE encoding error. Shoe's default encoding is US-ASCII (fallback ASCII-8BIT). I haven't looked at the C code of etc.so but I'm guessing it picks file encoding based on LE and BE and 16/32 tests and assumes there is a translator 'up top'. In the case of MinGW compiled Rubies, there aren't those Encodings. Not so much a Ruby core problem as a MingW Ruby build problem. It compiles the Encodings but it blind to them when running.  There is no amount of Shoes.rb hacking that will fix that.
 
+**Feb 28, 2012**
+
+As I expected, ashbb created a monkey patch that at get Shoes running on Windows with modern Rubies. That's fine for testing what else works in Shoes/Windows but it's not good enough to release a new shoes. Better to create another tmpdir.rb called 'wintmpdir.rb' for example, that has the 'hack'. Then modify the Shoes rake files to switch wintmpdir.rb for the normal tmpdir.rb after it's copied the Ruby libs to dist/ruby. Require tmpdir happens in a lot of places (notably in gem handling). This scheme would also document in the rakefile that tmpdir has been given special handling and it doesn't break Normal ruby on Windows, only Shoes's version of Ruby and when the real problem is fixed it can be undone with a #
+
+I'll do that to my version of Shoes. I created a patch dir in shoes, copied in the tmpdir.rb and I'll fix the rake files to overwrite the one from Normal Ruby. I need to poke around in the rake files for another reason.  Oddly enough, my wintmpdir.rb doesn't work like I thought. It works well enough for shoes/cache.rb the first require and something dies on the second require. I looked at ashbb's hacks in shoes.rb dealing with encodings. NOES !!! 
+
+The real problem is how Shoes and Ruby and the Platforms deal with encodings and all the hacks in various shoes.rb variations.  You can't create encoding constants that point to nothing (UTF_7, or UTF_16LE e.g). If your ruby is correct, you don't have to and if your Ruby is incorrect it's always going to be incorrect and might even become more incorrect in the future. Fix it! Patches to hacks on patches of hacks.
+
+I'll grant you my hack to wintmpdir aka tmpdir.rb screws up on the second require. But it too was only a hack and the real problem needs to be solved. **Stop hacking !!! Fix the real problem before it get worse. ** No more monkey patches into Encoding to fake it so they load. Fix it so the god damn work!. 
+
 
 
 
