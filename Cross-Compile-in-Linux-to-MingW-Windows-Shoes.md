@@ -493,10 +493,24 @@ I'll do that to my version of Shoes. I created a patch dir in shoes, copied in t
 
 The real problem is how Shoes and Ruby and the Platforms deal with encodings and all the hacks in various shoes.rb variations.  You can't create encoding constants that point to nothing (UTF_7, or UTF_16LE e.g). If your ruby is correct, you don't have to and if your Ruby is incorrect it's always going to be incorrect and might even become more incorrect in the future. Fix it! Patches to hacks on patches of hacks.
 
-I'll grant you my hack to wintmpdir aka tmpdir.rb screws up on the second require. But it too was only a hack and the real problem needs to be solved. **Stop hacking !!! Fix the real problem before it get worse. ** No more monkey patches into Encoding to fake it so they load. Fix it so the god damn work!. 
+I'll grant you my hack to wintmpdir aka tmpdir.rb screws up on the second require. But it too was only a hack and the real problem needs to be solved. **Stop hacking !!! Fix the real problem before it get worse. ** No more monkey patches into Encoding to fake it so they load. Fix it so the god damn thing work!
 
+Feb 29, 2012
 
+The best way to undo hacks is to understand what was hacked. Wine complains that a Ruby Constant is being 
+`Z:/home/ccoupe/Projects/shoes/dist/ruby/lib/i386-mingw32/enc/utf_16le.so: warning: already initialized constant UTF_16LE`. The first init was the hack in shoes.rb. But wait. The Wine error message is from the utf_16le.so. That means MinGW Ruby can find and call/init on the encodings. Ruby knows where they are, it was called and it complained about the hack class/constant.  Why MinGW Ruby Shoes.rb needs the hack is called into question.  Also why it can't enumerate them in a list. 
 
+I went searching in the ruby source code for where the error message string is built. That's transcode.c:rb_econv_open_exc(...) Who calls that? transcode_loop(),econv_s_search_convpath(),econv_init(). The latter seems to also emit that Wine `already initialized` message so that is a good place to start my quest for understanding. The first executable block of code is:
+
+> `    if (rb_check_typeddata(self, &econv_data_type)) {`
+
+>`        rb_raise(rb_eTypeError, "already initialized");`
+
+>`    }`
+
+Right away we can see some huh? self is the ruby object. &econv_data_type ? My C skillz think that &econv_data_type is the address of a static variable (struct probably or more likely an array or list of structs or VALUES )
+
+Two things to look into. What is econv_data_type  and who calls econv_init. I suspect the init will be more informative.
 
 
 
