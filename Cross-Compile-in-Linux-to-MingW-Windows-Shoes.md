@@ -516,9 +516,12 @@ Two things to look into. What is econv_data_type  and who calls econv_init? I su
 
 Unlike Shoes, the Ruby code has comments and the comments ahead of econv_init provide lots of information.  One of which is that it's the init method of `Encoding::Converter.new`. Might be time to grok the essence of the entire file of transcode.c. I'm not certain the problem is in here but a good clue might lurk in there. There are several layers. ec_xxxx is the Encoding Class implementation. rb_xxx is the lower level stuff called by ex_ functions. Anything defined in various .h file and implemented here is callable from any ruby code. It's confusing place. Don't try to understand everything.
 
-I think my bug is really in the Ruby Makefiles for MinGW but it might be in Shoes init or Ruby init code that is conditioned on MingW. My approach is bottom up. This is not the fast way to fix a problem. It is a good way to understand a problem without a debugger. 
+I think my bug is really in the Ruby Makefiles for MinGW but it might be in Shoes init or Ruby init code that is conditioned on MingW. My approach is bottom up. **This is not the fast way to fix a problem**. It is a good way to understand a problem without a debugger. 
 
 A curious mind might consider setting up new Encoders in shoes.rb (from say UTF-7 or UTF-16LE to ASCII-8BIT, or UTF-8) and see what the error messages are. That appears to be an annoying path in Wine with the limited debugging ability of my hacked shoes.rb. Did you know rvm compiled Rubies don't have readline support for irb? . That's enough fail for one night.
 
+Mar 2, 2012
+
+Transcode.c is not where my problem to be solved exists. Time to climb up the stack of abstraction. Somebody has to trawl the encoding .so. It was a lovely visit inside. Like I said before, bottom up exploration is slow but sometimes you can't see the obvious until you know enough.
 
 
