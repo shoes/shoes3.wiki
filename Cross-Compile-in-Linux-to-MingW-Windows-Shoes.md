@@ -524,4 +524,14 @@ Mar 2, 2012
 
 Transcode.c is not where my problem to be solved exists. Time to climb up the stack of abstraction. Somebody has to trawl the encoding .so. It was a lovely visit inside. Like I said before, bottom up exploration is slow but sometimes you can't see the obvious until you know enough.
 
+Mar 3, 2012. 
+
+I don't have a lot heart for the problem tonight. I'll note that in C definition of the Encoding.Converters is `transcoder_table = st_init_strcasetable();` . In transcode.c it's only referenced, not defined. That's probably worth looking for. Looks like it is defined in st.c, kind of not really. st.c implements hash functions and defines several internal ruby hashes and it just returns the address of that table. It's all very Ruby dynamic so it's callers that add to that hash is where I want to find the scan of available Encodings. This is the point where static bottom up analysis requires some very careful thinking and backing up. For instance encoding.c calls it as does marshal.c. Perhaps one of them looks in the enc/ so the .so
+
+marshal.c: Interesting clues. It appears Marshal is a Ruby module/extension more or less calls yaml. Not the place to look for inits of the system encoding stuff. 
+
+As I expected, encoding.c is the C code for implementing the Ruby class Encoding. No doubt it calls the other stuff in transcode and st.c. On a whim, I did a search for WIN32 in that file. There are two places where the  _WIN32 C constant is used. Similar but different. Pay attention. I suspect I have much to learn. One use of _WIN32 is in enc_set_filesystem_encoding(void) where it sets up the filesystem encoding default. That's what systmpdir() returns in etc.c which is called from tmpdir.rb which triggers utf_16le error later. Assume _WIN32 was defined when compiling Ruby. I don't remember it. I thought it was _WIN32_ and yes I'll have to look at the log files. If it is _WIN32, then some very interesting things are done to try to choose CPxyza encodings and then if that fails, ASCII-8BIT. **Hello**. If that code isn't compiled then there is another mess of ways things could fail on Windows.  I'm not saying that is the problem but it _surely_ is a high value clue. The CPxxxx look up would fail if the encoders are not loaded and it 
+
+rb_locale_charmap(VALUE klass) also has some possibility of getting it wrong for Shoes purposes but I'm guessing the money and the bug is getting the encoders loaded so there are CP1251/CP1252 encodings loaded in MinGW Ruby. I'm calling it forward progress. I just need to find where that fails Yesm. I smell a Wumpus approaching. Yes, I did have Kim-1 mother board with a home built power supply. I know Wumpus.
+
 
