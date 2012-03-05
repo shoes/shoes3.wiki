@@ -534,4 +534,10 @@ As I expected, encoding.c is the C code for implementing the Ruby class Encoding
 
 rb_locale_charmap(VALUE klass) also has some possibility of getting it wrong for Shoes purposes but I'm guessing the money and the bug is getting the encoders loaded so there are CP1251/CP1252 encodings loaded in MinGW Ruby. I'm calling it forward progress. I just need to find where that fails Yesm. I smell a Wumpus approaching. Yes, I did have Kim-1 mother board with a home built power supply. I know Wumpus.
 
+**Mar 4. 2012**
+
+What a brand new day! Ashbb figured out that for Windows you just have require the damn encodings and he provided a simple, elegant method to do it.  It causes some new problems for my cross compiled Shoes and as I've discovered, there is work to be done getting Linux to work with that. The handling of encodings is passed off to lib/shoes/encoding.rb to deal with (a wonderful idea, IMO). I've modified encodings.rb to be callable by linux and darwin (it does nothing extra for them, and that works for Linux). 
+
+Sadly, Wine pukes with a thread lock, even with the debugging shoes.rb when it uses the the encoding.rb. But it is progress. 
+
 
