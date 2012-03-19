@@ -540,8 +540,20 @@ What a brand new day! Ashbb figured out that for Windows you just have require t
 
 Sadly, Wine pukes with a thread lock, even with the debugging shoes.rb when it uses the the encoding.rb. But it is progress. Kind of.
 
-Mar 5, 2012
+**Mar 5, 2012**
 
-Maybe I'll move to Ruby 1.9.3-p125. Not because I believe it will fix my cross compile issues. It might, but I don't expect it will. I need to get near the same page with the cool kids. Get my version of Shoes at github neat theirs. Or maybe I'll do nothing. I need a typing break. I've proven cross compiling is viable although difficult to debug and maintain. I'll update my shoes at github and so a walkabout.
+Maybe I'll move to Ruby 1.9.3-p125. Not because I believe it will fix my cross compile issues. It might, but I don't expect it will. I need to get near the same page with the cool kids. Get my version of Shoes at github near theirs. Or maybe I'll do nothing. I need a typing break. I've proven cross compiling is viable although difficult to debug and maintain. I'll update my shoes at github and go on a walkabout.
+
+Mar 18, 2012
+
+Time to mount up and fix something! I need to get the cross compile scripts working with Ruby 1.9.3-p125. I really need to go back and cross compile the dependencies that I cheated by copying from ashbb's old Policeman distribution. I need to understand gettext and libiconv configure/make to do that. Uggh! Ick! But, it needs to be done.  I also have to do my tax forms and that task has a hard deadline approaching.
+
+I don't understand git enough, I'll have to fix that. But, first I'm going to get my _Linux_ rvm up to date and working the way I think it should. Get the ruby's to use readline[5|6] in irb. My old version of rvm was 1.0.5 and it would build a ruby without readline support if the dumb user (Me) didn't have the readline5-dev and readline6-dev packages installed.  It took a few head scratches to get rvm up to 1.10.3. Hint: `$ rvm --head update` Then you have to do `$ rvm requirements` and read what it says to install. I didn't have readline6-dev. That explains that. 
+
+I'll rebuild ruby 1.9.3 with `$ rvm reinstall 1.9.3`. Oddly enough, it downloaded and installed yaml-0.1.4 in my rvm tree.  That explains another mystery and might be an issue that was discussed in Shoes. FWIW My 1.9.3 reports 'Pysch' when I require 'yaml' and print the constant YAML.  
+
+I'm about to do something that seems silly. I'm going to delete the rvm versions of 1.9.1 and 1.9.2 but there is a reason or two behind the madness. Who cares about the old versions? 
+
+
 
 
