@@ -552,8 +552,12 @@ I don't understand git enough, I'll have to fix that. But, first I'm going to ge
 
 I'll rebuild ruby 1.9.3 with `$ rvm reinstall 1.9.3`. Oddly enough, it downloaded and installed yaml-0.1.4 in my rvm tree.  That explains another mystery and might be an issue that was discussed in Shoes. FWIW My 1.9.3 reports 'Pysch' when I require 'yaml' and print the constant YAML.  
 
-I'm about to do something that seems silly. I'm going to delete the rvm versions of 1.9.1 and 1.9.2 but there is a reason or two behind the madness. Who cares about the old versions? 
+Mar 19, 2012
 
+I've got a Linux rvm installed Ruby 1.9.3-p125 that works fine for my version of Shoes likes (well enough for my purposes). RVM complains when I sudo but I don't care about that as long as the right version of Ruby is used in sudo (ubuntu's 1.8.7) 
 
+There is a syntax error in pack.rb to track down if you try `$ dist/shoes -p` That's not right.
+
+I still need to cross compile 1.9.3-p125 and build the MinGW dependencies more properly.
 
 
