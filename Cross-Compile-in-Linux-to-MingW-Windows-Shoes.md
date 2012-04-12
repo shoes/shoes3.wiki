@@ -544,7 +544,7 @@ Sadly, Wine pukes with a thread lock, even with the debugging shoes.rb when it u
 
 Maybe I'll move to Ruby 1.9.3-p125. Not because I believe it will fix my cross compile issues. It might, but I don't expect it will. I need to get near the same page with the cool kids. Get my version of Shoes at github near theirs. Or maybe I'll do nothing. I need a typing break. I've proven cross compiling is viable although difficult to debug and maintain. I'll update my shoes at github and go on a walkabout.
 
-Mar 18, 2012
+**Mar 18, 2012**
 
 Time to mount up and fix something! I need to get the cross compile scripts working with Ruby 1.9.3-p125. I really need to go back and cross compile the dependencies that I cheated by copying from ashbb's old Policeman distribution. I need to understand gettext and libiconv configure/make to do that. Uggh! Ick! But, it needs to be done.  I also have to do my tax forms and that task has a hard deadline approaching.
 
@@ -552,12 +552,27 @@ I don't understand git enough, I'll have to fix that. But, first I'm going to ge
 
 I'll rebuild ruby 1.9.3 with `$ rvm reinstall 1.9.3`. Oddly enough, it downloaded and installed yaml-0.1.4 in my rvm tree.  That explains another mystery and might be an issue that was discussed in Shoes. FWIW My 1.9.3 reports 'Pysch' when I require 'yaml' and print the constant YAML.  
 
-Mar 19, 2012
+**Mar 19, 2012**
 
-I've got a Linux rvm installed Ruby 1.9.3-p125 that works fine for my version of Shoes likes (well enough for my purposes). RVM complains when I sudo but I don't care about that as long as the right version of Ruby is used in sudo (ubuntu's 1.8.7) 
+I've got a Linux rvm installed Ruby 1.9.3-p125 that works fine for my version of Shoes likes (well enough for my purposes). RVM complains when I sudo but I don't care about that as long as the right version of Ruby is used in sudo (ubuntu's 1.8.7 for su) 
 
 There is a syntax error in pack.rb to track down if you try `$ dist/shoes -p` That's not right.
 
 I still need to cross compile 1.9.3-p125 and build the MinGW dependencies more properly.
+
+**Apr 11, 2012 Long Time, no update**
+
+No updates because 1) Shoes lacks C level developers so it's discouraging. 2) ashbb showed up and mostly updated the windows code. 3) Shoes developers wander around without focus - herding cats in a field of shiny toys to play with. Me too. 4) I need to get synced up with github and I'm avoiding that. 5) I upgraded the linux box to Ubuntu 11.10 in anticipation of a 12.04 release soon. Might as deal the nasty UI issues now. One could spend many more person hours getting that correct.
+
+I also discovered a few things that _might_ help the Shoes/Linux rakefiles or startup files and possibly improve the cross compiling experience. It's called `pkg-config`. I must have been busy when that rolled into Linux. That and some `uname` parsing could fix my **hack** in the rakefile find_and_copy() function.
+
+It also has implications for cross compiling (the autoconf/configure stuff might need/create pkg-config .pc files)
+
+But first, I gotta get the git repositories synced. 
+
+
+
+
+
 
 
