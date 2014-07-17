@@ -63,6 +63,27 @@ OSX has a LOOSE_SHOES and a TIGHT_SHOES variant in the rake files. Only Tight Sh
 
 Building on OSX depends on having Homebrew installed. Expect some trouble getting all the dependencies worked out. 
 
-You also need Xcode and xcode command line tools from the App store. Free, the last time I looked. You could build for 10.8 using 10.9 by change a few characters in the rakefiles but who cares?
+You also need Xcode and xcode command line tools from the App store. Free, the last time I looked. You could build for 10.8 using 10.9 by changing a few characters in the rakefiles but who cares?
+
 ### Windows Notes
+
 ### Packager notes
+The new packager is named app_packager.rb (the old one still exists and still won't work). It only packages a complete Shoes with your script. The result is 15MB to 20MB, depending on platform. On the helpful side it works and it has feed back as it downloads and unpacks from the website (which can be tailored in Cobbler).
+
+When dealing with Linux, all Shoes will use Gem's Zip and Tar routines. Not minitar. For linux there is a game played to get the filepos set in the .run to where the tarball starts. Oh, I got rid of the symbolic links in the linux launch script - another 3.0 era hack - that might be traceable to me, too. Lord, I apologize if it was me. 
+
+OSX does not use the DMG binject (it's still there and it works). Instead the Shoes osx is a .tgz. Shoes uses the Gem::Zip and Tar routines instead of Minitar, just like Linux only simpler.
+
+Packaging for Windows does require calling into Binject::Exe
+
+Other than the intellectual challenge (which is high) don't expect much more in the packager. I might get rid of Minitar and the old packager.
+
+Windows has two variants. Native widget and using Gtk2. I only test and distribute the Gtk2 variant. Threadings issues may occur more often with native widgets or so I think. Gtk2 on windows is themed and supposedly there is a theme more windows like. Ask me if I care. 
+
+### Misc
+The source code for gtk.c (and associated .h) files has #ifdef's for Gtk3. It mostly works on Linux and Windows. Might be something for Shoes 3.3 ? References (and code specific) to  Ruby 1.8 and 1.9 have been removed, as much as possible. There's probably still some. I removed everything having to do with video - I kind of regret that. Might be a neat 3.3 feature if I can figure out a cross platform way. Then again, it was a badly borked hack - it should die. 
+
+### In closing
+I'm sure I've missed describing some things that have changed internally. I still hate those rake files. Never the less, that most of what you need to know about shoes internals for 3.2
+
+Now you know why I call it a maintenance release. Other than working where Shoes 3.1 wouldn't, there's very little that's exciting or whiz bang new.
