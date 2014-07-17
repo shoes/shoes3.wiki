@@ -1,4 +1,4 @@
-For developers, there are many changes and you may not like them. I didn't either but it was the right thing to do.
+For developers, there are many changes and you may not like them. I didn't either but it was the right thing to do. Most of this document is Linux centric with notes and asides for OSX and Windows. 
 
 Back when Ruby went to 1.9.3, Shoes compiled against 1.9.3 started to throw up error messages on the Linux terminal window. Mostly harmless (perhaps), but really annoying. That's what I wanted to fix first with Shoes and it lead to many changes. The problem was when Shoes asks ruby to initialize, ruby starts loading files (require) and it was hard coded to load from where Ruby was installed, **not** from Shoe's ruby copy. That cause encoding .so libs and some gem handling to be loaded from there and not from Shoes. That also caused some mostly hidden confusion with gem handling internals. There's another problem with - you can't copy a Ruby (Shoes) to another machine unless it already had a Ruby installed that would supply the internal requires. A Shoes linked to /home/ccoupe/.rvm/rubyies/ruby-1.9.3/ is not likely to work if your name isn't ccoupe and you use rvm.  That explains why Linux .runs never worked reliably. (It's also happens on OSX but the error messages are hidden). 
 
@@ -35,5 +35,34 @@ The raspberry pi chroot is a little different. You have to install qemu properly
 MinGW/Windows build doesn't have a chroot. It does have a directory like a chroot where everything is downloaded and cross compiled if needed. Gtk2 binaries are available MinGW - use them. Cross compling your own Ruby for Windows is a major pain in the ass and even harder if you want a full Ruby (openssl, gdbm) extensions.  You don't have to do very often, once it's working.
 
 ### Rule 4: RbConfig::Config is a curse word.
+
+I wish I had truly understood how deeply RbConfig affects Ruby and Shoes. I didn't. I just hacked around problems like all the shoesers before me.  Take the rakefiles - When you cross compile which is what Shoes 3.2 is all about, you need to know about the Ruby that is running the rake. What you want to use is the RbConfig of the target ruby you're build Shoes for. Currently, it's a sucky suck hack and both the compiling (host) Ruby and the target Ruby should be the same version.  Look at the extconf for ftsearch/chipmunk if you want to bathe in the suckage.  
+
+There's no reason a Ruby 1.8.7 should not be able to run rake and build a Shoes that uses Ruby 2.1.2. Well, there is a reason and it's RbConfig and the fact that Ruby doesn't want you to do cross compiling or help embed ruby in a C program. 
+
+I do have a scheme in mind that would simplify the rake files and extconf.rb file but there's a lot of bugs to get to first. 
+
 ### Gems
+Gem handling is much different in Shoes 3.2. So far, there are no built in gems that come with Shoes. None. Ruby and gems evolve must faster than Shoes does. Shoes should not distribute old unmaintained gems like hpricot and the dancing required to compile and supply a sqlite3.so/dylib/dll is a high hurdle, to mix my metaphors.  So, Shoes 3.2 doesn't supply copies of hrpicot,json & sqlite. It does supply a modern Gems (2.2.2) which brings a lot of goodness. You may have to update the gem code when you build the rubies in the chroots. 
+
+Gems that needed a C compiler were problematic in Shoes 2 & 3. Now they work - if you have the compiler and system libs needed. You may not need them. Gems can have pre-compiled binaries. I believe nokogiri has them for Windows for example. Luis Ravena's `rakecompiler` can cross compile binary gems. That's the easier way to create a Sqlite3 gem for Windows -- If I wanted to (I don't). 
+
+Gem jailbreak allows even a TIGHT_SHOES ruby to use gems installed on the system. In Shoes 3.2 the user can install serialport (or similar) if there're willing to install the development tools need. That task is easier then ever before.
+
+No need to have Shoes.setup in your scripts. If you do, it will work much better because it doesn't use cache.rb problematic rewrites for compiling code.
+
 ### Cobbler
+Cobbler is a Shoes utility (pure ruby) the user can run to tailor their Shoes. It can list, search, install and remove gems.  I've written about it on the Shoes 3.2 blog. It's more of a User level utility than a developers concern.
+
+### Curl is another curse word
+
+Shoes 3.2 does not use curl for download. It does not use Object C for OSX for download. It does not use the winhttp stuff. It uses Ruby open-uri. Yes it may be a tiny bit slower. Yes, the download if needed stubs and packager may never work again. I'm OK with the trade-off. 
+
+### OSX Notes
+OSX has a LOOSE_SHOES and a TIGHT_SHOES variant in the rake files. Only Tight Shoes has received much attention. As of July 2014, they aren't that different. That should change, once I start fixing some OSX bugs -it's much easier to debug a LOOSE SHOES.
+
+Building on OSX depends on having Homebrew installed. Expect some trouble getting all the dependencies worked out. 
+
+You also need Xcode and xcode command line tools from the App store. Free, the last time I looked. You could build for 10.8 using 10.9 by change a few characters in the rakefiles but who cares?
+### Windows Notes
+### Packager notes
