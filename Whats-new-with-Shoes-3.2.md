@@ -35,3 +35,5 @@ The raspberry pi chroot is a little different. You have to install qemu properly
 MinGW/Windows build doesn't have a chroot. It does have a directory like a chroot where everything is downloaded and cross compiled if needed. Gtk2 binaries are available MinGW - use them. Cross compling your own Ruby for Windows is a major pain in the ass and even harder if you want a full Ruby (openssl, gdbm) extensions.  You don't have to do very often, once it's working.
 
 ### Rule 4: RbConfig::Config is a curse word.
+### Gems
+### Cobbler
