@@ -1,7 +1,7 @@
 Shoes
 =====
 
-## Welcome to the Shoes development wiki
+## Welcome to the Shoes 3.2 development wiki
 
 This wiki contains information that's important to anyone who wants to hack away on the code of Shoes itself. If you'd like to use Shoes to build applications, you don't need any info from here! Just go to the [Shoes website](http://shoesrb.com/) and download Shoes. You can also find the [Shoes manual](http://shoesrb.com/manual/Hello.html) and a book, [Nobody Knows Shoes](http://cloud.github.com/downloads/shoes/shoes/nks.pdf). This'll get you started building applications with Shoes.
 
