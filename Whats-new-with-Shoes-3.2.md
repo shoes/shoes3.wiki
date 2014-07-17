@@ -20,8 +20,11 @@ The default build is LOOSE Shoes. You still have to figure which packages to ins
 
 `ccoupe@bronco:~/Projects/shoes3.2$ rake -T
 rake build                      # Does a full compile, for the OS you're ru...
+
 rake clean                      # Remove any temporary products
+
 `rake clobber                    # Remove any generated file
+
 rake default                    # Same as `rake build'
 rake install                    # Install Shoes in your  ~/.shoes Directory
 rake linux:setup:clean          # Remove cross compile setup
