@@ -1,32 +1,40 @@
 Shoes
 =====
 
-## Welcome to the Shoes 3.2 development wiki
+## Welcome to the Shoes 3.2 wiki
 
-This wiki contains information that's important to anyone who wants to hack away on the code of Shoes itself. If you'd like to use Shoes to build applications, you don't need any info from here! Just go to the [Shoes website](http://shoesrb.com/) and download Shoes. You can also find the [Shoes manual](http://shoesrb.com/manual/Hello.html) and a book, [Nobody Knows Shoes](http://cloud.github.com/downloads/shoes/shoes/nks.pdf). That'll get you started building applications with Shoes.
+This wiki contains information that's important to anyone who wants learn more about Shoes. There are things that are not in the built-in manual you might like to know about. 
 
-## No, seriously. I want to make my own pair of Shoes
+## Beginners 
 
-Awesome! We'd love to have you help out with Shoes. Here's some resources you're gonna need:
+Just go to the [Shoes website](http://shoesrb.com/) and download Shoes. You can also find the [Shoes manual](http://shoesrb.com/manual/Hello.html) and a book, [Nobody Knows Shoes](http://cloud.github.com/downloads/shoes/shoes/nks.pdf). That'll get you started building applications with Shoes.
+
+Have a question? -  You should join the Shoes mailing list by sending an email to shoes@librelist.com and ask.  That's also a good place to discuss bugs if you don't want to get a github account. 
+
+Need a Beginners Guide to Ruby? - I recommend [Programming Ruby, The Pragmatic Programmers Guide](https://7chan.org/pr/src/ruby.pdf) aka the PickAxe book. It doesn't cover Shoes - it's for Ruby. I suggest buying the hardcover book - my copy is always open to some reference page or another. 
+
+## Intermediate Level
+Perhaps you already know everything about Ruby (congrats!) or you're a command line maven and Shoes doesn't do what you want. Actually, Shoes might do what you want if someone would write it down so you can find it so you can experiment and learn more. You should join the mailing list and get a github account and file bug reports (or answer them) at the [Shoes issue tracker](http://github.com/shoes/shoes/issues)
+
+* Shoes command line
+* Shoes and Ruby Gems
+* Packaging
+* Cobbler
+
+## I want to dig deep into how Shoes works and fix some bugs. 'C' doesn't scare me! Makefiles and Rakefile? I can handle that!
+
+Awesome! We'd love to have you help out with Shoes. Here's some resources you're gonna need: (they may be out of date, but you can handle that).
 
 * [[Building Shoes]]
 * The [Shoes issue tracker](http://github.com/shoes/shoes/issues), where bug reports go.
-* You can join the Shoes mailing list by sending an email to shoes@librelist.com
+* You should join the Shoes mailing list by sending an email to shoes@librelist.com
 * [[The Future of Shoes]]
 * [[Shoes Roadmap]]
 * [[A Developer's Tour Through Shoes]]
 * [[A Developer's Tour Through The Magic Packager]]
 
-## I want to help, but I don't know what to do!
+## I want to dig deep into how Shoes works and fix some bugs but I hate 'C', Makefiles and the Cowboy coding practices inherent to those ancient practices.
 
-If you're interested in Shoes, but don't know where to start, here's some handy advice:
+OK. You want to join the [Shoes 4 project](https://github.com/shoes/shoes4)
 
-* Check out the [Shoes issue tracker](http://github.com/shoes/shoes/issues), and see if there are any bugs that interest you.
-* If there are, take a shot at trying to fix one!
-* If you get stuck doing that, post to the mailing list, and we'll work on it together!
-* If there aren't any known bugs that tickle your fancy, see if you can find some of your own! If you find any, report them on the tracker, and then give the fix a shot.
-
-We could also really use some help on several fronts.
-
-Windows is a tag-along. It only works because it was relatively easy to cross compile from Linux. We don't have any one willing to install MSys and Ruby installer and work on Shoes C code and Windows unique issues and really test it out and fix things. 
 
