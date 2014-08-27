@@ -33,7 +33,7 @@ Awesome! We'd love to have you help out with Shoes. Here's some resources you're
 * [[A Developer's Tour Through Shoes]]
 * [[A Developer's Tour Through The Magic Packager]]
 
-## I want to dig deep into how Shoes works and fix some bugs but I hate 'C', Makefiles and the Cowboy coding practices inherent to those ancient practices.
+## I hate 'C', Makefiles and the Cowboy coding practices inherent to those ancient practices.
 
 OK. You want to join the [Shoes 4 project](https://github.com/shoes/shoes4)
 
