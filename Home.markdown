@@ -16,6 +16,7 @@ Need a Beginners Guide to Ruby? - I recommend [Programming Ruby, The Pragmatic P
 ## Intermediate Level
 Perhaps you already know everything about Ruby (congrats!) or you're a command line maven and Shoes doesn't do what you want. Actually, Shoes might do what you want if someone would write it down so you can find it so you can experiment and learn more. You should join the mailing list and get a github account and file bug reports (or answer them) at the [Shoes issue tracker](http://github.com/shoes/shoes/issues)
 
+* Dude, where's my files?
 * Shoes command line
 * Shoes and Ruby Gems
 * Packaging
