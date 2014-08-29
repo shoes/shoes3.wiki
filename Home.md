@@ -14,7 +14,7 @@ Have a question? -  You should join the Shoes mailing list by sending an email t
 Need a Beginners Guide to Ruby? - I recommend [Programming Ruby, The Pragmatic Programmers Guide](https://7chan.org/pr/src/ruby.pdf) aka the PickAxe book. It doesn't cover Shoes - it's for Ruby. I suggest buying the hardcover book - my copy is always open to some reference page or another. 
 
 ## Intermediate Level
-Perhaps you already know everything about Ruby (congrats!) or you're a command line maven and Shoes doesn't do what you want. Or maybe you're curious to read more than you need to know at the moment. 
+Perhaps you already know everything about Ruby (congrats!) or you're a command line maven and Shoes doesn't do what you want. Or maybe you're curious to read more than you need to know at the moment. Shoes is all about learning and exploring. If you see something below that you don't understand, just file it in you incomplete memory banks. Reading is not harmful. Acting on tips below can be harmful if you don't have a clue. 
 
 Actually, Shoes might do what you want if someone would write it down so you can find it so you can experiment and learn more. You should join the mailing list and get a github account and file bug reports (or answer them) at the [Shoes issue tracker](http://github.com/shoes/shoes/issues)
 
@@ -23,6 +23,7 @@ Actually, Shoes might do what you want if someone would write it down so you can
 * Shoes and Ruby Gems [[3.2---Gems]]
 * Packaging [[3.2---Packaging]]
 * Cobbler [[3.2---Cobbler]]
+* Developement tools 
 
 ## I want to dig deep into how Shoes works and fix some bugs. 'C' doesn't scare me! Makefiles and Rakefile? I can handle that!
 
