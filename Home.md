@@ -23,7 +23,7 @@ Actually, Shoes might do what you want if someone would write it down so you can
 * Shoes and Ruby Gems [[3.2---Gems]]
 * Packaging [[3.2---Packaging]]
 * Cobbler [[3.2---Cobbler]]
-* Developement tools [[3.2-Development Tools]]
+* Developement tools [[3.2-Developers Tools]]
 
 ## I want to dig deep into how Shoes works and fix some bugs. 'C' doesn't scare me! Makefiles and Rakefile? I can handle that!
 
