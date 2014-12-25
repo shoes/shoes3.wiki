@@ -6,10 +6,20 @@ Building Shoes on Linux
 * You should **not** use the Ruby that comes with your Linux distro except for the next step.
 * You should install rvm or a similar ruby manager.
 * You will read the rvm instructions and setup your bashrc or bash profile. 
-* If you intend to create a Shoes that you can redistribute or embed (aka Tight Shoes) **You must** build Ruby from source or have rvm do it. Ruby **must be built**  with the `--enable-load-relative setting`. It's not that difficult to build Ruby although you may have install other dependencies to get Ruby setup your way. 
+* If you intend to create a Shoes that you can redistribute or embed (aka Tight Shoes) **You must** build Ruby from source or have rvm do it. Ruby **must be built** with the `--enable-load-relative setting`. It's not that difficult to build Ruby although you may have install other dependencies to get Ruby setup your way so that's kind of annoying. 
 * You should build Shoes 3.2 with Ruby 2.1.x although Shoes 3.2 will work with 1.9.3 and up.
 
-## Some other details
+## Dependencies
+
+There's no way to sugar coat this. It's annoying. It's very annoying and you'll probably fail a time or two and you got old instructions from here.  It's just going to happen. You can work through it. 
+
+### Ruby dependencies
+
+Shoes 3.2 uses the Ruby 'dbm' gem to maintain the downloaded image cache. Linux systems usually have something that Ruby can use. If not, you'll have to install gdbm and rebuild Ruby to find it.  
+
+Have I told you to install rvm and get it working and then rebuild Ruby from source with -C --enable-load-relative? Check the rvm build logs to see what's been compiled into your Ruby.
+
+## old stuff where you might find clues but **you should not** willy nilly execute.
 
 One should note that in the following, ```${SHOES_DIR}``` is just wherever you want to install your shoes installation to. If you are unsure what to use, just use ```~/shoes``` here. You can make this file hidden (to keep your filesystem navigator from getting cluttered) by using "~/.shoes" instead.
 
