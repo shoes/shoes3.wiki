@@ -1,14 +1,13 @@
 Building Shoes on Linux
 =======================
 
-## Note on Ruby versions
-
 ## Please heed these warnings
 
 * You should **not** use the Ruby that comes with your Linux distro except for the next step.
-* You should use rvm or a similar ruby manager.
-* If you intend to create a Shoes that you can redistribute or embed **You must** build Ruby from source or have rvm do it with the --enable-load-relative setting. It's not that difficult to build Ruby.
-* You should build Shoes with Ruby 2.1.x although Shoes 3.2 will work with 1.9.3 and up.
+* You should install rvm or a similar ruby manager.
+* You will read the rvm instructions and setup your bashrc or bash profile. 
+* If you intend to create a Shoes that you can redistribute or embed (aka Tight Shoes) **You must** build Ruby from source or have rvm do it. Ruby **must be built**  with the `--enable-load-relative setting`. It's not that difficult to build Ruby although you may have install other dependencies to get Ruby setup your way. 
+* You should build Shoes 3.2 with Ruby 2.1.x although Shoes 3.2 will work with 1.9.3 and up.
 
 ## Some other details
 
@@ -36,12 +35,10 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
     bundle install
     rake
 
-## Building on Ubuntu
+## Building on Ubuntu 
 
     # Install dependencies
-    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libgif-dev libjpeg-dev libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev libxslt1-dev makeself curl libxslt-dev libxml2-dev
-
-   
+    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libgif-dev libjpeg-dev libgtk2.0-dev libsqlite3-dev libxslt1-dev makeself libxslt-dev libxml2-dev
     
     # Install RVM (see https://rvm.beginrescueend.com/rvm/install/ for detailed instruction) 
     bash < <(curl -s https://rvm.beginrescueend.com/install/rvm)
