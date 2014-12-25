@@ -14,7 +14,7 @@ Have a question? -  You should join the Shoes mailing list by sending an email t
 Need a Beginners Guide to Ruby? - I recommend [Programming Ruby, The Pragmatic Programmers Guide](https://7chan.org/pr/src/ruby.pdf) aka the PickAxe book. It doesn't cover Shoes - it's for Ruby. I suggest buying the hardcover book - my copy is always open to some reference page or another. 
 
 ## Intermediate Level
-Perhaps you already know everything about Ruby (congrats!) or you're a command line maven and Shoes doesn't do what you want. Or maybe you're curious to read more than you need to know at the moment. Shoes is all about learning and exploring. If you see something below that you don't understand, just file it in you incomplete memory banks. Reading is not harmful. Acting on tips below can be harmful if you don't have a clue. 
+Perhaps you already know everything about Ruby (congrats!) or you're a command line maven and Shoes doesn't do what you want. Or maybe you're curious to read more. Shoes is all about learning and exploring. If you see something below that you don't understand, just file it away for further cogitating. Reading is not harmful. Acting without knowledge can be harmful but it's trait I live with.
 
 Actually, Shoes might do what you want if someone would write it down so you can find it so you can experiment and learn more. You should join the mailing list and get a github account and file bug reports (or answer them) at the [Shoes issue tracker](http://github.com/shoes3/shoes/issues)
 
@@ -29,7 +29,7 @@ Actually, Shoes might do what you want if someone would write it down so you can
 
 Awesome! We'd love to have you help out with Shoes. Here's some resources you're gonna need: (they may be out of date, but you can handle that).
 
-* [[Building Shoes]]
+* [[Building Shoes]] Put on your fire hose gear.
 * The [Shoes issue tracker](http://github.com/shoes3/shoes/issues), where bug reports go.
 * You should join the Shoes mailing list by sending an email to shoes@librelist.com
 * [[The Future of Shoes]]
