@@ -3,7 +3,12 @@ Building Shoes on Linux
 
 ## Note on Ruby versions
 
-You should build Shoes with 1.9.2.
+## Please heed these warnings
+
+* You should **not** use the Ruby that comes with your Linux distro except for the next step.
+* You should use rvm or a similar ruby manager.
+* If you intend to create a Shoes that you can redistribute or embed **You must** build Ruby from source or have rvm do it with the --enable-load-relative setting. It's not that difficult to build Ruby.
+* You should build Shoes with Ruby 2.1.x although Shoes 3.2 will work with 1.9.3 and up.
 
 ## Some other details
 
@@ -13,18 +18,18 @@ Linux users should install dependencies through the distro’s package manager (
 
 ## Building on Fedora
 
-The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v5 and RHEL5 as well:
+The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v5 and RHEL5 as well: Warning out of date. 
 
-    git clone git://github.com/shoes/shoes.git ${SHOES_DIR}
+    git clone git://github.com/shoes3/shoes.git ${SHOES_DIR}
     cd ${SHOES_DIR} 
     gem install bundler
-    sudo yum install -y giflib-devel cairo-devel libpixman-devel pango-devel libjpeg-devel gtk2-devel libcurl-devel ruby-devel portaudio-devel
+    sudo yum install -y giflib-devel cairo-devel libpixman-devel pango-devel libjpeg-devel gtk2-devel libcurl-devel ruby-devel 
     bundle install
     rake
 
-## Building on Debian
+## Building on Debian - out of date
 
-    git clone git://github.com/shoes/shoes.git ${SHOES_DIR} 
+    git clone git://github.com/shoes3/shoes.git ${SHOES_DIR} 
     cd ${SHOES_DIR} 
     gem install bundler
     sudo apt-get install libcairo2-dev libpixman-1-dev libpango1.0-dev libungif4-dev libjpeg62-dev libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev portaudio19-dev ruby1.9.1-full rake 
@@ -34,7 +39,7 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
 ## Building on Ubuntu
 
     # Install dependencies
-    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libgif-dev libjpeg-dev libgtk2.0-dev vlc libvlc-dev portaudio19-dev libsqlite3-dev libcurl4-openssl-dev libxslt1-dev makeself curl libxslt-dev libxml2-dev
+    sudo apt-get install git-core libcairo2-dev libpixman-1-dev libpango1.0-dev libgif-dev libjpeg-dev libgtk2.0-dev libsqlite3-dev libcurl4-openssl-dev libxslt1-dev makeself curl libxslt-dev libxml2-dev
 
    
     
@@ -47,12 +52,12 @@ The following has been tested on Fedora 7, but should work on Fedora 6, CentOS v
     type rvm | head -1
     
     # Install ruby and required gems
-    rvm install 1.9.2
+    rvm install 2.1.5
     rvm use 1.9.2
     gem install bundler
     
     # Clone Shoes source and build
-    git clone git://github.com/shoes/shoes.git ${SHOES_DIR}
+    git clone git://github.com/shoes3/shoes.git ${SHOES_DIR}
     cd ${SHOES_DIR}
     rvm use 1.9.2
     bundle install
