@@ -20,9 +20,9 @@ Actually, Shoes might do what you want if someone would write it down so you can
 
 * Dude, where's the secret files? [[Where are files kept]]
 * Shoes command line [[Command-line]]
-* Shoes and Ruby Gems [[3.2---Gems]]
-* Packaging [[3.2---Packaging]]
+* Shoes and Ruby Gems [[Gems]]
 * Cobbler [[3.2---Cobbler]]
+* Packaging [[3.2---Packaging]]
 * Development tools [[3.2-Developers Tools]]
 
 ## I want to dig deep into how Shoes works and fix some bugs. 'C' doesn't scare me! Makefiles and Rakefile? I can handle that!
