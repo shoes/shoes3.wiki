@@ -21,7 +21,7 @@ Actually, Shoes might do what you want if someone would write it down so you can
 * Dude, where's the secret files? [[Where are files kept]]
 * Shoes command line [[Command-line]]
 * Shoes and Ruby Gems [[Gems]]
-* Cobbler [[3.2---Cobbler]]
+* Cobbler [[Cobbler]]
 * Packaging [[3.2---Packaging]]
 * Development tools [[Developers Tools]]
 
