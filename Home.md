@@ -22,7 +22,7 @@ Actually, Shoes might do what you want if someone would write it down so you can
 * Shoes command line [[Command-line]]
 * Shoes and Ruby Gems [[Gems]]
 * Cobbler [[Cobbler]]
-* Packaging [[3.2---Packaging]]
+* Packaging [[Packaging]]
 * Development tools [[Developers Tools]]
 
 ## I want to dig deep into how Shoes works and fix some bugs. 'C' doesn't scare me! Makefiles and Rakefile? I can handle that!
@@ -38,8 +38,8 @@ Awesome! We'd love to have you help out with Shoes. Here's some resources you're
 * [[A Developer's Tour Through Shoes]]
 * [[A Developer's Tour Through The Magic Packager]]
 
-## I hate 'C' and Makefiles
+## I hate 'C' and Makefiles. I like Jruby!
 
-OK. Fine. You want to join the [Shoes 4 project](https://github.com/shoes/shoes4)
+OK. Fine. You want to follow/join the [Shoes 4 project](https://github.com/shoes/shoes4)
 
 
