@@ -1,0 +1,1 @@
+You can do all kinds of things with Cobbler (the source code is in your ~/shoes/federales/lib/shoes directory. For now, this [blog post](http://walkabout.mvmanila.com/cobbler/) should help you understand how to tweak shoes.
