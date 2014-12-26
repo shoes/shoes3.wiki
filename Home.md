@@ -23,12 +23,13 @@ Actually, Shoes might do what you want if someone would write it down so you can
 * Shoes and Ruby Gems [[Gems]]
 * Cobbler [[3.2---Cobbler]]
 * Packaging [[3.2---Packaging]]
-* Development tools [[3.2-Developers Tools]]
+* Development tools [[Developers Tools]]
 
 ## I want to dig deep into how Shoes works and fix some bugs. 'C' doesn't scare me! Makefiles and Rakefile? I can handle that!
 
 Awesome! We'd love to have you help out with Shoes. Here's some resources you're gonna need: (they may be out of date, but you can handle that).
 
+* Development tools [[Developers Tools]]
 * [[Building Shoes]] Put on your fire hose gear.
 * The [Shoes issue tracker](http://github.com/shoes3/shoes/issues), where bug reports go.
 * You should join the Shoes mailing list by sending an email to shoes@librelist.com
