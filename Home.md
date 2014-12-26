@@ -34,9 +34,8 @@ Awesome! We'd love to have you help out with Shoes. Here's some resources you're
 * The [Shoes issue tracker](http://github.com/shoes3/shoes/issues), where bug reports go.
 * You should join the Shoes mailing list by sending an email to shoes@librelist.com
 * [[The Future of Shoes]]
-* [[Shoes Roadmap]]
-* [[A Developer's Tour Through Shoes]]
-* [[A Developer's Tour Through The Magic Packager]]
+* [[A Developer's Tour Through Shoes]] A bit outdated.
+* [[A Developer's Tour Through The Magic Packager]] Even more outdated.
 
 ## I hate 'C' and Makefiles. I like Jruby!
 
