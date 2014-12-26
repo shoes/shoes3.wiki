@@ -9,7 +9,7 @@ Loose Shoes doesn't have those restrictions it just uses whatever it can find fo
 
 In Windows, the tight/loose distinction is a little more subtle because you have to have all the DLL's in any Shoes but the distinction still exists (gems primarily), even on Windows. 
 
-I recommend you start by getting a Loose Shoes built and then if you want to get deeper into Tight Shoes, you'll have enough knowledge to solve the problems or ask good questions.  See the [[Developer Tools]] page. The following pages may not be current or under revision so use some developer discretion, aka common sense. Read every thing before typing. 
+I recommend you start by getting a Loose Shoes built and then if you want to get deeper into Tight Shoes, you'll have enough knowledge to solve the problems or ask good questions.  See the [[Developers Tools]] page. The following pages may not be current or under revision so use some developer discretion, aka common sense. Read every thing before typing. 
 
 * [[Rake files]] applies to all platforms. 
 * [[Building Shoes on Windows]]
