@@ -1,4 +1,9 @@
-You could find your way here for several reasons. Maybe a downloaded Gem failed to build and the error message said to install the development tools. Or step up your game and build build your private copy of Shoes from a github clone. Or maybe you'd like to be a Shoes 3.2 maintainer (be still my heart). 
+
+## Caution
+
+Please read to whole thing to get a feel for what to do and then re-read it again and then some of the Advanced documetation
+
+You could find your way here for several reasons. Maybe a downloaded Gem failed to build and the error message said to install the development tools. Or step up your game and build build your private copy of Shoes from a github clone. Or maybe you'd like to be a Shoes 3.2 maintainer (be still my beatingheart). 
 
 ### Just enough to build gems
 
