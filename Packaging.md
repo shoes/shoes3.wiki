@@ -1,8 +1,12 @@
 ### User Packaging with Shoes
 
-**Note** Building Shoes and creating Shoes installers is not what I call User Packaging. It's related but building installers is not the same as **User Packaging**.
+**Note:** Building Shoes and creating Shoes installers is not what I call User Packaging. It's related but building installers is not the same as **User Packaging**.
 
 **User packaging** is done using Shoes. Nothing more than a working Shoes (of any type) is needed. There are no rakefiles, no source code, no arcane editing mysterious files or yaml required. It's all about sharing a Shoes script or app you've written. You want to make it easy for for others to use your code. 
+
+**Note:** When you package a script or directory for a platform, you really should test the resulting package on a machine (Real or Virtual) that doesn't have Shoes installed on it. Get some friends to help out before you just dump it on the internet.  That's what real programmers do. 
+
+**Another Note:** Packaging is actively being debugged, modified, screwed up, fixed and improved. If your screen has an advance button or check box and you select it, proceed with caution and low expectations. 
 
 ![](https://github.com/ccoupe/shoes/blob/master/static/man-pkg-basic.png)
 
