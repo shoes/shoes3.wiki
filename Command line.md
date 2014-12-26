@@ -1,0 +1,34 @@
+Terminal jockeys rejoice. Shoes has always had a command line but no one talks about it. Shoes 3.2 even helps Shoes/Windows behave better when run from the console.
+
+Shoes may spit out a warning message or two when run from the console. Many of those warnings are not a problem with Shoes. Windows complains about fontconfig (but fontconfig isn't use so there you go). The lastest Raspbian spits out all manner of Gtk warnings. It's not Shoes - it does that for lots of other GUI programs on the Pi. 
+
+The switches:
+
+* -h   displays the help
+* -m   displays the manual
+* -p   displays the Cobbler (Maintain Shoes)
+* -g   sends the rest of the command line to Ruby gems
+* --ruby send the rest of the command line to Ruby (no Shoes gui)
+
+The last two deserve some explanations.  Shoes has its own copy of ruby and gem programs. You can use them to anything `$ gem <strings>` and `$ ruby <strings>` would do. Examples:
+* -g env   is equivalent to gem env - tells about the Gem setup
+* -g install xxx   would install gem xxx
+* --ruby -e "puts RUBY_PLATFORM"
+* --ruby my-non-gui-script.rb
+
+You wouldn't want to launch a Webrick or Jekyll server that way but you could try and it might work. Note: Shoes will with call itself with a --ruby command when installing some Gems from a Shoes Gem.setup. Don't push the --ruby too hard, that Ruby inside is not a substitute for installing Ruby if you want a general purpose Ruby command line. One final note: There are SHOES unique constants and ENV settings defined in the Ruby started by --ruby and -g.  It's handy for some situations.
+
+Linux:
+
+ As mentioned in "where's my files", the Linux Shoes binary is  ~/.shoes/federales/shoes 
+From the terminal ~/.shoes/federales/shoes -h (or -m) or \<path-to-script.rb\> or path to .shy
+
+OSX:
+
+  We all know OSX is special. It's not for me to determine 'special good' or 'special bad'
+Most of Shoes 3.2 is not in ~./shoes/federales. It's inside \<where my icon is\>Shoes.app/Contents/MacOS/
+There is a command line way. '''open \<path-to\>Shoes.app --args -h''' Everything after --args is pretty much the same as Linux.
+
+Windows:
+
+  Shoes 3.2 has two small exe's, `shoes.exe` and `cshoes.exe`, the difference is cshoes.exe is for running shoes from a Console. Any puts or C level printf output is displayed. Use cshoes.exe if you want to use the console which is what this section is about.
