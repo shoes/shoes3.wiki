@@ -19,7 +19,7 @@ Perhaps you already know everything about Ruby (congrats!) or you're a command l
 Actually, Shoes might do what you want if someone would write it down so you can find it so you can experiment and learn more. You should join the mailing list and get a github account and file bug reports (or answer them) at the [Shoes issue tracker](http://github.com/shoes3/shoes/issues)
 
 * Dude, where's the secret files? [[3.2 - Where are files kept]]
-* Shoes command line [[3.2--Command-line]]
+* Shoes command line [[Command-line]]
 * Shoes and Ruby Gems [[3.2---Gems]]
 * Packaging [[3.2---Packaging]]
 * Cobbler [[3.2---Cobbler]]
