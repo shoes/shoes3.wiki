@@ -9,15 +9,28 @@ Building Shoes on Linux
 * If you intend to create a Shoes that you can redistribute or embed (aka Tight Shoes) **You must** build Ruby from source or have rvm do it. Ruby **must be built** with the `--enable-load-relative setting`. It's not that difficult to build Ruby although you may have install other dependencies to get Ruby setup your way so that's kind of annoying. 
 * You should build Shoes 3.2 with Ruby 2.1.x although Shoes 3.2 will work with 1.9.3 and up.
 
+## This is a long post with 5 sections. You'll be scrolling around. 
+* Dependencies
+* Building Loose Shoes
+* Building Tight Shoes
+* Building Ruby
+* Outdated info that might be useful
+
 ## Dependencies
 
-There's no way to sugar coat this. It's annoying. It's very annoying and you'll probably fail a time or two and you got old instructions from here.  It's just going to happen. You can work through it. 
+There's no way to sugar coat this. It's annoying. It's very annoying and you'll probably fail a time or two and you have old instructions from here.  That's just going to happen but You can work through it. 
 
-### Ruby dependencies
 
-Shoes 3.2 uses the Ruby 'dbm' gem to maintain the downloaded image cache. Linux systems usually have something that Ruby can use. If not, you'll have to install gdbm and rebuild Ruby to find it.  
 
+
+
+## Build Loose Shoes
+
+## Build Tight Shoes
 Have I told you to install rvm and get it working and then rebuild Ruby from source with -C --enable-load-relative? Check the rvm build logs to see what's been compiled into your Ruby.
+
+## Building Ruby
+Shoes 3.2 uses the Ruby 'dbm' gem to maintain the downloaded image cache. Linux systems usually have something that Ruby can use. If not, you'll have to install gdbm and rebuild Ruby to find it.  
 
 ## old stuff where you might find clues but **you should not** willy nilly execute.
 
