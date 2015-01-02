@@ -1,9 +1,9 @@
 ## Overview
 This is mostly a rehash of things found at [here](http://www.moncefbelyamani.com/how-to-install-xcode-homebrew-git-rvm-ruby-on-mac/)
 
-This is not simple or fast. Sorry, but that's just the way it is.
+This is not simple or fast. Sorry, but that's just the way it is. Developers do the hard work so users don't have to. 
 * xcode
-* homebrew
+* minimal homebrew
   * git
   * gpg
 * rvm
@@ -13,13 +13,25 @@ This is not simple or fast. Sorry, but that's just the way it is.
 * configure Rake files
 
 ### xcode
-The last 'free' xcode for Snow Leopard is 3.2.6. Download it from [Apple](https://developer.apple.com/downloads). You do have to have a free developers account. If you happen to have paid developer account you can get xcode 4.2 and possibly adjust some things below.
+The last 'free' xcode for Snow Leopard is 3.2.6. Download it from [Apple](https://developer.apple.com/downloads). You do have to have a free developers account. If you happen to have a paid developer account then you can get xcode 4.2 and possibly adjust some things below.
+
+### Hackintosh Advice for VirtualBox
+It can be done.  Not Pretty. Not easy. Might be sucky. Kind of like all the advice here. Learn how to reboot when OSX tells you. 
+* Install the 10,6.3 **iso** you found on the interwebs. Expect trouble and confusion.
+Inside your 10.6 VM
+* Download and install 10.6.8 Combo upgrade
+* Install updates from Apple
+* Download and install xcode 3.2.6
+* Turn off auto updates. Not that there ever will be any for such an old platform. You should upgrade. OK?
 
 ### Homebrew
-Shoes 3.2 uses homebrew to manage packages. If you insist on use MacPorts or Fink then the following is just a guideline.  The Ruby that comes with OSX 10.6.8 is 1.8.7. Don't worry, about only brew is using that Ruby. 
+Shoes 3.2 uses homebrew to manage packages. If you insist on using MacPorts or Fink then the following is just a guideline.  The Ruby that comes with OSX 10.6.8 is 1.8.7. Don't worry, about only brew is using that Ruby. 
 
 Install brew
 `$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+`$ brew install git`
+`$ brew install gpg`
+`$ brew doctor`
 
 ## OLD INFO 
 ### A Note about Lion
