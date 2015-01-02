@@ -28,10 +28,11 @@ Inside your 10.6 VM
 Shoes 3.2 uses homebrew to manage packages. If you insist on using MacPorts or Fink then the following is just a guideline.  The Ruby that comes with OSX 10.6.8 is 1.8.7. Don't worry, about only brew is using that Ruby. 
 
 Install brew
-`$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
-`$ brew install git`
-`$ brew install gpg`
-`$ brew doctor`
+
+`$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
+$ brew install git
+$ brew install gpg
+$ brew doctor`
 
 ## OLD INFO 
 ### A Note about Lion
