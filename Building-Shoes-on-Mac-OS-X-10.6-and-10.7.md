@@ -1,3 +1,15 @@
+## Building Shoes 3.2 on OSX Snow Leopard
+Overview
+* xcode
+* homebrew
+  * git
+  * gpg
+* rvm
+* ruby dependencies
+* rebuild ruby
+* install Shoes dependencies
+* more ...
+
 ### A Note about Lion
 
 We're still shaking out 10.7 support. Bug reports very welcome! [We've got a bug tracker thread](https://github.com/shoes/shoes/issues/125) about it already.
