@@ -29,10 +29,13 @@ Shoes 3.2 uses homebrew to manage packages. If you insist on using MacPorts or F
 
 Install brew
 
-`$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"
-$ brew install git
-$ brew install gpg
-$ brew doctor`
+`$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+
+`$ brew install git`
+
+`$ brew install gpg`
+
+`$ brew doctor`
 
 ## OLD INFO 
 ### A Note about Lion
