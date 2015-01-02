@@ -13,8 +13,7 @@ I recommend you start by getting a Loose Shoes built and then if you want to get
 
 * [[Rake files]] applies to all platforms. 
 * [[Building Shoes on Windows]]
-* [[Building Shoes on Mac OS X 10.6 and 10.7]]
-* [[Building Shoes on Mac OS X 10.5]]
+* [[Building Shoes on Mac OS X 10.6 Snow Leopard]]
 * [[Building Shoes on Linux]]
 
 Enjoy!
