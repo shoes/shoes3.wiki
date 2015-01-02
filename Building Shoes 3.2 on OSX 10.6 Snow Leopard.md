@@ -1,5 +1,7 @@
-## Building Shoes 3.2 on OSX Snow Leopard
-Overview
+## Overview
+This is mostly a rehash of things found at [here](http://www.moncefbelyamani.com/how-to-install-xcode-homebrew-git-rvm-ruby-on-mac/)
+
+This is not simple or fast. Sorry, but that's just the way it is.
 * xcode
 * homebrew
   * git
@@ -8,8 +10,18 @@ Overview
 * ruby dependencies
 * rebuild ruby
 * install Shoes dependencies
-* more ...
+* configure Rake files
 
+### xcode
+The last 'free' xcode for Snow Leopard is 3.2.6. Download it from [Apple](https://developer.apple.com/downloads). You do have to have a free developers account. If you happen to have paid developer account you can get xcode 4.2 and possibly adjust some things below.
+
+### Homebrew
+Shoes 3.2 uses homebrew to manage packages. If you insist on use MacPorts or Fink then the following is just a guideline.  The Ruby that comes with OSX 10.6.8 is 1.8.7. Don't worry, about only brew is using that Ruby. 
+
+Install brew
+`$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
+
+## OLD INFO 
 ### A Note about Lion
 
 We're still shaking out 10.7 support. Bug reports very welcome! [We've got a bug tracker thread](https://github.com/shoes/shoes/issues/125) about it already.
