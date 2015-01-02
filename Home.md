@@ -38,7 +38,7 @@ Awesome! We'd love to have you help out with Shoes. Here's some resources you're
 * [[A Developer's Tour Through Shoes]] A bit outdated.
 * [[A Developer's Tour Through The Magic Packager]] Even more outdated.
 
-## I hate 'C' and Makefiles. I like Jruby!
+## I hate 'C' and Makefiles. I like jRuby!
 
 OK. Fine. You want to follow/join the [Shoes 4 project](https://github.com/shoes/shoes4)
 
