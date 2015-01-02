@@ -31,11 +31,11 @@ Install brew
 
 `$ ruby -e "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/master/install)"`
 
+`$ brew doctor`
+
 `$ brew install git`
 
 `$ brew install gpg`
-
-`$ brew doctor`
 
 ## OLD INFO 
 ### A Note about Lion
