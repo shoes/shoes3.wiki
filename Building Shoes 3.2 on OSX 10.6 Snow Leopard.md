@@ -37,6 +37,28 @@ Install brew
 
 `$ brew install gpg`
 
+That drags in openssl (on Snow Leopard), pgk-config, makedepend. We need that.
+
+### Install RVM and Ruby
+
+`$ echo "gem: --no-document" >> ~/.gemrc`
+
+`$ curl -L https://get.rvm.io | bash -s stable --auto-dotfiles --autolibs=enable --rails`
+
+Follow the instructions in the error message to get the correct key. Then redo the curl line and wait for the downloads and build. That got me Ruby 2.2.0. I wanted 2.1.5. No problem.  Do the rvm stuff to to get your $PATH set correctly. In this case that was just logging out and opening a new terminal.
+Then install 2.1.5 with important options the Shoes needs.
+
+`$ rvm install 2.1.5 -C --enable-shared,--enable-load-relative`
+
+I chose to uninstall 2.2.0 because I don't need it.
+
+`$ rvm uninstall 2.2.0`
+### Shoes dependencies
+OSX 10.6 came with X11 in /usr/X11/lib. OSX 10.9 doesn't. If you don't have it, then you'll have to find  xquartz and install it. That ends up in /opt/X11 on one my systems. We'll have to deal with the location later.
+
+You can enter them all one line like show here or issue multiple brew installs which is what I really do because I like to write down any errors or _what's that_ that might need fixing. 
+
+`brew install gettext glib libpng pixman cairo pango jpeg giflib
 ## OLD INFO 
 ### A Note about Lion
 
