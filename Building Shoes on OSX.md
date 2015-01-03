@@ -12,7 +12,7 @@ This is not simple or fast. Sorry, but that's just the way it is. Developers do 
 * Build Tight Shoes
 
 ### xcode and the Command Line Tools
-Some versions of OSX include Xcode and some versions of Xcode includes the Command Line Tools and some don't but you can get them if you install xcode.  We don't use the xcode gui program for building shoes but we need the command line tools and we don't accept substitutes. Just install grit your teeth and install it and if needed, use it to install the Command Line Tools. 
+Some versions of OSX include Xcode and some versions of Xcode includes the Command Line Tools and some don't but you can get them if you install xcode.  We don't use the xcode gui program for building shoes but we need the command line tools and we don't accept substitutes. Just grit your teeth and install it and if needed, use it to install the Command Line Tools. 
 
 The last 'free' xcode for Snow Leopard is 3.2.6. Download it from [Apple](https://developer.apple.com/downloads). You do have to have a free developers account. If you happen to have a paid developer account then you can get xcode 4.2 and possibly adjust some things below.
 
@@ -57,7 +57,7 @@ I chose to uninstall 2.2.0 because I don't need it.
 ### Shoes dependencies
 OSX 10.6 came with X11 in /usr/X11/lib. OSX 10.9 doesn't. If you don't have it, then you'll have to find  xquartz and install it. That ends up in /opt/X11 on one my systems. We'll have to deal with the location later.
 
-You can enter them all one line like show here or issue multiple brew installs which is what I really do because I like to write down any errors or _what's that_ that might need fixing and there will be. Brew knows what's installed with various versions of OSX and if a install command would override what is in the running system then it's set to 'keg-only'. This is information you need to know if you want to build a Tight Shoes that you can distribute to others.
+You can enter them all one line like show here or issue multiple brew installs which is what I really do because I like to write down any errors or _what's that_ that might need fixing and there will be things to fix. Brew knows what's installed with various versions of OSX and if a install command would override what is in the running system then it's set to 'keg-only'. This is information you need to know if you want to build a Tight Shoes that you can distribute to others.
 
 `brew install gettext glib libpng pixman cairo pango jpeg giflib
 
