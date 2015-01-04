@@ -4,6 +4,7 @@ This is mostly a rehash of things found at [here](http://www.moncefbelyamani.com
 This is not simple or fast. Sorry, but that's just the way it is. Developers do the hard work so users don't have to.  Here's the outline of what has to be done.
 * xcode
 * minimal homebrew
+* zlib
 * rvm
 * rebuild ruby
 * install Shoes dependencies
@@ -40,6 +41,16 @@ Install brew
 
 That drags in openssl (on Snow Leopard), pgk-config, makedepend. We need that.
 
+### Zlib aka libz.dylib for 10.6
+
+Yes, you already have one in /usr/lib and you **DO NOT ** want to replace it. 10.6 and 10.9 have different versions however and Ruby is built to link to libz.dylib so if you want to build Shoes from a 10.9 system that runs on 10.6 you need a newer libz that Ruby can use. Or build on 10.6 for 10.9. It's very confusing.
+
+On your 10.6 system, download the source from zlib.net. Untar it, cd to the directory and do
+
+`$ ./configure --archs="-arch i386 -arch x86_64 -arch ppc"`
+
+and then a `$ make`  
+Now copy it where it doesn't get confu
 ### Install RVM and Ruby
 
 `$ echo "gem: --no-document" >> ~/.gemrc`
