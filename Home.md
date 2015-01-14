@@ -24,6 +24,7 @@ Actually, Shoes might do what you want if someone would write it down so you can
 * Cobbler [[Cobbler]]
 * Packaging [[Packaging]]
 * Development tools [[Developers Tools]]
+* Shoes is not Ruby [[Shoes is not Ruby]]
 
 ## I want to dig deep into how Shoes works and fix some bugs. 'C' doesn't scare me! Makefiles and Rakefile? I can handle that!
 
