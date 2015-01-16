@@ -13,7 +13,7 @@ You can't put Shoes changes in two categories. They overlap and there are feedba
 ### Make the packager a gem or a separate program.
 This request has been around forever. And always short of volunteers and long on pointers to gitub projects that almost do it for one or two platforms. Then those projects fade away to unmaintained because it's a hard problem. 
 
-Shoes 3.2 is much better. You can run the packaging code as GUI program or drive it with a yaml file and some command line ruby. It's also set up to **only** package Shoes and not 'anything'.  A deeper understanding and integration with NSIS would be needed along with some sort of recipe scheme/DSL like brew, knapsack and rake compiler.
+Shoes 3.2 is much better. You can run the packaging code as a Shoes GUI program or drive it with a yaml file and some command line ruby. It's also set up to **only** package Shoes and not 'anything'.  A deeper understanding and integration with NSIS would be needed along with some sort of recipe scheme/DSL like brew, knapsack and rake compiler - some of those are falling into dis-repair. 
 
 ### OS integration
 * icons
