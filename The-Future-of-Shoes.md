@@ -25,6 +25,7 @@ Shoes 3.2 is much better. You can run the packaging code as a Shoes GUI program 
 * Better user drawn/defined widgets. Provide a repaint method.
 * MVC separation
 * Ability to define Z order
+* GUI builder
 
 ### Deployment
 * Packaging and run a Shoes application in and from an Sqlite3 database.
