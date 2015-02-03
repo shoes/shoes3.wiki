@@ -1,3 +1,7 @@
+# Shoes 3.2 Instructions
+This is not as simple as you would like. 
+
+# Old Instructions
 (taken from [here](https://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md))
 
 Building Shoes for Windows
