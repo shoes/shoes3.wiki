@@ -1,15 +1,32 @@
 # Shoes 3.2 Instructions
-This is not as simple as anyone would like. There are many tasks and things to remember. Shoes has dependencies, primarily Ruby, GObject/GLib, Gtk2 and a few others. That's **after** you get the development stuff setup.  Here's outline of what we need to do:
+This is not as simple as anyone would like. There are many tasks and things to remember. If you are not comfortable with the Windows cmd shell then you will become frustrated. Sorry.
+
+Shoes has dependencies, primarily Ruby, GObject/GLib, Gtk2 and a few others. That's **after** you get the development stuff setup.  Here's outline of what we need to do:
 * Development setup
 * Dependencies
 * Get Shoes and modify Rakefiles
 * Build and test Shoes
 * Profit!
 
-## Development setup
-Shoes uses the Ruby provided by the [[RubyInstaller Project]]. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the Ruby 2.1.5. Install it. 
+One more thing. There's always one more thing. I'm using a Windows 7 in an OracleBox VM. It's known to work on a native Windows 8.1. It _might_ work on XP  I install stuff to C:, just like a normal Windows system.
 
-Now we need the Compiler. Shoes uses the [[DevKit]] The naming convention may be a bit confusing.
+I also have an E: which is a network share mapped to a CIFS (Smaba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live (shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
+
+## Development setup
+Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). Install it. 
+
+Now we need the Compiler. Shoes uses the [[DevKit]] Which is what the RubyInstaller and the dependencies in the next section are written for. **We don't support the Microsoft compilers.** That's not going to happen. 
+
+The naming convention for the MinGW C compiler may be a bit confusing. Make sure you get the 32 bit 4.7.2 or higher devkit **but not the 64 bit**
+
+You should probably install git and get an free account and github.com. You don't have to, but you should.
+
+## Dependencies
+
+## Get Shoes and modify Rakefiles
+
+## Build and test Shoes
+
 
 # Old Instructions
 (taken from [here](https://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md))
