@@ -1,5 +1,15 @@
 # Shoes 3.2 Instructions
-This is not as simple as you would like. 
+This is not as simple as anyone would like. There are many tasks and things to remember. Shoes has dependencies, primarily Ruby, GObject/GLib, Gtk2 and a few others. That's **after** you get the development stuff setup.  Here's outline of what we need to do:
+* Development setup
+* Dependencies
+* Get Shoes and modify Rakefiles
+* Build and test Shoes
+* Profit!
+
+## Development setup
+Shoes uses the Ruby provided by the [[RubyInstaller Project]]. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the Ruby 2.1.5. Install it. 
+
+Now we need the Compiler. Shoes uses the [[DevKit]] The naming convention may be a bit confusing.
 
 # Old Instructions
 (taken from [here](https://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md))
