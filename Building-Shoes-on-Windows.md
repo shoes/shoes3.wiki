@@ -35,10 +35,10 @@ I downloaded and expanded the gtk2 bundle [My courtesy copy](http://shoes.mvmani
 
 But that's not really complete enough to build Shoes. It's close but We can do better. You can download the bin, etc, include, lib and share tarballs (.tgz) extract them to your DEPSDIR
 * [bin](http://shoes.mvmanila.com/public/shoesdeps/mingw/bin.tgz)
-* [etc](shoes.mvmanila.com/public/shoesdeps/mingw/etc.tgz)
-* [include](shoes.mvmanila.com/public/shoesdeps/mingw/include.tgz)
-* [lib](shoes.mvmanila.com/public/shoesdeps/mingw/lib.tgz)
-* [share](shoes.mvmanila.com/public/shoesdeps/mingw/share.tgz) Might not need this one, but what the hell not?
+* [etc](http://shoes.mvmanila.com/public/shoesdeps/mingw/etc.tgz)
+* [include](http://shoes.mvmanila.com/public/shoesdeps/mingw/include.tgz)
+* [lib](http://shoes.mvmanila.com/public/shoesdeps/mingw/lib.tgz)
+* [share](https://shoes.mvmanila.com/public/shoesdeps/mingw/share.tgz) You might not need this one, but why the hell not?
 
 
 ## Get Shoes and modify Rakefiles
