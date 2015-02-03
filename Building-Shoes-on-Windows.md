@@ -40,10 +40,14 @@ But that's not really complete enough to build Shoes. It's close but We can do b
 * [lib](http://shoes.mvmanila.com/public/shoesdeps/mingw/lib.tgz)
 * [share](https://shoes.mvmanila.com/public/shoesdeps/mingw/share.tgz) You might not need this one, but why the hell not?
 
+That should be enough.
 
-## Get Shoes and modify Rakefiles
+## Get Shoes Source and modify Rakefiles
 
+Read [[Shoes Rakefiles]] for a background on target
 ## Build and test Shoes
+* cshoes.exe and shoes.exe
+* uninstall
 
 ## Build installer
 * stub
