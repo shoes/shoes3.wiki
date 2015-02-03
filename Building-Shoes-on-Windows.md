@@ -13,20 +13,41 @@ One more thing. There's always one more thing. I'm using a Windows 7 in an Oracl
 I also have an E: which is a network share mapped to a CIFS (Smaba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live (shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
 
 ## Development setup
-Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). Install it. 
+Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). **Do NOT select the (x86)**. Install ruby. Accept the defaults.
 
-Now we need the Compiler. Shoes uses the [[DevKit]] Which is what the RubyInstaller and the dependencies in the next section are written for. **We don't support the Microsoft compilers.** That's not going to happen. 
+Now we need the Compiler. Shoes uses the Development Kit which is what the RubyInstaller and the dependencies in the next section are written for. **We don't support the Microsoft compilers.** Don't bother trying or asking about them.
 
-The naming convention for the MinGW C compiler may be a bit confusing. Make sure you get the 32 bit 4.7.2 or higher devkit **but not the 64 bit**
+The naming convention for the MinGW C compiler may be a bit confusing. Make sure you get the 32 bit 4.7.2 or higher devkit **but not the 64 bit**. The compiler is named 'mingw-w64-32' **(you want)** and mingw-w64-64 (you don't want. Do the right thing here or we'll mock you after many wasted hours of frustration on your part. From the [download page](http://rubyinstaller.org/downloads/) select the correct one. Install it. Accept the defaults.
 
-You should probably install git and get an free account and github.com. You don't have to, but you should.
+Play around with your ruby. If you don't know how to test that your new ruby is OK enough then you should find a book or online tutorial to help you - it will not get simpler from here on. Know your limits. Remember your goal. Move cautiously and with knowledge. 
+
+You'll want to download the [7-zip program](http://www.7-zip.org/) and install it. 
+
+You should probably install git and get a free account at github.com. You don't have to, but you should.
 
 ## Dependencies
+Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Whereever it is, lets call it DEPSDIR for short. 
+
+The hard way to fill up your DEPSDIR would be to download all the source code to another folder and build all the libraries and install them to DEPSDIR. That will take days and probably a couple more days after that.
+
+Here's a secret. Those deps won't change change anytime soon (if ever) Nor do they really affect what Shoes does or doesn't do. So you can copy them from someone who has done the work. That's what I did.
+I downloaded and expanded the gtk2 bundle [My courtesy copy](http://shoes.mvmanila.com/public/shoesdeps/mingw/gtk+-bundle_2.24.10-20120208_win32.zip)
+
+But that's not really complete enough to build Shoes. It's close but We can do better. You can download the bin, etc, include, lib and share tarballs (.tgz) extract them to your DEPSDIR
+* [bin](shoes.mvmanila.com/public/shoesdeps/mingw/bin.tgz)
+* [etc](shoes.mvmanila.com/public/shoesdeps/mingw/etc.tgz)
+* [include](shoes.mvmanila.com/public/shoesdeps/mingw/include.tgz)
+* [lib](shoes.mvmanila.com/public/shoesdeps/mingw/lib.tgz)
+* [share](shoes.mvmanila.com/public/shoesdeps/mingw/share.tgz) Might not need this one, but what the hell not?
+
 
 ## Get Shoes and modify Rakefiles
 
 ## Build and test Shoes
 
+## Build installer
+* stub
+* NSIS
 
 # Old Instructions
 (taken from [here](https://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md))
