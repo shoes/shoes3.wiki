@@ -34,7 +34,7 @@ Here's a secret. Those deps won't change change anytime soon (if ever) Nor do th
 I downloaded and expanded the gtk2 bundle [My courtesy copy](http://shoes.mvmanila.com/public/shoesdeps/mingw/gtk+-bundle_2.24.10-20120208_win32.zip)
 
 But that's not really complete enough to build Shoes. It's close but We can do better. You can download the bin, etc, include, lib and share tarballs (.tgz) extract them to your DEPSDIR
-* [bin](shoes.mvmanila.com/public/shoesdeps/mingw/bin.tgz)
+* [bin](http://shoes.mvmanila.com/public/shoesdeps/mingw/bin.tgz)
 * [etc](shoes.mvmanila.com/public/shoesdeps/mingw/etc.tgz)
 * [include](shoes.mvmanila.com/public/shoesdeps/mingw/include.tgz)
 * [lib](shoes.mvmanila.com/public/shoesdeps/mingw/lib.tgz)
