@@ -25,6 +25,9 @@ You'll want to download the [7-zip program](http://www.7-zip.org/) and install i
 
 You should probably install git and get a free account at github.com. You don't have to, but you should.
 
+### pkg-config
+You'll need a pkg-config. I used pkg-config-lite and I installed it where they said to in c:\MinGW\bin
+
 ## Dependencies
 Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Whereever it is, lets call it DEPSDIR for short. 
 
@@ -40,7 +43,6 @@ But that's not really complete enough to build Shoes. It's close but We can do b
 * [lib](http://shoes.mvmanila.com/public/shoesdeps/mingw/lib.tgz)
 * [share](https://shoes.mvmanila.com/public/shoesdeps/mingw/share.tgz) You might not need this one, but why the hell not?
 
-That should be enough.
 
 ## Get Shoes Source and modify Rakefiles
 
