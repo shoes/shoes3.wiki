@@ -40,10 +40,14 @@ Expand that zip into your DEPSDIR
 
 But that's not complete enough to build Shoes. We need libgif, libjpeg, libsqlite3  and perhaps others. The best way is to download the latest source and build them - which is a pain in the behind but you'll know what what you've got. And you get a feeling of accomplishment. For an example Lets do libgif.
 
-I like to keep things nice and tidy so when I compile and install the lib it goes into the out DEPDIRS include and bin and lib directories along with the stuff in the gtk+ bundle.  You could put them somewhere else and modify the rakefile (make/tightmingw/env.rb ) but that gets really ugly. Just run configure with --prefix DEPSDIR 
+I like to keep things nice and tidy so when I compile and install the lib it goes into the DEPDIRS include and bin and lib directories along with the stuff in the gtk+ bundle.  You could put them somewhere else and modify the rakefile (make/tightmingw/env.rb ) but that gets kind of ugly and it's already ugly.
 
 ### Find and Download libgif.
-I'm going to use [this one from my website](http://shoes.mvmanila.com/public/shoesdeps/mingw/giflib-4.2.3.tar.bz2)
+* I'm going to use [this one from my website](http://shoes.mvmanila.com/public/shoesdeps/mingw/giflib-4.2.3.tar.bz2). Drag it from you Download folder to place.  Expand it to someplace. 
+* Get an **msys shell** (cmd shell won't work here) and cd to where ever you extracted and uncompressed `giflib-4.2.3`. I'm going to use my locations instead of the generic DEPSDIR  (e:/shoesdeps/mingw) for the rest of the example
+* ./configure --prefix=/e/shoesdeps/mingw
+
+That will churn for awhile and tell you it can't find the compiler in your path. Guess we need to set up msys
 
 
 ## Get Shoes Source and modify Rakefiles
