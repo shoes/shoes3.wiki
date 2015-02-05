@@ -36,12 +36,14 @@ The hard way to fill up your DEPSDIR would be to download all the source code to
 Here's a secret. Those deps won't change change anytime soon (if ever) Nor do they really affect what Shoes does or doesn't do. So you can copy them from someone who has done the work. That's what I did.
 I downloaded and expanded the gtk2 bundle [My courtesy copy](http://shoes.mvmanila.com/public/shoesdeps/mingw/gtk+-bundle_2.24.10-20120208_win32.zip)
 
-But that's not really complete enough to build Shoes. It's close but We can do better. You can download the bin, etc, include, lib and share tarballs (.tgz) extract them to your DEPSDIR
-* [bin](http://shoes.mvmanila.com/public/shoesdeps/mingw/bin.tgz)
-* [etc](http://shoes.mvmanila.com/public/shoesdeps/mingw/etc.tgz)
-* [include](http://shoes.mvmanila.com/public/shoesdeps/mingw/include.tgz)
-* [lib](http://shoes.mvmanila.com/public/shoesdeps/mingw/lib.tgz)
-* [share](https://shoes.mvmanila.com/public/shoesdeps/mingw/share.tgz) You might not need this one, but why the hell not?
+Expand that zip into your DEPSDIR
+
+But that's not complete enough to build Shoes. We need libgif, libjpeg, libsqlite3  and perhaps others. The best way is to download the latest source and build them - which is a pain in the behind but you'll know what what you've got. And you get a feeling of accomplishment. For an example Lets do libgif.
+
+I like to keep things nice and tidy so when I compile and install the lib it goes into the out DEPDIRS include and bin and lib directories along with the stuff in the gtk+ bundle.  You could put them somewhere else and modify the rakefile (make/tightmingw/env.rb ) but that gets really ugly. Just run configure with --prefix DEPSDIR 
+
+### Find and Download libgif.
+I'm going to use [this one from my website](http://shoes.mvmanila.com/public/shoesdeps/mingw/giflib-4.2.3.tar.bz2)
 
 
 ## Get Shoes Source and modify Rakefiles
