@@ -26,7 +26,11 @@ You'll want to download the [7-zip program](http://www.7-zip.org/) and install i
 You should probably install git and get a free account at github.com. You don't have to, but you should.
 
 ### pkg-config
-You'll need a pkg-config. I used pkg-config-lite and I installed it where they said to in c:\MinGW\bin
+
+You'll need a pkg-config. I used pkg-config-lite and I installed it where they said to in c:\MinGW\bin. That said, I'm not it's being used because the gtk bundle works fine. For me.
+### NSIS
+
+nsis is the installer builder. [Get it here.](http://code.google.com/p/unsis/downloads/list)
 
 ## Dependencies
 Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Whereever it is, lets call it DEPSDIR for short. 
