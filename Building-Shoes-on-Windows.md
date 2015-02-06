@@ -33,9 +33,13 @@ You'll need a pkg-config. I used pkg-config-lite and I installed it where they s
 nsis is the installer builder. [Get it here.](http://code.google.com/p/unsis/downloads/list)
 
 ## Dependencies
-Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Whereever it is, lets call it DEPSDIR for short. 
+Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Where ever it is, lets call it DEPSDIR for short. 
 
-The hard way to fill up your DEPSDIR would be to download all the source code to another folder and build all the libraries and install them to DEPSDIR. That will take days and probably a couple more days after that.
+### Easy way
+Download the pre-compiled libraries and headers [from here.](http://shoes.mvmanila.com/public/shoesdeps/mingw.zip mingw.zip) It will expand into a `mingw` directory. So it should be in DEPSDIR. Actually it is DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or too later to enter that information. 
+
+### Hard way
+The hard way to fill up your DEPSDIR would be to download all the source code to _another_ folder and build all the libraries and install them to DEPSDIR. That will take hours or days and probably a couple more days after that if you start build the gtk2 stuff.
 
 Here's a secret. Those deps won't change change anytime soon (if ever) Nor do they really affect what Shoes does or doesn't do. So you can copy them from someone who has done the work. That's what I did.
 I downloaded and expanded the gtk2 bundle [My courtesy copy](http://shoes.mvmanila.com/public/shoesdeps/mingw/gtk+-bundle_2.24.10-20120208_win32.zip)
