@@ -13,7 +13,7 @@ One more thing. There's always one more thing. I'm using a Windows 7 in an Oracl
 I also have an E: which is a network share mapped to a CIFS (Smaba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live (shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
 
 ## Development setup
-Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). **Do NOT select the (x86)**. Install ruby. Accept the defaults.
+Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). **Do NOT select the (x64)**. Install ruby. Accept the defaults.
 
 Now we need the Compiler. Shoes uses the Development Kit which is what the RubyInstaller and the dependencies in the next section are written for. **We don't support the Microsoft compilers.** Don't bother trying or asking about them.
 
