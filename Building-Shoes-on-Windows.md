@@ -39,7 +39,7 @@ Download the pre-compiled libraries and headers [from here.](http://shoes.mvmani
 
 Skip past the Hard way discussion(s).
 ### Hard way
-Make a your DEPSDIR folder (c:\sandbox or c\your-choice\of\location). 
+Make your DEPSDIR folder (c:\sandbox or c\your-choice\of\location). 
 
 Make another folder to hold all the downloaded and unzip'd and untarred stuff.  (you can use DEPSDIR)
 
@@ -76,10 +76,26 @@ If you're using an IDE like NetBeans you'll have some additional fun getting thi
 
 Read [[Shoes Rakefiles]] for a background on targets, loose shoes and tight shoes. We are going to build Tight Shoes (one you can ship to someone else)
 
+### set the target
 Get a Command shell window. **Not** a msys shell (unless you feel lucky).
 * cd to the directory with the Shoes 3.2 source code. 
 * `$ rake -T` will list all the targets (you can't build them all from windows) but it's nice test to make sure your in the properly place. 
 * `$ rake win32:setup:tight`    that tells the rakefiles that any  build, package, clean or install commands will use that target.
+
+### modify the target and build
+You need to modify the env.rb file in make/tightmingw/  You need to tell it where the DEPSDIR is look for this line near the top of file (line 3 at the moment):
+`ShoesDeps = "E:/shoesdeps/mingw"`
+It's Ruby Constant that contains a Ruby String. Replace with your DEPSDIR. Use the full path, not ../../ relative stuff. 
+
+Down around line 89 are these three lines
+```ruby
+bindll = "#{ShoesDeps}/bin"
+rubydll = "C:/Ruby21/bin"
+devdll = "C:/Devkit/mingw/bin"
+```
+Set the rubydll to where your ruby bin is (it's got ruby dependent dlls in it like libyaml.dll)
+Set the devdll to where Devkit mingw bin is - it has a libwinpthread-1.dll
+
 * `$ rake`    or `$ rake build` if you like to type,  will start the build (compile, link, copy files)
 
 If there are no errors, then in the tightmingw folder among many dll's will be cshoes.exe and shoes.exe. you can and should cd into tightmingw and see if they run. Both will give off warning messages about fontconfig and missing fonts. 
@@ -95,6 +111,11 @@ There's another rake command, `$ rake stub` which compiles the target's stub. Yo
 `$ rake package` will build the target's Shoes installer (not your script/app installer, that's different). Package here means Shoes and nothing but Shoes. It uses the NSIS (Unicode version) and some .nsi files to create a Shoes installer from that tightmingw/ directory and puts it in the pkg/directory. There are good reasons why you might want to do this on your system. If you double click the installer in pkg/ it's going to run the shoes installer which copies Shoes into system space (by default) registers Shoes in the menus and sets the PATH for _new_ cmd shells. 
 
 Beware! Be wery, wery careful! You and/or Windows will get confused about Shoes in system space and the Shoes in tightmingw/  Now would be a very good time to $ rake clean, close all the command shells, empty the recycle bin. You probably should reboot Windows so there is no chance the can find the unpackaged Shoes.
+
+# Appendix/References
+* git installation for windows
+* netbeans for windows
+
 
 # Old Instructions
 (taken from [here](https://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md))
