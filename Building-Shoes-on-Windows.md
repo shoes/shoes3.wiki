@@ -10,12 +10,12 @@ Shoes has dependencies, primarily Ruby, GObject/GLib, Gtk2 and a few others. Tha
 
 One more thing. There's always one more thing. I'm using a Windows 7 in an OracleBox VM. It's known to work on a native Windows 8.1. It _might_ work on XP  I install stuff to C:, just like a normal Windows system.
 
-I also have an E: which is a network share mapped to a CIFS (Smaba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live (shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
+I also have an E: which is a network share mapped to a CIFS (Samba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live (shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
 
 ## Development setup
-Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]]. We also need the MinGW compiler.  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). **Do NOT select the (x64)**. Install ruby. Accept the defaults.
+Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]].  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). **Do NOT select the (x64)**. Install ruby. Accept the defaults.
 
-Now we need the Compiler. Shoes uses the Development Kit which is what the RubyInstaller and the dependencies in the next section are written for. **We don't support the Microsoft compilers.** Don't bother trying or asking about them.
+Now we need the C Compiler. Shoes uses the Development Kit which is what the RubyInstaller and the dependencies in the next section are written for. **We don't support the Microsoft compilers.** Don't bother trying or asking about them.
 
 The naming convention for the MinGW C compiler may be a bit confusing. Make sure you get the 32 bit 4.7.2 or higher devkit **but not the 64 bit**. The compiler is named 'mingw-w64-32' **(you want)** and mingw-w64-64 (you don't want. Do the right thing here or we'll mock you after many wasted hours of frustration on your part. From the [download page](http://rubyinstaller.org/downloads/) select the correct one. Install it. Accept the defaults.
 
@@ -35,17 +35,18 @@ nsis is the installer builder. [Get it here.](http://code.google.com/p/unsis/dow
 Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Where ever it is, lets call it DEPSDIR for short. 
 
 ### Easy way
-Download the pre-compiled libraries and headers [from here.](http://shoes.mvmanila.com/public/shoesdeps/mingw.zip) It will expand into a `mingw` directory. So it should be in DEPSDIR. Actually it is DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or too later to enter that information. 
+Download the pre-compiled libraries and headers [from here.](http://shoes.mvmanila.com/public/shoesdeps/mingw.zip) It will expand into a `mingw` directory. Thats is DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or too later to enter that information. 
 
+Skip past the Hard way discussion.
 ### Hard way
-The hard way to fill up your DEPSDIR would be to download all the source code to _another_ folder and build all the libraries and install them to DEPSDIR. That will take hours or days and probably a couple more days after that if you start build the gtk2 stuff.
+The hard way to fill up your DEPSDIR would be to download all the source code to _another_ folder and build all the libraries and install them to DEPSDIR. That could take hours (or days if you start build the gtk2 stuff).
 
 Here's a secret. Those deps won't change change anytime soon (if ever) Nor do they really affect what Shoes does or doesn't do. So you can copy them from someone who has done the work. That's what I did.
 I downloaded and expanded the gtk2 bundle [My courtesy copy](http://shoes.mvmanila.com/public/shoesdeps/mingw/gtk+-bundle_2.24.10-20120208_win32.zip)
 
-Expand that zip into your DEPSDIR
+Expand that zip into your DEPSDIR. You should see the usual Linux style directories: bin,lib,share,include and so on. 
 
-But that's not complete enough to build Shoes. We need libgif, libjpeg, libsqlite3  and perhaps others. The best way is to download the latest source and build them - which is a pain in the behind but you'll know what what you've got. And you get a feeling of accomplishment. For an example Lets do libgif.
+That's not complete enough to build Shoes. We need libgif, libjpeg and sqlite3.   The best way is to find and download the latest source and build them - which is a pain in the behind if you don't know what your doing or you don't know which version to download. To save you some effort, you can get the gif and jpeg source used in Shoes 3.2 from [shoes 3.2  blog site](http://shoes.mvmanila.com/public/shoesdepsrc)
 
 I like to keep things nice and tidy so when I compile and install the lib it goes into the DEPDIRS include and bin and lib directories along with the stuff in the gtk+ bundle.  You could put them somewhere else and modify the rakefile (make/tightmingw/env.rb ) but that gets kind of ugly and it's already ugly.
 
