@@ -49,26 +49,52 @@ First get the gtk2 binary bundle and expand that zip into your DEPSDIR. You shou
 
 That's not complete enough to build Shoes. We need libgif, libjpeg and sqlite3. While your there, grab those .sh scripts. Some of those are tarballs (tgz) use 7zip to expand them. 
 
-I like to keep things nice and tidy so when I compile and install the lib it goes into the DEPDIRS include and bin and lib directories along with the stuff in the gtk+ bundle.  You could put them somewhere else and modify the rakefile (make/tightmingw/env.rb ) but that gets kind of ugly and it's already ugly.
+I like to keep things nice and tidy so when I compile and install the lib it goes into the DEPDIRS include and bin and lib directories along with the stuff in the gtk+ bundle. 
 
-### Find and Download libgif.
-* I'm going to use [this one from my website](http://shoes.mvmanila.com/public/shoesdeps/mingw/giflib-4.2.3.tar.bz2). Drag it from you Download folder to place.  Expand it to someplace. 
-* Get an **msys shell** (cmd shell won't work here) and cd to where ever you extracted and uncompressed `giflib-4.2.3`. I'm going to use my locations instead of the generic DEPSDIR  (e:/shoesdeps/mingw) for the rest of the example
-* ./configure --prefix=/e/shoesdeps/mingw
 
-That will churn for awhile and tell you it can't find the compiler in your path. Guess we need to set up msys
+* Get an **msys shell** (cmd shell won't work here). The best is to start a cmd shell and run C:\DevKit\myss.bat  We have to use the msys shell window now. 
+* cd into where ever you extracted and uncompressed `giflib-4.2.3`. cd into giflib-4.2.3 (or the version you have) For me, that would be` $ cd /e/shoesdeps/mingw/gliblib-4.2.3`
+*` $ ./configure --prefix=/e/shoesdeps/mingw`  (for me). That runs for a while displaying a lists of tests can configuration tests.  the --prefix= on the command like tells configure where to install after building libgif. 
+* `$ make` which displays all the compiling stuff. 
+*` $ make install` which copies things to that --prefix= location. 
 
+There are many options to ./configure. I like to use a script to do the configure. Take a look at the cross-gif.sh script. That one won't work for you, it's part of a cross compiling setup but the important part is to document what you did in case you need to repeat it.
+
+Now do something similar for the jpeg-9 directory. configure,make,make install. 
+
+The sqlite3 directory is different. Copy the dll to DEPSDIR/bin, the two .h files to DEPSDIR/include and I suppose the .def goes in DEPSDIR/lib
+
+Of course you could download and build sqlite3 [from source.](http://www.sqlite.org/download.html) Of course you'll read the INSTALL and README files several times. 
+
+You could download the gtk2/gobj/glib/cairo/pango source that makes up the gtk+bundle. Expect to spend days and days on that path
 
 ## Get Shoes Source and modify Rakefiles
 
-Read [[Shoes Rakefiles]] for a background on target
-## Build and test Shoes
-* cshoes.exe and shoes.exe
-* uninstall
+Download [Shoes Source](https://github.com/Shoes3/shoes3) - over in the right side are options to clone it with git or download a zip. If you decide to fix something and you want to send the fix back to us, that will be lot easier for you and us if you install git, get the github account, and clone. 
 
-## Build installer
-* stub
-* NSIS
+If you're using an IDE like NetBeans you'll have some additional fun getting things setup. 
+
+Read [[Shoes Rakefiles]] for a background on targets, loose shoes and tight shoes. We are going to build Tight Shoes (one you can ship to someone else)
+
+Get a Command shell window. **Not** a msys shell (unless you feel lucky).
+* cd to the directory with the Shoes 3.2 source code. 
+* `$ rake -T` will list all the targets (you can't build them all from windows) but it's nice test to make sure your in the properly place. 
+* `$ rake win32:setup:tight`    that tells the rakefiles that any  build, package, clean or install commands will use that target.
+* `$ rake`    or `$ rake build` if you like to type,  will start the build (compile, link, copy files)
+
+If there are no errors, then in the tightmingw folder among many dll's will be cshoes.exe and shoes.exe. you can and should cd into tightmingw and see if they run. Both will give off warning messages about fontconfig and missing fonts. 
+
+If the build died,  You have some debugging work. Fix what you think is wrong. If the build died while building ftsearch, chipmunk, hpricot or sqlite you must `$ rake clean` before trying another `$ rake`
+
+## Build an Shoes installer
+This is **not** the same as packaging a script or shy (which might include Shoes)
+The procedures below are for when you want to build Shoes-3.2-gtk-32.exe and you don't want to use the normal Shoes you could have downloaded. 
+
+There's another rake command, `$ rake stub` which compiles the target's stub. You probably don't want to change the stub or do the `rake stub` and you should expect and respect that any you change in the stub is going to cause all kinds of problems for you users and you. It's even possible the `rake stub` will fail to build.
+
+`$ rake package` will build the target's Shoes installer (not your script/app installer, that's different). Package here means Shoes and nothing but Shoes. It uses the NSIS (Unicode version) and some .nsi files to create a Shoes installer from that tightmingw/ directory and puts it in the pkg/directory. There are good reasons why you might want to do this on your system. If you double click the installer in pkg/ it's going to run the shoes installer which copies Shoes into system space (by default) registers Shoes in the menus and sets the PATH for _new_ cmd shells. 
+
+Beware! Be wery, wery careful! You and/or Windows will get confused about Shoes in system space and the Shoes in tightmingw/  Now would be a very good time to $ rake clean, close all the command shells, empty the recycle bin. You probably should reboot Windows so there is no chance the can find the unpackaged Shoes.
 
 # Old Instructions
 (taken from [here](https://github.com/ashbb/shoes_hack_note/blob/master/md/hack019.md))
