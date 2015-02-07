@@ -8,7 +8,7 @@ Shoes has dependencies, primarily Ruby, GObject/GLib, Gtk2 and a few others. Tha
 * Build and test Shoes
 * Profit!
 
-One more thing. There's always one more thing. I'm using a Windows 7 in an OracleBox VM. It's known to work on a native Windows 8.1. It _might_ work on XP  I install stuff to C:, just like a normal Windows system.
+One more thing. I'm using a Windows 7 in an OracleBox VM. It's known to work on a native Windows 8.1. It _might_ work on XP  I install stuff to C:, just like a normal Windows system.
 
 I also have an E: which is a network share mapped to a CIFS (Samba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live (shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
 
@@ -37,16 +37,17 @@ Now it gets ugly. There's a couple of ways to do this correctly and many ways to
 ### Easy way
 Download the pre-compiled libraries and headers [from here.](http://shoes.mvmanila.com/public/shoesdeps/mingw.zip) It will expand into a `mingw` directory. Thats is DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or too later to enter that information. 
 
-Skip past the Hard way discussion.
+Skip past the Hard way discussion(s).
 ### Hard way
-The hard way to fill up your DEPSDIR would be to download all the source code to _another_ folder and build all the libraries and install them to DEPSDIR. That could take hours (or days if you start build the gtk2 stuff).
+Make a your DEPSDIR folder (c:\sandbox or c\your-choice\of\location). 
 
-Here's a secret. Those deps won't change change anytime soon (if ever) Nor do they really affect what Shoes does or doesn't do. So you can copy them from someone who has done the work. That's what I did.
-I downloaded and expanded the gtk2 bundle [My courtesy copy](http://shoes.mvmanila.com/public/shoesdeps/mingw/gtk+-bundle_2.24.10-20120208_win32.zip)
+Make another folder to hold all the downloaded and unzip'd and untarred stuff.  (you can use DEPSDIR)
 
-Expand that zip into your DEPSDIR. You should see the usual Linux style directories: bin,lib,share,include and so on. 
+Point your browser to [Shoes copy of src deps.](http://shoes.mvmanila.com/public/shoessrcdeps/)
 
-That's not complete enough to build Shoes. We need libgif, libjpeg and sqlite3.   The best way is to find and download the latest source and build them - which is a pain in the behind if you don't know what your doing or you don't know which version to download. To save you some effort, you can get the gif and jpeg source used in Shoes 3.2 from [shoes 3.2  blog site](http://shoes.mvmanila.com/public/shoesdepsrc)
+First get the gtk2 binary bundle and expand that zip into your DEPSDIR. You should see the usual Linux style directories: bin,lib,share,include and so on in DEPSDIR
+
+That's not complete enough to build Shoes. We need libgif, libjpeg and sqlite3. While your there, grab those .sh scripts. Some of those are tarballs (tgz) use 7zip to expand them. 
 
 I like to keep things nice and tidy so when I compile and install the lib it goes into the DEPDIRS include and bin and lib directories along with the stuff in the gtk+ bundle.  You could put them somewhere else and modify the rakefile (make/tightmingw/env.rb ) but that gets kind of ugly and it's already ugly.
 
