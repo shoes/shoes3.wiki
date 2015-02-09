@@ -8,10 +8,14 @@ Create a 64 bit VM and Mount the .iso in the VM manager so the new VM will boot 
 
 We even have gcc-4.7.2.5
 We don't have sudo but we do have su
-* enable sudo
-* apt-get install git
-* apt-get install build-essentials
-* apt-get install ruby     # this is 1.9.3 
-* apt-get install curl
-* Install rvm   [Follow these instructions.](https://rvm.io/rvm/install) Figure out 
-
+* enable sudo  -- google for instruction
+* sudo apt-get install git
+* sudo apt-get install build-essentials
+* sudo apt-get install ruby     # this is 1.9.3 
+* sudo apt-get install curl
+* Install rvm   [Follow these instructions.](https://rvm.io/rvm/install) You'll have to deal with .bashrc/.profile mess yourself
+* git clone https://github.com/Shoes3/shoes3.git
+* rvm install 2.1.5 -C --enable-load-relative --enable-shared
+* rvm use 2.1.5 --default
+* sudo apt-get install libgtk2.0-dev libungif4-dev libjpeg8-dev 
+* 
