@@ -14,8 +14,14 @@ We don't have sudo but we do have su
 * sudo apt-get install ruby     # this is 1.9.3 
 * sudo apt-get install curl
 * Install rvm   [Follow these instructions.](https://rvm.io/rvm/install) You'll have to deal with .bashrc/.profile mess yourself
-* git clone https://github.com/Shoes3/shoes3.git
 * rvm install 2.1.5 -C --enable-load-relative --enable-shared
 * rvm use 2.1.5 --default
 * sudo apt-get install libgtk2.0-dev libungif4-dev libjpeg8-dev 
-* 
+* git clone https://github.com/Shoes3/shoes3.git
+* cd shoes3
+* rake
+* test with `dist/shoes`
+
+Now you have Loose Shoes. You can run from ~/shoes3/dist/shoes or you could install it into the menu with a 'rake install'. I had to log out and back in for Shoes to show in the Programming menu (debian)
+
+Now we want to setup for Tight Shoes - a Shoes you can distribute. In this example we want to go more extreme we want to build for Windows, not Linux.  We have several tasks ahead. We'll need to crosss compile Ruby and before we do that we have to cross compile some libraries that Ruby wants. Then we have to get the Shoes dependent libs (gtk2, gif, jpeg) built for Windows and finally we can build Shoes for Windows.  Don't despair. It's not that hard. 
