@@ -8,12 +8,14 @@ Create a 64 bit VM and Mount the .iso in the VM manager so the new VM will boot 
 
 We have gcc-4.7.2.5. We don't have sudo but we do have su
 * enable sudo  -- google for instruction
+
 ## Lets get a Ruby 
 * `sudo apt-get install git`
 * `sudo apt-get install build-essentials`
 * `sudo apt-get install ruby`     # this got me 1.9.3 
 * `sudo apt-get install curl`     # because rvm says to
 * Install rvm   [Follow these instructions.](https://rvm.io/rvm/install) You'll have to deal with .bashrc/.profile mess yourself
+
 ## Tight Shoes
 * `rvm install 2.1.5 -C --enable-load-relative --enable-shared`
 * `rvm use 2.1.5 --default`
@@ -25,4 +27,9 @@ We have gcc-4.7.2.5. We don't have sudo but we do have su
 
 Now you have Loose Shoes. You can run from ~/shoes3/dist/shoes or you could install it into the menu with a 'rake install'. I had to log out and back in for Shoes to show in the Programming menu (debian)
 
-Now we want to setup for Tight Shoes - a Shoes you can distribute. In this example we want to go more extreme we want to build for Windows, not Linux.  We have several tasks ahead. We'll need to crosss compile Ruby and before we do that we have to cross compile some libraries that Ruby wants. Then we have to get the Shoes dependent libs (gtk2, gif, jpeg) built for Windows and finally we can build Shoes for Windows.  Don't despair. It's not that hard. 
+## Cross Compile
+Now we want to setup for Tight Shoes - a Shoes you can distribute. In this example we want to go more extreme we want to build for Windows, not Linux.  We have several tasks ahead. We'll need to cross compile Ruby and before we do that we have to cross compile some libraries that Ruby wants. Then we have to get the Shoes dependent libs (gtk2, gif, jpeg) built for Windows and finally we can build Shoes for Windows.  Don't despair. It's not that hard. 
+
+###
+Let's get the gcc cross compiler.
+`sudo apt-get install gcc-mingw-w64-i686`  # That's gcc 4.6.3 - we might need to know that.
