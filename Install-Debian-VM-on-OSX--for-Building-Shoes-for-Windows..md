@@ -4,4 +4,14 @@ I picked Debian because the UI is simple, old school and we don't want to fight 
 
 We'll start with getting a Debian netinst iso. Download [The 7.8 64 bit.](http://cdimage.debian.org/debian-cd/7.8.0/amd64/iso-cd/debian-7.8.0-amd64-netinst.iso). 
 
-Create a 64 bit VM and Mount the .iso in the VM manager so the new VM will boot from the iso. Go through the delightful old time installer. It even knows its in a VM! It does take some time to download but we the time to plan the next steps. We'll probably have to remove the dvd (iso) and reboot. Then we'll have login, find a terminal, find a webrowser and check that we are communicating. I'll want to change the VM screen size to be a bit larger. Sounds simple. 
+Create a 64 bit VM and Mount the .iso in the VM manager so the new VM will boot from the iso. Go through the delightful old time installer. It even knows its in a VM! It does take some time to download but we the time to plan the next steps. We'll probably have to remove the dvd (iso) and reboot. Then we'll have login, find a terminal, find a webrowser and check that we are communicating. I'll want to change the VM screen size to be a bit larger. Sounds simple. It was.
+
+We even have gcc-4.7.2.5
+We don't have sudo but we do have su
+* enable sudo
+* apt-get install git
+* apt-get install build-essentials
+* apt-get install ruby     # this is 1.9.3 
+* apt-get install curl
+* Install rvm   [Follow these instructions.](https://rvm.io/rvm/install) Figure out 
+
