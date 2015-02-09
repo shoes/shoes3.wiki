@@ -4,23 +4,24 @@ I picked Debian because the UI is simple, old school and we don't want to fight 
 
 We'll start with getting a Debian netinst iso. Download [The 7.8 64 bit.](http://cdimage.debian.org/debian-cd/7.8.0/amd64/iso-cd/debian-7.8.0-amd64-netinst.iso). 
 
-Create a 64 bit VM and Mount the .iso in the VM manager so the new VM will boot from the iso. Go through the delightful old time installer. It even knows its in a VM! It does take some time to download but we the time to plan the next steps. We'll probably have to remove the dvd (iso) and reboot. Then we'll have login, find a terminal, find a webrowser and check that we are communicating. I'll want to change the VM screen size to be a bit larger. Sounds simple. It was.
+Create a 64 bit VM and Mount the .iso in the VM manager so the new VM will boot from the iso. Go through the delightful old time installer. It even knows its in a VM! It does take some time to download but we the time to plan the next steps. We'll probably have to remove the dvd (iso) and reboot. Then we'll have login, find a terminal, find a webrowser and check that we are communicating. I'll want to change the VM screen size to be a bit larger. Sounds simple. It was. I chose to only allocated 128MB to the video system which isn't enough for the fancy gnome3 system to run so I got the fallback GUI. Yay!
 
-We even have gcc-4.7.2.5
-We don't have sudo but we do have su
+We have gcc-4.7.2.5. We don't have sudo but we do have su
 * enable sudo  -- google for instruction
-* sudo apt-get install git
-* sudo apt-get install build-essentials
-* sudo apt-get install ruby     # this is 1.9.3 
-* sudo apt-get install curl
+## Lets get a Ruby 
+* `sudo apt-get install git`
+* `sudo apt-get install build-essentials`
+* `sudo apt-get install ruby`     # this got me 1.9.3 
+* `sudo apt-get install curl`     # because rvm says to
 * Install rvm   [Follow these instructions.](https://rvm.io/rvm/install) You'll have to deal with .bashrc/.profile mess yourself
-* rvm install 2.1.5 -C --enable-load-relative --enable-shared
-* rvm use 2.1.5 --default
-* sudo apt-get install libgtk2.0-dev libungif4-dev libjpeg8-dev 
-* git clone https://github.com/Shoes3/shoes3.git
-* cd shoes3
-* rake
-* test with `dist/shoes`
+## Tight Shoes
+* `rvm install 2.1.5 -C --enable-load-relative --enable-shared`
+* `rvm use 2.1.5 --default`
+* `sudo apt-get install libgtk2.0-dev libungif4-dev libjpeg8-dev` 
+* `git clone https://github.com/Shoes3/shoes3.git`
+* `cd shoes3`
+* `rake`
+* `test with `dist/shoes``
 
 Now you have Loose Shoes. You can run from ~/shoes3/dist/shoes or you could install it into the menu with a 'rake install'. I had to log out and back in for Shoes to show in the Programming menu (debian)
 
