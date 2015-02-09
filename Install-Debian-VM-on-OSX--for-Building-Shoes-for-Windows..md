@@ -32,4 +32,13 @@ Now we want to setup for Tight Shoes - a Shoes you can distribute. In this examp
 
 ###
 Let's get the gcc cross compiler.
-`sudo apt-get install gcc-mingw-w64-i686`  # That's gcc 4.6.3 - we might need to know that.
+
+`sudo apt-get install gcc-mingw-w64-i686`  That's gcc 4.6.3 - we might need to know that.
+
+### Set up the cross building directories
+
+We need a directory that the mingw compiler and the Shoes rakefiles can use to find all the stuff that might be in Linux /usr.  Places like /usr/bin and /usr/include and /usr/lib. Only we don't it to be /usr because that's what we are running on and is write protected from us stuffing mingw libs in a running Linux system.
+
+`mkdir -p ~/shoesdeps/mingw`
+
+We also need a directory to download all the source code libraries to and then when we build them, they'll get installed 
