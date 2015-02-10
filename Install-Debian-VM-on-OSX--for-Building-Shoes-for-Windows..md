@@ -49,18 +49,18 @@ etc  gtk+-bundle_2.24.10-20120208_win32.zip         lib      manifest  src
 ```
 There's all the bin, lib, and soon. Windows style (.dll's are in bin/, for example).
 
-We also need a directory to download all the source code libraries to and then when we build them, they'll get installed --/prefix=/home/ccoupe/deps-src/
+We also need a directory to download all the source code libraries to and then when we build them, they'll get installed to the --/prefix. We are going to use that src directory.
 
 `mkdir -p /home/ccoupe/deps-src`
 `cd /home/ccoupe/deps-src`
 
 ### Get Source code
-What do we need? Ruby 2.1.5 - we want to compile it for Windows. The build process for Ruby will check for certain libraries and if they don't exist it will leave that feature out of the new Ruby.  For example Tk wouldn't make sense for Shoes whereas yaml is important for Shoes. You can find the source on the web. For convenience, I've put up copies [you can download](http://shoes.mvmanila.com/public/rubydeps/). You should download the *cfg.sh files to see what is needed even if you decide to get your source code from somewhere else. If you value your time, you will want to get the gdbm-1.8.3.patched.bin.tgz. I recommend you just grab it all because we know it works. If you want a newer openssl then you can replace it later
+What do we need? Ruby 2.1.5 - we want to compile it for Windows. The build process for Ruby will check for certain libraries and if they don't exist it will leave that feature out of the new Ruby.  For example Tk wouldn't make sense for Shoes whereas yaml is important for Shoes. You can find the source on the web. For convenience, I've put up copies [you can download](http://shoes.mvmanila.com/public/rubydeps/). You should download the *cfg.sh files to see what is needed even if you decide to get your source code from somewhere else. If you value your time, you will want to get the gdbm-1.8.3.patched.bin.tgz. I recommend you just grab it all because we know it works. 
 
 You'll have to move the download files into the deps-src directory. Mine looks like:
 ```
 ccoupe@d78:~/deps-src$ ls
-cjc-ffi-cfg.sh      cjc-yaml-cfg.sh             openssl-1.0.1f.tar.gz
+cjc-ffi-cfg.sh      cjc-yaml-cfg.sh             openssl-1.0.2.tar.gz
 cjc-gdbm-cfg.sh     gdbm-1.8.3.patched.bin.tgz  patch-gdbm-1.8.3
 cjc-iconv-cfg.sh    gdbm-1.8.3.tar.gz           ruby-2.1.5.tar.gz
 cjc-openssl-cfg.sh  libffi-3.0.9.tar.gz         yaml-0.1.4.tar.gz
@@ -115,6 +115,20 @@ now its just a `make`. If it seems OK, try `make install`. Look for the line
 Libraries have been installed in:
    /home/ccoupe/shoesdeps/mingw/lib
 ```
-Do a check if your are unsure.
-`ls -ld /home/ccoupe/shoesdeps/mingw/lib/libffi*`
-`ls -ld /home/ccoupe/shoesdeps/mingw/bin/libffi-5.dll`
+NOTE: any tests will fail (because we aren't running the test in Windows). Carry on. Do a check if your are unsure.
+```
+ls -ld /home/ccoupe/shoesdeps/mingw/lib/libffi*
+ls -ld /home/ccoupe/shoesdeps/mingw/bin/libffi-5.dll
+```
+
+Now, we just repeat the process for all the other Ruby dependencies.  Except for Ruby.  Make sure you use the gdbm-patched.tgz and you should make clean in it before configuring.
+
+You might notice that a lot of the *-cfg.sh are almost identical and you could write a master shell script to do them all. You could. I've seen it. Here's a secret. I've only had to do twice in once in a year and the second time was only for this tutorial. You just won't be reconfiguring often enough to get all systematic about it. 
+
+open-ssl uses Configure not configure. A fine example of why you want individual configure scripts. If you get open-ssl to compile and install it gets easier from here.
+
+### Lets build Ruby
+It's similar. untar, cd into ruby-2.1.5, edit ../cjc-ruby-2.1.4.sh (yes its not named with 2.1.5).
+Notice it installs into `/home/ccoupe/shoesdeps/mingw/**usr/local**`
+`../cjc-ruby-2.1.4`
+This will take awhile.
