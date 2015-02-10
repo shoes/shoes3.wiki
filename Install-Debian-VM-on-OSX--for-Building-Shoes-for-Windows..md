@@ -57,7 +57,7 @@ We also need a directory to download all the source code libraries to and then w
 ### Get Source code
 What do we need? Ruby 2.1.5 - we want to compile it for Windows. The build process for Ruby will check for certain libraries and if they don't exist it will leave that feature out of the new Ruby.  For example Tk wouldn't make sense for Shoes whereas yaml is important for Shoes. You can find the source on the web. For convenience, I've put up copies [you can download](http://shoes.mvmanila.com/public/rubydeps/). You should download the *cfg.sh files to see what is needed even if you decide to get your source code from somewhere else. If you value your time, you will want to get the gdbm-1.8.3.patched.bin.tgz. I recommend you just grab it all because we know it works. If you want a newer openssl then you can replace it later
 
-You'll have to move the download into the deps-src directory. Mine looks like:
+You'll have to move the download files into the deps-src directory. Mine looks like:
 ```
 ccoupe@d78:~/deps-src$ ls
 cjc-ffi-cfg.sh      cjc-yaml-cfg.sh             openssl-1.0.1f.tar.gz
@@ -66,3 +66,45 @@ cjc-iconv-cfg.sh    gdbm-1.8.3.tar.gz           ruby-2.1.5.tar.gz
 cjc-openssl-cfg.sh  libffi-3.0.9.tar.gz         yaml-0.1.4.tar.gz
 cjc-ruby-2.1.4.sh   libiconv-1.14.tar.gz
 ```
+Now we have to unzip one, modify the cfg.sh , run it, and then make; make install. Ruby will be last. I'll show one example, ffi.
+```
+ccoupe@d78:~$ cd deps-src/
+ccoupe@d78:~/deps-src$ tar zxf libffi-3.0.9.tar.gz 
+ccoupe@d78:~/deps-src$ cd libffi-3.0.9/
+ccoupe@d78:~/deps-src/libffi-3.0.9$ vi ../cjc-ffi-cfg.sh
+``` 
+Of course you can use pico or any other text editor that you like (or tolerate). The script is pretty simple.
+```
+#! /bin/bash
+# copy this to the ruby dir or soft link it.
+# execute it instead of ./configure
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I/srv/chroot/mingwgtk2/include"
+export LDFLAGS="-L/srv/chroot/mingwgtk2/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix="/srv/chroot/mingwgtk2"
+```
+We need to set CPPFLAGS and LDFLAGS and we need to change that --prefix line to point to where things are. Do not fool with the --build and --host unless you know enough that you're not even reading this.
+It's important to use absolute paths. no .. or ~. 
+
+I modified to look like 
+```
+#! /bin/bash
+# copy this to the ruby dir or soft link it.
+# execute it instead of ./configure
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I/home/ccoupe/shoesdeps/mingw/include"
+export LDFLAGS="-L/home/ccoupe/shoesdeps/mingw/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix="/home/ccoupe/shoesdeps/mingw"
+```
+
+Lets run the configure and see what happens.
+```
+ccoupe@d78:~/deps-src/libffi-3.0.9$ chmod +x ../cjc-ffi-cfg.sh 
+ccoupe@d78:~/deps-src/libffi-3.0.9$ ../cjc-ffi-cfg.sh 
+``` 
