@@ -39,6 +39,22 @@ Let's get the gcc cross compiler.
 
 We need a directory that the mingw compiler and the Shoes rakefiles can use to find all the stuff that might be in Linux /usr.  Places like /usr/bin and /usr/include and /usr/lib. Only we don't it to be /usr because that's what we are running on and is write protected from us stuffing mingw libs in a running Linux system.
 
-`mkdir -p ~/shoesdeps/mingw`
+`mkdir -p /home/ccoupe/shoesdeps/mingw`
 
-We also need a directory to download all the source code libraries to and then when we build them, they'll get installed 
+We also need a directory to download all the source code libraries to and then when we build them, they'll get installed --/prefix=/home/ccoupe/deps-src/
+
+`mkdir -p /home/ccoupe/deps-src`
+`cd /home/ccoupe/deps-src`
+
+### Get Source code
+What do we need? Ruby 2.1.5 - we want to compile it for Windows. The build process for Ruby will check for certain libraries and if they don't exist it will leave that feature out of the new Ruby.  For example Tk wouldn't make sense for Shoes whereas yaml is important for Shoes. You can find the source on the web. For convenience, I've put up copies [you can download](http://shoes.mvmanila.com/public/rubydeps/). You should download the *cfg.sh files to see what is needed even if you decide to get your source code from somewhere else. If you value your time, you will want to get the gdbm-1.8.3.patched.bin.tgz. I recommend you just grab it all because we know it works. If you want a newer openssl then you can replace it later
+
+You'll have to move the download into the deps-src directory. Mine looks like:
+```
+ccoupe@d78:~/deps-src$ ls
+cjc-ffi-cfg.sh      cjc-yaml-cfg.sh             openssl-1.0.1f.tar.gz
+cjc-gdbm-cfg.sh     gdbm-1.8.3.patched.bin.tgz  patch-gdbm-1.8.3
+cjc-iconv-cfg.sh    gdbm-1.8.3.tar.gz           ruby-2.1.5.tar.gz
+cjc-openssl-cfg.sh  libffi-3.0.9.tar.gz         yaml-0.1.4.tar.gz
+cjc-ruby-2.1.4.sh   libiconv-1.14.tar.gz
+```
