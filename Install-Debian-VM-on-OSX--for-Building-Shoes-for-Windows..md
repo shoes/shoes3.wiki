@@ -108,3 +108,13 @@ Lets run the configure and see what happens.
 ccoupe@d78:~/deps-src/libffi-3.0.9$ chmod +x ../cjc-ffi-cfg.sh 
 ccoupe@d78:~/deps-src/libffi-3.0.9$ ../cjc-ffi-cfg.sh 
 ``` 
+There will be an error message if it fails and a long list of checks. Look for 
+`checking whether the C compiler works... yes`  That means build and host are setup properly.
+now its just a `make`. If it seems OK, try `make install`. Look for the line 
+```
+Libraries have been installed in:
+   /home/ccoupe/shoesdeps/mingw/lib
+```
+Do a check if your are unsure.
+`ls -ld /home/ccoupe/shoesdeps/mingw/lib/libffi*`
+`ls -ld /home/ccoupe/shoesdeps/mingw/bin/libffi-5.dll`
