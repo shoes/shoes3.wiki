@@ -41,6 +41,14 @@ We need a directory that the mingw compiler and the Shoes rakefiles can use to f
 
 `mkdir -p /home/ccoupe/shoesdeps/mingw`
 
+I strongly suggest you use the gtk+-bundle_2.24.10-20120208_win32.zip from gnome or [my copy.](http://shoes.mvmanila.com/public/shoessrcdeps/gtk+-bundle_2.24.10-20120208_win32.zip). Download it, move it into that shoesdeps/mingw directory and `unzip` it. It should look like
+```
+ccoupe@d78:~/shoesdeps/mingw$ ls
+bin  gtk+-bundle_2.24.10-20120208_win32.README.txt  include  man       share
+etc  gtk+-bundle_2.24.10-20120208_win32.zip         lib      manifest  src
+```
+There's all the bin, lib, and soon. Windows style (.dll's are in bin/, for example).
+
 We also need a directory to download all the source code libraries to and then when we build them, they'll get installed --/prefix=/home/ccoupe/deps-src/
 
 `mkdir -p /home/ccoupe/deps-src`
