@@ -153,6 +153,28 @@ vi ../cross-gif.sh  # edit for your locations
 make
 make install
 ```
-
 Repeat for jpeg.
 
+Untar the sqlite3-min.tgz and cd into sqlite3. You'll notice there is no source to build. The zip inside is from the sqlite website - the latest binary download for Windows. I've already expanded it. We just just need to copy the .dll to bin an the *.h to include.
+```
+cp sqlite3.dll /home/ccoupe/shoesdeps/mingw/bin/
+cp *.h /home/ccoupe/shoesdeps/mingw/include/
+```
+
+## Shoes
+Now that we have all the dependencies in /home/ccoupe/shoesdeps/mingw we are ready to build Shoes. Let cd into that shoes3 directory.
+`rake -T` will list all we can do. We want
+`rake linux:setup:mingw32`
+
+That tells the Rakefile what we want build for and what set of subsidiary set of rake files with be used for build, clean, stub, and package tasks.  We have to edit the make/xmingw32/env.rb to it where those dependencies are are. Find the line that sets CHROOT if it's for 'gtk2' (it is).
+```
+if ENV['GTK'] == "gtk+-2.0"
+  CHROOT = "/srv/chroot/mingwgtk2"
+```
+change that CHROOT to point to "/home/ccoupe/shoesdeps/mingw" or where ever you have them.
+Just one more change. A few lines below we have
+`EXT_RUBY = "/srv/chroot/mingwgtk2/usr/local"`
+set that to "/home/ccoupe/shoesdeps/mingw/usr/local"
+
+If there were no mistakes then a simple
+`rake` will build Shoes.
