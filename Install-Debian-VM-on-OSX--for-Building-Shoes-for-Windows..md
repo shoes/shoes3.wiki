@@ -128,7 +128,31 @@ You might notice that a lot of the *-cfg.sh are almost identical and you could w
 open-ssl uses Configure not configure. A fine example of why you want individual configure scripts. If you get open-ssl to compile and install it gets easier from here.
 
 ### Lets build Ruby
-It's similar. untar, cd into ruby-2.1.5, edit ../cjc-ruby-2.1.4.sh (yes its not named with 2.1.5).
-Notice it installs into `/home/ccoupe/shoesdeps/mingw/**usr/local**`
+It's similar. untar, cd into ruby-2.1.5, edit ../cjc-ruby-2.1.4.sh (yes its not named with 2.1.5). Notice it installs into 
+`/home/ccoupe/shoesdeps/mingw/usr/local` - this gets sorted out in the Shoes rake files. Lets configure:
 `../cjc-ruby-2.1.4`
-This will take awhile.
+and 
+`make`
+It's going to take some time. Watch for the configure phase to see if it picks up fiddle, gdbm, openssl, and psych which are our dependent libs ffi, gdbm, openssl and yaml. I had trouble with ffi on Debian 7.8 but Ubuntu 14.04 is fine. Shoes doesn't use fiddle/ffi so I'm going to move on, for tutorial purposes.
+`make install`
+
+You can't test it on Linux - don't waste your time with Wine.
+
+### Rubygems update
+
+## Shoes
+
+### Shoes dependencies
+We need to build libgif, libjpeg and sqlite3 dlls and install them into ? /home/ccoupe/shoesdeps/ming/! Download them [from my location](http://shoes.mvmanila.com/public/shoessrcdeps/) or whatever place you like. You'll notice the pattern, a tgz to expand, a shell script to do the configure, make, make install.   Sqlilte is different.  So, download them and move them from ~/Downloads to ~/deps-src
+
+```
+tar -jxf giflib-4.2.3.tar.bz2
+cd giflib-4.2.3/
+vi ../cross-gif.sh  # edit for your locations
+ ../cross-gif.sh
+make
+make install
+```
+
+Repeat for jpeg.
+
