@@ -70,7 +70,9 @@ OSX 10.6 came with X11 in /usr/X11/lib. OSX 10.9 doesn't. If you don't have it, 
 
 You can enter them all one line like show here or issue multiple brew installs which is what I really do because I like to write down any errors or _what's that_ that might need fixing and there will be things to fix. Brew knows what's installed with various versions of OSX and if a install command would override what is in the running system then it's set to 'keg-only'. This is information you need to know if you want to build a Tight Shoes that you can distribute to others.
 
-`brew install gettext glib libpng pixman cairo pango jpeg giflib
+`brew install gettext glib libpng pixman cairo pango jpeg giflib sqlite3
+
+Note: if you want to build 10.6 from 10.9 or 10.10, there is a rake file target, osx:setup:xsnow and you can populate the shoesdeps with precompiled brew, ruby, and X11 libs that you can [download from here.](http://shoes.mvmanila.com/public/shoesdeps/10.6/)
 
 ## OLD INFO 
 ### A Note about Lion
