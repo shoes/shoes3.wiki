@@ -12,6 +12,7 @@ In Windows, the tight/loose distinction is a little more subtle because you have
 I recommend you start by getting a Loose Shoes built and then if you want to get deeper into Tight Shoes, you'll have enough knowledge to solve the problems or ask good questions.  See the [[Developers Tools]] page. The following pages may not be current or under revision so use some developer discretion, aka common sense. Read every thing before typing. 
 
 * [[Rake files]] applies to all platforms. 
+* [[App.yaml secrets]] app.yaml info
 * [[Building Shoes on Windows]]
 * [[Building Shoes 3.2 on OSX 10.6 Snow Leopard]]
 * [[Building Shoes on Linux]]
