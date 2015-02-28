@@ -325,4 +325,8 @@ it to find libraries and programs with nonstandard names/locations.
 
 Report bugs to <http://bugs.freedesktop.org/enter_bug.cgi?product=cairo>.
 ```
+I'm pleased to see those options so clearly presented. However, it is a long list with some serious Shoes fun potential.  There is a surface back-end and a font back-end. We use pixman on Windows for the surface back-end but some of you might have noticed the pdf and svg surface back-ends.  That would be where to go if we wanted to do fidelity printing? A different Cairo back-end?  Of course we'd have to build a different back-end and devise a way to switch them in Shoes. Intriguing.
 
+For now we need to use pixman which I'll just pretend is a pixmap library. Get the source, expand it. think about compiling it if we need to.
+
+Cairo also uses a font back-end. Do we need the fontconfig back-end, and the freetype and the windows?
