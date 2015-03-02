@@ -52,4 +52,21 @@ export PKG_CONFIG_PATH=${dest}/lib/pkgconfig
 ```
 I chose libpng-1.6.16 so cd into it, `../cross-png`, `make`, `make install`
 
-Now would be a good time to see if the ${dest} bin,include,lib and lib/pkgconfig directories have what you think should be there. 
+Now would be a good time to see if the ${dest} bin,include,lib and lib/pkgconfig directories have what you think should be there. I'm not going to repeat the cd. ../cross-xxx, make, make install instructions.
+
+### iconv 1.14
+
+cross-iconv.sh:
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+Don't get cocky. That was an easy one.
