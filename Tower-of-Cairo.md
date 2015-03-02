@@ -18,7 +18,7 @@ I created a `/home/ccoupe/Projects/shoesdep/mingw` - that will be like /usr - ev
 
 I also created a directory to hold all downloaded and expanded libraries. `/home/ccoupe/Projects/shoesdeps/src` we will build there and `make install` into 
 
-=== zlib
+### zlib
 All the cool stuff uses version 1.2.8 (except OSX 10.6 but thats a different story). And Shoes on Windows doesn't either.  Download zlib-1.2.8.tar.gz, expand it. Create this script, cross-zlib.sh, `chmod +x cross-zlib.sh` if needed.
 ```
 #! /bin/bash
@@ -35,7 +35,7 @@ make install -fwin32/Makefile.gcc SHARED_MODE=1
 ```
 cd into zlib-1.2.8 and type `../cross-zlib.sh` This not only configures, it builds and installs. Zlib is just _special_ that way. It would be different if you do this on Windows. 
 
-=== libpng
+### libpng
 This one isn't quite as crufty as zlib (but close).  Here's cross-png.sh:
 ```
 #! /bin/bash
