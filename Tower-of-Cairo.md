@@ -173,5 +173,17 @@ export LDFLAGS="-L${dest}/lib"
   --host=i686-w64-mingw32 \
   --prefix=${dest}
 ```
+### openssl-1.0.2 -- cross-openssl.sh
+This is not like the others. Pay attention.
+```#! /bin/bash
+# execute it instead of ./Configure
+export dest=/home/ccoupe/Projects/shoesdeps/mingw
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS=-L${dest}/lib
+./Configure \
+  --cross-compile-prefix=i686-w64-mingw32- mingw zlib-dynamic shared \
+  -I${dest}/include \
+  --prefix="${dest}"
+```
 ## decision time
 Now we're ready to deal with the confusing stuff. That was all basic libs used by things below.
