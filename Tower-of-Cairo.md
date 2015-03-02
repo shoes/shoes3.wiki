@@ -70,3 +70,49 @@ export LDFLAGS="-L${dest}/lib"
   --prefix=${dest}
 ```
 Don't get cocky. That was an easy one.
+
+### libffi-3.2.1
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+
+### libxml2-2.9.2
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --with-zlib=${dest} \
+  --without-python \
+  --prefix=${dest}
+
+
+### gettext-0.19.4
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+Yes, you could take a nap while it configures and builds. You _could_ ``./configure --help`` and cut out some options if you now what your doing.
