@@ -100,8 +100,7 @@ export LDFLAGS="-L${dest}/lib"
   --without-python \
   --prefix=${dest}
 ```
-### gettext-0.19.4
-
+### gettext-0.19.4 (libintl)
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -114,4 +113,65 @@ export LDFLAGS="-L${dest}/lib"
   --host=i686-w64-mingw32 \
   --prefix=${dest}
 ```
-Yes, you could take a nap while it configures and builds. You _could_ ``./configure --help`` and cut out some options if you now what your doing.
+Yes, you could take a nap while it configures and builds. You _could_ `./configure --help` and cut out some options if you know what you're doing. I don't.
+
+### glib-2.42.2
+```
+! /bin/bash
+# execute this instead of ./configure
+export dest=/home/ccoupe/Projects/shoesdeps/mingw
+export CC=i686-w64-mingw32-gcc
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --cache-file=win32.cache \
+  --with-threads=win32 \
+  --prefix="${dest}"
+```
+## Ruby deps that might be shared with gtk
+Some of these are easy. Lets do them now. - yaml, jpeg, gif, openssl.
+
+### yaml-0.1.4 - cross-yaml.sh
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-shared \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix="$dest"
+```
+### jpeg-9 -- cross-jpeg.sh
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+### giflib-4.2.3 - cross-gif.sh
+```
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+## decision time
+Now we're ready to deal with the confusing stuff. That was all basic libs used by things below.
