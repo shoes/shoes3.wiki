@@ -99,8 +99,7 @@ export LDFLAGS="-L${dest}/lib"
   --with-zlib=${dest} \
   --without-python \
   --prefix=${dest}
-
-
+```
 ### gettext-0.19.4
 
 ```
