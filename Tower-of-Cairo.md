@@ -267,6 +267,8 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
 Options? There are some. Do I want them? I have no idea.
 
 ### cairo-1.14.0 - cross-cairo.sh
+
+I had to [download ](http://cgit.freedesktop.org/cairo/commit/?id=f9b65ae1fc91bc558a01c2ad7be5a121c6f10818). I entered the two changes by hand.
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -280,9 +282,50 @@ export png_LIBS="-L${dest}/lib -lpng16"
   --build=x86_64-linux-gnu \
   --host=i686-w64-mingw32 \
   --enable-xcb=no \
-  --enable-svg=no \
   --enable-xlib=no \
   --enable-xlib-xrender=no \
   --prefix=${dest}
 ```
 You do want to see what the ./configure --help options are. Notice that I make sure no X11 stuff leaks into it from the build system. After the `../cross-configure.sh` The last 40 lines of the terminal display shows the options selected or detected. You probably want to copy that somewhere in case we did it wrong.
+
+### harfbuzz-0.8.38 - cross-harfbuzz.sh
+I'm in uncharted territory for Shoes. Pango 1.36.8 won't build without it.  Is this correct?
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+###  pango-1.36.8 - cross-pango.sh
+Another one to read the options and make choices. Painful and I don't know if it's correct.
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+#export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+export FONTCONFIG_CFLAGS="-I${dest}/include/fontconfig"
+export CAIRO_CFLAGS="-I${dest}/include/cairo"
+export GLIB_CFLAGS="-I${dest}/include/glib-2.0 -I${dest}/lib/glib-2.0/include"
+export HARFBUZZ_CFLAGS="-I${dest}/include/harfbuzz"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --without-xft \
+  --with-cairo \
+  --with-included-modules=yes \
+  --disable-debug --disable-gtk-doc \
+  --prefix=${dest}
+```
+
