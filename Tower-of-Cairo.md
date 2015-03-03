@@ -14,6 +14,8 @@ To fix something we'll need the source and the ability to compile it. You've alr
 
 I cross compile - because it is so much easier. It hasn't been that easy. Damn near everything depends on zlib (or libz) and libpng. You change one of those and everything gets rebuilt. I do mean everything So that's what I did first. Allow several long days to get this working.
 
+These [instructions are similiar](http://ingar.satgnu.net/devenv/mingw32/gtk.html) but for build on Windows and without the Shoes and ruby stuff. 
+
 I created a `/home/ccoupe/Projects/shoesdep/mingw` - that will be like /usr - every thing will be installed in there. In there I created empty bin,etc,include,lib,man,share. The installs will usually create any missing folders but I like doing things the hard way, sometimes. All of shell scripts below use a ${dest} variable that you'll want to replace with your own value. If you insist on doing this on Windows then please don't overwrite a working msys and devkit unless you know what your doing.
 
 I also created a directory to hold all downloaded and expanded libraries. `/home/ccoupe/Projects/shoesdeps/src` we will build there and `make install` into 
@@ -246,3 +248,41 @@ export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
   --prefix=${dest}
 ```
 Notice that we explicitly pointed to where freetype and libxml2 are. When cross compiling the configure has a tendency to use the building linux settings if we don't force it to use the cross-compiled locations.  Look at the options available with `./configure --help.` 
+
+### pixman-0.32.6 - cross-pixman.sh
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+Options? There are some. Do I want them? I have no idea.
+
+### cairo-1.14.0 - cross-cairo.sh
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export png_CFLAGS="-I${dest}/include/libpng16"
+export png_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-xcb=no \
+  --enable-svg=no \
+  --enable-xlib=no \
+  --enable-xlib-xrender=no \
+  --prefix=${dest}
+```
+You do want to see what the ./configure --help options are. Notice that I make sure no X11 stuff leaks into it from the build system. After the `../cross-configure.sh` The last 40 lines of the terminal display shows the options selected or detected. You probably want to copy that somewhere in case we did it wrong.
