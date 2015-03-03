@@ -328,4 +328,41 @@ export HARFBUZZ_CFLAGS="-I${dest}/include/harfbuzz"
   --disable-debug --disable-gtk-doc \
   --prefix=${dest}
 ```
+### atk-2.14.0 - cross-atk.sh
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu 
+  --host=i686-w64-mingw32 \
+  --disable-debug \
+  --prefix=${dest}
+```
+
+### gdk-pixbuf-2.30.8 -- cross-gdk-pixbuf.sh
+
+It took some work to discover `export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"` is really important here.
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --with-included-loaders=yes \
+  --disable-debug \
+  --prefix=${dest}
+```
 
