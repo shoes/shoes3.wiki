@@ -176,6 +176,7 @@ export LDFLAGS="-L${dest}/lib"
   --prefix=${dest}
 ```
 ### openssl-1.0.2 -- cross-openssl.sh
+
 This is not like the others. Pay attention.
 ```#! /bin/bash
 # execute it instead of ./Configure
@@ -208,9 +209,11 @@ export LDFLAGS="-L${dest}/lib"
   --prefix=${dest}
 ```
 ## decision time
+
 Now we have to deal with the confusing stuff. How to configure fontconfig, harfbuzz, cairo, pango and fellow travelers and eventually gtk2. I'm not going to use harfbuzz. It wasn't used before is my defense. You really need to read the ./configure --help displays to figure out what options you need (and why you want them)
 
 ### freetype 2.5.5 - cross-freetype.sh
+
 ```
 #! /bin/bash
 # execute it instead of ./configure
