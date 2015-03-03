@@ -178,7 +178,8 @@ export LDFLAGS="-L${dest}/lib"
 ### openssl-1.0.2 -- cross-openssl.sh
 
 This is not like the others. Pay attention.
-```#! /bin/bash
+```
+#! /bin/bash
 # execute it instead of ./Configure
 export dest=/home/ccoupe/Projects/shoesdeps/mingw
 export CPPFLAGS="-I${dest}/include"
