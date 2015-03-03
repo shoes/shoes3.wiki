@@ -369,4 +369,5 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --disable-debug \
   --prefix=${dest}
 ```
+### gtk+-2.24.26
 
