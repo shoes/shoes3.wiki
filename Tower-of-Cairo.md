@@ -185,5 +185,64 @@ export LDFLAGS=-L${dest}/lib
   -I${dest}/include \
   --prefix="${dest}"
 ```
+### gdbm-1.11 - cross-gdbm.sh
+
+This is a pain. gdbm needs a patch and you have to [find it.](https://github.com/Alexpux/MINGW-packages/blob/master/mingw-w64-gdbm/gdbm-win32-support.patch) If you don't use patch often enough and I don't then you have to figure out that command too.
+```
+ccoupe@bronco:~/Projects/shoesdeps/src/gdbm-1.11$ patch -p0 <../gdbm-win32-support.patch
+```
+Assuming that applies cleanly, then run the configure script below, make, make install.
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-shared \
+  --prefix=${dest}
+```
 ## decision time
-Now we're ready to deal with the confusing stuff. That was all basic libs used by things below.
+Now we have to deal with the confusing stuff. How to configure fontconfig, harfbuzz, cairo, pango and fellow travelers and eventually gtk2. I'm not going to use harfbuzz. It wasn't used before is my defense. You really need to read the ./configure --help displays to figure out what options you need (and why you want them)
+
+### freetype 2.5.5 - cross-freetype.sh
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export LIBPNG_CFLAGS="-I ${dest}/include/libpng16"
+export LIBPNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-shared \
+  --with-harfbuzz=no \
+  --prefix=${dest}
+```
+After you do the make install, check that you have {dest}/bin/libfreetype-6.dll. If you don't, fix something.
+
+### fontconfig 2.11.1 - cross-fontconfig.sh
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+#export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+export LIBXML2_CFLAGS="-I${dest}/include/libxml2"
+export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-libxml2 \
+  --prefix=${dest}
+```
+Notice that we explicitly pointed to where freetype and libxml2 are. When cross compiling the configure has a tendency to use the building linux settings if we don't force it to use the cross-compiled locations.  Look at the options available with `./configure --help.` 
