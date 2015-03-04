@@ -209,7 +209,7 @@ export LDFLAGS="-L${dest}/lib"
   --enable-shared \
   --prefix=${dest}
 ```
-NOTE: I'm not building 'dbm' compat. Ruby will only have 'gdbm' and 'sdbm'. I doubt any Shoeser will know or care. 
+`NOTE`: I'm not building 'dbm' compat. Ruby will only have 'gdbm' and 'sdbm'. I doubt any Shoeser will know or care. 
 
 ## decision time
 
@@ -254,6 +254,14 @@ export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
   --prefix=${dest}
 ```
 Notice that we explicitly pointed to where freetype and libxml2 are. When cross compiling the configure has a tendency to use the building linux settings if we don't force it to use the cross-compiled locations.  Look at the options available with `./configure --help.` 
+
+Do the make; make install and keep reading.
+
+**NOTE:** we need to copy fonts.conf to our Shoes source code so it can be copied from there when building an windows installer for Shoes.
+`cp fonts.conf /home/ccoupe/Projects/shoes3.2/platform/msw`
+
+While we're doing hard things we don't understand, let's copy fc-cache.exe too - we might need it. We want the one we installed in bin (129KB).
+`ccoupe@bronco:~/Projects/shoesdeps/mingw/bin$ cp fc-cache.exe /home/ccoupe/Projects/shoes3.2/platform/msw/`
 
 ### pixman-0.32.6 - cross-pixman.sh
 ```
