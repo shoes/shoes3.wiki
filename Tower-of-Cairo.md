@@ -427,9 +427,9 @@ make a directory somewhere /home/cross/gemtest for this example. expand the ruby
 Inside the rubygems-2.4.5
 ``` 
 ruby setup.rb --prefix=/home/cross/gemtest
-cd /home/cross/gemtest/
+cd /home/cross/gemtest/lib
 ```
-now we want to copy from there to the our ruby that we built's site_ruby
+now we want to copy from there (lib) to our ruby that we built site_ruby
 `cp -r * /home/ccoupe/Projects/shoesdeps/mingw/usr/local/lib/ruby/site_ruby/2.1.0/`
 That was easy. 
 
