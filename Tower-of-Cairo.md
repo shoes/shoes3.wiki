@@ -209,6 +209,8 @@ export LDFLAGS="-L${dest}/lib"
   --enable-shared \
   --prefix=${dest}
 ```
+NOTE: I'm not building 'dbm' compat. Ruby will only have 'gdbm' and 'sdbm'. I doubt any Shoeser will know or care. 
+
 ## decision time
 
 Now we have to deal with the confusing stuff. How to configure fontconfig, harfbuzz, cairo, pango and fellow travelers and eventually gtk2. I'm not going to use harfbuzz. It wasn't used before is my defense. You really need to read the ./configure --help displays to figure out what options you need (and why you want them)
@@ -369,5 +371,60 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --disable-debug \
   --prefix=${dest}
 ```
-### gtk+-2.24.26
+### gtk+-2.24.26 - cross-gtk.sh
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --with-gdktarget=win32 \
+  --disable-debug --disable-gtk-doc \
+  --disable-debug \
+  --prefix=${dest}
+```
+
+Run the configure but don't do the `make` or `make install` Now it's going to get ugly. Part of the make is to run gtk_update_icon_cache_program.exe to build a gtkbuiltincache.h. That doesn't work on a cross compile and I suspect it may not work on a native compile.  Even when run with the native linux gtk_update_icon_cache_program it fails for not having a theme.index.  Although the code is told to ignore that problem it still fails. 
+
+In gtk/Makefile (around line 5713) we need to comment out the code the causes the Makefile to run gtk_update_icon_cache_program.exe. The directory already has a gtkbuiltincache.h which is good enough to finish the compile with. One could argue the change belongs in gtk/Makefile.in 
+
+```
+gtkbuiltincache.h:  stamp-icons
+	$(MAKE) $(AM_MAKEFLAGS) gtk-update-icon-cache$(EXEEXT)
+	#$(gtk_update_icon_cache_program) --force --ignore-theme-index		\
+	#   --include-image-data							\
+	#   --source builtin_icons stock-icons > gtkbuiltincache.h.tmp &&        \
+	#mv gtkbuiltincache.h.tmp gtkbuiltincache.h
+
+Now you can make; make install
+
+Put a note in your worry folder about icons. In Shoes these would displayed in dialogs like ask or alert. Put another note in there for themes and theme engines.
+
+### Ruby 2.1.5 - cross-ruby.sh
+
+Yes we are going to build ruby from source to make sure it uses our newer zlib and our newer gdbm and ff and libintl.dll and... Yes it takes a while. I'm also going to put it in usr/local of my deps dir. And we'll have to update ruby gems the hard way.
+-
+### Rubygems 2.4.5 - by hand
+make a directory somewhere /home/cross/gemtest for this example. expand the rubygems-2.4.5. cd into it. We are going to install it into that gemtest directory and copy from there. Because that works for me. No doubt there is a better way. 
+
+Inside the rubygems-2.4.5
+``` 
+ruby setup.rb --prefix=/home/cross/gemtest
+cd /home/cross/gemtest/
+```
+now we want to copy from there to the our ruby that we built's site_ruby
+`cp -r * /home/ccoupe/Projects/shoesdeps/mingw/usr/local/lib/ruby/site_ruby/2.1.0/`
+That was easy. 
+
+## You are up to date.
+Modify the env.rb rakefile you are using (make/xwin7/env.rb for me) to point CHROOT and EXTRUBY constants at the new place. Build Shoes. 
 
