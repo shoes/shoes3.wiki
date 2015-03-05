@@ -279,6 +279,7 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --prefix=${dest}
 ```
 Options? There are some. Do I want them? I have no idea.
+**[UPDATE]** - This wasn't in the 3.2.21/gtk bundle. We probably don't need it (referenced from Cairo)
 
 ### cairo-1.14.0 - cross-cairo.sh
 
@@ -342,6 +343,7 @@ export HARFBUZZ_CFLAGS="-I${dest}/include/harfbuzz"
   --disable-debug --disable-gtk-doc \
   --prefix=${dest}
 ```
+
 ### atk-2.14.0 - cross-atk.sh
 ```
 #! /bin/bash
@@ -400,6 +402,8 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --disable-debug \
   --prefix=${dest}
 ```
+
+**[UPDATE]** libpangowin32.dll is not used by this configurate. In the gtk2 bundle it's used. This could easily explain some issues with font choices.
 
 Run the configure but don't do the `make` or `make install` Now it's going to get ugly. Part of the make is to run gtk_update_icon_cache_program.exe to build a gtkbuiltincache.h. That doesn't work on a cross compile and I suspect it may not work on a native compile.  Even when run with the native linux gtk_update_icon_cache_program it fails for not having a theme.index.  Although the code is told to ignore that problem it still fails. 
 
