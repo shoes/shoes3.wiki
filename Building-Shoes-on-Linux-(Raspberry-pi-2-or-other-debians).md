@@ -15,6 +15,7 @@ Rvm
 logout and log back in and make sure ~/.rvm is in your PATH. Then do
 `rvm install 2.1.5 -C --enable-load-relative`
 which will trundle off and download some ruby dependencies before starting the build. 
+
 ```Installing required packages: gawk, libreadline6-dev, libssl-dev, libyaml-dev, libsqlite3-dev,
  sqlite3, autoconf, libgdbm-dev, libncurses5-dev, automake, libtool, bison, libffi-dev
 ```
