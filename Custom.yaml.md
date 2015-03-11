@@ -17,13 +17,13 @@ Debug: false
 ```
 They both happen to build the same thing from the same deps but that is **my setup**. Now my setup isn't part of env.rb. If I want to build with all the debugging info included, I can set my custom.yaml to do that and no one knows or has to undo my changes to env.rb.
 
-Deps: should be the full path name to where you unziped ShoesDeps.zip (where the bin, etc, include, lib, share folders are)
+`Deps: ` should be the full path name to where you unziped ShoesDeps.zip (where the bin, etc, include, lib, share folders are)
 
-Ruby: should be the full path name to the Ruby toplevel folder (has bin, include, lib inside) that you want **copied** in the build. This **may not be** the location of the Ruby that it running the rake (the build) They can be two different Rubies. In the xwin7 case they **have to be** different.
+`Ruby: `should be the full path name to the Ruby toplevel folder (has bin, include, lib inside) that you want **copied** in the build. This **may not be** the location of the Ruby that it running the rake (the build) They can be two different Rubies. In the xwin7 case they **have to be** different.
 
-Debug: Is 'true' or 'false'. If your *-custom.yaml doesn't have a Debug entry then it's going to assume 'false'
+`Debug: `Is 'true' or 'false'. If your *-custom.yaml doesn't have a Debug entry then it's going to assume 'false'
 
-MS-Theme: is 'true' or 'false' (default is false). This setting only works for win7 and xwin7 builds. If set to false (default) the resulting Shoes will have the Look and Feel of earlier Shoes 3.2. If set to true it uses the new with 3.2.22 theme engine. 
+`MS-Theme: `is 'true' or 'false' (default is false). This setting only works for win7 and xwin7 builds. If set to false (default) the resulting Shoes will have the Look and Feel of earlier Shoes 3.2. If set to true it uses the new with 3.2.22 theme engine. 
 
 ### ENV priority
 
