@@ -10,7 +10,7 @@ Shoes has dependencies, primarily Ruby, GObject/GLib, Gtk2 and a few others. Tha
 
 One more thing. I'm using a Windows 7 in an OracleBox VM. It's known to work on a native Windows 8.1. It _might_ work on XP  I install stuff to C:, just like a normal Windows system.
 
-I also have an E: which is a network share mapped to a CIFS (Samba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live (shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
+I also have an E: which is a network share mapped to a CIFS (Samba) server that holds my Projects directory (folder). That's where the Shoes source code is (shoes3.2) and the shoes deps directories live in(shoesdeps/mingw). You don't have to imitate my setup but you do have to remember how mine might differ from yours as you read further. 
 
 ## Development setup
 Shoes uses the Ruby provided by the RubyInstaller Project. That includes a minimal MinGW project [[Msys]].  This is the easy step if you don't get all clever. You want to select the 32 bit installer. It runs fine on 64 bit systems. It's what we use. Select the  [Ruby 2.1.5](http://rubyinstaller.org/downloads/). **Do NOT select the (x64)**. Install ruby. Accept the defaults.
@@ -35,7 +35,7 @@ nsis is the installer builder. [Get it here.](http://code.google.com/p/unsis/dow
 Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Where ever it is, lets call it DEPSDIR for short. 
 
 ### Easy way
-Download the pre-compiled libraries and headers [from here.](http://shoes.mvmanila.com/public/shoesdeps/mingw.zip) It will expand into a `mingw` directory. Thats is DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or too later to enter that information. 
+Download the pre-compiled libraries and headers [from here.](http://shoes.mvmanila.com/public/shoesdeps/mingw/Shoesdeps.zip) It will expand into a `ShoesDeps` directory. Thats is your DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or too later to enter that information. 
 
 Skip past the Hard way discussion(s).
 ### Hard way
@@ -77,12 +77,13 @@ If you're using an IDE like NetBeans you'll have some additional fun getting thi
 Read [[Shoes Rakefiles]] for a background on targets, loose shoes and tight shoes. We are going to build Tight Shoes (one you can ship to someone else)
 
 ### set the target
-Get a Command shell window. **Not** a msys shell (unless you feel lucky).
+Get a Command shell window. **Not** a msys shell (unless you feel lucky and you could).
 * cd to the directory with the Shoes 3.2 source code. 
 * `$ rake -T` will list all the targets (you can't build them all from windows) but it's nice test to make sure your in the properly place. 
 * `$ rake win32:setup:tight`    that tells the rakefiles that any  build, package, clean or install commands will use that target.
 
 ### modify the target and build
+Shoes 3.2.22 has a new way to do this: [[Custom.yaml]Read that]
 You need to modify the env.rb file in make/tightmingw/  You need to tell it where the DEPSDIR is look for this line near the top of file (line 3 at the moment):
 `ShoesDeps = "E:/shoesdeps/mingw"`
 It's Ruby Constant that contains a Ruby String. Replace with your DEPSDIR. Use the full path, not ../../ relative stuff. 
