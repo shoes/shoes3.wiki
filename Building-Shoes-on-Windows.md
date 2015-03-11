@@ -83,7 +83,7 @@ Get a Command shell window. **Not** a msys shell (unless you feel lucky and you 
 * `$ rake win32:setup:tight`    that tells the rakefiles that any  build, package, clean or install commands will use that target.
 
 ### modify the target and build
-Shoes 3.2.22 has a new way to do this: [Custom.yaml]
+Shoes 3.2.22 has a new way to do this: [[Custom.yaml]]
 You need to modify the env.rb file in make/tightmingw/  You need to tell it where the DEPSDIR is look for this line near the top of file (line 3 at the moment):
 `ShoesDeps = "E:/shoesdeps/mingw"`
 It's Ruby Constant that contains a Ruby String. Replace with your DEPSDIR. Use the full path, not ../../ relative stuff. 
