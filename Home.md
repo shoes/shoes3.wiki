@@ -33,6 +33,7 @@ Awesome! We'd love to have you help out with Shoes. Here's some resources you're
 * Development tools [[Developers Tools]]
 * [[Building Shoes]] Put on your fire hose gear.
 * [[Creating Icons]] Icons for packaging.
+* [[Polishing Shoes]] Making a real app.
 * The [Shoes issue tracker](http://github.com/shoes3/shoes/issues), where bug reports go.
 * You should join the Shoes mailing list by sending an email to shoes@librelist.com
 * [[The Future of Shoes]]
