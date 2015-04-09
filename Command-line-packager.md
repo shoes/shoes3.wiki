@@ -1,0 +1,83 @@
+Note: this is subject to change. - adding new options or changing the names. 
+
+## Packaging from the command line
+
+Packaging from the GUI involves lots of button clicks and testing and redoing. It's a bit of a pain if you want to automate your development. You can create a small Ruby script `test.rb` for this example and then tell shoes to run that script. Windows folks might have a pack.bat file that contains the line `cshoes.exe --ruby test.rb`
+
+What's in the test.rb? Basically you require the packshoes.rb, fill out an platform specific opts hash and
+call one of the methods in PackShoes. There are many caveats, bewares and huh? . Please study lib/shoes/packshoes.rb in your Shoes.
+
+```ruby
+require 'shoes/packshoes'
+opts = {}
+# -- windows
+opts['app'] = '/home/ccoupe/Projects/dropouts/isp.rb'
+opts['dnlhost'] = 'shoes.mvmanila.com'  # no http://
+opts['dnlpath'] = '/public/select/win32.rb'
+opts['shoesdist'] = '/home/ccoupe/.shoes/federales/package/shoes-3.2.18-gtk2-32.exe'
+opts['relname'] = 'federales'
+PackShoes.dnlif_exe opts
+#PackShoes.repack_exe opts
+#PackShoes.repack_exe opts do |msg| 
+#  puts msg
+#end
+```
+### opts['app']
+
+is the full pathname to the script (or .shy) to package. If you need to automate the creation of a shy you'll have to spend about 20 minutes and write that yourself - all the clues are in lib/shoes - just read what app_package does.
+
+In the example, we're going to create a isp.exe that when the user runs it, it will download Shoes and install it (if needed) and then run isp.rb - download if needed - dnlif. 
+
+### opts['dnlhost'] and opts['dnlpath']
+
+Is where to download the Shoes distribution from. This is passed into the _stub_ that runs on the users system
+dnlpath is the cgi script to run at dnlhost. That will return a full shoes.exe that will be installed if needed.
+
+### opts['shoesdist']
+
+Is a the full path to the where Shoes previously downloaded the Shoes.exe you want to repack. In Windows, it will be in HOME\AppData\ probably AppData\shoes\federales\package but you'll want to verify that for yourself.
+
+### opts['relname']
+
+I'm not sure if this used or not. Won't hurt to include it.
+
+### which method in PackShoes?
+
+dnlif_exe has already been explained.
+repack_exe is the choice to create an exe that has the full copy of Shoes plus your script/shy
+You can add a block to the repack_exe call but other than printing the progress messages it not all that useful. 
+
+### What about those other opts[values]
+
+Ah, you've been reading packshoes.rb. Good. Those are for the mythical long delayed secondary app installer which at this time is kind of working for some platforms but I'm not sure it does whats need for all platforms. You should not use them.
+
+### What about packaging for Linux and OSX ?
+
+Use the same opts[] names above, with the appropriate values and call a different method
+```ruby
+opts['arch'] = 'armhf' # armhf or x86_64 or i686
+opts['dnlhost'] = 'walkabout.mvmanila.com'  # no http://
+opts['dnlpath'] = "/public/select/#{opts['arch']}.rb"
+opts['shoesdist'] = "/home/ccoupe/.shoes/federales/package/shoes-3.2.19-gtk2-#{opts['arch']}.install"
+#PackShoes.dnlif_linux opts
+#PackShoes.repack_linux opts do |msg|
+#  puts msg
+#end
+```
+Obviously, you'll want to change the version number to the current/proper shoes-3.2.xx 
+
+```ruby
+opts['arch'] = 'osx'
+opts['dnlhost'] = 'walkabout.mvmanila.com'  # no http://
+opts['dnlpath'] = "/public/select/#{opts['arch']}.rb"
+opts['shoesdist'] = "/home/ccoupe/.shoes/federales/package/shoes-3.2.19-osx-10.9.tgz"
+opts['packtmp'] = '/home/ccoupe/.shoes'
+opts['relname'] = 'federales'
+opts['shoesruby'] = 'x86_64'
+#PackShoes.dnlif_osx opts
+PackShoes.repack_osx opts do |msg|
+  puts msg
+end
+
+Of course you have to change all those hard coded absolute paths to match what your building.
+
