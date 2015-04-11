@@ -1,8 +1,38 @@
-Note: this is subject to change. - adding new options or changing the names. 
+Note: this is subject to change. - adding new options or changing the names or new yaml fields. This note is based on Shoes 3.2.23 r1980 (April 11, 2015)
 
-## Packaging from the command line
+# Packaging from the command line
 
-Packaging from the GUI involves lots of button clicks and testing and redoing. It's a bit of a pain if you want to automate your development. You can create a small Ruby script `test.rb` for this example and then tell shoes to run that script. Windows folks might have a pack.bat file that contains the line `cshoes.exe --ruby test.rb`
+Packaging from the GUI involves lots of button clicks and testing and redoing. It's a bit of a pain if you want to automate your development. You can create a couple of small Ruby scripts that you run from the command line using the --ruby option (`cshoes.exe --ruby scriptname.rb` for the Windows brethren) 
+
+## Shy files
+
+You probably want to create a .shy unless your project is exactly one .rb file. A .shy is bit of magic binary numbers followed by some yaml followed by a tar ball. The yaml has fields. Here's and example of a script that creates a shy.
+```ruby
+require 'shoes/packshoes'
+shydesc = {}
+shyfile = File.join("/","tmp", "shy", "ytm.shy")
+shydesc['name'] = 'Yield to Maturity'
+shydesc['version'] = '0.123'
+shydesc['creator'] = 'the mighty OZ'
+shydesc['launch'] = 'ytm.rb'
+PackShoes.make_shy(shyfile, '/home/ccoupe/Projects/ytm', shydesc)
+```
+### shyfile
+
+This is the file to create. In the example, it's /tmp/shy/ytm.shy. Do not put it in the same directory or a subdirectory of that your shy-ing up. Don't do that unless you have infinite time and disk space. You don't have either. 
+ 
+### shydesc
+
+The name, version and creator values are pretty much ignored (that won't be true in future Shoes) so pick something that your users will understand if the see it displayed). 
+
+launch is the startup script in the directory that Shoes will run when the shy is executed on their system.
+
+### make_shy
+
+The arguments should be apparent. The first is the absolute path of the .shy to create. The second argument is the directory/folder to package up into the .shy and the third argument is the desc hash.
+## Packaging
+
+Now, I'm going to describe the script you write to drive packaging. After you created a .shy file if that's what your app needs. The 'test.rb' below just has one ruby script. Shoes only packs one file - a .rb or a .shy.
 
 What's in the test.rb? Basically you require the packshoes.rb, fill out an platform specific opts hash and
 call one of the methods in PackShoes. There are many caveats, bewares and huh? . Please study lib/shoes/packshoes.rb in your Shoes.
@@ -83,5 +113,5 @@ PackShoes.repack_osx opts do |msg|
   puts msg
 end
 
-Of course you have to change all those hard coded absolute paths to match what your building.
+Of course you have to change all those hard coded absolute paths to match what your doing.
 
