@@ -41,6 +41,10 @@ Is a the full path to the where Shoes previously downloaded the Shoes.exe you wa
 
 I'm not sure if this used or not. Won't hurt to include it.
 
+### opts['winargs']
+
+This is optional and only applies to Shoes 3.2.23 or newer and only for Windows. `opts['winargs']='--console'` causes the packaged app to open a command window along with the Shoes app windows. Handy if your app uses Ruby puts and/or C printfs and you want the user to see them.  The console window is closed when the Shoes app is terminated. 
+
 ### which method in PackShoes?
 
 dnlif_exe has already been explained.
