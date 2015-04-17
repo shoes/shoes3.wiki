@@ -1,0 +1,5 @@
+Shoes 3.2.23 has a new scheme for pre-compiled gems for inclusion with Shoes. The gem source code (perhaps a github clone?) does not have to live in the Shoes source tree (req/ et all) is still there for now - expect that to change. However, binary gems do have to be built for or with the Ruby that is included in Shoes. Shoes also needs to know certain things that gem developers don't worry about or have used some strategies that make Shoes rakefiles seem simple. Some gems are bloated with things that Shoes can never use. Wait, there's more - I hate having to compile gems every time Shoes is built (* 5 platforms). Same complaint for the ext's - they never change. 
+
+Currently [April 16, 2015], it's still simplistic. in your env.rb set APP['GEMLOC'] to the directory where you have the gems and exts (you can use req/ for now). If you have a custom.yaml then set the Gemloc: 
+`rake gems`
+`rake gemsclean`
