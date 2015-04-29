@@ -33,4 +33,7 @@ The PREFIX choice says where to install the ruby. In this example, I'm going to 
 make
 sudo make install
 ```
-If you haven't built Ruby before, don't worry if it goes wrong. Expect it. My 2.2.1 ended up in /usr/local/bin so I did something wrong with that PREFIX. I just over wrote the Ruby installed by homebrew. I'm not worried.
+If you haven't built Ruby before, don't worry if it goes wrong. Expect it. My 2.2.1 ended up in /usr/local/bin so I did something wrong with that PREFIX. I just over wrote the Ruby installed by homebrew. I'm not worried, It'll work out.
+
+## Rakefile osxgtk mods
+env.rb is based on a linux build because it knows about gtk and EXT_RUBY and the tasks.rb from an osx build because it knows about the install-name-tool dance. What could go wrong?
