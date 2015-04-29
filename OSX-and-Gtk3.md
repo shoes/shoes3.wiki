@@ -5,3 +5,5 @@ I started with [these instructions](http://balintreczey.hu/blog/beautiful-wiresh
 `brew install --build-from-source gtk+3 gtk+ librsvg gnome-icon-theme --without-x --without-x11 --with-gtk+3`
 
 Hopefully the existing freetype, fontconfig, pango & pangocairo and friends is usable. There were some updates to libraries that I know Shoes 3.2 links against but the above doesn't appear to harm building Shoes 3.2.23 OSX. 
+
+`/usr/local/bin/gtk3-demo` appears to work - mostly. Quitting with the apple keystroke doesn't work on the demo - the gtk2 demo is `/usr/local/bin/gtk-demo`
