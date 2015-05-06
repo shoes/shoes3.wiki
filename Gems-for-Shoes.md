@@ -24,7 +24,7 @@ I suggest you keep both the extensions and gems in the same place.  The new code
 * `rake gems` - This barely behaved brute just compiles everything in the gem directory except the extensions. This task will change as we attempt to build nokogiri and picky and all their dependencies. 
 
 [Update: May 6, 2015] 
-It was necessary to add another hash to the *-custom.yaml. Ext: and Gems: specify the gems for `rake shoesgems`. For a lot of reasons, you do not want to deal with compiling something like nokogiri that way. First reason being that it won't work for OSX and Linux _in the manner_ that Shoes needs.  What does work is to `gem install this-gem` on a the system and ruby you care about and then copy the gems files to the `GemLoc:` place. Then, when Shoes is built for that platform, the build copy files from Gemloc:  in Shoes. 
+It was necessary to add another hash to the `*-custom.yaml`. Ext: and Gems: specify the gems for `rake shoesgems`. For a lot of reasons, you do not want to deal with compiling something like nokogiri that way. First reason being that it won't work for OSX and Linux _in the manner_ that Shoes needs.  What does work is to `gem install this-gem` on a the system and ruby you care about and then copy the gems files to the `GemLoc:` place. Then, when Shoes is built for that platform, the build copy files from Gemloc:  in Shoes. 
 For that to happen we need a list of gems to include and we do that in `*-custom-yaml.`  Here's the x86_64_linux-custom.yaml
 ```
 Ruby: /usr/local
