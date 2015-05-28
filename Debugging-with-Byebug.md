@@ -7,3 +7,5 @@ Using that ruby and the command line. `gem install rb-readline --no-doc` and `ge
 Perhaps you want to debug sample/simple-sphere.rb. You need to put a 'byebug' call in it. Which happens to be samples/expert-debug. 
 
 Start Shoes. type Alt-; (or fan-; for OSX) and you'll get a window telling you what to do
+![](http://shoes.mvmanila.com/public/images/remote-debug.png)
+
