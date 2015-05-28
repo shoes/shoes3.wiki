@@ -6,6 +6,46 @@ Using that ruby and the command line. `gem install rb-readline --no-doc` and `ge
 
 Perhaps you want to debug sample/simple-sphere.rb. You need to put a 'byebug' call in it. Which happens to be samples/expert-debug. 
 
-Start Shoes. type Alt-; (or fan-; for OSX) and you'll get a window telling you what to do
+Start Shoes. type Alt-; ( ⌘-; for OSX) and you'll get a window telling you what to do
+
 ![](http://shoes.mvmanila.com/public/images/remote-debug.png)
 
+So start up another console and enter that command and you should be reward with
+```byebug -R localhost:8989
+Connecting to byebug server...
+Connected.
+```
+Now you use Shoes (splash screen) load the app that has that `byebug` command in it. Then the console shows 
+```
+[1, 10] in expert-debug.rb
+    1: Shoes.app :width => 500, :height => 500, :resizable => false do
+    2:   byebug # breakpoint here
+=>  3:   image 400, 470, :top => 30, :left => 50 do
+    4:     nostroke
+    5:     fill "#127"
+    6:     image :top => 230, :left => 0 do
+    7:       oval 70, 130, 260, 40
+    8:       blur 30
+    9:     end
+   10:     oval 10, 10, 380, 380
+(byebug) s
+```
+Notice how I issued the 's' command (step into) but because image is a Shoes command implemented in C, it just moved to the next Ruby line until I got bored and tried to invoke irb and then I just 'c'  (continue - run until a breakpoint)
+```
+[13, 22] in expert-debug.rb
+   13:       oval 30, 30, 338, 338
+   14:       blur 10
+   15:     end
+   16:     fill gradient(rgb(1.0, 1.0, 1.0, 0.7), rgb(1.0, 1.0, 1.0, 0.0))
+   17:     oval 80, 14, 240, 176
+=> 18:     image :top => 0, :left => 0 do
+   19:       fill "#79F"
+   20:       oval 134, 134, 130, 130
+   21:       blur 40
+   22:     end
+(byebug) irb
+*** Command is available only in local mode.
+
+(byebug) c
+```
+Like I said, remote debugging is a bit clunky. But it works. 
