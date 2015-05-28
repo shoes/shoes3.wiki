@@ -16,6 +16,7 @@ Connecting to byebug server...
 Connected.
 ```
 Now you use Shoes (splash screen) load the app that has that `byebug` command in it. Then the console shows 
+
 ```
 [1, 10] in expert-debug.rb
     1: Shoes.app :width => 500, :height => 500, :resizable => false do
@@ -31,6 +32,7 @@ Now you use Shoes (splash screen) load the app that has that `byebug` command in
 (byebug) s
 ```
 Notice how I issued the 's' command (step into) but because image is a Shoes command implemented in C, it just moved to the next Ruby line until I got bored and tried to invoke irb and then I just 'c'  (continue - run until a breakpoint)
+
 ```
 [13, 22] in expert-debug.rb
    13:       oval 30, 30, 338, 338
