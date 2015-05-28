@@ -11,6 +11,7 @@ Start Shoes. type Alt-; ( ⌘-; for OSX) and you'll get a window telling you wha
 ![](http://shoes.mvmanila.com/public/images/remote-debug.png)
 
 So start up another console and enter that command and you should be reward with
+
 ```byebug -R localhost:8989
 Connecting to byebug server...
 Connected.
