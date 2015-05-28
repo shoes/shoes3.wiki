@@ -4,15 +4,16 @@ Currently, only the remote ability works which means you need Ruby installed and
 
 Using that ruby and the command line. `gem install rb-readline --no-doc` and `gem install byebug --no-doc`
 
-Perhaps you want to debug sample/simple-sphere.rb. You need to put a 'byebug' call in it. Which happens to be samples/expert-debug. 
+Perhaps you want to debug sample/simple-sphere.rb. You need to put a `byebug` call in it. Which happens to be done in samples/expert-debug. 
 
 Start Shoes. type Alt-; ( ⌘-; for OSX) and you'll get a window telling you what to do
 
 ![](http://shoes.mvmanila.com/public/images/remote-debug.png)
 
-So start up another console and enter that command and you should be reward with
+So start up another console and enter that command and you should be rewarded with
 
-```byebug -R localhost:8989
+```
+byebug -R localhost:8989
 Connecting to byebug server...
 Connected.
 ```
