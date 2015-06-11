@@ -33,38 +33,6 @@ Stopped by breakpoint 1 at /Users/ccoupe/Downloads/Shoes.app/Contents/MacOS/samp
    10:   else
    11:    para "Cannot determine JailBreak status?"
    12:   end
-(byebug) b 8
-Successfully created breakpoint with id 1
-(byebug) c
-Stopped by breakpoint 1 at /Users/ccoupe/Downloads/Shoes.app/Contents/MacOS/samples/simple-info.rb:8
-
-[3, 12] in /Users/ccoupe/Downloads/Shoes.app/Contents/MacOS/samples/simple-info.rb
-    3:   para "Ruby Version: #{RUBY_VERSION} on #{RUBY_PLATFORM}\n"
-    4:   para "Shoes Release: #{Shoes::RELEASE_NAME}\n"
-    5:   para "    built on #{Shoes::RELEASE_BUILD_DATE}\n"
-    6:   para "    Fit: #{Shoes::RELEASE_TYPE}\n"
-    7:   para "Gems Version #{Gem::RubyGemsVersion}"
-=>  8:   if defined?(ShoesGemJailBreak)
-    9:    para "Jailbreak == #{ShoesGemJailBreak}"
-   10:   else
-   11:    para "Cannot determine JailBreak status?"
-   12:   end
-(byebug) (byebug) b 8
-Successfully created breakpoint with id 1
-(byebug) c
-Stopped by breakpoint 1 at /Users/ccoupe/Downloads/Shoes.app/Contents/MacOS/samples/simple-info.rb:8
-
-[3, 12] in /Users/ccoupe/Downloads/Shoes.app/Contents/MacOS/samples/simple-info.rb
-    3:   para "Ruby Version: #{RUBY_VERSION} on #{RUBY_PLATFORM}\n"
-    4:   para "Shoes Release: #{Shoes::RELEASE_NAME}\n"
-    5:   para "    built on #{Shoes::RELEASE_BUILD_DATE}\n"
-    6:   para "    Fit: #{Shoes::RELEASE_TYPE}\n"
-    7:   para "Gems Version #{Gem::RubyGemsVersion}"
-=>  8:   if defined?(ShoesGemJailBreak)
-    9:    para "Jailbreak == #{ShoesGemJailBreak}"
-   10:   else
-   11:    para "Cannot determine JailBreak status?"
-   12:   end
 (byebug)  
 ```
 I'm showing the OSX command line since it's the least friendly. You have to use shoes-launch on OSX with the full path to it.  The `-d` flag is followed by the Shoes script path. (Should work for .shy too) 
