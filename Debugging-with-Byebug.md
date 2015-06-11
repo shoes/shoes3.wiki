@@ -2,7 +2,7 @@ Shoes 3.2.23 has the capability for debugging Ruby (shoes scripts) Step in, step
 
 There are multiple ways to invoke the debugger. One method does it from the command line (the best way and easiest) but you can also invoke the remote debugger facilities - harder to do and has some limitations.
 
-## Command line
+### Command line
 ```
 mini:~/Projects/shoes3.2$ ~/Downloads/Shoes.app/Contents/MacOS/shoes-launch -d samples/simple-info.rb 
 
@@ -68,12 +68,18 @@ Stopped by breakpoint 1 at /Users/ccoupe/Downloads/Shoes.app/Contents/MacOS/samp
 (byebug)  
 ```
 I'm showing the OSX command line since it's the least friendly. You have to use shoes-launch on OSX with the full path to it.  The `-d` flag is followed by the Shoes script path. (Should work for .shy too) 
+
 **Windows:**
+
 `cshoes.exe -d path-to-script`. 
+
 **Linux:**
+
 `~/.shoes/federales/shoes -d path-to-script`
+
 and if your running a build from source `dist/shoes -d path-to-script`
-## Remote 
+
+### Remote 
 
 For the remote ability you need Ruby installed and you need to have the byebug and rb-readline gems installed in that Ruby. Yes, it **can/should** be a different Ruby than Shoes is using. For Windows, that means you need to install RubyInstaller and the proper devkit. For OSX 10.9+ you can probably use the Ruby that Apple ships. For Linux, just install rvm  and use it to install a ruby that's near current. 2.1.x would be an excellent choice. 
 
