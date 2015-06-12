@@ -46,6 +46,10 @@ I'm showing the OSX command line since it's the least friendly. You have to use 
 `~/.shoes/federales/shoes -d path-to-script`
 
 and if your running a build from source `dist/shoes -d path-to-script`
+You can even try to debug parts of Shoes that:
+`.shoes/federales/shoes -d ~/.shoes/federales/lib/shoes/cobbler.rb`
+
+**LINUX NOTE:** If the Shoes console says it can't find `infocmp` you'll have to use your distro package manager to install it. For openSuse 13.1 that's `cnf infocmp` which tells you to do `sudo zypper install ncurses-devel`
 
 ### Remote 
 
