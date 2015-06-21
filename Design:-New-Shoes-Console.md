@@ -26,4 +26,4 @@ end
 ```
 ![linux console](https://cloud.githubusercontent.com/assets/222691/8270124/b9afe3a0-178c-11e5-80db-616b998510f9.png)
 
-Or you can start things with `dist/shoes --console somethingelse.rb` or `cshoes.exe --console somethingelse.rb`. It's too soon to say if this will replace Shoes Log and the Alt-/. 
+Or you can start things with `dist/shoes --console somethingelse.rb` or `cshoes.exe --console somethingelse.rb`. It's too soon to say if this will replace Shoes Log and the Alt-/.  As I said, it's not pretty but notice that it handles tab's in the print stream (and backspaces). The copy button is also easier than the Windows console chicken dance to copy things to the clipboard so the Gtk one might replace the Windows native code.
