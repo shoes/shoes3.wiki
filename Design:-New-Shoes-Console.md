@@ -127,3 +127,5 @@ end
 Yes, you do want/need a new Thread and you probably shouldn't issue any Shoes GUI altering stuff inside it, please? Notice the horse sh*t needed to handle backspace in 'raw' mode. Don't be that person - use readline. Of course you'll notice the difference between puts and write and how STDIN is the same as $stdin and stdout and stderr in all their incarnations are the same place.
 
 This is not the place to read keystrokes to implement a game.**Just don't do that.** Your users will hate you and I'll mock you, publicly for ignoring this advice and warning.
+
+In fact, on Windows, only the `readline` code works. Don't be that guy!
