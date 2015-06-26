@@ -128,4 +128,4 @@ Yes, you do want/need a new Thread and you probably shouldn't issue any Shoes GU
 
 This is not the place to read keystrokes to implement a game.**Just don't do that.** Your users will hate you and I'll mock you, publicly for ignoring this advice and warning.
 
-In fact, on Windows, only the `readline` code works. Don't be that guy!
+In fact, on Windows, only the `readline` code above works. Don't expect a fix for that. readline is all you get.
