@@ -18,6 +18,7 @@ The Windows code exists and works OK. Linux and OSX - We need a terminal emulato
 Shoes 3.2.24 will probably have this feature. For now, it's only available if you build from source on the console branch for Linux and Windows. You can bring the console up by using --console on the starting command line _note:_ `cshoes.exe --console` will not create a new console window - it already has one. `shoes.exe --console` _does_ create a new console. On Linux, `dist/shoes --console samples/simple-info.rb` for example will bring up a new console window. 
 
 You can also bring up the console from a Shoes script:
+```ruby
 Shoes.app do
   Shoes::show_console
   para "#{Time.now}\n"    
