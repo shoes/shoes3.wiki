@@ -1,14 +1,14 @@
-It's a little hard to understand the need for this without an explation.  Shoes has a log window that you can write to with debug/info/error commands and Ruby exceptions display there. It's all nice and pretty. Except it's not really a console. 
+It's a little hard to understand the need for this without an explanation.  Shoes has a log window that you can write to with debug/info/error commands and Ruby exceptions display there. It's all nice and pretty. Except it's not really a console. 
 
-Issue #17 rightfully complains that it's hard to find C `printf` or ruby `puts` on OSX. 
+Issue #17 rightfully complains that it's hard to see C `printf` or ruby `puts` on OSX. 
 
 Fixing issue #110 introduced a --console command line arg for packaged Windows apps that creates a new DOS terminal all hooked to stdin/stdout which is pretty damn cool -- see bin/main.skel and AllocConsole();
 
-Issue #124 hopes to implement the command line version of byebug but byebug suspends Ruby threads and of course the main Ruby thread is also the GTK thread on windows. 
+Issue #124 hopes to implement the command line version of byebug but byebug suspends Ruby threads and of course the main Ruby thread is also the GTK thread on Windows and Linux. 
 
 In Shoes, there may not be anything hooked up to stdin/stdout, depending on how it was started. Starting Shoes from the `Programming->Shoes federales` menu -- nothing is connected for stdin/stdout/stderr. Windows too unless you do the --console thing for a packaged script. Shoes on OSX is the same. On OSX, even if you start Shoes from a command line there may be nothing connected to stdin/stdout/stderr. 
 
-**But** we want a console for the loose puts and printfs that I and others leave in our code. A pop up screen you can type into (that you can read from stdin) and a scrolling terminal to display (stdout/stderr) just 
+**But** we want a console for the loose puts and printfs that I and others leave in our code. A pop up screen you can type into (that you can read from stdin) and a scrolling terminal to display (stdout/stderr) just like a terminal (console)
 
 The Windows code exists and works OK. Linux and OSX - We need a terminal emulator written in Gtk-C and another one written in Cocoa/Obj-C. Once the console window is up and hooked into stdio/stdout, Shoes and Ruby won't even know it exists. 
 
