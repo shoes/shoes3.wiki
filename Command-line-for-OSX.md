@@ -11,6 +11,6 @@ If you go the binary route, Shoes 3.2 doesn't really have an installer for OSX. 
 That example uses the Shoes I downloaded and expanded in my Downloads folder. Normal people would probably drag Shoes to `/Applications` and not run Shoes from ~/Downloads. Assume you dragged Shoes to /Applications. Then a clever person would drag the created cshoes script to /usr/local/bin but you already figured that out.
 
 **What could go wrong?**
-Since you can create as many cshoes as you like and place them all over you directories and they are hard-coded to where you installed Shoes, if you decide to move Shoes all those cshoes scripts will not work. for example the cshoes. Of course, if you put cshoes in /usr/local/bin then you'd only have one copy that worked in all your projects. 
+Since you can create as many cshoes as you like and place them all over you directories and they are hard-coded to where you installed Shoes, if you decide to move Shoes later, then all those old cshoes scripts will not work. Of course, if you put cshoes in /usr/local/bin and it pointed to /Applications/Shoes.app then you'd only have one copy that worked in all your projects. As a command line commando you knew that.
 
 
