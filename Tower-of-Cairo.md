@@ -424,16 +424,18 @@ Put a note in your worry folder about icons. In Shoes these would displayed in d
 ### gtk+-3.6.4 - cross-gtk3.sh
 
 This is a very similar .sh to the cross-gtk.sh. (You could use that one) Success depends on the Gtk3 version. This is a fairly old version but a good place to start. Even it has problems in a cross compile.
-gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing <gio/gdesktopappinfo.h> which is in glib so something is amiss.
+gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing `<gio/gdesktopappinfo.h>` which is in glib so something is amiss.
 
 ### Ruby 2.1.5 - cross-ruby.sh
 
 Yes we are going to build ruby from source to make sure it uses our newer zlib and our newer gdbm and ff and libintl.dll and... Yes it takes a while. I'm also going to put it in usr/local of my deps dir. And we'll have to update ruby gems the hard way.
--
+
 ### Rubygems 2.4.5 - by hand
+
 make a directory somewhere /home/cross/gemtest for this example. expand the rubygems-2.4.5. cd into it. We are going to install it into that gemtest directory and copy from there. Because that works for me. No doubt there is a better way. 
 
 Inside the rubygems-2.4.5
+
 ``` 
 ruby setup.rb --prefix=/home/cross/gemtest
 cd /home/cross/gemtest/lib
