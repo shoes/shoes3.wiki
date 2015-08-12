@@ -416,10 +416,15 @@ gtkbuiltincache.h:  stamp-icons
 	#   --include-image-data							\
 	#   --source builtin_icons stock-icons > gtkbuiltincache.h.tmp &&        \
 	#mv gtkbuiltincache.h.tmp gtkbuiltincache.h
-
+```
 Now you can make; make install
 
 Put a note in your worry folder about icons. In Shoes these would displayed in dialogs like ask or alert. Put another note in there for themes and theme engines.
+
+### gtk+-3.6.4 - cross-gtk3.sh
+
+This is a very similar .sh to the cross-gtk.sh. (You could use that one) Success depends on the Gtk3 version. This is a fairly old version but a good place to start. Even it has problems in a cross compile.
+gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing <gio/gdesktopappinfo.h> which is in glib so something is amiss.
 
 ### Ruby 2.1.5 - cross-ruby.sh
 
