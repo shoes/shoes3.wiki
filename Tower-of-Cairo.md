@@ -424,7 +424,7 @@ Put a note in your worry folder about icons. In Shoes these would displayed in d
 ### gtk+-3.6.4 - cross-gtk3.sh
 
 This is a very similar .sh to the cross-gtk.sh. (You could use that one) Success depends on the Gtk3 version. This is a fairly old version but a good place to start. Even it has problems in a cross compile.
-gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing `<gio/gdesktopappinfo.h>` which is in glib so something is amiss.
+gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing `<gio/gdesktopappinfo.h>` which is in glib so something is amiss. I deleted the build of gtk-launch.exe at line 97. `make` and `make install` work and I don't need the icon theme hack. Go figure.
 
 ### Ruby 2.1.5 - cross-ruby.sh
 
@@ -444,6 +444,7 @@ now we want to copy from there (lib) to our ruby that we built site_ruby
 `cp -r * /home/ccoupe/Projects/shoesdeps/mingw/usr/local/lib/ruby/site_ruby/2.1.0/`
 That was easy. 
 
-## You are up to date.
-Modify the env.rb rakefile you are using (make/xwin7/env.rb for me) to point CHROOT and EXTRUBY constants at the new place. Build Shoes. 
+### You dependencies are up to date.
+You should create the xwin7-custom.yaml (see the wiki)
+
 
