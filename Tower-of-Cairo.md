@@ -1,8 +1,8 @@
-Shoes 2 and 3 is absolutely, positively, 100% dependent on Cairo - the C library, not the city. Shoes 4 doesn't use Cairo so that's the project for those folks who don't want to deal with Cairo everything that goes with it. 
+Shoes 2 and 3 is absolutely, positively, 100% dependent on Cairo - the C library, not the city. Shoes 4 doesn't use Cairo so that's the project for those folks who don't want to deal with Cairo everything that goes with it. Most of this post is actually about how to build Windows dependent libraries.
 
 When Shoes script creates a button the C code calls on Gtk (for Linux and Windows) or Cocoa for OSX. Other _native widgets_ like edit_line and edit_box are also done by Gtk or Cocoa. Checking the shoes manual, you'll note that hell of lot of Shoes isn't native widgets - like `para` and shapes like oval. Who draws those things? Cairo!
 
-Shoes 3.2 on Windows switched from using Microsoft Widgets and Cairo drawing to using Gtk widgets and Cairo drawing to Gtk _things_  Those _things_ do end up using the Microsoft native facilities. While that decision makes it easier to maintain and enhance Shoes it also exposed some font problems that need fixing and we'll have to dive deeper into Cairo subsystems on Windows to find them and fix them. There's an OSX font _annoyance_ too. Maybe we can fix that too if we learn enough.
+Shoes 3.2 on Windows switched from using Microsoft Widgets and Cairo drawing to using Gtk widgets and Cairo drawing to Gtk _things_  Those _gtk things_ do end up using the Microsoft native facilities. While that decision makes it easier to maintain and enhance Shoes it also exposed some font problems that need fixing and we'll have to dive deeper into Cairo subsystems on Windows to find them and fix them. There's an OSX font _annoyance_ too. Maybe we can fix that too if we learn enough.
 
 Shoes para's are drawn by Cairo using the font type and size specified (inscription or banner textblocks in Shoes). Cairo uses the **Pango** library to get drawing information about the string and the characters inside. Pango can also be told via plugins (pango modules) about right to left reading systems and other oddities of the worlds written languages.  Shoes is left to right, mostly Latin characters and unlikely to change but there is that complexity in pango and cairo. 
 
@@ -16,12 +16,12 @@ I cross compile - because it is so much easier. It hasn't been that easy. Damn n
 
 These [instructions are similiar](http://ingar.satgnu.net/devenv/mingw32/gtk.html) but for build on Windows and without the Shoes and ruby stuff. 
 
-I created a `/home/ccoupe/Projects/shoesdep/mingw` - that will be like /usr - every thing will be installed in there. In there I created empty bin,etc,include,lib,man,share. The installs will usually create any missing folders but I like doing things the hard way, sometimes. All of shell scripts below use a ${dest} variable that you'll want to replace with your own value. If you insist on doing this on Windows then please don't overwrite a working msys and devkit unless you know what your doing.
+I created a `/home/ccoupe/Projects/shoesdep/mingw` - that will be like /usr - every thing will be installed in there. In there I created empty bin,etc,include,lib,man,share. The installs will usually create any missing folders but I like doing things the hard way, sometimes. All of the shell scripts below use a ${dest} variable that you'll want to replace with your own value. If you insist on doing this on Windows then please don't overwrite a working msys and devkit unless you know what your doing.
 
-I also created a directory to hold all downloaded and expanded libraries. `/home/ccoupe/Projects/shoesdeps/src` we will build there and `make install` into 
+Instead of building all the Windows dependencies from source, you can download the [43MB monster](http://shoes.mvmanila.com/public/shoesdeps/mingw/ShoesDeps.zip) which has the pre-compiled dll's and includes and shares. Everything you need to build Shoes on Windows or for Windows. Includes both gtk2 and and gtk3. 
 
 ### zlib
-All the cool stuff uses version 1.2.8 (except OSX 10.6 but thats a different story). And Shoes on Windows doesn't either.  Download zlib-1.2.8.tar.gz, expand it. Create this script, cross-zlib.sh, `chmod +x cross-zlib.sh` if needed.
+All the cool stuff uses version 1.2.8 (except OSX 10.6 but that's a different story). And Shoes on Windows doesn't either.  Download zlib-1.2.8.tar.gz, expand it. Create this script, cross-zlib.sh, `chmod +x cross-zlib.sh` if needed.
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -423,8 +423,8 @@ Put a note in your worry folder about icons. In Shoes these would displayed in d
 
 ### gtk+-3.6.4 - cross-gtk3.sh
 
-This is a very similar .sh to the cross-gtk.sh. (You could use that one) Success depends on the Gtk3 version. This is a fairly old version but a good place to start. Even it has problems in a cross compile.
-gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing `<gio/gdesktopappinfo.h>` which is in glib so something is amiss. I deleted the build of gtk-launch.exe at line 97. `make` and `make install` work and I don't need the icon theme hack. Go figure.
+This is a very similar .sh to the cross-gtk.sh. (You could use that one) Success depends on the Gtk3 version. 3.6.4 is a fairly old version of gtk3 but a good place to start. Even it has problems in a cross compile.
+gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing `<gio/gdesktopappinfo.h>` which is in glib so something is amiss. I deleted the build of gtk-launch.exe at line 97. `make` and `make install` work and I didn't need the icon theme hack used in building gtk2.
 
 ### Ruby 2.1.5 - cross-ruby.sh
 
