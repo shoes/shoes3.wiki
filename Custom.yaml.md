@@ -30,7 +30,75 @@ They both happen to build the same thing from the same deps but that is **my set
 In the command line or a shell script or .bat you can set the environment variable ENV_CUSTOM with the path to the the .yaml file to use. If set it will be used instead of 'win7-custom.yaml' (or 'xwin7-custom.yaml').
 Be careful and understand what you're doing if you use this option. I can _imagine_ a few cases where it might be used - I can think of better ways, too. 
 
-### future of custom-yaml for other platforms
+### custom-yaml for other platforms
 
-I can think of an OSX situation where this could be useful. Perhaps, the armhf (raspberry) Linux build. Or not. Over time the facility will be there.  If you happen to be driving Shoes packaging from a script you might expect some new variables could be added to *custom.yaml parsing.  That's all in the future.
+This turned out to be half decent idea and has been implemented for all the Tight Shoes builds (mavericks, x86_64_linux, xi686_linux, and expanded to cover other developer/platform parameters. Quite a few other parameters. Like the gems to include in Shoes and where they are located and which version of GTK to use. Let's show what's being used in 3.2.25. This is my xwin7-custom.yaml
+```
+Deps: /home/ccoupe/Projects/shoesdeps/mingw
+Ruby: /home/ccoupe/Projects/shoesdeps/mingw/usr/local
+Gemloc: /home/ccoupe/Projects/gems/shoes
+Extloc: /home/ccoupe/Projects/gems/shoes
+Exts:
+  - ftsearch
+  - chipmunk
+Gems:
+  - hpricot
+  - sqlite3
+InclGems:
+  - sqlite3
+  - nokogiri-1.6.6.2-x86-mingw32
+  - mini_portile-0.6.2
+  - byebug-5.0.0
+  - columnize-0.9.0
+  - rb-readline-0.5.2
+MS-Theme: true 
+Debug: false
+GtkVersion: 3
+```
+Notice the file paths are absolute because it's important. If you're thinking of building you own Shoes and you don't care about sqlite3, chipmunk, byebug then don't include them in yours. You haven't changed any thing at github - those are your local settings.  If you want to include a new gem in your Shoes, then you add it here (after building it and copying it to that GemLoc: place - there are wiki articles about that)
 
+Notice the differences with mavericks-custom.yaml
+```
+Deps: /usr/local
+Zlib: /usr/local/opt/zlib/lib
+Gemloc: /Users/ccoupe/Projects/gems/shoes
+Extloc: /Users/ccoupe/Projects/gems/shoes
+Exts:
+  - ftsearch
+  - chipmunk
+Gems:
+  - hpricot
+  - sqlite3
+InclGems:
+  - mini_portile-0.6.2
+  - nokogiri-1.6.6.2
+  - sqlite3
+  - byebug-5.0.0
+  - columnize-0.9.0
+  - rb-readline-0.5.2
+Debug: true
+CFLAGS: -DNEW_RADIO
+```
+and x86_64-linux-custom.yaml
+```
+Ruby: /usr/local
+Deps: 
+Gemloc: /home/ccoupe/Projects/gems/shoes
+Extloc: /home/ccoupe/Projects/gems/shoes
+Exts:
+  - ftsearch
+  - chipmunk
+Gems:
+  - sqlite3
+  - hpricot
+InclGems: 
+  - sqlite3
+  - mini_portile-0.6.2
+  - nokogiri-1.6.6.2
+  - byebug-5.0.0
+  - columnize-0.9.0
+  - rb-readline-0.5.2
+Debug: false
+Gtk:  gtk+-2.0
+```
+You do have to read the env.rb to see how the custom.yaml is processed for your platform of interest. Notice there is some consistency across Platforms but it's actually unique to the env.rb that reads it.  
