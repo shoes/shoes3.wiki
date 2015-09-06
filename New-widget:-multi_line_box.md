@@ -1,12 +1,12 @@
 This is a **proposed** design for a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
 
-When writing the show_console code for Shoes 3.2.24 I used Gtk Widgets and OSX facilities that Shoes does have a mapping too and that's OK. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a new Shoes widget with it's own unique methods and simplified a bit (the native API is huge)?
+When writing the show_console code for Shoes 3.2.24 I used Gtk Widgets and OSX facilities that Shoes does not have a mapping too and that's OK. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a new Shoes widget with it's own unique methods and simplified a bit (the native API's are huge)?
 
 This is not a widget for beginners to use in place of edit_box and may not respond to all styles and methods for a edit_box. Backwards compatibly with edit_box _is not a goal._
 
 ## What would it do?   
 
-That Gtk link above gives you a good idea. There is any array of lines in a scrolled window. You can delete lines and characters, insert and append lines and characters. That is very painful to do with edit_box.
+That Gtk link above gives you a good idea. There is any array of lines in a scrolled window. The buffer. You can delete lines and characters, insert and append lines and characters. That is very painful to do with edit_box (to be kind).
 
 ## What problems does it fix? What would it be used for?
 
@@ -51,10 +51,10 @@ The insertion point is the place in the buffer (think line#+character# although 
   obvious. This may cause things to scroll, and maybe not. Don't know.
 
 ## Selection
-  More thinking is needed. The native code does have them. I'd like to have an implementation to work with before figuring this out. 
+  More thinking is needed. The native code does have them and may process them internally without our help. I'd like to have an implementations to work with before digging too deep here. 
 
 ## markup 
-  This is supported by both GTK and OSX and obviously it should to be mapped conceptually with what Shoes para styles if possible. Not trivial to implement (I expect). It would also change the API above: Add a styles: hash arg to some methods and some returns might have to return [string, styles_hash] or something like that. May be very complicated
+  This is supported by both GTK and OSX and obviously it should to be mapped conceptually,syntacticly with  Shoes para styles if possible. Not trivial to implement (I expect). It would also change the API above: Add a :styles  hash arg to some methods and some returns might have to return [string, styles_hash] or something like that. May be very complicated. Or just create a new text_fragment object. Yes, that is the right thing to do. Plan ahead. 
 
 ## keystrokes 
   These will be the standard shoes keys unless the native code process them first (OSX). change(key) may not get cut/copy/paste and really that's what we want
@@ -64,7 +64,10 @@ The insertion point is the place in the buffer (think line#+character# although 
 
 ### scroll_to_point(insertion_point)
   moves the widget view so the given insertion point is visible. Does not change the internal insertion point.
-  if no argument given it uses the internal insertion_point.
+  if no argument is given it uses the internal insertion_point.
 
 ### scroll_to_end
-  like calling scroll_to_insertion() without and arg
+  like calling scroll_to_insertion() without an argument. 
+
+## Text fragments
+  If done properly this could be used to replace para although that is pango/cairo drawing and this is widget contents. Who hasn't tried to change a para by adding lines?  
