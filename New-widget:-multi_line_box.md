@@ -18,7 +18,7 @@ It could be used to write a much nicer IRB console for example. Think larger. On
 
 But first we need that widget and an API.
 
-##  Proposed API - work in progress.
+##  Proposed API - A work in progress.
 We'll try to implement the Shoe common methods for widgets of course where they make sense. We'll implement the current edit_box methods. focus() yes. text() and text= work on the entire buffer. The string is suitable for writing to a file so it's got embedded new line characters in it. Just like it does now for edit_box.
 
 ### change() {|self, keycode|}
@@ -38,22 +38,23 @@ The insertion point is the place in the buffer (think line#+character# although 
 ### get(insertion_point_1, insertion_point_2)
   returns the string between point 1 and point 2. 
 
-### 
+### create_insertion_point(line_number, column_nuber)
+  For **this** buffer, creates an buffer relative pointer an returns a new object Shoes::insertion_point
 
 ## Insertion point
-  This may need to be another Shoes object with different platform implementations to fit this api. For now, assume its a Ruby array [line_number, character_number]. **This is not** GUI x and y pixels on the screen or widget. We need to get the internal one. Set the internal one and create one. Expect an new object.
+  This may need to be another Shoes object with different platform implementations to fit this api. For now, assume its a Ruby array [line_number, character_number]. **This is not** GUI x and y pixels on the screen or widget. We need to get the internal one. Set the internal one and create one. 
 
-### insertion_point.new(
-### insertion_point()
+### current()
   returns an Array [line_number, character_number] for the internal insertion point maintained by the native code.
 
 ### insertion_point=[Array]
-  obvious. This may 
+  obvious. This may cause things to scroll, and maybe not. Don't know.
+
 ## Selection
   More thinking is needed. The native code does have them. I'd like to have an implementation to work with before figuring this out. 
 
 ## markup 
-  This is supported by the both GTK and OSX and obviously it would have to be mapped conceptually with what Shoes para uses. Not trivial to implement (I expect). It would also change the API above: Add a styles: hash arg to some methods and some returns might have to return [string, styles_hash] or something like that. May be very complicated
+  This is supported by both GTK and OSX and obviously it should to be mapped conceptually with what Shoes para styles if possible. Not trivial to implement (I expect). It would also change the API above: Add a styles: hash arg to some methods and some returns might have to return [string, styles_hash] or something like that. May be very complicated
 
 ## keystrokes 
   These will be the standard shoes keys unless the native code process them first (OSX). change(key) may not get cut/copy/paste and really that's what we want
@@ -61,7 +62,7 @@ The insertion point is the place in the buffer (think line#+character# although 
 ## Scrolling
   We will need a few methods. I don't know which ones until I've written some code or thought it about more.
 
-### scroll_to_insertion(insertion_point)
+### scroll_to_point(insertion_point)
   moves the widget view so the given insertion point is visible. Does not change the internal insertion point.
   if no argument given it uses the internal insertion_point.
 
