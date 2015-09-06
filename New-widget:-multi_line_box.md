@@ -1,8 +1,8 @@
-This page is proposed design for a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
+This is a **proposed** design for a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
 
 When writing the show_console code for Shoes 3.2.24 I used Gtk Widgets and OSX facilities that Shoes does have a mapping too and that's OK. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a new Shoes widget with it's own unique methods and simplified a bit (the native API is huge)?
 
-This is not a widget for beginners to use in place of edit_box and may not respond to all styles and methods for a edit_box. Backwards compatibly with edit_box is not a goal.
+This is not a widget for beginners to use in place of edit_box and may not respond to all styles and methods for a edit_box. Backwards compatibly with edit_box _is not a goal._
 
 ## What would it do?   
 
