@@ -1,28 +1,27 @@
 This page is some design note about a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and features rich. **This would not** replace edit_box.
 
-When writing the show_console code for Shoes 3.2.24 I used Gtk Widgets and OSX facilies that Shoes does have a mapping too and that's OK. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a common Shoes  widget with it's own unique methods, simplified a bit (the native API is huge).
+When writing the show_console code for Shoes 3.2.24 I used Gtk Widgets and OSX facilies that Shoes does have a mapping too and that's OK. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a common Shoes  widget with it's own unique methods and simplified a bit (the native API is huge)?
 
-It's not for beginner to use in place of edit_box. Not at all. While some of the normal Shoes methods would be implemented
+It's not for beginners to use in place of edit_box. Not at all. Some of the normal Shoes methods would be implemented.
 
 ## What would it do?   
 
-That Gtk link about gives you a good idea. There is any array of lines in a scrolled window. You can delete lines and characters, insert and append lines and characters. That is very painful to do with edit_box.
+That Gtk link above gives you a good idea. There is any array of lines in a scrolled window. You can delete lines and characters, insert and append lines and characters. That is very painful to do with edit_box.
 
 ## What problems does it fix? What would it be used for?
 
 There are several open issues that might be solved with this widget.
 
-The isp.rb script that I use for various examples that monitors pings would be much simpler. I'm aware of other folks that like to use Shoes to monitor processes or computations and have it appear in a edit_box widget. 
+The isp.rb script that I use for various examples that monitors pings would be much simpler. I'm aware of other folks that like to use Shoes to monitor processes or computations and have it appear in a edit_box like widget. 
 
-It could be used to write a much nicer IRB console for example. Think larger. One could write a simple text editor. One could eval the contents of the editor buffer (or a selection off it). That would make Shoes an IDE.
+It could be used to write a much nicer IRB console for example. Think larger. One could write a simple text editor. One could eval the contents of the editor buffer (or a selection off it). That would make Shoes an IDE. Byebuf would still be a problem but there's probably a way to fix that. 
 
 But first we need that widget and an API.
 
 ##  Proposed API - work in progress.
 We'll try to implement the Shoe common methods for widgets of course where they make sense. We'll implement the current edit_box methods. focus() yes. text() and text= work on the entire buffer. The string is suitable for writing to a file so it's got embedded new line characters in it. Just like it does now for edit_box.
 
-### change(key)
-
+### change() {|self, keycode|}
  This will be different. Its called with an arg that is the keystroke before actually modifying the contents. Returning `true` will insert it where ever the insertion point is set. Return false or nil means don't insert the character.
 
 The insertion point is the place in the buffer (think line#+character# although the details are not determined yet) We will need some methods to get and set what ever that is.
@@ -30,11 +29,41 @@ The insertion point is the place in the buffer (think line#+character# although 
 ### append (string)
   Appends string at the end of the buffer. By default, this scrolls the view up. The internal insertion point is modified to be at the end of the modified buffer. If the string has newlines inside then new lines will be created.
 
-### insert(string, at: insertion_point)
+### insert(string, :at => insertion_point)
+  puts the characters at the insertion point in the buffer and **returns** the insertion point after the last character(and line) inserted. It does not change the _internal_ insertion point. Think undo - see delete;
 
-  If :at is not given, it's an append and the _internal_ insertion point will move to the end of the buffer after insertion. If the string has newlines then new lines will be created. If the :at arg is given then the
+### delete(insertion_point_1, insertion_point_2)
+  deletes characters from insertion_1 to insertion_2 and returns the deleted string. The internal insertion point does not change. If only one argument is given, text is deleted from internal insertion point to insertion_point_1) 
 
-## insertion point
-## markup tags
+### get(insertion_point_1, insertion_point_2)
+  returns the string between point 1 and point 2. 
+
+### 
+
+## Insertion point
+  This may need to be another Shoes object with different platform implementations to fit this api. For now, assume its a Ruby array [line_number, character_number]. **This is not** GUI x and y pixels on the screen or widget. We need to get the internal one. Set the internal one and create one. Expect an new object.
+
+### insertion_point.new(
+### insertion_point()
+  returns an Array [line_number, character_number] for the internal insertion point maintained by the native code.
+
+### insertion_point=[Array]
+  obvious. This may 
+## Selection
+  More thinking is needed. The native code does have them. I'd like to have an implementation to work with before figuring this out. 
+
+## markup 
+  This is supported by the both GTK and OSX and obviously it would have to be mapped conceptually with what Shoes para uses. Not trivial to implement (I expect). It would also change the API above: Add a styles: hash arg to some methods and some returns might have to return [string, styles_hash] or something like that. May be very complicated
+
 ## keystrokes 
+  These will be the standard shoes keys unless the native code process them first (OSX). change(key) may not get cut/copy/paste and really that's what we want
+  
 ## Scrolling
+  We will need a few methods. I don't know which ones until I've written some code or thought it about more.
+
+### scroll_to_insertion(insertion_point)
+  moves the widget view so the given insertion point is visible. Does not change the internal insertion point.
+  if no argument given it uses the internal insertion_point.
+
+### scroll_to_end
+  like calling scroll_to_insertion() without and arg
