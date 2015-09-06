@@ -62,7 +62,7 @@ The insertion point is the place in the buffer (think line#+character# although 
 ## Scrolling
   We will need a few methods. I don't know which ones until I've written some code or thought it about more.
 
-### scroll_to_point(insertion_point)
+### scroll_to_insertion(insertion_point)
   moves the widget view so the given insertion point is visible. Does not change the internal insertion point.
   if no argument is given it uses the internal insertion_point.
 
@@ -70,4 +70,4 @@ The insertion point is the place in the buffer (think line#+character# although 
   like calling scroll_to_insertion() without an argument. 
 
 ## Text fragments
-  If done properly this could be used to replace para although that is pango/cairo drawing and this is widget contents. Who hasn't tried to change a para by adding lines?  
+  If done properly this could be used to replace para although that is pango/cairo drawing and this is widget contents. Who hasn't tried to change a para para[3].text = "new\n"
