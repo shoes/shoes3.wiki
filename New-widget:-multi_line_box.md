@@ -70,4 +70,4 @@ The insertion point is the place in the buffer (think line#+character# although 
   like calling scroll_to_insertion() without an argument. 
 
 ## Text fragments
-  If done properly this could be used to replace para although that is pango/cairo drawing and this is widget contents. Who hasn't tried to change a para para[3].text = "new\n"
+  If done properly this could be used to replace para although that is pango/cairo drawing and this is widget contents. Who hasn't tried to append to a para with `@mypara <<  para "new",:color =>"blue" and discovered para text segments only look like arrays. It could be different but that's outside the scope of the proposed widget and should be kept in mind when implementing this API.
