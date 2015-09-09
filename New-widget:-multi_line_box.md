@@ -1,4 +1,5 @@
 **[update 2015-09-06]** text_edit_box is the chosen name. Because that's how Shoes names things and I couldn't think of anything better. Not a permanent decision.
+
 **[update 2015-08-09]** changed names for some methods. Some of that is embedded in C now so it going to be harder to change.
 
 This is a **proposed** design for a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
