@@ -1,4 +1,5 @@
 **[update 2015-09-06]** text_edit_box is the chosen name. Because that's how Shoes names things and I couldn't think of anything better. Not a permanent decision.
+**[update 2015-08-09]** changed names for some methods. Some of that is embedded in C now so it going to be harder to change.
 
 This is a **proposed** design for a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
 
@@ -21,7 +22,7 @@ It could be used to write a much nicer IRB console for example. Think larger. On
 But first we need that widget and an API.
 
 ##  Proposed API - A work in progress.
-We'll try to implement the Shoe common methods for widgets of course where they make sense. We'll implement the current edit_box methods. focus() yes. text() and text= work on the entire buffer. The string is suitable for writing to a file so it's got embedded new line characters in it. Just like it does now for edit_box.
+We'll try to implement the Shoe common methods for widgets of course where they make sense. We'll implement the current edit_box methods. focus() yes. text() and text= will work on the entire buffer. The string is suitable for writing to a file so it's got embedded new line characters in it. Just like it does now for edit_box.
 
 ### change() {|self, keycode|}
  This will be different. Its called with an arg that is the keystroke before actually modifying the contents. Returning `true` will insert it where ever the insertion point is set. Return false or nil means don't insert the character.
@@ -37,20 +38,17 @@ The insertion point is the place in the buffer (think line#+character# although 
 ### delete(insertion_point_1, insertion_point_2)
   deletes characters from insertion_1 to insertion_2 and returns the deleted string. The internal insertion point does not change. If only one argument is given, text is deleted from internal insertion point to insertion_point_1) 
 
-### get(insertion_point_1, insertion_point_2)
+### get_from(insertion_point_1, insertion_point_2)
   returns the string between point 1 and point 2. 
 
-### create_insertion_point(line_number, column_nuber)
+### new_insertion(line_number, column_nuber)
   For **this** buffer, creates an buffer relative pointer an returns a new object Shoes::insertion_point
 
 ## Insertion point
   This may need to be another Shoes object with different platform implementations to fit this api. For now, assume its a Ruby array [line_number, character_number]. **This is not** GUI x and y pixels on the screen or widget. We need to get the internal one. Set the internal one and create one. 
 
-### current()
+### current_insertion()
   returns an Array [line_number, character_number] for the internal insertion point maintained by the native code.
-
-### insertion_point=[Array]
-  obvious. This may cause things to scroll, and maybe not. Don't know.
 
 ## Selection
   More thinking is needed. The native code does have them and may process them internally without our help. I'd like to have an implementations to work with before digging too deep here. 
