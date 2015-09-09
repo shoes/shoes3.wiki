@@ -33,6 +33,8 @@ The insertion point is the place in the buffer (think line#+character# although 
 ### append (string)
   Appends string at the end of the buffer. By default, this scrolls the view up. The internal insertion point is modified to be at the end of the modified buffer. If the string has newlines inside then new lines will be created.
 
+**[2015-09-09]** returns the updated insertion point
+
 ### insert(string, :at => insertion_point)
   puts the characters at the insertion point in the buffer and **returns** the insertion point after the last character(and line) inserted. It does not change the _internal_ insertion point. Think undo - see delete;
 
