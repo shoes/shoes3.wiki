@@ -1,7 +1,14 @@
-**[update 2015-09-06]** text_edit_box is the chosen name. Because that's how Shoes names things and I couldn't think of anything better. Not a permanent decision.
+**[update 2015-09-06]** 
+text_edit_box is the chosen name. Because that's how Shoes names things and I couldn't think of anything better. Not a permanent decision.
 
-**[update 2015-08-09]** changed names for some methods. Some of that is embedded in C now so it going to be harder to change.
+**[update 2015-09-09]** 
+Changed names for some methods. Some of that is embedded in C now so it going to be harder to change.
 
+Insertion point is going to be troublesome. 
+
+Just add append and scroll_to methods to exiting edit_box. 
+
+## text_edit_box
 This is a **proposed** design for a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
 
 When writing the show_console code for Shoes 3.2.24 I used Gtk Widgets and OSX facilities that Shoes does not have a mappings to some very rich capabilities and that's OK for the consoles. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a new Shoes widget with it's own unique methods and simplified a bit (the native API's are huge)?
@@ -49,6 +56,9 @@ The insertion point is the place in the buffer (think line#+character# although 
 
 ## Insertion point
   This may need to be another Shoes object with different platform implementations to fit this api. For now, assume its a Ruby array [line_number, character_number]. **This is not** GUI x and y pixels on the screen or widget. We need to get the internal one. Set the internal one and create one. 
+
+**[update 2015-09-09]**  Insertion point is going to be troublesome. NSTextStorage doesn't know lines and columns just a NSRange(start,length). So  we need a Shoes (Ruby) class with native methods. Whether this is good enough to write a text editor - I don't know.
+
 
 ### current_insertion()
   returns an Array [line_number, character_number] for the internal insertion point maintained by the native code.
