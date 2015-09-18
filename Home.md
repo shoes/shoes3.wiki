@@ -9,7 +9,7 @@ This wiki contains information that's important to anyone who wants learn more a
 
 Just go to the [Shoes website](http://shoesrb.com/) and download Shoes. You can also find the [Shoes manual](http://shoesrb.com/manual/Hello.html) and a book, [Nobody Knows Shoes](http://cloud.github.com/downloads/shoes/shoes/nks.pdf). That'll get you started building applications with Shoes.
 
-Have a question? Just want to talk Shoes? -  You really should join the Shoes [mailing list](http://lists.mvmanila.com/listinfo.cgi/shoes-mvmanila.com)and ask away .  That's also a good place to discuss bugs if you don't want to get a github account. 
+Have a question? Just want to talk Shoes? -  You really should join the Shoes [mailing list](http://lists.mvmanila.com/listinfo.cgi/shoes-mvmanila.com) and ask away .  That's also a good place to discuss bugs if you don't want to get a github account. 
 
 Need a Beginners Guide to Ruby? - I recommend [Programming Ruby, The Pragmatic Programmers Guide](https://7chan.org/pr/src/ruby.pdf) aka the PickAxe book. It doesn't cover Shoes - it's for Ruby. I suggest buying the hardcover book - my copy is always open to some reference page or another. 
 
