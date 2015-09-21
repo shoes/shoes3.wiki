@@ -1,6 +1,6 @@
 Open up the Shoes manual and read the Hello!->Rules. Confused? Excited? Curious? I'm going to try to explain in a little more detail some very curious things about Shoes. **Everybody stumbles** over those rules but I'm guessing programmers from other languages stumble over this more than newbies. 
 
-It's common in Ruby DSL's (Domain Specific Languages) to do some trickery with self. I doubt Shoes was the first. Much of Shoes is dependent on these tricks. It's what makes Shoes great and it also what limits how far you can push the limits. You're all are Ruby programmers so you probably don't believe that. It defines how hard it is to push the limits of Shoes and how much work you'll do. 
+It's common in Ruby DSL's (Domain Specific Languages) to do some trickery with self. I doubt Shoes was the first. Much of Shoes is dependent on these tricks. It's what makes Shoes great and it also what limits how far you can push the limits. You're all are Ruby programmers so you probably don't believe that so I'll rephrase it: It defines how hard it is to push the limits of Shoes and how much work you'll have to do. 
 
 ### Shoes.app
 
@@ -39,5 +39,47 @@ The more observant might also wonder about that `para app.inspect` in the @stk b
 app is always there in a Window(App). You probably don't want to create a variable named app in your script and you surely don't want to define a method name app. _Note to meta-folks, you can override some C methods with Ruby. Dragons. _  If it was up to me, I'd name it 'funkydragon' instead of 'app' but that ship set sail long ago and we have 'app'. 
 
 ### Shoes.APPS 
-This is a Ruby constant in module Shoes:: It returns an array containing all the active mini-me's. At the time it's called.  Remember, mini-me's are only related to Windows(Shoes.Apps)
+This is a Ruby constant in module Shoes:: It returns an array containing all the known mini-me's, **at** the time it's called.  Remember, mini-me's are only _related_ to Windows(Shoes.Apps) in mysterious ways.
+
+We know that self.app is a 'mini-me' of the caller and Shoes.APPS is an array of mini-me's. Add this button to the example
+```ruby
+  button "close new" do
+   Shoes.APPS.each {|appw| appw.close if appw != app}
+  end
+```
+Notice that I named my block argument `appw` because ... Pop Quiz! Bueller? 
+
+We almost have enough info to get into real trouble (or fun) doing some meta-programming.
+
+### meta programming (weird) stuff
+Let's set a higher hurdle - From the "Base Window" app , we want to create a "close" button for each window we know about and when clicked it will only close that window.
+
+```ruby
+Shoes.app title: "Base Window" do
+  @my_windows = []
+  button "new window" do
+    win = window title: "New Windows" do
+      para "This is the new window"
+    end
+    @my_windows << win
+  end
+  button "show windows" do
+    @my_windows.each {|win| @stk.append {para win.inspect} }
+  end
+  button "Add close button" do
+    Shoes.APPS.each do |appw| 
+      appw.slots.contents[0].parent.instance_exec () { button "Close this window" do close end }
+    end
+  end
+  @stk = stack do
+    para app.inspect
+  end
+end
+```
+The important line is `appw.slots.contents[0].parent.instance_exec () { button "Close this window" do close end }`
+we see that slots.contents (you can also use slot.contents for compatibility pre 3.2.25) returns an array since the next operator is [0]. From there we ask for parent which is gets us to the root of the window's stack & flows. Then instance_exec is called on that with no arguments and one block. That block creates a new button in the other window because instance_exec changes self. The close command in the button could also be written aa `self.close` (try it). 
+
+Perhaps some of you want to know what's in appw.slots.contents[1] ? I don't know. Might be nothing for these simple Apps. you can also find out for yourself. 
+
+
 
