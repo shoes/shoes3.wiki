@@ -2,11 +2,12 @@ Open up the Shoes manual and read the Hello!->Rules. Confused? Excited? Curious?
 
 It's common in Ruby DSL's (Domain Specific Languages) to do some trickery with self. I doubt Shoes was the first. Much of Shoes is dependent on these tricks. It's what makes Shoes great and it also what limits how far you can push the limits. You're all are Ruby programmers so you probably don't believe that. It defines how hard it is to push the limits of Shoes and how much work you'll do. 
 
-Let's talk about Shoes.app. 
+### Shoes.app
 
-First, It's a GUI Window (mode less in native terms). Dialogs Windows like alert() and ask__open_file() are not really Shoes.app's - they are more like odd controls or widgets. You really can't poke around inside Dialogs. 
+First, It's a GUI Window (mode-less in native toolkit terms). Dialogs Windows like alert() and ask__open_file() are not really Shoes.app's - they are more like odd controls or widgets. You really can't poke around inside Dialogs but you poke other Apps if you're a hearty soul.
 
-My preferred way to create a new Shoes.app from a Shoes script is to use the window method and I always use do end keywords because { } can behave differently
+My preferred way to create a new Shoes.app from a Shoes script is to use the window method and I always use do end keywords because { } can behave differently. If layout is important, then I don't trust the part of the manual that says new windows get a flow layout. I don't believe that is always true. Little test scripts can use defaults. Real programs explicitly declare what they want. 
+
 ```ruby
 Shoes.app title: "Base Window" do
   @my_windows = []
