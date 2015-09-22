@@ -68,7 +68,7 @@ Shoes.app title: "Base Window" do
   end
   button "Add close button" do
     Shoes.APPS.each do |appw| 
-      appw.slots.contents[0].parent.instance_exec () { button "Close this window" do close end }
+      appw.slot.contents[0].parent.instance_exec () { button "Close this window" do close end }
     end
   end
   @stk = stack do
@@ -76,10 +76,39 @@ Shoes.app title: "Base Window" do
   end
 end
 ```
-The important line is `appw.slots.contents[0].parent.instance_exec () { button "Close this window" do close end }`
-we see that slots.contents (you can also use slot.contents for compatibility pre 3.2.25) returns an array since the next operator is [0]. From there we ask for parent which is gets us to the root of the window's stack & flows. Then instance_exec is called on that with no arguments and one block. That block creates a new button in the other window because instance_exec changes self. The close command in the button could also be written aa `self.close` (try it). 
+The important line is `appw.slot.contents[0].parent.instance_exec () { button "Close this window" do close end }`
+we see that slot.contents returns an array since the next operator is [0]. From there we ask for parent which gets us to the root of the window's stack & flows. Then instance_exec is called on that with no arguments and one block. That block creates a new button in the other window because instance_exec changes self. The close command in the button could also be written aa `self.close` (try it). 
 
-Perhaps some of you want to know what's in appw.slots.contents[1] ? I don't know. Might be nothing for these simple Apps. you can also find out for yourself. 
-
-
+Perhaps some of you want to know what's in appw.slots.contents[1] ? I don't know for sure. I think its always class Shoes::Types::para with a value of nil. The following script explores that at bit and also demonstrates some interesting variable bindings/lookups that meta-programmers need to think about. 
+```ruby
+Shoes.app title: "Base Window" do
+  cntr = 1
+  @stk = stack do
+    flow do
+      button "new window" do
+        window title: "New Window" do
+          @ivar = cntr
+          cntr = cntr + 1
+          flow do
+            para "This is the new window #{@ivar}"
+            button "bump @ivar" do
+              @ivar += 10
+            end
+          end
+          para @ivar.inspect
+        end
+      end
+      button "check @ivar" do
+        Shoes.APPS.each do |appw|
+          @stk.append {para appw.instance_eval("@ivar").inspect}
+          appw.slot.contents.each do |cts|
+            @stk.append {para cts.inspect}
+          end
+        end
+      end
+    end
+  end
+end
+``` 
+Create a few "new" windows and then check ivars. Bump a window's setting. check ivars again. Clearly @ivar is a unique variable for each App (Window), as documented. The binding of `cntr` will surely bite the unaware (and we are many).
 
