@@ -112,3 +112,6 @@ end
 ``` 
 Create a few "new" windows and then check ivars. Bump a window's setting. check ivars again. Clearly @ivar is a unique variable for each App (Window), as documented. The binding of `cntr` will surely bite the unaware (and we are many).
 
+There is another word of warning to add.  We know slot.content[0] has the layout for the window. It can return a flow or stack **OR** it can return an array of widgets which has the 'default' of flow even though there is no flow given. So when the manual says the default is flow it's not quite accurate. There may not be a flow at the bottom. 
+
+Happy Trails to you.
