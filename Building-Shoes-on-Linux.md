@@ -20,16 +20,15 @@ Building Shoes on Linux
 
 There's no way to sugar coat this. It's annoying. It's very annoying and you'll probably fail a time or two and you have old instructions from here.  That's just going to happen but You can work through it. 
 
-
-
-
-
 ## Build Loose Shoes
+This pretty easy. Edit make/linux/env.rb and change APP['GTK'] to GTK2 if you know what you don't want or have Gtk3.  Then `rake`
 
 ## Build Tight Shoes
-Have I told you to install rvm and get it working and then rebuild Ruby from source with -C --enable-load-relative? Check the rvm build logs to see what's been compiled into your Ruby.
 
-## Building Ruby
+This is a Shoes (Linux) that you can package up and distribute to someone else. It's not as easy. 
+Have I told you to install rvm and get it working and then rebuild Ruby from source with `-C --enable-load-relative`? **It's essential**. Check the rvm build logs to see what's been compiled into your Ruby.
+
+### Building Ruby
 Shoes 3.2 uses the Ruby 'dbm' gem to maintain the downloaded image cache. Linux systems usually have something that Ruby can use. If not, you'll have to install gdbm and rebuild Ruby to find it.  
 
 ## old stuff where you might find clues but **you should not** willy nilly execute.
