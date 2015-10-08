@@ -98,5 +98,5 @@ cd /etc
 using the editor of choice (vi for us hardcore) add this line to the end
 /-                      /etc/automounts/nfs/
 still in etc (and sudo ) do `mkdir automounts`. cd into it.
-create a file `nfs` with contents
+create a file `nfs.conf` with contents
 `/Users/ccoupe/Projects  -fstype=nfs,rw,bg,intr,rsize=8192,wsize=8192,tcp 192.168.1.2:/Projects`
