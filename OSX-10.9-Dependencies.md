@@ -35,6 +35,23 @@ A note about sudo: (I give myself rw permissions to /usr/local just like brew do
 ## Shoes deps.
 Note: I have the Shoes source code in a nfs share on my Ubuntu ~/Projects which is mounted in the Virtual Machine as ~/Projects. Big surprise. NFS performance sucks in OSX and it sucks even more in a OSX VM like I'm using for 10.9. There is a ~/Projects/shoesdeps/src/ that contains all the source code for building the deps for Windows with configure scripts that put the `make install` into ~/Projects/mingw
 
-Now their is a ~/Projects/shoesdeps/10.9 directory that has the /bin, /etc/, lib/ opt/ share/ that I'll copy from from my 10.9 VM but that's for later. (Remember to maybe not copy Cellar stuff)
+There is a ~/Projects/shoesdeps/10.9 directory that has the /bin, /etc/, lib/ opt/ share/ that I'll copy from from my 10.9 VM but that's for later. (Remember to maybe not copy Cellar stuff) so lets build the deps. Cd to where the source code is (~/Projects/shoesdeps/src for me).
 
-### Lets build glib
+### gettext-0.19.4
+Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked up so sometimes I copy the source in my VM local ~/build.
+
+Create script `osx-gettext.sh`:
+```
+! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+./configure \
+  --prefix=${dest}
+```
+cd into gettext-0.19.4
+'make clean' 
+'../osx-gettext.sh`
+`make`
+`sudo make install`
+
+This probably won't go as well as I've shown here.  Work through it. It gets easier from here.
