@@ -6,9 +6,18 @@ Basic Idea:
 * Build Shoes. 
 Simples! Except it isn't.
 
-## OSX 10.9 install in Oraclebox.
+## OSX 10.9 install in OracleBox.
 
-This is a giant pain in the ass. Give yourself 40GB of disk space.
+This is a giant pain in the ass! Give yourself 40GB of disk space and a couple of days. Maybe more.
+Even more time if you want to mount an NFS disk. You might as well create two VM's 'test' and 'develop'.
+
+Test doesn't need the NFS stuff. Bare bones there. 
+
+### get an 10.9 iso
+### install xcode and command line tools
+### decide how badly you want to upgrade xcode. 
+### get NFS or CIFS (samba) working, if needed. It is.
+### Suffer if you ma
 
 ## Ruby build
 OSX 10.9 has most of the things we need for a decent Ruby (2.1.7 in this case). By default, it includes Tcl and Tk gems which we don't want. It doesn't build dbm but we don't use it (Sdbm is fine) 
