@@ -6,11 +6,12 @@ Basic Idea:
 * Build Shoes. 
 Simples! Except it isn't.
 
+## Ruby build
 OSX 10.9 has most of the things we need for a decent Ruby (2.1.7 in this case). By default, it includes Tcl and Tk gems which we don't want. It doesn't build dbm but we don't use it (Sdbm is fine) 
 
 Then there is openssl. brew will build it (a pre built binary is my guess). I couldn't get it to build so I installed brew and used it to get openssl built (openssl-1.0.2d) 
 
-Build Ruby is that difficult. Download 2.1.7 (this example). I put the tar ball in ~/build
+Building Ruby is not that difficult. Download 2.1.7 (this example). I put the tar ball in ~/build
 `cd` into there. untar it `tar -xvf ruby-2.1.7.tar.gz`. Create this `osx-ruby.sh` file in ~/build
 ```
 #! /bin/bash
@@ -24,10 +25,16 @@ Build Ruby is that difficult. Download 2.1.7 (this example). I put the tar ball 
   --without-tk --without-tcllib --without-tcltk \
   --prefix="/usr/local"
 ```
-We need to get ruby gems updated to something current. So check to make sure your path has /usr/local/bin ahead of everything and `ruby -v` returns the correct version. `sudo sh` and 
+We need to get ruby gems updated to something current. So check to make sure your path has /usr/local/bin ahead of everything and `ruby -v` returns the correct version. `sudo -s` and 
 ```
 gem install rubygems-update
 update_rubygems
 ```
-A note about sudo: (I give myself rw permissions to /usr/local just like brew does) so it might not be required to `sudo make install` then again, maybe it is. 
+A note about sudo: (I give myself rw permissions to /usr/local just like brew does) so it might not be required to `sudo make install` then again, maybe it is. Of course, you do a `gem -v` to verify. 2.4.8 for me (install of 2.2.5). Good enough.
 
+## Shoes deps.
+Note: I have the Shoes source code in a nfs share on my Ubuntu ~/Projects which is mounted in the Virtual Machine as ~/Projects. Big surprise. NFS performance sucks in OSX and it sucks even more in a OSX VM like I'm using for 10.9. There is a ~/Projects/shoesdeps/src/ that contains all the source code for building the deps for Windows with configure scripts that put the `make install` into ~/Projects/mingw
+
+Now their is a ~/Projects/shoesdeps/10.9 directory that has the /bin, /etc/, lib/ opt/ share/ that I'll copy from from my 10.9 VM but that's for later. (Remember to maybe not copy Cellar stuff)
+
+### Lets build glib
