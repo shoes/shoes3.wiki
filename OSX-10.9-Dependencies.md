@@ -37,6 +37,10 @@ Note: I have the Shoes source code in a nfs share on my Ubuntu ~/Projects which 
 
 There is a ~/Projects/shoesdeps/10.9 directory that has the /bin, /etc/, lib/ opt/ share/ that I'll copy from from my 10.9 VM but that's for later. (Remember to maybe not copy Cellar stuff) so lets build the deps. Cd to where the source code is (~/Projects/shoesdeps/src for me).
 
+### pkg-config
+
+yes you need to do this.
+
 ### gettext-0.19.4
 Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked up so sometimes I copy the source in my VM local ~/build.
 
