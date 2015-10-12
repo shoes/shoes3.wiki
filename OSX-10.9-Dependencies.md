@@ -15,9 +15,16 @@ Even more time if you want to mount an NFS disk. You might as well create two VM
 Test doesn't need the NFS stuff or the Xcode. 20GB is fine for a Test VM.
 
 ### get an 10.9 iso
+
+Because I use the free beer OracleBox there are hackintosh hurdles. One google word: Niresh
+
 ### install xcode and command line tools
-### decide how badly you want to upgrade xcode. 
-### get NFS or CIFS (samba) working, if needed. (It is)
+
+This takes longer than installing OSX! Gawd awful slow.  You'll need an Apple ID to get it. I have one because I'm using a real Mac.  I decided to get Xcode 6.1.1 and the relevant command line tools. It's the last Xcode (Dec 1, 2014) that I'm sure was building Shoes properly for 10.9 (darwin13)
+
+### get NFS or CIFS (samba) working in the VM and host.
+
+It is very helpful (critical!) to get a fast way of moving files between your virtual machine and the VM host or some other system. 
 
 ## Ruby build
 OSX 10.9 has most of the things we need for a decent Ruby (2.1.7 in this case). By default, it includes Tcl and Tk gems which we don't want. It doesn't build gdbm but Shoes doesn't use it (sdbm is fine) 
@@ -57,8 +64,6 @@ Sometimes I need to do `sudo chown -R <myname> /usr/local/*` where <myname> is y
 
 ## Shoes deps.
 Note: I have the Shoes source code in a nfs share on my Ubuntu ~/Projects which is mounted in the Virtual Machine as ~/Projects. NFS performance sucks in OSX and it sucks even more in a OSX VM like I'm using for 10.9. There is a ~/Projects/shoesdeps/src/ that contains all the source code for building the deps for Windows with configure scripts that put the `make install` into ~/Projects/mingw
-
-
 
 ### gettext-0.19.4
 Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked so I'm copying/saving the source tar balls in my VM local ~/deps. In this case I had a gettext-latest.lz so we have to expand it with ??
