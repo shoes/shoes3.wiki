@@ -112,3 +112,22 @@ I'm just going to show the configure script until the pattern changes (it will).
 export dest="/usr/local"
 ./configure \
   --prefix=${dest}
+
+### iconv-1.14
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+./configure \
+  --prefix=${dest}
+```
+
+### libffi-3.2.1
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+./configure \
+  --prefix=${dest}
+```
+
