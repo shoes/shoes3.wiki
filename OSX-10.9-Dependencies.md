@@ -106,3 +106,9 @@ NOTE: because I have access rights to write in /usr/local/* I don't need to sudo
 
 BIG NOTE
 I'm just going to show the configure script until the pattern changes (it will).
+
+### jpeg-9
+# execute it instead of ./configure
+export dest="/usr/local"
+./configure \
+  --prefix=${dest}
