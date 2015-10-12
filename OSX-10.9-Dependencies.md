@@ -66,7 +66,7 @@ Sometimes I need to do `sudo chown -R <myname> /usr/local/*` where <myname> is y
 Note: I have the Shoes source code in a nfs share on my Ubuntu ~/Projects which is mounted in the Virtual Machine as ~/Projects. NFS performance sucks in OSX and it sucks even more in a OSX VM like I'm using for 10.9. There is a ~/Projects/shoesdeps/src/ that contains all the source code for building the deps for Windows with configure scripts that put the `make install` into ~/Projects/mingw
 
 ### gettext-0.19.4
-Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked so I'm copying/saving the source tar balls in my VM local ~/deps. In this case I had a gettext-latest.lz so we have to expand it with ?? How do you do that?
+Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked so I'm copying/saving/expanding the source tar balls in my VM local ~/deps. In this case I had a gettext-latest.lz so we have to expand it with ?? How do you do that?
 
 You might be tempted to `brew install gettext` because unzipping a tar.lz is a little difficult on Mavericks. That is a bad idea - `brew uninstall gettext`. Damn kegs.
 
@@ -82,10 +82,9 @@ cd into gettext-0.19.4
 'make clean' 
 '../osx-gettext.sh`
 `make`
-`sudo make install`
+`make install`
 
-This probably won't go as well as I've shown here.  Work through it. It gets easier from here.
-
+This probably won't go as well as I've shown here.  It might take forever to configure (yes), build (yes) and install (yes). Work through it. Not everything is this hard. 
 ### libpng-1.16.16
 Easy (not said often about png/gif). Create the `deps/osx-png.sh` script and `chmod +x` it.
 ```
@@ -145,4 +144,15 @@ export dest="/usr/local"
 Got yah! This one doesn't run the install into the system python location when make install.
 
 ### glib-2.42.2
-Wake up! This one is important and big and confusing. We may be back here doing something different.
+Wake up! This one is important and big and confusing. We may have to come back here doing something different. It is essential that you build your own gettext from source - DO NOT use homebrew!
+
+```
+export dest=/usr/local
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+./configure \
+  --prefix="${dest}"
+```
+Yes, it does take forever to configure. And to build. The things we do for our "craft".
