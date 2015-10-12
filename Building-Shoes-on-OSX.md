@@ -74,29 +74,3 @@ You can enter them all one line like show here or issue multiple brew installs w
 
 Note: if you want to build 10.6 from 10.9 or 10.10, there is a rake file target, osx:setup:xsnow and you can populate the shoesdeps with precompiled brew, ruby, and X11 libs that you can [download from here.](http://shoes.mvmanila.com/public/shoesdeps/10.6/)
 
-## Installing on 10.9 for building 10.9 +
-
-I had a need to create a 10.9 system (in a VM) for compiling Shoes 3.2 and 3.3. The instructions above are a good starting point but 3.2.2x has some additional requirments.
-  
-### install the gems that shoes needs
-
-We need to install the sqlite3, nokogiri, rb-readline and byebug gems in Ruby (2.1.7 in this case). Might as well do hpricot, too.
-
-## Get the Shoes source code
-The easy way is to git clone. The hard way is to (my way) is to have the source code on an NFS server.
-
-### Clone
-
-### NFS mounting
-
-This isn't as easy as anyone would like. We need to get the Mac (or a VM) to auto-mount the nfs share with proper read/write privileges. Let's get the mount working first. I'm going to mount in ~/Projects
-so I need an empty dir with that name. $ mkdir Projects
-
-Now we need to convince 10.9 to mount the NSF export there.
-sudo -s
-cd /etc
-using the editor of choice (vi for us hardcore) add this line to the end
-/-                      /etc/automounts/nfs/
-still in etc (and sudo ) do `mkdir automounts`. cd into it.
-create a file `nfs.conf` with contents
-`/Users/ccoupe/Projects  -fstype=nfs,rw,bg,intr,rsize=8192,wsize=8192,tcp 192.168.1.2:/Projects`
