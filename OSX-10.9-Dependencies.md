@@ -192,3 +192,34 @@ export LIBPNG_LIBS="-L${dest}/lib -lpng16"
   --with-harfbuzz=no \
   --prefix=${dest}
 ```
+
+### fontconfig-2.11.1
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+#export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+export LIBXML2_CFLAGS="-I${dest}/include/libxml2"
+export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
+./configure \
+  --enable-libxml2 \
+  --prefix=${dest}
+```
+
+### pixman-0.32.6
+
+Note: this library may not be needed. 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --prefix=${dest}
+```
