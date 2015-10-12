@@ -166,3 +166,29 @@ export dest=/usr/local
   --enable-shared \
   --prefix="$dest"
 ```
+
+### giflib-4.2.3 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+
+### freetype-2.5.5
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local/"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export LIBPNG_CFLAGS="-I ${dest}/include/libpng16"
+export LIBPNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --enable-shared \
+  --with-harfbuzz=no \
+  --prefix=${dest}
+```
