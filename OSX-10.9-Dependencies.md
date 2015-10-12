@@ -155,4 +155,14 @@ export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
 ./configure \
   --prefix="${dest}"
 ```
-Yes, it does take forever to configure. And to build. The things we do for our "craft".
+Yes, it does take forever to configure. And to build. The things we do for our "craft"!
+
+### yaml-0.14 (may not be needed?) 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/usr/local
+./configure \
+  --enable-shared \
+  --prefix="$dest"
+```
