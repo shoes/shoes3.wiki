@@ -66,9 +66,9 @@ Sometimes I need to do `sudo chown -R <myname> /usr/local/*` where <myname> is y
 Note: I have the Shoes source code in a nfs share on my Ubuntu ~/Projects which is mounted in the Virtual Machine as ~/Projects. NFS performance sucks in OSX and it sucks even more in a OSX VM like I'm using for 10.9. There is a ~/Projects/shoesdeps/src/ that contains all the source code for building the deps for Windows with configure scripts that put the `make install` into ~/Projects/mingw
 
 ### gettext-0.19.4
-Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked so I'm copying/saving the source tar balls in my VM local ~/deps. In this case I had a gettext-latest.lz so we have to expand it with ??
+Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked so I'm copying/saving the source tar balls in my VM local ~/deps. In this case I had a gettext-latest.lz so we have to expand it with ?? How do you do that?
 
-You might want to `brew install gettext` because unzipping a tar.lz is a little difficult on Mavericks. If you use brew then you can skip to the next dependency. Just note that brew installed 0.19.6. That shouldn't be a problem but we need control our version numbers better. 
+You might be tempted to `brew install gettext` because unzipping a tar.lz is a little difficult on Mavericks. That is a bad idea - `brew uninstall gettext`. Damn kegs.
 
 Create script `osx-gettext.sh`:
 ```
@@ -122,7 +122,7 @@ export dest="/usr/local"
   --prefix=${dest}
 ```
 
-### libffi-3.2.1
+### libffi-3.2.1 ??
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -131,3 +131,18 @@ export dest="/usr/local"
   --prefix=${dest}
 ```
 
+Is ffi needed? It's included in Ruby 2.1.7.
+
+### libxml-2.9.2
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+./configure \
+  --without-python \
+  --prefix=${dest}
+```
+Got yah! This one doesn't run the install into the system python location when make install.
+
+### glib-2.42.2
+Wake up! This one is important and big and confusing. We may be back here doing something different.
