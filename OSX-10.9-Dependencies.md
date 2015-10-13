@@ -276,3 +276,7 @@ export LDFLAGS="-L${dest}/lib"
   --disable-debug --disable-gtk-doc \
   --prefix=${dest
 ```
+
+## Let's see what's missing. 
+We need to create a new a yosemite-custom.yaml and make/yosemite/* from the mavericks files. Then
+we modify mavericks build to ensure it uses 10.9 sdk and darwin13 arch. We'll have to update the main Rakefile to add Yosemite. 
