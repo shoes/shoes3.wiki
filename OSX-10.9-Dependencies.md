@@ -223,3 +223,54 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
 ./configure \
   --prefix=${dest}
 ```
+
+### cairo-1.40.0
+
+See the article [Tower of Cairo] for some hints about cairo. In this case it appears that
+the configure does pick the quartz backend. So far, no X11 has been dragged in.
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export png_CFLAGS="-I${dest}/include/libpng16"
+export png_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --enable-xcb=no \
+  --enable-xlib=no \
+  --enable-xlib-xrender=no \
+  --prefix=${dest}
+```
+
+### harfbuzz-0.9.38
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+./configure \
+  --prefix=${dest}
+```
+
+### pango-1.38.0
+
+I'm going to try 1.38.0 because it does away with pango-querymodules which has been a pain in the behind since forever.
+
+```
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --with-cairo \
+  --without-xft \
+  --with-included-modules=yes \
+  --disable-debug --disable-gtk-doc \
+  --prefix=${dest
+```
