@@ -85,6 +85,9 @@ cd into gettext-0.19.4
 `make install`
 
 This probably won't go as well as I've shown here.  It might take forever to configure (yes), build (yes) and install (yes). Work through it. Not everything is this hard. 
+
+This creates /usr/local/include/libintl.h and /usr/local/lib/libintl.* which is used by damn near everything.
+
 ### libpng-1.16.16
 Easy (not said often about png/gif). Create the `deps/osx-png.sh` script and `chmod +x` it.
 ```
@@ -106,7 +109,7 @@ NOTE: because I have access rights to write in /usr/local/* I don't need to sudo
 BIG NOTE
 I'm just going to show the configure script until the pattern changes (it will).
 
-### jpeg-9
+### jpeg-8d
 ```
 # execute it instead of ./configure
 export dest="/usr/local"
@@ -115,13 +118,8 @@ export dest="/usr/local"
 ```
 
 ### iconv-1.14
-```
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/usr/local"
-./configure \
-  --prefix=${dest}
-```
+Don't build this on osx. We want to use the one in the system. You may have to
+rebuild everything if you did build it.
 
 ### libffi-3.2.1 ??
 ```
@@ -277,6 +275,3 @@ export LDFLAGS="-L${dest}/lib"
   --prefix=${dest
 ```
 
-## Let's see what's missing. 
-We need to create a new a yosemite-custom.yaml and make/yosemite/* from the mavericks files. Then
-we modify mavericks build to ensure it uses 10.9 sdk and darwin13 arch. We'll have to update the main Rakefile to add Yosemite. 
