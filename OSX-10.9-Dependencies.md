@@ -133,15 +133,8 @@ export dest="/usr/local"
 Is ffi needed? It's included in Ruby 2.1.7.
 
 ### libxml-2.9.2
-```
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/usr/local"
-./configure \
-  --without-python \
-  --prefix=${dest}
-```
-Got yah! This one doesn't run the install into the system python location when make install.
+
+Don't build this unless you like pain. Shoes/OSX uses the libxml2 that's in OSX. If you did build it like I might have done then you'll have to back it out and rebuild (fontconfig for sure, and probably more)
 
 ### glib-2.42.2
 Wake up! This one is important and big and confusing. We may have to come back here doing something different. It is essential that you build your own gettext from source - DO NOT use homebrew!
