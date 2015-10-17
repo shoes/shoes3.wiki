@@ -1,12 +1,12 @@
-In order to build Shoes for old versions of OSX you need dependent libraries that are properly compiled. This is hard to do if, for example you want to build Shoes 10.9 from 10.10 or 10.11.  The homebrew package manager is not up to that task. Trust me. So, we're going to do something similar to Windows - Build them ourselves. We do that in Linux too if we are building Shoes for distribution but in that apt-get works.
+In order to build Shoes for old versions of OSX you need dependent libraries that are properly compiled. This is hard to do if, for example you want to build Shoes 10.9 from 10.10 or 10.11.  The homebrew package manager is not up to that task. Trust me. So, we're going to do something similar to Windows - Build them ourselves. We do that in Linux too if we are building Shoes for distribution but in that situation apt-get work fine. 
 
-Basic Idea:
+### Basic Idea:
 * Get 10.9, Xcode and xcode command line tools installed in a VM in Parallels (or OracleBox - it can be done). 
 * install homebrew for a few dependencies.
 * Compile Ruby and it's dependencies and install into /usr/local. 
-* Compile all the Shoes dependencies into /usr/local
-* Build Shoes. 
-Simples! Except it isn't.
+* Build Shoes and test it in 10.9 VM. Test that it works in 10.x
+* Copy /usr/local from the VM to a directory that OSX 10.x can build 10.9 from. (Down-version build)
+Sounds simple. It isn't - way too many ways to do it wrong. I've found them. 
 
 ## OSX 10.9 install in OracleBox.
 
@@ -16,7 +16,7 @@ Test doesn't need the NFS stuff or the Xcode. 20GB is fine for a Test VM.
 
 ### get an 10.9 iso
 
-Because I use the free beer OracleBox there are hackintosh hurdles. One google word: Niresh
+Because I use the free beer OracleBox version there are hackintosh hurdles. One google word: Niresh
 
 ### install xcode and command line tools
 
@@ -24,7 +24,22 @@ This takes longer than installing OSX! Gawd awful slow.  You'll need an Apple ID
 
 ### get NFS or CIFS (samba) working in the VM and host.
 
-It is very helpful (critical!) to get a fast way of moving files between your virtual machine and the VM host or some other system. 
+It is very helpful (critical!) to get a decent way of moving files between your virtual machine and the VM host or some other system. 
+
+### get the base set up
+
+Because NFS is so damn slow from a OSX VM I'm going put all the stuff in `~/deps.` All the downloaded tar balls and build scripts. I'm going to install into `/user/local/` Once everything is working then I'll tar up the important stuff in `/usr/local/ and copy/expand that in the master build accessible directories (nfs mounted). I want to build everything in the VM but I also want to build (cross build) Shoes/OSX 10.9 from OSX 10.x
+
+### build zlib-1.2.8
+
+This is the root of many issues. Gem nokogiri won't build without it.  OSX 10.9 provides 1.2.5. Because Shoes provides it's own dylib's and otool them ahead of the system libs we can do this. PITA and I don't trust brew to do the right thing here.
+
+download, untar it and cd in. 
+```
+./configure --prefix /usr/local --archs="-x86_64"
+make 
+make install
+```
 
 ## Ruby build
 OSX 10.9 has most of the things we need for a decent Ruby (2.1.7 in this case). By default, it includes Tcl and Tk gems which we don't want. It doesn't build gdbm but Shoes doesn't use it (sdbm is fine) 
@@ -40,53 +55,52 @@ Building Ruby is not that difficult. Download 2.1.7 (this example). I put the ta
 #! /bin/bash
 # copy this to the ruby dir or soft link it.
 # execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
 ./configure \
   --enable-shared \
   --enable-load-relative \
   --disable-install-doc \
   --with-openssl-dir=/usr/local/opt/openssl \
   --without-tk --without-tcllib --without-tcltk \
-  --prefix="/usr/local"
+  --prefix="${dest}"
 ```
 Then do the `make` and if everything looks good to you, `sudo make install`
 
-We need to get ruby gems updated to something current. So check to make sure your path has /usr/local/bin ahead of everything and `ruby -v` returns the correct version. We also want to tell gems to not install documentation. This should be done as root so `sudo -s` and 
+We need to get ruby gems updated to something current. So check to make sure your path has /usr/local/bin ahead of everything and `ruby -v` returns the correct version. We also want to tell gems to not install documentation. Download rubygems (2.4.8) for me. Untar and cd.  
 ```
+`sudo -s`
 echo "gem: --no-document" >>/usr/local/etc/gemrc
-gem install rubygems-update
-update_rubygems
+ruby setup.rb
 ```
 Exit sudo. (^D)
 
-A note about sudo: (I give myself rw permissions to /usr/local just like brew does) so it might not be required to `sudo make install` then again, maybe it is. Of course, you'll do a `gem -v` to verify. 2.4.8 for me (instead of 2.2.5). 
+A note about sudo: (I give myself rw permissions to /usr/local just like brew does) so it might not be required to `sudo make install` then again, maybe it is. Of course, you'll do a `gem -v` to verify. 2.4.7 for me (instead of 2.2.5). 
 
 Sometimes I need to do `sudo chown -R <myname> /usr/local/*` where <myname> is your account name. Before you go security crazy remember this a VM and all we use if for is building Shoes and possibly only once. Shortcuts are acceptable
 
 ## Shoes deps.
-Note: I have the Shoes source code in a nfs share on my Ubuntu ~/Projects which is mounted in the Virtual Machine as ~/Projects. NFS performance sucks in OSX and it sucks even more in a OSX VM like I'm using for 10.9. There is a ~/Projects/shoesdeps/src/ that contains all the source code for building the deps for Windows with configure scripts that put the `make install` into ~/Projects/mingw
 
-### gettext-0.19.4
-Download and expand. I'm trusting you to figure out how to download, expand and where to put it. I also have issues with nfs getting locked so I'm copying/saving/expanding the source tar balls in my VM local ~/deps. In this case I had a gettext-latest.lz so we have to expand it with ?? How do you do that?
+### gettext-0.19.4 aka libintl.8
+
+In this case you get a gettext-latest.lz so we have to expand it with ?? How do you do that? xv.
 
 You might be tempted to `brew install gettext` because unzipping a tar.lz is a little difficult on Mavericks. That is a bad idea - `brew uninstall gettext`. Damn kegs.
 
 Create script `osx-gettext.sh`:
 ```
-! /bin/bash
+#! /bin/bash
 # execute it instead of ./configure
 export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix=${dest}
+
 ```
-cd into gettext-0.19.4
-'make clean' 
-'../osx-gettext.sh`
-`make`
-`make install`
 
-This probably won't go as well as I've shown here.  It might take forever to configure (yes), build (yes) and install (yes). Work through it. Not everything is this hard. 
-
-This creates /usr/local/include/libintl.h and /usr/local/lib/libintl.* which is used by damn near everything.
+This probably won't go as well as I've shown here.  It might take forever to configure (yes), build (yes) and install (yes). This creates /usr/local/include/libintl.h and /usr/local/lib/libintl.* which is used by damn near everything.
 
 ### libpng-1.16.16
 Easy (not said often about png/gif). Create the `deps/osx-png.sh` script and `chmod +x` it.
@@ -94,6 +108,8 @@ Easy (not said often about png/gif). Create the `deps/osx-png.sh` script and `ch
 #! /bin/bash
 # execute it instead of ./configure
 export dest=/usr/local
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix=${dest}
 ```
@@ -109,10 +125,12 @@ NOTE: because I have access rights to write in /usr/local/* I don't need to sudo
 BIG NOTE
 I'm just going to show the configure script until the pattern changes (it will).
 
-### jpeg-8d
+### jpeg-8d (not 9)
 ```
 # execute it instead of ./configure
 export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix=${dest}
 ```
