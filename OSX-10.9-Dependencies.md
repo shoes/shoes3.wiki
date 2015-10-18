@@ -136,7 +136,7 @@ export LDFLAGS="-L${dest}/lib"
 ```
 
 ### iconv-1.14
-Don't build this on osx. We want to use the one in the system. You may have to
+Do not build this on osx. We want to use the one in the system. You may have to
 rebuild everything if you did build it.
 
 ### libffi-3.2.1 ??
@@ -144,6 +144,8 @@ rebuild everything if you did build it.
 #! /bin/bash
 # execute it instead of ./configure
 export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix=${dest}
 ```
@@ -152,7 +154,32 @@ Is ffi needed? It's included in Ruby 2.1.7.
 
 ### libxml-2.9.2
 
-Don't build this unless you like pain. Shoes/OSX uses the libxml2 that's in OSX. If you did build it like I might have done then you'll have to back it out and rebuild (fontconfig for sure, and probably more)
+This one can be trouble. Here's why - normally we'd use the /usr/lib/libxml2/4.0.dylib (in 10.9 and 10.10) but Nokogiri-1.6.62 needs libxlst-1.2.28 and libxml-2.9.2. Shoes is easy compared to building nokogiri. 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --without-python \
+  --prefix=${dest}
+```
+Note: --without-python means don't create the python bindings. They would be meaningless for this setup.
+### libxlst-1.1.28
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --without-python \
+  --prefix=${dest}
+```
+
+Now would be a good time to see if we can use our Ruby/gem to install nokogiri. 
 
 ### glib-2.42.2
 Wake up! This one is important and big and confusing. We may have to come back here doing something different. It is essential that you build your own gettext from source - DO NOT use homebrew!
@@ -164,10 +191,12 @@ export LDFLAGS="-L${dest}/lib"
 export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
 ./configure \
+  --with-libiconv=native \
   --prefix="${dest}"
 ```
-Yes, it does take forever to configure. And to build. The things we do for our "craft"!
+--with-libiconv= has three values, 'no','gnu', 'native' and whatever the default is. 'gnu' doesn't work here. 'native' does. default does. No idea if 'no' would work. May have to learn the hard way.
 
+Yes, it does take forever to configure. And to build. 
 ### yaml-0.14 (may not be needed?) 
 ```
 #! /bin/bash
@@ -221,8 +250,6 @@ export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
 ```
 
 ### pixman-0.32.6
-
-Note: this library may not be needed. 
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -283,6 +310,6 @@ export LDFLAGS="-L${dest}/lib"
   --without-xft \
   --with-included-modules=yes \
   --disable-debug --disable-gtk-doc \
-  --prefix=${dest
+  --prefix=${dest}
 ```
 
