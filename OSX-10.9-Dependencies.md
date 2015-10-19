@@ -32,22 +32,61 @@ Because NFS is so damn slow from a OSX VM I'm going put all the stuff in `~/deps
 
 ### build zlib-1.2.8
 
-This is the root of many issues. Gem nokogiri won't build without it.  OSX 10.9 provides 1.2.5. Because Shoes provides it's own dylib's and otool them ahead of the system libs we can do this. PITA and I don't trust brew to do the right thing here.
+This is the root of many issues. Gem nokogiri won't build without it.  OSX 10.9 provides 1.2.5. Because Shoes provides it's own dylib's and otool's them ahead of the system libs we can do this. PITA and I don't trust brew to do the right thing here. And I'm correct about brew. 
 
 download, untar it and cd in. 
 ```
-./configure --prefix /usr/local --archs="-x86_64"
+./configure --prefix /usr/local 
 make 
 make install
 ```
+verify that it is a x86_64 `file /usr/local/lib/libz.1.dylib` and `otool -L`
 
+### build openssl-1.0.2d
+
+This takes damn near forever. Download it, untar, cd inside and execute
+```
+./Configure darwin64-x86_64-cc --prefix=/usr/local
+make 
+make install
+
+### gdbm 
+we don't really need this but
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-shared \
+  --enable-libgdbm-compat \
+  --prefix=${dest}
+```
+### libffi-3.2.1 ??
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+### libyaml
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/usr/local
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-shared \
+  --prefix="$dest"
+```
 ## Ruby build
-OSX 10.9 has most of the things we need for a decent Ruby (2.1.7 in this case). By default, it includes Tcl and Tk gems which we don't want. It doesn't build gdbm but Shoes doesn't use it (sdbm is fine) 
-
-Then there is openssl. brew will build it (a pre built binary is my guess). I couldn't get it to build so I installed brew and used it to get openssl built (openssl-1.0.2d)
-
-`brew install pkg-config` while you're at it.
-`brew install xz`
+OSX 10.9 has most of the things we need for a decent Ruby (2.1.7 in this case). By default, it includes Tcl and Tk gems which we don't want. 
 
 Building Ruby is not that difficult. Download 2.1.7 (this example). I put the tar ball in ~/deps
 `cd` into there. untar it `tar -xvf ruby-2.1.7.tar.gz`. Create this `osx-ruby.sh` file in ~/deps
@@ -138,19 +177,6 @@ export LDFLAGS="-L${dest}/lib"
 ### iconv-1.14
 Do not build this on osx. We want to use the one in the system. You may have to
 rebuild everything if you did build it.
-
-### libffi-3.2.1 ??
-```
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/usr/local"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
-./configure \
-  --prefix=${dest}
-```
-
-Is ffi needed? It's included in Ruby 2.1.7.
 
 ### libxml-2.9.2
 
