@@ -138,11 +138,12 @@ export LDFLAGS="-L${dest}/lib"
   --prefix=${dest}
 
 ```
+You might need to install java/javac first.
 
 This probably won't go as well as I've shown here.  It might take forever to configure (yes), build (yes) and install (yes). This creates /usr/local/include/libintl.h and /usr/local/lib/libintl.* which is used by damn near everything.
 
 ### libpng-1.16.16
-Easy (not said often about png/gif). Create the `deps/osx-png.sh` script and `chmod +x` it.
+Easy 
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -180,10 +181,7 @@ rebuild everything if you did build it.
 
 ### libxml-2.9.2
 
-This one can be trouble. Here's why - normally we'd use the /usr/lib/libxml2/4.0.dylib (in 10.9 and 10.10) but Nokogiri-1.6.62 needs libxlst-1.2.28 and libxml-2.9.2. Shoes is easy compared to building nokogiri. 
-
-Oops. Nokogiri does NOT need libxml2 (it does need libxlst below). So even though I show how to build it
-you shouldn't unless you have a gem that really needs it. 
+This one can be trouble. Nokogiri does NOT need libxml2 (it does need libxlst below). So even though I show how to build it you SHOULD NOT unless you have a gem that really, really needs it. Shoes uses /usr/lib/libexpat on OSX for both 10.9 and 10.10 (same version of expat)
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -196,21 +194,36 @@ export LDFLAGS="-L${dest}/lib"
 ```
 Note: --without-python means don't create the python bindings. They would be meaningless for this setup.
 
+Remember: you don't need xml2 now so don't build it now.
 
+### pkg-config 0.28
+
+Yes we need this. It's surprising I got this far without it. It can depend on glib and glib wants to use pkg-config. To break that cycle,  compile pkg-config this way:
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --with-internal-glib \
+  --prefix=${dest}
+```
 ### glib-2.42.2
-Wake up! This one is important and big and confusing. We may have to come back here doing something different. It is essential that you build your own gettext from source - DO NOT use homebrew!
+Wake up! This one is important and big and confusing. We may have to come back here to do something different. It is essential that you build your own gettext from source - DO NOT use homebrew!
 
 ```
 export dest=/usr/local
 export CFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
 export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
-export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+#export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+#export LIBFFI_LIBS="-L${dest}/lib/"
 ./configure \
   --with-libiconv=native \
   --prefix="${dest}"
 ```
---with-libiconv= has three values, 'no','gnu', 'native' and whatever the default is. 'gnu' doesn't work here. 'native' does. default does. No idea if 'no' would work. May have to learn the hard way.
+--with-libiconv= has three values, 'no','gnu', 'native' and whatever the default is. 'gnu' doesn't work here. 'native' does. default does. No idea if 'no' would work. 
 
 Yes, it does take forever to configure. And to build. 
 
@@ -234,6 +247,7 @@ export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix=${dest}
 ```
+Don't worry about the make error in doc. 
 
 ### freetype-2.5.5
 ```
@@ -246,7 +260,6 @@ export LIBPNG_CFLAGS="-I ${dest}/include/libpng16"
 export LIBPNG_LIBS="-L${dest}/lib -lpng16"
 ./configure \
   --enable-shared \
-  --with-harfbuzz=no \
   --prefix=${dest}
 ```
 
@@ -257,10 +270,8 @@ export LIBPNG_LIBS="-L${dest}/lib -lpng16"
 export dest="/usr/local"
 export CPPFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
-#export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
-export LIBXML2_CFLAGS="-I${dest}/include/libxml2"
-export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
 ./configure \
   --prefix=${dest}
 ```
