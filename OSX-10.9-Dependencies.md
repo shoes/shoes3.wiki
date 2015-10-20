@@ -354,3 +354,14 @@ export dest="/usr/local"
 ```
 
 Now would be a good time to see if we can use our Ruby/gem to install nokogiri. 
+
+### libsqlite3
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/usr/local
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix="$dest"
+```
