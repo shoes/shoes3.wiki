@@ -49,9 +49,9 @@ This takes damn near forever. Download it, untar, cd inside and execute
 ./Configure darwin64-x86_64-cc --prefix=/usr/local
 make 
 make install
-
+```
 ### gdbm 
-we don't really need this but
+We don't really need this but it doesn't hurt.
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -339,10 +339,15 @@ export LDFLAGS="-L${dest}/lib"
   --disable-debug --disable-gtk-doc \
   --prefix=${dest}
 ```
+## Gems
 
+Shoes includes some binary gems (nokogiri, byebug). Some of these are difficult to cross compile (cough nokogiri) or down-build. Later versions of Shoes 3.2 uses prebuilt gems. These gems are `gem install` from the command line, and then extracted out that ruby to a place that the shoes build can use them for including into Shoes builds. 
+
+For this example I created a ~/deps/gems/ directory and we'll copy our gems from ruby to there and then we'll uninstall that gem(s). 
+ 
 ### libxlst-1.1.28
 
-Nokogiri needs xslt to build but we do NOT want it to pickup our stuff in /usr/local/include or /usr/local/lib
+Nokogiri needs xslt to **build** but we do NOT want it to pickup our stuff in /usr/local/include or /usr/local/lib
 
 ```
 #! /bin/bash
@@ -352,10 +357,27 @@ export dest="/usr/local"
   --without-python \
   --prefix=${dest}
 ```
-
-Now would be a good time to see if we can use our Ruby/gem to install nokogiri. 
+We do all this from where we stored the Shoes source code. 'cd ~/Projects/shoes3` for me. All paths in the example below will need to change for some other system (We're still using the 10.9 VM)
+```
+$ cd ~/Projects/shoes3
+$ gem install nokogiri
+$ which ruby
+/usr/local/bin/ruby
+$ ruby -v
+ruby 2.1.7p400 (2015-08-18 revision 51632) [x86_64-darwin13.0]
+$ ruby gemutils/extract1gem.rb /usr/local/lib/ruby/gems/2.1.0/specifications/nokogiri-1.6.6.2.gemspec ~/deps/gems/
+copy nokogiri-1.6.6.2 from /usr/local/lib/ruby/gems/2.1.0 to /Users/ccoupe/deps/gems/
+binary /usr/local/lib/ruby/gems/2.1.0/extensions/x86_64-darwin-13/2.1.0/nokogiri-1.6.6.2/gem.build_complete
+Require paths ["/usr/local/lib/ruby/gems/2.1.0/extensions/x86_64-darwin-13/2.1.0/nokogiri-1.6.6.2", "lib"]
+weird lib copy 
+$ gem uninstall nokogiri
+$ gem uninstall mini_portile
+```
 
 ### libsqlite3
+I'm not going to show the whole commands - the only change from the nokogiri example about by gem name and how many gems were dragged in as dependencies. 
+ 
+Before we can install the sqlite3 gem we need to build and install the sqlite3.dylib and headers. So untar that sqlite-autoconf-3080500.tar.gz, cd inside then run the following configure script, make, make install - just like almost everything above.
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -365,3 +387,22 @@ export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix="$dest"
 ```
+That's just the /usr/local/lib/libsqlite3.dylib. Now we need to get the ruby gem installed, copied, and removed.
+```
+$ gem install sqlite3
+$ ruby gemutils/extract1gem.rb /usr/local/lib/ruby/gems/2.1.0/specifications/.gemspec ~/deps/gems/
+$ gem uninstall sqlite3
+```
+### rb-readline
+This is a pure ruby gem (or uses existing dylibs. gem install, extract1gem.rb and gem uninstall. 
+
+### byebug
+This one doesn't require building any new libraries so can do the gem install, extract1gem.rb and gem uninstall. 
+
+### mini_portile
+don't remember why. It's ruby.
+
+### columnize
+don't remember why. Maybe byebug related.
+
+That Should Be Enough **for now.** We may need to come back here. Move those ~/deps/gems to where ever your mavericks-custom.yaml says the are supposed to be. 
