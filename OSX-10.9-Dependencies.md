@@ -375,9 +375,9 @@ $ gem uninstall mini_portile
 ```
 
 ### libsqlite3
-I'm not going to show the whole commands - the only change from the nokogiri example about by gem name and how many gems were dragged in as dependencies. 
+
  
-Before we can install the sqlite3 gem we need to build and install the sqlite3.dylib and headers. So untar that sqlite-autoconf-3080500.tar.gz, cd inside then run the following configure script, make, make install - just like almost everything above.
+Before we can install the sqlite3 gem we need to build and install the sqlite3.dylib and headers. So untar that sqlite-autoconf-3080500.tar.gz, cd inside and then run the following configure script, make, make install - just like almost everything above.
 ```
 #! /bin/bash
 # execute it instead of ./configure
@@ -387,22 +387,48 @@ export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix="$dest"
 ```
-That's just the /usr/local/lib/libsqlite3.dylib. Now we need to get the ruby gem installed, copied, and removed.
+That's just the /usr/local/lib/libsqlite3.dylib. Now we need to get the ruby gem installed, copied, and removed. Because sqlite3 is 'special' its done differently.
 ```
-$ gem install sqlite3
-$ ruby gemutils/extract1gem.rb /usr/local/lib/ruby/gems/2.1.0/specifications/.gemspec ~/deps/gems/
-$ gem uninstall sqlite3
-```
+
 ### rb-readline
-This is a pure ruby gem (or uses existing dylibs. gem install, extract1gem.rb and gem uninstall. 
+I'm not going to show the commands - the only change from the nokogiri example about by gem name and how many gems were dragged in as dependencies. This is a pure ruby gem (or uses existing dylibs. gem install, extract1gem.rb and gem uninstall. 
 
 ### byebug
-This one doesn't require building any new libraries so can do the gem install, extract1gem.rb and gem uninstall. 
+This one doesn't require building any new external libraries so you can do the gem install, extract1gem.rb and gem uninstall. 
 
 ### mini_portile
-don't remember why. It's ruby.
+don't remember why. It's just ruby.
 
 ### columnize
 don't remember why. Maybe byebug related.
 
-That Should Be Enough **for now.** We may need to come back here. Move those ~/deps/gems to where ever your mavericks-custom.yaml says the are supposed to be. 
+### building the Shoes exts and special gems
+
+It's quite possible those gem install/extract1gem/uninstall brought in a newer version so you need to update your mavericks-custom.yaml to reflect any changed version numbers. For instance my mavericks-custom.yaml is:
+```
+Deps: /usr/local
+Zlib: /usr/local/lib
+Gemloc: /Users/ccoupe/Projects/gems/shoes
+Extloc: /Users/ccoupe/Projects/gems/shoes
+Exts:
+  - ftsearch
+  - chipmunk
+Gems:
+  - hpricot
+  - sqlite3
+InclGems:
+  - mini_portile-0.6.2
+  - sqlite3
+  - columnize-0.9.0
+  - nokogiri-1.6.6.2
+  - byebug-6.0.2
+  - rb-readline-0.5.3
+Debug: false
+CFLAGS: -DNEW_RADIO
+```
+
+Before you build Shoes you have one more step. Muy importante!
+`rake shoesgems` which will compile entries in the Ext: section and the special shoes gems in the Gems section and copy them to that Gemloc: location. The InclGems section is the gems that you want to copy into a new Shoes (so sqlite3 has to be in there too). 
+
+## Downshift build
+Since you have the dependencies for a 10.9 Shoes in /usr/local they could be copied to another system and used for building Shoes without having to do all the hand crafted compiling. Those can also be used to build Shoes/OSX 10.9 from 10.10 or 10.11. It's like a cross compile only it's for an older OS. It works if you have the proper SDK in Xcode.  That is what is going to be done for Shoes 3.3. Brew has completely screwed up my 10.10 system so those brew libs can't be used to compile for 10.9. `rake osx:setup:
