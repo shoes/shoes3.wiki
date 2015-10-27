@@ -387,8 +387,7 @@ export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix="$dest"
 ```
-That's just the /usr/local/lib/libsqlite3.dylib. Now we need to get the ruby gem installed, copied, and removed. Because sqlite3 is 'special' its done differently.
-```
+That's just the /usr/local/lib/libsqlite3.dylib. Now we need to get the ruby gem installed, copied, and removed. Now do the gem install, extract1gem.rb and gem uninstall
 
 ### rb-readline
 I'm not going to show the commands - the only change from the nokogiri example about by gem name and how many gems were dragged in as dependencies. This is a pure ruby gem (or uses existing dylibs. gem install, extract1gem.rb and gem uninstall. 
@@ -397,10 +396,10 @@ I'm not going to show the commands - the only change from the nokogiri example a
 This one doesn't require building any new external libraries so you can do the gem install, extract1gem.rb and gem uninstall. 
 
 ### mini_portile
-don't remember why. It's just ruby.
+Part of nokogiri
 
 ### columnize
-don't remember why. Maybe byebug related.
+part of byebug
 
 ### building the Shoes exts and special gems
 
