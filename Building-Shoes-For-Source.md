@@ -1,0 +1,1 @@
+Building Shoes from source is not as easy as anyone would like but with perseverance it can be done. Here's the list of articles you'll want to get familiar with.
