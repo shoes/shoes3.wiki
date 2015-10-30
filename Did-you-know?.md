@@ -1,0 +1,1 @@
+There are many things that you can do with Shoes that aren't described in the manual
