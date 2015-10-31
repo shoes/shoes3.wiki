@@ -1,0 +1,10 @@
+[[Shoes]] Home
+* Where are the Shoes files? [[Where are the files kept]]
+* Shoes command line [[Command-line]]
+* Shoes command line for OSX [[Command-line-for-OSX]]
+* Shoes and Ruby Gems [[Gems]]
+* Cobbler [[Cobbler]]
+* Debugging with byebug and irb [[Debugging-with-Byebug]]
+* Development tools [[Developers Tools]]
+* Shoes is not Ruby [[Shoes is not Ruby]]
+* Poking in Shoes [[Poking-in-Shoes]]
