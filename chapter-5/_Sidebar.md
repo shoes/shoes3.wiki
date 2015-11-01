@@ -15,5 +15,5 @@ In This Section:
 * [[Cross compile mingw]]
 * [[OSX 10.9 Dependencies]]
 * [[OSX 10.6 Dependencies]]
-* [[Caution-Using-brew-10.6]]
+* [[Caution Using brew 10.6]]
 * [[Build-MinGW-with-OSX]]
