@@ -1,10 +1,10 @@
 ## Welcome to the Shoes 3.2 wiki
 
 This wiki contains information that's important to anyone who wants learn 
-more about Shoes. It's arranged in sections or chapters from begginer to
-*deep in the weeds.*  You don't have to understand all of it to have fun.
+more about Shoes. It's arranged in sections or chapters from beginner to
+*deep in the weeds.*  You don't have to understand all of it or even much 
+of it to have fun with Shoes. Complexity has section numbers
 
-* [Home](https://github.com/Shoes3/shoes3/wiki)
 * [[1.0 Begin]] 
 * [[2.0 Simple Magic]]
 * [[3.0 Packaging]]
