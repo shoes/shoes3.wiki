@@ -1,0 +1,10 @@
+Menu
+* [Home](https://github.com/Shoes3/shoes3/wiki)
+* [[3.0 Packaging]]
+
+In This Section:
+* [[Packaging]]
+* [[Polishing Shoes]]
+* [[Creating Icons]]
+* [[Command line packager]]
+* [[Gempacks]]
