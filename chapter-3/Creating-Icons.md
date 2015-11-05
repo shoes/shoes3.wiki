@@ -10,5 +10,5 @@ I'm going to change the Shoes icon for 3.3 (Walkabout) below. Icons are bit map 
 Which is freakishly large for an icon but we'll resize later. Now I want to add the word "Shoes" to the icon in a tasteful Shoes-ful color with a font size of pretty big.
 ![](http://shoes.mvmanila.com/public/images/walkabout2-titled.png)
 
-That doesn't completely suck.
+That doesn't completely suck, but my tolerance is high. Perhaps imagine an elliptical type base line that bows downward with some feathering and a drop shadow.  Which might take a trip into Inkscape (svg editor for Linux) and back. One could also imagine, it's good enough for now.
 
