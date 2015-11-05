@@ -1,7 +1,9 @@
-Icons are only used when packaging but creating them is complex enough to be in the Developers section.
+Icons are used when packaging a Shoes app (replacing the Shoes icon). It's not a trivial process and some folks really really care about these things.
 
-Complex? How hard is it to draw a picture? If you are graphically challenged (me) thats one problem. Then you have to create the right number of icon sizes in the correct formats and you have to bundle them. Did I mention you need Linux, OSX and Windows icons and a way to do all three? 
+How hard is it to draw a picture? If you are graphically challenged (me) thats one problem. Then you have to create the right number of icon sizes in the correct formats and you have to bundle them. Did I mention you need Linux, OSX and Windows icons and a way on your system to do all three? 
 
-There is another complication. In Shoes 3.2.19 and less,  Windows icons have to be 8 bit (not 32 bit). That rule could change. 
+In Shoes 3.2  Windows icons have to be 8 bit (not 32 bit). For now, pretend that will be fixed in 3.3
 
-You'll need your favorite drawing program. A program or two to convert to the other platforms. 
+I'm going to change the Shoes icon for 3.3 (Walkabout) below. Icons are bit map images not vector graphics and OSX thinks you need a 512 x 512 (x 32) so I'll start there. So I found an image I like on the interwebs for the backgroup, loaded it into Gimp, resized in to 512 px on the smaller dimensions did an elliptical selection of 512x512, crop, invert selection, add alpha channel and hit the delete key (clear background). Mind you this took many hours of failure. I get this:
+![](http://shoes.mvmanila.com/public/images/walkabout-circle2.png)
+
