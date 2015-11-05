@@ -12,3 +12,6 @@ Which is freakishly large for an icon but we'll resize later. Now I want to add 
 
 That doesn't completely suck, but my tolerance is high. Perhaps imagine an elliptical type base line that bows downward with some feathering and a drop shadow.  Which might take a trip into Inkscape (svg editor for Linux) and back. One could also imagine, it's good enough for now.
 
+I used https://iconverticons.com/online/ to do the conversion. The icon sucks at small sizes, but they all do.
+Don't bother with the OSX hgx download - it's just .pngs like the linux download does. Here's another secret the website didn't create all the icons that microsoft claims it could have in an .ico
+
