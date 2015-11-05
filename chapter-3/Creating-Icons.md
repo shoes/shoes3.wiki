@@ -6,5 +6,9 @@ In Shoes 3.2  Windows icons have to be 8 bit (not 32 bit). For now, pretend that
 
 I'm going to change the Shoes icon for 3.3 (Walkabout) below. Icons are bit map images not vector graphics and OSX thinks you need a 512 x 512 (x 32) so I'll start there. So I found an image I like on the interwebs for the backgroup, loaded it into Gimp, resized in to 512 px on the smaller dimensions did an elliptical selection of 512x512, crop, invert selection, add alpha channel and hit the delete key (clear background). Mind you this took many hours of failure. I get this:
 ![](http://shoes.mvmanila.com/public/images/walkabout-circle2.png)
-Which is freakishly large for an icon but we'll resize later. Now I want to add the word "Shoes" to the icon in a tasteful color with a font size of pretty big.
+
+Which is freakishly large for an icon but we'll resize later. Now I want to add the word "Shoes" to the icon in a tasteful Shoes-ful color with a font size of pretty big.
+![](http://shoes.mvmanila.com/public/images/walkabout2-titled.png walkabout2-titled.png )
+
+That doesn't completely suck.
 
