@@ -8,7 +8,7 @@ I'm going to change the Shoes icon for 3.3 (Walkabout) below. Icons are bit map 
 ![](http://shoes.mvmanila.com/public/images/walkabout-circle2.png)
 
 Which is freakishly large for an icon but we'll resize later. Now I want to add the word "Shoes" to the icon in a tasteful Shoes-ful color with a font size of pretty big.
-![](http://shoes.mvmanila.com/public/images/walkabout2-titled.png walkabout2-titled.png )
+![](http://shoes.mvmanila.com/public/images/walkabout2-titled.png)
 
 That doesn't completely suck.
 
