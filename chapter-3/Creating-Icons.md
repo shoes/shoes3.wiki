@@ -14,11 +14,8 @@ That doesn't completely suck, but my tolerance is high. Perhaps imagine an ellip
 
 We have our big 32 bit png. Let's convert it to Windows .ico and OSX .icns and make little pngs for Linux.
 
-I used https://iconverticons.com/online/ to do the conversion for png. This particular icon sucks at small sizes, but they all do down there. The website created .ico file has 6 icons including a large 256x265X32 the linux `file`  command says its 256 bit colors. Gimp
+I used https://iconverticons.com/online/ to do the conversion for png. This particular icon sucks at small sizes, but they all do down there. The website created an .ico file that has 6 icons including a large 256x265X32
 
-What sizes do we really need and what are the tools we need.
-http://iconhandbook.co.uk/reference/chart/
-http://www.visualpharm.com/articles/icon_sizes.html
-http://msdn.microsoft.com/en-us/library/ms997636.aspx
-http://msdn.microsoft.com/en-us/library/windows/desktop/dn742485.aspx
-https://developer.apple.com/library/mac/documentation/GraphicsAnimation/Conceptual/HighResolutionOSX/Optimizing/Optimizing.html
+NOTE: the Linux `file`  command says its 256 bit colors. **That is incorrect**. What's inside the file can be much different than what Linux reports.  They have been 32 bit icons at small sizes for several years.
+
+
