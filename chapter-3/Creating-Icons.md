@@ -32,5 +32,5 @@ In platform/msw/ is stub32.rc which you have to edit or you can just do the chic
 You absolutely must `rake stubs`
 
 ### NSIS bmp
-The NSIS installer has two .bmp files it uses for the installer opening left side bar (installer-1.bmp) and it's progress bar (installer-2.bmp). You need to edit those. (they **do need **to be .bmp).
+The NSIS installer has two .bmp files it uses for the installer opening left side bar (installer-1.bmp) and it's progress bar (installer-2.bmp). You need to edit those. Caution: Gimp defaults to exporting a bmp that the NSIS installer can't use. When you get the little dialog for bmp options you need to set the 'do not add colorspace" option and make sure the bit depth is 24. 
 
