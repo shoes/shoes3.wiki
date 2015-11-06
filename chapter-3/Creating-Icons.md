@@ -18,4 +18,19 @@ I used https://iconverticons.com/online/ to do the conversion for png. This part
 
 NOTE: the Linux `file`  command says its 256 bit colors. **That is incorrect**. What's inside the file can be much different than what Linux reports.  They have been 32 bit icons at small sizes for several years.
 
+## Windows
+If you're reading this because you want a custom icon for the secondary or custom installer or you just want an icon for including in your app's directory so you can call `set_window_icon_path() then you've done enough. Stop reading. 
+
+If you are building your own Shoes or maintaining Shoes then changing the Shoes icon is, speaking politely, a bitch. You have to change the icons used by the NSIS installer (two+), the stub and you'll want to replace the installer background images and probably some other places. 
+
+### app.yaml
+First you need to change app.yaml or replace the icon there (my choice because I'm not creating a custom Shoes).
+
+### stub32.rc
+In platform/msw/ is stub32.rc which you have to edit or you can just do the chicken thing and copy your new icon over that location (shoes/appwin32.ico) I chose copy over it because I don't want to fix shoes/appwin32.rc too.
+
+You absolutely must `rake stubs`
+
+### NSIS bmp
+The NSIS installer has two .bmp files it uses for the installer opening left side bar (installer-1.bmp) and it's progress bar (installer-2.bmp). You need to edit those. (they **do need **to be .bmp).
 
