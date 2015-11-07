@@ -16,10 +16,10 @@ We have our big 32 bit png. Let's convert it to Windows .ico and OSX .icns and m
 
 I used https://iconverticons.com/online/ to do the conversion for png. This particular icon sucks at small sizes, but they all do down there. The website created an .ico file that has 6 icons including a large  The OSX download is useless (even if you do remember what binhex is). We'll use the little pngs created by the Linux download from that site for OSX.
 
-NOTE: the Linux `file walkabout.ico` command says its 256 bit colors. **That is incorrect**. What's inside the file can be much different than what Linux reports.  They are all been 32 bit icons at small sizes for several years.
+NOTE: the Linux `file walkabout.ico` command says it is 256 bit colors. **That is incorrect**. What's inside the file can be much different than what Linux reports.  They are all been 32 bit icons at small sizes for several years.
 
 ## Windows
-If you're reading this because you want a custom icon for the secondary or custom installer or you just want an icon for including in your app's directory so you can call `set_window_icon_path() then you've done enough. Stop reading. 
+If you're reading this because you want a custom icon for the secondary or custom installer or you just want an icon for including in your app's directory so you can call `set_window_icon_path() then you've done enough. Stop reading. You have a png (your choice of size to put in the app dir) and you have an .ico if you want to drive a command line packaging script (you probably do want that - see instructions is this chapter)
 
 If you are building your own Shoes or maintaining Shoes then changing the Shoes icon is, speaking politely, a bitch. You have to change the icons used by the NSIS installer (two+), the stub and you'll want to replace the installer background images and probably some other things. 
 
