@@ -14,9 +14,9 @@ That doesn't completely suck, but my tolerance is high. Perhaps imagine an ellip
 
 We have our big 32 bit png. Let's convert it to Windows .ico and OSX .icns and make little pngs for Linux.
 
-I used https://iconverticons.com/online/ to do the conversion for png. This particular icon sucks at small sizes, but they all do down there. The website created an .ico file that has 6 icons. Make sure you **don't** download the hqx in OSX, you want the .icns. 
+I used https://iconverticons.com/online/ to do the conversion for png. This particular icon sucks at small sizes, but they all do down there. The website created an .ico file that has 6 icons. For OSX make sure you **don't** download the hqx, you want the .icns. 
 
-NOTE: the Linux `file walkabout.ico` command says it is 256 bit colors. **That is incorrect**. What's inside the file can be much different than what Linux reports.  They are all 32 bit icons at small sizes which windows handles just fine. 
+NOTE: the Linux `file walkabout.ico` command says it is 256 bit colors. **That is incorrect**. What's inside the file can be much different than what Linux reports.  They are all 32 bit icons at small sizes which Windows handles just fine. 
 
 ## Windows
 If you're reading this because you want a custom icon for the secondary or custom installer or you just want an icon for including in your app's directory so you can call `set_window_icon_path() then you've done enough. Stop reading. You have a png (your choice of size to put in the app dir) and you have an .ico if you want to drive a command line packaging script (you probably do want that - see those instructions is this section of the wiki)
@@ -31,9 +31,14 @@ In platform/msw/ is stub32.rc which you have to edit or you can just do the chic
 
 You absolutely must `rake stubs`
 
-It's very possible that Windows will keep using some copies of the old icon. It has a cache and sometimes it needs to be told to rebuild. This was a problem for the desktop Shoes.lnk. For Win 7 you can use a dos command `>ie4uinit.exe -ClearIconCache`
+It's very possible that Windows will keep using some copies of the old icon. It has a cache and sometimes it needs to be told to rebuild. This can be a problem for the desktop Shoes.lnk. For Win 7 you can use a dos command `>ie4uinit.exe -ClearIconCache` which clears Windows icon cache.
 
 ### NSIS bmp
 The NSIS installer has two .bmp files it uses for the installer opening left side bar (installer-1.bmp) and it's progress dialog (installer-2.bmp). You need to edit those. Caution: Gimp defaults to exporting a bmp that the NSIS installer can't use. When you get the little dialog for bmp options you need to set the 'do not add colorspace" option and make sure the bit depth is 24. 
 
 ## OSX
+
+This is easy. Just use the .icns file for building Shoes or your custom package task.
+
+## Linux
+Linux shares a icon cache update issue with Windows. Shoes 3.3 provides a desktop menu to Uninstall Shoes which does fix the problem so if you're changing the icon on Linux please install to get the menus and then `uninstall` gets the cache correct. Expect a few seconds delay on the install or uninstall.
