@@ -431,3 +431,64 @@ Before you build Shoes you have one more step. Muy importante!
 
 ## Downshift build
 Since you have the dependencies for a 10.9 Shoes in /usr/local they could be copied to another system and used for building Shoes without having to do all the hand crafted compiling. Those can also be used to build Shoes/OSX 10.9 from 10.10 or 10.11. It's like a cross compile only it's for an older OS. It works if you have the proper SDK in Xcode.  That is what is going to be done for Shoes 3.3. Brew has completely screwed up my 10.10 system so those brew libs can't be used to compile for 10.9. `rake osx:setup:
+
+## Librsvg 
+Shoes 3.3 may have a new widget for dealing with SVG (files, image display) that exposes an API for libsrvg. Of course before we can do that we need to compile librsvg and that's not the easiest task because of it's dependencies. The versions I chose do compile and link on 10.9 but they are not bleeding edge. 
+
+### gobject-introspection 1.42
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+
+### gdk-pixbuf 2.30.8
+
+This builds on OSX and so far, it hasn't dragged in gtk. 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --without-libtiff \
+  --prefix=${dest}
+```
+
+### libcroco 0.6 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --disable-gtk-doc-html \
+  --disable-Bsymbolic \
+  --prefix=${dest}
+```
+
+### libxml-2.0 
+
+Now we have to build it. - See the notes above.
+
+### librsvg 2.40.6
+```
+# execute it instead of ./configure
+export dest="/usr/local"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --disable-Bsymbolic \
+  --prefix=${dest}
+
+### how to test it
+
+`gem install rsvg` with the Ruby/Gem that we built above. The go look into the gem../exe/rsvg2/rsvg2.bundle and make sure all the links are to our libraries.
+If tiff is a problem later we'll have to build it later.
