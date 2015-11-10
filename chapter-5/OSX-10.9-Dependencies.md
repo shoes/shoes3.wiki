@@ -435,18 +435,6 @@ Since you have the dependencies for a 10.9 Shoes in /usr/local they could be cop
 ## Librsvg 
 Shoes 3.3 may have a new widget for dealing with SVG (files, image display) that exposes an API for libsrvg. Of course before we can do that we need to compile librsvg and that's not the easiest task because of it's dependencies. The versions I chose do compile and link on 10.9 but they are not bleeding edge. 
 
-### gobject-introspection 1.42
-
-```
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/usr/local"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
-./configure \
-  --prefix=${dest}
-```
-
 ### gdk-pixbuf 2.30.8
 
 This builds on OSX and so far, it hasn't dragged in gtk. 
@@ -485,6 +473,8 @@ export dest="/usr/local"
 export CPPFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
 ./configure \
+  --disable-tools \
+  --disable-introspection \
   --disable-Bsymbolic \
   --prefix=${dest}
 
