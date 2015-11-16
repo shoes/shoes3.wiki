@@ -1,3 +1,6 @@
+**[Update 2015 Nov 15]** 
+Creating a new class is not the same as creating a new "native" widget. The code below describes a failed attempt to get svg into Shoes. There are lessons in that failure. How to wire in a C class/method to Canvas still applies. 
+
 In Shoes 3.3.0 we wanted to create a class to represent Librsvg's RsvgHandle.
  This class doesn't do any drawing it just creates that handles new(file), 
   new(string) and provides some getters and setters to manipulate the RsvgHandle
