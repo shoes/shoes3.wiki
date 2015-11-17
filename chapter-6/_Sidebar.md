@@ -1,6 +1,6 @@
 Menu
 * [Home](https://github.com/Shoes3/shoes3/wiki)
-* [[6.0 - Inside Shoes]] 
+* [[6.0 Inside Shoes]]
 
 In This Section:
 * [[A Developer's Tour Through Shoes]]
