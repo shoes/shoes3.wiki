@@ -74,11 +74,26 @@ shoes_native_svg_xxx equivalents if needed)
 
 We also need change tell the ruby.c code that we have a new class
 ```
-  cSvg   = rb_define_class_under(cTypes, "Svg", cNative);
+  cSvg   = rb_define_class_under(cTypes, "Svg", rb_cObject);
   rb_define_alloc_func(cSvg, shoes_svg_alloc);
   rb_define_method(cSvg, "draw", CASTHOOK(shoes_svg_draw), 2);
+  rb_define_method(cSvg, "render", CASTHOOK(shoes_svg_render), -1);
+  rb_define_method(cSvg, "full_width", CASTHOOK(shoes_svg_get_width), 0);
+  rb_define_method(cSvg, "full_height", CASTHOOK(shoes_svg_get_height),0);
 ```
-Unlike the svghandle example, we're defining a subclass of cNative in module
-cTypes instead of a subclass of rb_Cobject.
+We can't pretend we are cNative aka control widget - (I tried) so we need to define
+and implement some of the methods that you would find in a Shoes Image. Draw is critical because
+Shoes calls it internally for repainting. `mysvg.render` or `mysvg.render subid` is what you'd use a in Shoes script. 
+
+We're going to end up creating a bunch of c functions in svg.c and declared in canvas.h and Ruby-ized in ruby.c This note is not going to describe all the internals of those functions and they will have been
+added to, modified and removed since this note was written. 
+
+WE PROMISE to document `draw` in big bold letters "Won't Work" in case anybody thinks they can override or monkey patch it. We will smirk and mock those attempts. 
+
+### Ugly details
+We need to get the svg widget/image into the Shoes draw/repaint mechanism and the above does get us there. We also need to participate in the Shoes layout mechanism like a widget. I'm sure Shoes4 was started because no one wanted to deal with in 'C'.  We'll just have to learn enough. Could be deep dive and probably won't be documented here or any where. 
+
+We also have one more problem - scaling the svg to the Shoes (not really a widget) size which 
+means some kind of cairo transform I think. That means we have to process widget setup args for height and width which means we need to understand rb_parse or rb_scan or roll our own in each method.
 
 
