@@ -69,10 +69,10 @@ VALUE shoes_svg_get_width(VALUE);
 VALUE shoes_svg_get_height(VALUE);
 VALUE shoes_svg_remove(VALUE);
 ```
-and of course we need those new functions in svg.c (who will call
+and of course we need those new functions in svg.c (which will call
 shoes_native_svg_xxx equivalents if needed)
 
-We also need change tell the ruby.c code that we have a new class
+We also need to tell the ruby.c code that we have a new class
 ```
   cSvg   = rb_define_class_under(cTypes, "Svg", rb_cObject);
   rb_define_alloc_func(cSvg, shoes_svg_alloc);
