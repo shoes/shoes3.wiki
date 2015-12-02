@@ -107,10 +107,10 @@ We need to get the svg widget/image into the Shoes draw/repaint/sizing mechanism
 Rsvg is a bit weird. It has it own methods to call when drawing with Cairo. They call it render_to_cairo but Shoes may want to call it in paint or draw or repaint. Since both Gtk and Cocoa use Cairo we can do our repaint/scale it the same place for both platforms so we've put code in shoes_svg_paint_svg() in svg.c It's not going to be the last
 time you'll be confused about when things are named native and aren't in those files.
 
-[Dec 1, 2015]
-Of course, this is not as easy as written above. We need need to manage cairo surfaces and contexts (cr) and not use 
-the cr or surface of the canvas we're associated with which leads to 
+### [Dec 1, 2015] API
+Rethink. We want an svgimage object (basically a rsvghandle wrapper) that we can load from a file (or a string). We need Shoes methods that can query it (has_subid, full_width, full_height, sub width and sub height  That way the shoes script writer can compute the display widget dimensions (pixels, aspect ratio) they like want, before they add their image/layer object a Shoes slot. layout with a slot.svg(svgobj, w, h)
 
+So Shoes
 ### parsing args and styles for our Svg widget
 
 
