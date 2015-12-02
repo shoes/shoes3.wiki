@@ -90,7 +90,7 @@ We also need to tell the ruby.c code that we have a new class
   rb_define_method(cSvg, "draw", CASTHOOK(shoes_svg_draw), 2);
   rb_define_method(cSvg, "render", CASTHOOK(shoes_svg_render), -1);
   rb_define_method(cSvg, "full_width", CASTHOOK(shoes_svg_get_width), 0);
-  rb_define_method(cSvg, "full_height", CASTHOOK(shoes_svg_get_height),0);
+  rb_define_method(cSvg, "full_height", CASTHOOK(shoes_svg_get_height), 0);
 ```
 We can't pretend we are cNative aka control widget - (I tried). We need to define
 and implement some of the methods that you would find in a Shoes Image. Draw is critical because
@@ -104,10 +104,13 @@ WE PROMISE to **NOT** document `draw` in Shoes manual without big bold letters "
 ### painting, sizing and layout
 We need to get the svg widget/image into the Shoes draw/repaint/sizing mechanism. I'm sure Shoes4 was started because no one wanted to deal with this in 'C'.  It can be a deep dive and probably won't be well documented here.
 
-Rsvg is a bit weird. It has it own methods to call when drawing with a Cairo. They call it render_to_cairo but Shoes may want to call it in paint or draw or repaint. Since both Gtk and Cocoa are Cairo we our repaint/scale it the same for both platforms so we've put code in shoes_svg_paint_svg() in svg.c
+Rsvg is a bit weird. It has it own methods to call when drawing with Cairo. They call it render_to_cairo but Shoes may want to call it in paint or draw or repaint. Since both Gtk and Cocoa use Cairo we can do our repaint/scale it the same place for both platforms so we've put code in shoes_svg_paint_svg() in svg.c It's not going to be the last
+time you'll be confused about when things are named native and aren't in those files.
 
-We still need implementations of shoes_native_svg_paint so they can be called by internal code of the gtksvg.c and cocoa.m methods with proper type casting to keep the compilers happy. It's a bit of ping-pong and the naming convention is only a convention.
+[Dec 1, 2015]
+Of course, this is not as easy as written above. We need need to manage cairo surfaces and contexts (cr) and not use 
+the cr or surface of the canvas we're associated with which leads to 
 
-### parsing args and styles for out Svg widget
+### parsing args and styles for our Svg widget
 
 
