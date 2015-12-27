@@ -109,5 +109,5 @@ Lets do the bad boy, nokogiri.
 ```
 Make sure the names in the Inclgem: section match what you copied. Repeat for mini_portile byebug, and rb-readline. And any other gem you want in your Shoes copy. And then `rake` and hopefully you'll get a shoes built on your pi2 that you can distribute to other pi2 users.  Will it work on a pi-B? Probably.
 
-The build process is slow and slower. I believe it's NFS (writing)
+The build process is slow and slower. I believe it's NFS (writing). The osx build also has that problem which was helped by the ALTP env variable to point to local disk (that usb drive on the pi2) plus rakefile changes. 
  
