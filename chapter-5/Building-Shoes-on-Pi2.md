@@ -21,7 +21,7 @@ which will trundle off and download some ruby dependencies before starting the b
 Thank you RVM!
 
 It will then proceed to downloading the ruby source, configure it (a slow process), compiling it (slower process). That was plenty of time to get another terminal open and install the Shoes dependencies at the same time.
-`sudo apt-get install libgtk2.0-dev libungif4-dev libjpeg8-dev`
+`sudo apt-get install libgtk-3-dev libgif4-dev libjpeg8-dev`
 When they both finish I can build Loose Shoes. Just cd into the Shoes source directory
 and 'rake'. That's it. `./dist/shoes` and it its running.
 
@@ -95,6 +95,8 @@ Note that byebug didn't bring in columnize.
 We might want sudo `gem install rb-readline` (0.5.3 at this time)
 
 ### Build Tight Shoes
+
+apt-get install makeself
 Create rakefile target 'pi2' and env.rb and task.rb and pi2-custom.yaml. I'm going to clone the x86_64 and the new rake command will be `rake linux:setup:pi2`
 
 We have an old, old, old problem: libgif and libungif and I failed to apg-get install libjpeg8-dev and libgif-dev. Eventually you'll get Shoes to link and then fail trying to copy prebuilt gems. Because we haven't built chipmunk, ftsearch, hpricot and sqlite3. `rake shoesgems` does that and puts them where ever the Gemloc: and ExtLoc: paths you set in pi2-custom.yaml. **Note** It is assumed you have the source for those gems in that directory. I'm going to use the NSF mount because you only have to build the damn things once.
@@ -105,5 +107,7 @@ Lets do the bad boy, nokogiri.
 ```
  ./gemutils/extract1gem.rb /usr/local/lib/ruby/gems/2.1.0/specifications/nokogiri-1.6.7.1.gemspec ../gems/shoes/built/pi2/
 ```
-Make sure the names in the Inclgem: section match what you copied. Repeat for mini_portile byebug, and rb-readline. And any other gem you want in your Shoes copy. And then `rake` and hopefully you'll get a shoes in
+Make sure the names in the Inclgem: section match what you copied. Repeat for mini_portile byebug, and rb-readline. And any other gem you want in your Shoes copy. And then `rake` and hopefully you'll get a shoes built on your pi2 that you can distribute to other pi2 users.  Will it work on a pi-B? Probably.
+
+The build process is slow and slower. I believe it's NFS (writing)
  
