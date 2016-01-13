@@ -81,4 +81,5 @@ We also need change tell the ruby.c code that we have a new class
 Unlike the svghandle example, we're defining a subclass of cNative in module
 cTypes instead of a subclass of rb_Cobject.
 
-
+Now we need to work on the shoes_svg_draw () function in svg.c. It is   
+called many many times from Shoes (in ways mysterious to Shoes). 
