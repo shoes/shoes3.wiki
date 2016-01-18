@@ -50,3 +50,9 @@ Lets peek at the using these features using my depo app ytm
 The default installer script lives in static/stubs/app-install.tmpl so every Shoes since 3.2.19 has it. Study it before writing your own. It's cross platform. Maybe that doesn't matter to you. Maybe it will. Where it says "Always add a png" it's serious. Even if you're packaging for windows or OSX, add that Linux.png
 
 Custom install scripts are really hard to debug or even if you think you know what yours should do. That's one reason we have byebug.  You could `require "byebug"` at the top of your installer script and insert a 'byebug' command in the script where you want. 
+
+Here's the default custom installer for that ytm.shy on Linux 
+
+![ytm-custom-install](https://cloud.githubusercontent.com/assets/222691/12385046/8d72734a-bd75-11e5-9d0c-f6f100854dbf.png)
+
+Some things to note. One) it's Linux. 
