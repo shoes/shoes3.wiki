@@ -7,4 +7,5 @@ In This Section:
 * [[Polishing Shoes]]
 * [[Creating Icons]]
 * [[Command line packager]]
+* [[Custom Install Scripts]]
 * [[Gempacks]]
