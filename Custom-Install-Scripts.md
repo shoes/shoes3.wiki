@@ -42,5 +42,5 @@ mysql.db to some place permanent and otherwise create an app for the user.  How 
 It's a Shoes.app running in Shoes! It can ask the user where to put things and you as developer can supply defaults.
 
 ![]("http://walkabout.mvmanila.com/wp-content/uploads/2014/12/packager-3.2.19.png")
-
+![](http://walkabout.mvmanila.com/wp-content/uploads/2014/12/packager-3.2.19.png)
 The default installer script lives in static/stubs/app-install.tmpl so every Shoes since 3.2.19 has it. Study it before writing your own. It's cross platform. Maybe that doesn't matter to you. Maybe it will.
