@@ -62,5 +62,4 @@ Some things to note.
 Here's the app running (selected from the menu)
 ![ytm-running](https://cloud.githubusercontent.com/assets/222691/12385375/bd8879c8-bd78-11e5-8d9f-48b4e77cc9d7.png)
 
-Where are the installed files?  Since I use the default custom installer, it places them in
-`~/Applications/ytm$` That would be different for OSX or Windows and since you can write your own installer script if you don't like mine, they can be anywhere you're allowed to get to. The installer is just a Shoes script.
+Where are the installed files? Right where the user said to Install them. `~/Applications/ytm$` That would be different for OSX or Windows and since you can write your own installer script if you don't like mine, they can be anywhere you're allowed to get to from a Shoes script. The installer is just a Shoes script.
