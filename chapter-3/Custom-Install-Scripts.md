@@ -45,6 +45,5 @@ It's a Shoes.app running in Shoes! It can ask the user where to put things and y
 
 
 Lets peek at the using these features using my depo app ytm
-[[images/packager.png]]
 
 The default installer script lives in static/stubs/app-install.tmpl so every Shoes since 3.2.19 has it. Study it before writing your own. It's cross platform. Maybe that doesn't matter to you. Maybe it will.
