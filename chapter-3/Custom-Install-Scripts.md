@@ -51,8 +51,16 @@ The default installer script lives in static/stubs/app-install.tmpl so every Sho
 
 Custom install scripts are really hard to debug or even if you think you know what yours should do. That's one reason we have byebug.  You could `require "byebug"` at the top of your installer script and insert a 'byebug' command in the script where you want. 
 
-Here's the default custom installer for that ytm.shy on Linux 
+Here's the default custom installer for that ytm.shy on Linux:
 
 ![ytm-custom-install](https://cloud.githubusercontent.com/assets/222691/12385046/8d72734a-bd75-11e5-9d0c-f6f100854dbf.png)
 
-Some things to note. One) it's Linux. 
+Some things to note.
+* It's Linux. The app will get a menu installed in Other or the given category. If we're lucky. 
+* The install screen displays the strings given when ytm.shy was created and since I didn't capitalize them properly or use friendly values, that's what the secondary installer has to use. It uses shy creation yaml values, for better or for worse/
+
+Here's the app running (selected from the menu)
+![ytm-running](https://cloud.githubusercontent.com/assets/222691/12385375/bd8879c8-bd78-11e5-8d9f-48b4e77cc9d7.png)
+
+Where are the installed files?  Since I use the default custom installer, it places them in
+`~/Applications/ytm$` That would be different for OSX or Windows and since you can write your own installer script if you don't like mine, they can be anywhere you're allowed to get to. The installer is just a Shoes script.
