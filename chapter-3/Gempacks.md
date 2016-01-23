@@ -21,7 +21,12 @@ If you can build it (or copy it correctly from a good gem for the platform - not
 It's Shoes script - surprised? If you `git clone https://github.com/Shoes3/shoes3.git` you'll have the CopyGem.rb script in the gemutils/ directory. 
 ![](http://shoes.mvmanila.com/public/images/Copygems.png)
 
-I the following code may not work on Windows. Yet.
+You need to select the folder just above specifications. On Windows that might be
+`C:\Ruby22\lib\ruby\gems\2.2.0` or something close to that. On Windows when dealing
+with pre-built native gems you may get large ruby version-ed libraries that Shoes doesn't
+need. For instance, if your Shoes is using Ruby 2.2.x, then you need to winnow those out
+your self. You might note that the code does not actually create a tar - it only claims to.
+Consider that a good thing for now.
 ```ruby
 # copy a gem (and all dependent gems to a a specified location
 # for Shoes purposes (only lib, spec, and ext..../gem.build_complete
