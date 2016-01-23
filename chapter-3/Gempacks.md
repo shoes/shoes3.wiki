@@ -18,8 +18,10 @@ A gempack is a gzipped tar ball of gems to put in _end users_ HOME/+gems. Cobble
 If you can build it (or copy it correctly from a good gem for the platform - not that hard if you know what is going on)
 
 ## Creating a gempack
-It's Shoes script - surprised? If you `git clone https://github.com/Shoes3/shoes3.git` you'll have the CopyGems.rb script
+It's Shoes script - surprised? If you `git clone https://github.com/Shoes3/shoes3.git` you'll have the CopyGem.rb script in the gemutils/ directory. 
 ![](http://shoes.mvmanila.com/public/images/Copygems.png)
+
+I the following code may not work on Windows. Yet.
 ```ruby
 # copy a gem (and all dependent gems to a a specified location
 # for Shoes purposes (only lib, spec, and ext..../gem.build_complete
