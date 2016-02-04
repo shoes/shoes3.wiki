@@ -61,7 +61,7 @@ can write too. We want to ask the user where to put those files and we'll rejigg
 
 ![second-packager](https://cloud.githubusercontent.com/assets/222691/12808377/b0af01fa-cad3-11e5-9cff-81fe5ecb078e.png)
 
-What the hell is a[[Gempacks] gempack?]
+What the hell is are [[Gempacks]]
 
 That **Mandatory** png is the icon the Installer will display.  In case you want the installer icon to be different than the app's icon.  Since the secondary installer is a Shoes app, that icon has to be a png. For every platform. If you are creating your own icons, this is not a big problem.  
 
@@ -74,10 +74,11 @@ Here's the default custom installer for that ytm.shy on Linux (raspbian) - Notic
 ![pi2-2nd-install](https://cloud.githubusercontent.com/assets/222691/12809502/f6c84a58-cadc-11e5-9808-cc459da14b87.png)
 
 Some things to note.
-* It's Linux. The app will get a menu installed in the Office. If we're lucky. 
+* It's Linux. The app will get a menu installed in the Office category. If we're lucky. 
 * The install screen displays the strings given when ytm.shy was created
 
-Here's the app running (selected from the menu)
-![ytm-running](https://cloud.githubusercontent.com/assets/222691/12385375/bd8879c8-bd78-11e5-8d9f-48b4e77cc9d7.png)
+OSX is a bit different. There are no options unless you have a gempack. 
 
-Where are the installed files? Right where the user said to Install them. `~/Applications/ytm$` That would be different for OSX or Windows and since you can write your own installer script if you don't like mine, they can be anywhere you're allowed to get to from a Shoes script. The installer is just a Shoes script.
+![osx-2nd-install](https://cloud.githubusercontent.com/assets/222691/12810033/c2da0b1a-cae0-11e5-9c07-770e63f40971.png)
+
+Windows has options. Of course.
