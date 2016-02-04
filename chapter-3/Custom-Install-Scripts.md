@@ -86,3 +86,15 @@ Note: on OSX, for a custom/secondary installer, download if needed (dnlif) or in
 Windows has options. Of course. Let us consider:
 
 ![win7-2nd-intall](https://cloud.githubusercontent.com/assets/222691/12811392/575ed290-cae9-11e5-8351-f874c42e1369.PNG)
+
+Create a desktop shortcut for your app should make sense. It's just a .lnk file.
+
+Delete Shoes from desktop. Users choice (according to the default secondary installer) - it's just .lnk. It wont remove Shoes from the Start menus (that would require registry magic - which you could invoke in your own custom install script - every thing you need is already in Shoes or Ruby libs if you want to poke the registry)
+
+The checkbox for install gems appeared because that download was packaged with a [[gempacks]]. That will happen for OSX and Linux too.
+
+=== Some thoughts 
+
+If you choose to use secondary packaging then It's _your_ job to manage your dependencies and user install experience. Study the default packaging script (you'll have it in static/stubs/app-install.tmpl) which you can copy to be your custom installer). Don't like my defaults? Do it your way. I encourage it. Put up your own background image for the installer. Make it pretty, you way. It's just a Shoes script. Your script.  Will your app need changes if you use secondary installing. Probably. 
+
+I strongly recommend you get familiar with lib/shoes/packshoes and use the [[command-line-packager]]. 
