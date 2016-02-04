@@ -1,4 +1,4 @@
-This feature may appear in Shoes 3.3.x, depending on demand. What' s shown and described does work but it needs a lot of testing and some real applications that could test it and propose improvements.
+This feature may appear in Shoes 3.3.1, depending on demand. What's shown and described does work but it needs a lot of testing and some real applications that could test it and propose improvements.
 
 This feature is also called _Secondary Packaging_ and is intended for Shoes script writers to manage how their Shoes script in installed in the end user's system.  Without this feature, a packaged script is installed it will check if Shoes is already installed. If not, it will either download Shoes and install that (dnlif - Download If Needed) or install a copy of Shoes that was in the included with the script (Include Shoes, aka repack). Then Shoes is used to
 run the script/shy. That works but it is lacking in some flexibility. 
@@ -93,8 +93,8 @@ Delete Shoes from desktop. Users choice (according to the default secondary inst
 
 The checkbox for install gems appeared because that download was packaged with a [[gempacks]]. That will happen for OSX and Linux too.
 
-=== Some thoughts 
+### Some thoughts
 
-If you choose to use secondary packaging then It's _your_ job to manage your dependencies and user install experience. Study the default packaging script (you'll have it in static/stubs/app-install.tmpl) which you can copy to be your custom installer). Don't like my defaults? Do it your way. I encourage it. Put up your own background image for the installer. Make it pretty, you way. It's just a Shoes script. Your script.  Will your app need changes if you use secondary installing. Probably. 
+If you choose to use secondary packaging then It's _your_ job to manage your dependencies and user install experience. Study the default packaging script (you'll have it in static/stubs/app-install.tmpl) which you can copy to be your custom installer). Don't like my defaults? Do it your way. I encourage it. Put up your own background image for the installer. Make it pretty, your way. It's just a Shoes script. _Your_ script.  Will your app need changes if you use secondary installing. Probably. 
 
 I strongly recommend you get familiar with lib/shoes/packshoes and use the [[command-line-packager]]. 
