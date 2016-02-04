@@ -41,15 +41,29 @@ mysql.db to some place permanent and otherwise create an app for the user.  How 
 
 Wait for it...
 
-It's a Shoes.app running in Shoes! It can ask the user where to put things and you as developer can supply defaults.
+It's a Shoes.app running in Shoes! It can ask the user where to put things and you as developer can supply defaults. Preloaded databases and what ever Shoes can do. 
 
-Lets peek at the using these features using my depo app ytm
+Lets peek at the using these features using my example app:  Ytm, aka Yield To Maturity which computes bond yields and saves them in a csv file. It would, but it's just a example app and some functions don't work, the calculations may be wrong. Yes, it should use Sqlite. It's **only** an example. Heres what's inside the ~/Projects/ytm directory
+```
+ytm.shy
+-- foo.csv
+-- foo/rb
+-- quote.rb       helper script to get quotes 
+-- README.txt
+-- TODO.txt
+-- ytm.png        The icon we should use for our windows
+-- ytm.rb         The Shoes script. Our App.
+-- ytmsec.csv     Our db. 
+-- ytmsec.csv.sav Our db backup
 
-![packager](https://cloud.githubusercontent.com/assets/222691/12383940/978f8982-bd69-11e5-93fb-1568aa650d8a.png)
+Like I said before, we don't want that ytmsec.csv database to vanish and it needs to be in a place that normal users
+can write too. We want to ask the user where to put those files and we'll rejigger some sort of .lnk (windows), app (osx), or menu entry (linux) that will live in the user specified directory. Pay attention to the screen shot:
+
+![second-packager](https://cloud.githubusercontent.com/assets/222691/12808377/b0af01fa-cad3-11e5-9cff-81fe5ecb078e.png)
 
 The default installer script lives in static/stubs/app-install.tmpl so every Shoes since 3.2.19 has it. Study it before writing your own. It's cross platform. Maybe that doesn't matter to you. Maybe it will. Where it says "Always add a png" it's serious. Even if you're packaging for windows or OSX, add that Linux.png
 
-Custom install scripts are really hard to debug or even if you think you know what yours should do. That's one reason we have byebug.  You could `require "byebug"` at the top of your installer script and insert a 'byebug' command in the script where you want. 
+Custom install scripts are really hard to debug or even if you think you know what yours should do. That's one reason we have byebug.  
 
 Here's the default custom installer for that ytm.shy on Linux:
 
