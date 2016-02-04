@@ -81,4 +81,8 @@ OSX is a bit different. There are no options unless you have a gempack.
 
 ![osx-2nd-install](https://cloud.githubusercontent.com/assets/222691/12810033/c2da0b1a-cae0-11e5-9c07-770e63f40971.png)
 
-Windows has options. Of course.
+Note: on OSX, for a custom/secondary installer, download if needed (dnlif) or include Shoes (repack) there will be a Shoes.app created in /Applications. This is different, more Windows-like than packaging Shoes for OSX without a second level installer. If the end user does have /Applications/Shoes.app then the secondary installer will use it or create it.
+
+Windows has options. Of course. Let us consider:
+
+![win7-2nd-intall](https://cloud.githubusercontent.com/assets/222691/12811392/575ed290-cae9-11e5-8351-f874c42e1369.PNG)
