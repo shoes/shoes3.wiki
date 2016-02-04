@@ -61,17 +61,21 @@ can write too. We want to ask the user where to put those files and we'll rejigg
 
 ![second-packager](https://cloud.githubusercontent.com/assets/222691/12808377/b0af01fa-cad3-11e5-9cff-81fe5ecb078e.png)
 
-The default installer script lives in static/stubs/app-install.tmpl so every Shoes since 3.2.19 has it. Study it before writing your own. It's cross platform. Maybe that doesn't matter to you. Maybe it will. Where it says "Always add a png" it's serious. Even if you're packaging for windows or OSX, add that Linux.png
+What the hell is a[[Gempacks] gempack?]
 
-Custom install scripts are really hard to debug or even if you think you know what yours should do. That's one reason we have byebug.  
+That **Mandatory** png is the icon the Installer will display.  In case you want the installer icon to be different than the app's icon.  Since the secondary installer is a Shoes app, that icon has to be a png. For every platform. If you are creating your own icons, this is not a big problem.  
 
-Here's the default custom installer for that ytm.shy on Linux:
+Custom install scripts are really hard to debug if they are cross platform. If the default is not to your liking, you can clone `static/stubs/app-install.tmpl` and create your own installer. 
 
-![ytm-custom-install](https://cloud.githubusercontent.com/assets/222691/12385046/8d72734a-bd75-11e5-9d0c-f6f100854dbf.png)
+You also have attach an ico, icns, or png for the Architecture you're going to package for. You can add all three if you like. This **WILL NOT** convert one icon format to another. The default installer will complain when its run if it can't find the format it wants.
+
+Here's the default custom installer for that ytm.shy on Linux (raspbian) - Notice the **installer** icon on the window is the older Federales icon because I'm too lazy to create an installer only png icon. 
+
+![pi2-2nd-install](https://cloud.githubusercontent.com/assets/222691/12809502/f6c84a58-cadc-11e5-9808-cc459da14b87.png)
 
 Some things to note.
-* It's Linux. The app will get a menu installed in Other or the given category. If we're lucky. 
-* The install screen displays the strings given when ytm.shy was created and since I didn't capitalize them properly or use friendly values, that's what the secondary installer has to use. It uses shy creation yaml values, for better or for worse/
+* It's Linux. The app will get a menu installed in the Office. If we're lucky. 
+* The install screen displays the strings given when ytm.shy was created
 
 Here's the app running (selected from the menu)
 ![ytm-running](https://cloud.githubusercontent.com/assets/222691/12385375/bd8879c8-bd78-11e5-8d9f-48b4e77cc9d7.png)
