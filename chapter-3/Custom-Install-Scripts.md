@@ -98,3 +98,27 @@ The checkbox for install gems appeared because that download was packaged with a
 If you choose to use secondary packaging then It's _your_ job to manage your dependencies and user install experience. Study the default packaging script (you'll have it in static/stubs/app-install.tmpl) which you can copy to be your custom installer). Don't like my defaults? Do it your way. I encourage it. Put up your own background image for the installer. Make it pretty, your way. It's just a Shoes script. _Your_ script.  Will your app need changes if you use secondary installing. Probably. 
 
 I strongly recommend you get familiar with lib/shoes/packshoes and use the [[command-line-packager]]. 
+```
+require 'shoes/packshoes'
+opts = {}
+opts['app'] = '/home/ccoupe/Projects/ytmtest/ytm-repack.shy'
+opts['advopts'] = true 
+opts['expandshy'] = true
+opts['png'] = '/home/ccoupe/Projects/icons/ytm/ytm.png'
+opts['ico'] = '/home/ccoupe/Projects/icons/ytm/ytm.ico'
+opts['icns'] = '/home/ccoupe/Projects/icons/ytm/ytm.icns'
+opts['installer-icon'] = '/home/ccoupe/Projects/shoes3/static/shoes-icon-federal
+es.png'
+opts['gempack'] = '/home/ccoupe/Projects/gems/gempacks/kevin.tar.gz'
+opts['arch'] = 'win32' # win32 armhf x86_64 i686 or
+opts['dnlhost'] = 'shoes.mvmanila.com'  # no http://
+opts['dnlpath'] = "/public/select/#{opts['arch']}.rb"
+opts['shoesdist'] = "/home/ccoupe/.shoes/walkabout/package/shoes-3.3.0-gtk3-32.e
+xe"
+opts['packtmp'] = '/home/ccoupe/.shoes'
+opts['relname'] = 'walkabout'
+#PackShoes.dnlif_exe opts
+PackShoes.repack_exe opts
+```
+
+options come and go. I don't see one for custom script in lib/shoes/packshoes. But if you've been looking at the code (it's just ruby) you could add it faster than I.
