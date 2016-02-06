@@ -1,4 +1,4 @@
-Note: this is subject to change. - adding new options or changing the names or new yaml fields. This note is based on Shoes 3.2.23 r1980 (April 11, 2015)
+Note: this is subject to change. - adding new options or changing the names or new yaml fields. This note is based on Shoes 3.3.1 r2353 (Feb 5, 2016)
 
 # Packaging from the command line
 
@@ -35,37 +35,42 @@ The arguments should be apparent. The first is the absolute path of the .shy to 
 Now, I'm going to describe the script you write to drive packaging. After you created a .shy file if that's what your app needs. The 'test.rb' below just has one ruby script. Shoes only packs one file - a .rb or a .shy.
 
 What's in the test.rb? Basically you require the packshoes.rb, fill out an platform specific opts hash and
-call one of the methods in PackShoes. There are many caveats, bewares and huh? . Please study lib/shoes/packshoes.rb in your Shoes.
+call one of the methods in PackShoes. There are many caveats, bewares and huh? . Please study lib/shoes/packshoes.rb in your Shoes. Below is an example and of course it's very specific to my demo app and build system.
 
 ```ruby
-require 'shoes/packshoes'
 opts = {}
-# -- windows
-opts['app'] = '/home/ccoupe/Projects/dropouts/isp.rb'
-opts['dnlhost'] = 'shoes.mvmanila.com'  # no http://
-opts['dnlpath'] = '/public/select/win32.rb'
-opts['shoesdist'] = '/home/ccoupe/.shoes/federales/package/shoes-3.2.18-gtk2-32.exe'
-opts['relname'] = 'federales'
-PackShoes.dnlif_exe opts
-#PackShoes.repack_exe opts
-#PackShoes.repack_exe opts do |msg| 
-#  puts msg
-#end
+opts['app'] = '/home/ccoupe/Projects/ytmtest/ytm-repack.shy'
+opts['advopts'] =  true
+opts['expandshy'] = true
+#opts['custominstaller'] = '/full/path/to/my/install_script.rb'
+opts['installer-icon'] = '/home/ccoupe/Projects/shoes3/static/shoes-icon-federal
+es.png'
+opts['png'] = '/home/ccoupe/Projects/icons/ytm/ytm.png'
+opts['ico'] = '/home/ccoupe/Projects/icons/ytm/ytm.ico'
+opts['icns'] = '/home/ccoupe/Projects/icons/ytm/ytm.icns'
+#opts['gempack'] = '/home/ccoupe/Projects/gems/gempacks/kevin.tar.gz'
+opts['arch'] = 'x86_64' # win32 armhf x86_64 i686 or osx
+opts['dnlhost'] = 'walkabout.mvmanila.com'  # no http://
+opts['dnlpath'] = "/public/select/#{opts['arch']}.rb"
+opts['shoesdist'] = "/home/ccoupe/.shoes/walkabout/package/shoes-3.3.1-gtk3-x86_
+64.install"
+opts['packtmp'] = '/home/ccoupe/.shoes'
+opts['relname'] = 'walkabout'
+PackShoes.repack_linux opts
 ```
+Since we're using a hash, the order doesn't really matter but I'm going to start the discussion with minimal settings. Many of those above are not minimal 
 ### opts['app']
 
-is the full pathname to the script (or .shy) to package. If you need to automate the creation of a shy you'll have to spend about 20 minutes and write that yourself - all the clues are in lib/shoes - just read what app_package does.
-
-In the example, we're going to create a isp.exe that when the user runs it, it will download Shoes and install it (if needed) and then run isp.rb - download if needed - dnlif. 
+Is the full pathname to the script (or .shy) to package. Frankly you're going to want to use a shy to do anything useful for the end user. I've shown a script to could use to package a .shy above or you could do it from the Shoes Gui.  Remember. you can package a shy as a Download If Needed (dnlif) or "Include Shoes" (repack).
 
 ### opts['dnlhost'] and opts['dnlpath']
 
 Is where to download the Shoes distribution from. This is passed into the _stub_ that runs on the users system
-dnlpath is the cgi script to run at dnlhost. That will return a full shoes.exe that will be installed if needed.
+dnlpath is the cgi script to run at dnlhost. That will return a full shoes.exe (or osx tgz or linux.install) that will be installed if needed.
 
 ### opts['shoesdist']
 
-Is a the full path to the where Shoes previously downloaded the Shoes.exe you want to repack. In Windows, it will be in HOME\AppData\ probably AppData\shoes\federales\package but you'll want to verify that for yourself.
+Is a the full path to the where Shoes previously downloaded the Shoes.exe you want to repack. In Windows, it will be in HOME\AppData\ probably AppData\shoes\walkabout\package (~/.shoes/walkabout for OSX and Linux) but you'll want to verify that for yourself. It's important to have your choice downloaded first if you do a repack. Easy to do with the packager GUI - just pack (anything) for the architecture you want and if you don't have in walkabout/package the GUI will download the latest. 
 
 ### opts['relname']
 
@@ -75,43 +80,50 @@ I'm not sure if this used or not. Won't hurt to include it.
 
 This is optional and only applies to Shoes 3.2.23 or newer and only for Windows. `opts['winargs']='--console'` causes the packaged app to open a command window along with the Shoes app windows. Handy if your app uses Ruby puts and/or C printfs and you want the user to see them.  The console window is closed when the Shoes app is terminated. 
 
+This will be deprecated soon because if you need this, you can call Shoes::shoe_console in your script and that is cross platform and not Windows specific.
+
 ### which method in PackShoes?
 
-dnlif_exe has already been explained.
-repack_exe is the choice to create an exe that has the full copy of Shoes plus your script/shy
-You can add a block to the repack_exe call but other than printing the progress messages it not all that useful. 
+dnlif_exe, repack_exe, dnlif_osx, repack_osx, dnlif_linux, repack_linux.
+You can add a block to the repack_??? calls but other than printing the progress messages it not very useful. 
 
-### What about those other opts[values]
+### Arch
 
-Ah, you've been reading packshoes.rb. Good. Those are for the mythical long delayed secondary app installer which at this time is kind of working for some platforms but I'm not sure it does whats need for all platforms. You should not use them.
+You do need to set this for whatever your packaging for. Particularly if it's dnlif. Values are 'win32' 'armhf' 'x86_64' 'i686' or 'osx'
 
-### What about packaging for Linux and OSX ?
+### packtmp
 
-Use the same opts[] names above, with the appropriate values and call a different method
-```ruby
-opts['arch'] = 'armhf' # armhf or x86_64 or i686
-opts['dnlhost'] = 'walkabout.mvmanila.com'  # no http://
-opts['dnlpath'] = "/public/select/#{opts['arch']}.rb"
-opts['shoesdist'] = "/home/ccoupe/.shoes/federales/package/shoes-3.2.19-gtk2-#{opts['arch']}.install"
-#PackShoes.dnlif_linux opts
-#PackShoes.repack_linux opts do |msg|
-#  puts msg
-#end
-```
-Obviously, you'll want to change the version number to the current/proper shoes-3.2.xx 
+At this point in time, there is no default. Its a  place or your computere to dissemble the downloaded, create shy things, and reassemble them. After packaging, this may or may not be deleted. 
 
-```ruby
-opts['arch'] = 'osx'
-opts['dnlhost'] = 'walkabout.mvmanila.com'  # no http://
-opts['dnlpath'] = "/public/select/#{opts['arch']}.rb"
-opts['shoesdist'] = "/home/ccoupe/.shoes/federales/package/shoes-3.2.19-osx-10.9.tgz"
-opts['packtmp'] = '/home/ccoupe/.shoes'
-opts['relname'] = 'federales'
-opts['shoesruby'] = 'x86_64'
-#PackShoes.dnlif_osx opts
-PackShoes.repack_osx opts do |msg|
-  puts msg
-end
+## What about those other opts[values]? 
 
-Of course you have to change all those hard coded absolute paths to match what your doing.
+Those are folks that want more control. opts['advopts'] is your gateway. If it's set false or not given you still have some icons setting ability. See [[Custom-Install-Scripts]]
+
+### Icons 
+The default for icons in the download and install by your users are the silly Shoes icons. There is no way to change them in the GUI but if you want your icons in the exe or attached to your OSX.app you can do by specifying
+
+opts['ico'] = "/full/path/to/myapp.ico'  # Windows
+opts['icns'] = "/full/path/to/myapp.icns # OSX
+opts['png'] = "/fule/path/to/myapp.png   # Linux
+
+If you gone to the trouble of creating you own icon, you might as well create and include all three and include them in your packaging script. See [[Creating-Icons]]
+
+## opts['advopts'] = true
+Beware of magic ahead. This choice will package your .shy inside another _installer_ shy. Your shy is the _inner_ shy. When your app is installed on the users system, Shoes will will run a script in the outer outer shy.  We supply a default script, but you can supply your own. That script should be a Shoe script. 
+
+### opts['gempack']
+
+One thing you can include in that outer shy is a **gem pack** which is a pre-built set of gems for the architecture of your choice. See [[Gempacks]]
+
+### opts['expandshy']
+
+When set to 'true' your 'inner shy' will be expanded at install time it will be copied to a user given location. (default script behavior)
+
+### opts['installer-icon']
+
+Some times your app icon needs to be different from your installer icon. This png is displayed by the default 2nd level installer. 
+
+### opts['custominstaller'] = '/path/to/myapp-installer.rb'
+
+If you've looked at the default custom installer (static/stubs/app-install.tmpl), you're probably said "what a dogs mess for breakfast!, I don't need that cross platform crap for my app! It's thirteen ways to Sunday ugly!" Then you cam provide your own script here. Wd don't mind. We won't even know. 
 
