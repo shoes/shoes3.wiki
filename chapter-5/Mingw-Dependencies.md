@@ -426,11 +426,11 @@ Put a note in your worry folder about icons. In Shoes these would displayed in d
 This is a very similar .sh to the cross-gtk.sh. (You could use that one) Success depends on the Gtk3 version. 3.6.4 is a fairly old version of gtk3 but a good place to start. Even it has problems in a cross compile.
 gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing `<gio/gdesktopappinfo.h>` which is in glib so something is amiss. I deleted the build of gtk-launch.exe at line 97. `make` and `make install` work and I didn't need the icon theme hack used in building gtk2.
 
-### gtk+-3.10.9 - cross-gtk3 
+### gtk+-3.10.9 - cross-gtk3.sh 
 
 Although the Gtk folks have attempted to improve cross compiling support it's still spotty and very undocumented. One problem is gdk.def handling is wrong. 
 
-You may have to apply [(https://bugzilla.gnome.org/attachment.cgi?id=252869&action=edit)this patch manually.] 
+You may have to apply (https://bugzilla.gnome.org/attachment.cgi?id=252869&action=edit)[this patch manually.] 
 
 Then you will discover that when compiling extract-strings.c in gtk/ gets you big load of failing because this is supposed to be built on the build system with the includes and libs, not the target (--host in Gnu speak). You might even come across various ENV vars to set when cross compiling.  They mostly don't work as expected for 3.10.9 so I resorted to _going cowboy_ on gtk/Makefile.am. Somewhere around Line 1431 you'll make it look like this:
 ```
