@@ -426,6 +426,22 @@ Put a note in your worry folder about icons. In Shoes these would displayed in d
 This is a very similar .sh to the cross-gtk.sh. (You could use that one) Success depends on the Gtk3 version. 3.6.4 is a fairly old version of gtk3 but a good place to start. Even it has problems in a cross compile.
 gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missing `<gio/gdesktopappinfo.h>` which is in glib so something is amiss. I deleted the build of gtk-launch.exe at line 97. `make` and `make install` work and I didn't need the icon theme hack used in building gtk2.
 
+### gtk+-3.10.9 - cross-gtk3 
+
+Although the Gtk folks have attempted to improve cross compiling support it's still spotty and very undocumented. One problem is gdk.def handling is wrong. 
+
+You may have to apply [(https://bugzilla.gnome.org/attachment.cgi?id=252869&action=edit)this patch manually.] 
+
+Then you will discover that when compiling extract-strings.c in gtk/ gets you big load of failing because this is supposed to be built on the build system with the includes and libs, not the target (--host in Gnu speak). You might even come across various ENV vars to set when cross compiling.  They mostly don't work as expected for 3.10.9 so I resorted to _going cowboy_ on gtk/Makefile.am. Somewhere around Line 1431 you'll make it look like this:
+```
+extract_strings_cflags = $(GLIB_CFLAGS_FOR_BUILD)
+extract_strings_ldadd = $(GLIB_LIBS_FOR_BUILD)
+extract-strings$(BUILD_EXEEXT): $(extract_strings_sources)
+	@rm -f extract-strings$(BUILD_EXEEXT)
+	$(AM_V_CCLD)$(CC_FOR_BUILD) -I/usr/include/glib-2.0 -I/usr/lib/x86_64-linux-gnu/glib-2.0/include $^ -lglib-2.0 $(LIBS_FOR_BUILD) -o $@
+#	$(AM_V_CCLD)$(CC_FOR_BUILD) $(extract_strings_cppflags) $(CPPFLAGS_FOR_BUILD) $(extract_strings_cflags) $(CFLAGS_FOR_BUILD) $^ $(LDFLAGS_FOR_BUILD) $(extract_strings_ldadd) $(LIBS_FOR_BUILD) -o $@
+EXTRA_DIST += $(extract_strings_sources)
+```
 ### Ruby 2.1.5 - cross-ruby.sh
 
 Yes we are going to build ruby from source to make sure it uses our newer zlib and our newer gdbm and ff and libintl.dll and... Yes it takes a while. I'm also going to put it in usr/local of my deps dir. And we'll have to update ruby gems the hard way.
