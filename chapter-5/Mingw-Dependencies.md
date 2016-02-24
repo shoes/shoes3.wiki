@@ -430,7 +430,7 @@ gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missi
 
 Although the Gtk folks have attempted to improve cross compiling support it's still spotty and very undocumented. One problem is gdk.def handling is wrong. 
 
-You may have to apply (https://bugzilla.gnome.org/attachment.cgi?id=252869&action=edit)[this patch manually.] 
+You may have to apply [https://bugzilla.gnome.org/attachment.cgi?id=252869&action=edit this patch manually.] 
 
 Then you will discover that when compiling extract-strings.c in gtk/ gets you big load of failing because this is supposed to be built on the build system with the includes and libs, not the target (--host in Gnu speak). You might even come across various ENV vars to set when cross compiling.  They mostly don't work as expected for 3.10.9 so I resorted to _going cowboy_ on gtk/Makefile.am. Somewhere around Line 1431 you'll make it look like this:
 ```
