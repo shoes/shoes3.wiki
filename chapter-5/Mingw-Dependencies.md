@@ -428,9 +428,31 @@ gtk/Makefile:97  wants to compile gtk-launch.exe (which fails because of a missi
 
 ### gtk+-3.10.9 - cross-gtk3.sh 
 
-Although the Gtk folks have attempted to improve cross compiling support it's still spotty and very undocumented. One problem is gdk.def handling is wrong. 
+```
+export dest="/home/ccoupe/Projects/shoesdeps/mingw"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_FOR_BUILD="/usr/bin/pkg-config"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-win32-backend \
+  --enable-gtk2-dependency \
+  --enable-installed-tests \
+  --enable-explicit-deps=no \
+  --with-included-immodules=ime \
+  --disable-debug --disable-gtk-doc \
+  --prefix=${dest}
+```
 
-You may have to apply [https://bugzilla.gnome.org/attachment.cgi?id=252869&action=edit this patch manually.] 
+Although the Gtk folks have attempted to improve cross compiling support it's still spotty and very undocumented. One problem is that gdk.def handling is wrong. 
+ 
+You may have to apply [this patch manually](https://bugzilla.gnome.org/attachment.cgi?id=252869&action=edit)
 
 Then you will discover that when compiling extract-strings.c in gtk/ gets you big load of failing because this is supposed to be built on the build system with the includes and libs, not the target (--host in Gnu speak). You might even come across various ENV vars to set when cross compiling.  They mostly don't work as expected for 3.10.9 so I resorted to _going cowboy_ on gtk/Makefile.am. Somewhere around Line 1431 you'll make it look like this:
 ```
@@ -442,6 +464,11 @@ extract-strings$(BUILD_EXEEXT): $(extract_strings_sources)
 #	$(AM_V_CCLD)$(CC_FOR_BUILD) $(extract_strings_cppflags) $(CPPFLAGS_FOR_BUILD) $(extract_strings_cflags) $(CFLAGS_FOR_BUILD) $^ $(LDFLAGS_FOR_BUILD) $(extract_strings_ldadd) $(LIBS_FOR_BUILD) -o $@
 EXTRA_DIST += $(extract_strings_sources)
 ```
+Not pretty what I did there but I tried to work the commented out line as written and just gave up.
+
+When you make changes to Makefile.am, you need to run that figure script again. If you run autoconf you'll probably
+loose the changes altogether.
+
 ### Ruby 2.1.5 - cross-ruby.sh
 
 Yes we are going to build ruby from source to make sure it uses our newer zlib and our newer gdbm and ff and libintl.dll and... Yes it takes a while. I'm also going to put it in usr/local of my deps dir. And we'll have to update ruby gems the hard way.
