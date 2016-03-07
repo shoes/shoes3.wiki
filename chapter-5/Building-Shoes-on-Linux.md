@@ -21,7 +21,76 @@ Building Shoes on Linux
 There's no way to sugar coat this. It's annoying. It's very annoying and you'll probably fail a time or two and you have old instructions from here.  That's just going to happen but You can work through it. 
 
 ## Build Loose Shoes
-This pretty easy. Edit make/linux/env.rb and change APP['GTK'] to GTK2 if you know what you don't want or have Gtk3.  Then `rake`
+This pretty easy but tedious. 
+
+For example I've got a Ubuntu 15.10 Virtual Machine which doesn't have a lot of development stuff installed.  Doesn't even have ruby. 
+`sudo apt-get install ruby`
+That gets us ruby 2.1.5 which we can use to install rvm [these instructions](https://rvm.io/rvm/install)
+```
+sudo apt-get install gnupg2
+gpg2 --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+\curl -sSL https://get.rvm.io | bash -s stable --without-gems="rvm rubygems-bundler"
+source /home/ccoupe/.rvm/scripts/rvm
+rvm list
+```
+Which tell us we don't any Rubies in rvm. We want 2.4 with some options. 
+```
+rvm install 2.2.4 -C --enable-load-relative
+```
+That asks for your sudo password and then apt-get installs all kinds of dependent libraries
+and then it compiles Ruby - takes 10 minutes to so but it informs you of progress. Lets see what we have
+```
+$ ruby -v
+ruby 2.2.4p230 (2015-12-16 revision 53155) [x86_64-linux]
+$ gem list -l
+
+*** LOCAL GEMS ***
+
+bigdecimal (1.2.6)
+bundler-unload (1.0.2)
+executable-hooks (1.3.2)
+gem-wrappers (1.2.7)
+io-console (0.4.3)
+json (1.8.1)
+minitest (5.4.3)
+power_assert (0.2.2)
+psych (2.0.8)
+rake (10.4.2)
+rdoc (4.2.0)
+test-unit (3.0.8)
+```
+Now we need to get the Shoes dependencies - Gtk3 and cairo and ..... I'm using apt-get so it's going to be different if you are using yum/yast/pacman/...  I also installed synaptic `sudo apt-get install synaptic` but thats optional. 
+On Ubuntu, most of what you need can be isntalled with a `sudo apt-get install libgtk-3-dev` which drags in Cairo and Pango and many other thing we need. We also need 
+```
+sudo apt-get install libxml2-dev
+sudo apt-get install libxslt1-dev
+sudo apt-get install libcroco3-dev
+sudo apt-get install librsvg2-dev
+sudo apt-get install libjpeg-dev
+sudo apt-get install libgif-dev
+```
+We might need some more if Shoes fails to compile and link. Speaking of Shoes. Let's try it and see what happens. First a place for Shoes. I created a ~/Projects and cd into it, installed git and cloned Shoes
+```
+mkdir ~/Projects; cd ~/Projects
+sudo apt-get install git
+git clone https://github.com/Shoes3/shoes3.git
+cd shoes3
+```
+It should build with a simple 'rake' and it does. Invoke it with 
+`dist/shoes` because that's where Loose Shoes lives Until you do `rake install` it and you probably don't want to install it.
+
+Since Loose Shoes only uses the gems installed in the rvm Ruby you'll probably want to add some gems to that ruby
+```
+gem install sqlite3
+gem install nokogiri
+```
+Yes nokogiri does take some time to build. Lets test with a `dist/shoes samples/good-cardflip.rb` and `dist/shoes samples/good-cardflip.rb` We do get a message on the terminal that 'vlc not at standard location' which is Shoes 3.3.1 beta saying you don't have VLC installed. It's optional unless you want Video/Audio widgets in Shoes.
+
+```
+sudo apt-get install vlc
+```
+That's the end of the lesson. You can even use `gdb dist/shoes` and set breakpoints
+
 
 ## Build Tight Shoes
 
