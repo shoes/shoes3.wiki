@@ -89,13 +89,17 @@ Yes nokogiri does take some time to build. Lets test with a `dist/shoes samples/
 ```
 sudo apt-get install vlc
 ```
-That's the end of the lesson. You can even use `gdb dist/shoes` and set breakpoints
+That's the end of the lesson. You can even use `gdb dist/shoes` and set breakpoints because Loose Shoes has the symbols. 
 
 
 ## Build Tight Shoes
 
-This is a Shoes (Linux) that you can package up and distribute to someone else. It's not as easy. 
+This is a Shoes (Linux) that you can package up and distribute to someone else. It's not as easy as a loose Shoes. 
 Have I told you to install rvm and get it working and then rebuild Ruby from source with `-C --enable-load-relative`? **It's essential**. Check the rvm build logs to see what's been compiled into your Ruby.
+
+### chroot 
+
+You need to. Debian's (like Ubuntu) have schroot. You want it. 
 
 ### Building Ruby
 Shoes 3.2 uses the Ruby 'dbm' gem to maintain the downloaded image cache. Linux systems usually have something that Ruby can use. If not, you'll have to install gdbm and rebuild Ruby to find it.  
