@@ -9,3 +9,4 @@ In This Section:
 * [[Command line packager]]
 * [[Custom Install Scripts]]
 * [[Gempacks]]
+* [[Merge Packaging]]
