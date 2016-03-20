@@ -1,4 +1,4 @@
-## Welcome to the Shoes 3.2 wiki
+## Welcome to the Shoes 3.3 wiki
 
 This wiki contains information that's important to anyone who wants learn 
 more about Shoes. It's arranged in sections or chapters from beginner to
