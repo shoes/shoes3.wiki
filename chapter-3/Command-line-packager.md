@@ -38,6 +38,7 @@ What's in the test.rb? Basically you require the packshoes.rb, fill out an platf
 call one of the methods in PackShoes. There are many caveats, bewares and huh? . Please study lib/shoes/packshoes.rb in your Shoes. Below is an example and of course it's very specific to my demo app and build system.
 
 ```ruby
+require 'shoes/packshoes'
 opts = {}
 opts['app'] = '/home/ccoupe/Projects/ytmtest/ytm-repack.shy'
 opts['advopts'] =  true
