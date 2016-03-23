@@ -86,9 +86,10 @@ This will be deprecated soon because if you need this, you can call Shoes::shoe_
 ### which method in PackShoes?
 
 dnlif_exe, repack_exe, dnlif_osx, repack_osx, dnlif_linux, repack_linux.
+
 You can add a block to the repack_??? calls but other than printing the progress messages it not very useful. 
 
-### Arch
+### arch
 
 You do need to set this for whatever your packaging for. Particularly if it's dnlif. Values are 'win32' 'armhf' 'x86_64' 'i686' or 'osx'
 
@@ -98,19 +99,19 @@ At this point in time, there is no default. Its a  place or your computere to di
 
 ## What about those other opts[values]? 
 
-Those are folks that want more control. opts['advopts'] is your gateway. If it's set false or not given you still have some icons setting ability. See [[Custom-Install-Scripts]]
+Those are for folks that want more control. opts['advopts'] is your gateway. If it's set false or not given you still have some icons setting ability. See [[Custom-Install-Scripts]]
 
 ### Icons 
 The default for icons in the download and install by your users are the silly Shoes icons. There is no way to change them in the GUI but if you want your icons in the exe or attached to your OSX.app you can do by specifying
-
+```ruby
 opts['ico'] = "/full/path/to/myapp.ico'  # Windows
 opts['icns'] = "/full/path/to/myapp.icns # OSX
 opts['png'] = "/fule/path/to/myapp.png   # Linux
-
-If you gone to the trouble of creating you own icon, you might as well create and include all three and include them in your packaging script. See [[Creating-Icons]]
+```
+If you have gone to the trouble of creating you own icon, you might as well create and include all three and include them in your packaging script. See [[Creating-Icons]]
 
 ## opts['advopts'] = true
-Beware of magic ahead. This choice will package your .shy inside another _installer_ shy. Your shy is the _inner_ shy. When your app is installed on the users system, Shoes will will run a script in the outer outer shy.  We supply a default script, but you can supply your own. That script should be a Shoe script. 
+Beware of magic ahead. This choice will package your .shy inside another _installer_ shy. Your shy is the _inner_ shy. When your app is installed on the users system, Shoes will will run a script in the outer outer shy.  We supply a default script, but you can supply your own. That script should be a Shoe script. The following options will only work if you have `opts['advopts'] = 'true'`
 
 ### opts['gempack']
 
@@ -118,7 +119,7 @@ One thing you can include in that outer shy is a **gem pack** which is a pre-bui
 
 ### opts['expandshy']
 
-When set to 'true' your 'inner shy' will be expanded at install time it will be copied to a user given location. (default script behavior)
+When set to 'true' your 'inner shy' will be expanded at install time and it will be copied to a user given location. (default script behavior)
 
 ### opts['installer-icon']
 
@@ -126,5 +127,5 @@ Some times your app icon needs to be different from your installer icon. This pn
 
 ### opts['custominstaller'] = '/path/to/myapp-installer.rb'
 
-If you've looked at the default custom installer (static/stubs/app-install.tmpl), you're probably said "what a dogs mess for breakfast!, I don't need that cross platform crap for my app! It's thirteen ways to Sunday ugly!" Then you cam provide your own script here. Wd don't mind. We won't even know. 
+If you've looked at the default custom installer (static/stubs/app-install.tmpl), you're probably said "what a dogs mess for breakfast!, I don't need that cross platform crap for my app! It's thirteen ways to Sunday ugly!" Then you can provide your own script here. We don't mind. We won't even know. 
 
