@@ -102,11 +102,11 @@ At this point in time, there is no default. Its a  place or your computere to di
 Those are for folks that want more control. opts['advopts'] is your gateway. If it's set false or not given you still have some icons setting ability. See [[Custom-Install-Scripts]]
 
 ### Icons 
-The default for icons in the download and install by your users are the silly Shoes icons. There is no way to change them in the GUI but if you want your icons in the exe or attached to your OSX.app you can do by specifying
+The default for icons in the download and install by your users are the silly Shoes icons. There is no way to change them in the GUI but if you want your icons in the exe or attached to your OSX.app you can do do by specifying
 ```ruby
 opts['ico'] = "/full/path/to/myapp.ico'  # Windows
-opts['icns'] = "/full/path/to/myapp.icns # OSX
-opts['png'] = "/fule/path/to/myapp.png   # Linux
+opts['icns'] = "/full/path/to/myapp.icns" # OSX
+opts['png'] = "/fuul/path/to/myapp.png"  # Linux
 ```
 If you have gone to the trouble of creating you own icon, you might as well create and include all three and include them in your packaging script. See [[Creating-Icons]]
 
