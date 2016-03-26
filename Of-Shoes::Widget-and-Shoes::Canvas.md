@@ -38,7 +38,7 @@ Bear with me, it's dead simple, just ~~hard~~ awful to write it down :
 
 Okaaaay ! What's going on ?
 
-All drawings in Shoes are happening on a Shoes::Canvas : everything you see is rendered on a Shoes::Canvas (gross oversimplification but that's not relevant here, let's just pretend), in the code above there is no slot declared, but you can see the background and the para, that's because Shoes under the hood is building one slot automatically for you, and that one slot is accessible via the **slot** method of the App instance. It's the root of all the Shoes layout you are going to build.
+All drawings in Shoes are happening on a Shoes::Canvas : everything you see is rendered on a Shoes::Canvas (gross oversimplification but that's not relevant here, let's just pretend), in the code above there is no slot declared, but, if you run the code, you can see the background and the para, that's because Shoes under the hood is building one slot automatically for you, and that one slot is accessible via the **slot** method of the App instance. It's the root of all the Shoes layout you are going to build.
 
 Think about a Shoes::App as an abstraction layer above a Shoes::Canvas, in other words a Shoes::App is a bit more than a Shoes::Canvas, so in order to work with the App instance drawing abilities you need to specify which part of it you want to deal with and that part is what is returned from the slot method : a Shoes::Canvas  
 This is all happening transparently and under normal circumstances you'll never have to deal with it, just know there is a default slot there, you can draw on without further ado.
