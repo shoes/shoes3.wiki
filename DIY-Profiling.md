@@ -33,3 +33,7 @@ some boiler plate at the top and a bottom and save it. in that folder. I'm calli
 Since prof.rb is a Shoe app that runs the app to profile. We just need to start Shoes running
 prof.rb and then pick the Shoes script. Prof.rb or Tracer doesn't cd to the directory
 so that's why we had to to copy paris.svg. 
+
+![screenshot from 2016-04-02 20 21 19](https://cloud.githubusercontent.com/assets/222691/14230387/a9aac3be-f911-11e5-8c9d-2a6263804aae.png)
+
+After you look at the code, one could easily imagine doing some more statistics or different presentations or saving the data to a file and then running different stats. 
