@@ -5,3 +5,4 @@ Menu
 In This Section:
 * [[Tooltips Fun]]
 * [Widget and Canvas](https://github.com/Shoes3/shoes3/wiki/Of-Shoes::Widget-and-Shoes::Canvas)
+* [[DIY Profiling]]
