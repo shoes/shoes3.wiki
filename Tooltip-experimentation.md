@@ -1,4 +1,4 @@
-As an alternative "widget" a customisable popup/tooltip like
+As an alternative "widget", a customisable popup/tooltip like
 
 ```ruby
 # encoding: UTF-8
