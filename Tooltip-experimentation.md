@@ -1,5 +1,6 @@
 As an alternative "widget" a customisable popup/tooltip like
 
+```ruby
 # encoding: UTF-8
 
 module PopOver
@@ -79,3 +80,4 @@ Shoes.app title: "By letting go it all gets done.", width: 550, height: 300 do
         start { @pop = pop_over.slide @mx-1000, @my-1000 }
     end
 end
+```
