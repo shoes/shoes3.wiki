@@ -51,8 +51,14 @@ If you decide to go the **stack** route then Shoes is "simply" changing it's pla
 
 
 Now what is a widget ? Tadaaa ! You guessed it : a default slot, a Shoes::Flow, a Shoes::Canvas.  
-More exactly, that Shoes::Canvas is what is returned by the dynamically build convenience method of the Shoes::Widget class : in the present example *test_widget()* whose name is derived from *TestWidget*
+More exactly, that Shoes::Canvas is what is returned by the dynamically build convenience method of the Shoes::Widget class : in the present example *test_widget()* whose name is derived from *TestWidget*   
+***
+**test_widget** method name is build from **TestWidget** class name,   
+like so : **CamelCaseExampleWidget** to **camel_case_example_widget**   
+It's a factory method : you don't call new on the class, i.e. TestWidget.new(arguments), but you call **test_widget(arguments)** to initialize the widget. This is consistent with edit_line, edit_box, etc...   
+***
 
+   
 See code below, run it once, then comment test_widget line, uncomment flow block, run it again.   
 Observe log window output.
 
@@ -137,3 +143,41 @@ end
 Voila ! Flows inside a Flow !
 
 Nothing stops you from adding stacks and flows at will like inside the block app. You can add any kind of fine grained control over the widget, for example : font, background color, margins to name a few, you have all the Shoes Toolkit at hand baked by Ruby's extravaganza !
+
+### Beware with events
+
+If you use click, release, hover, leave events directly on the default slot of the widget, you could get surprised by what's going on.
+```ruby
+class TestWidget < Shoes::Widget
+    def initialize()
+        self.width = 300; self.height = 150
+        background gray
+        click { info "clicked" }
+        hover { info "hovering" }
+    end
+end
+
+Shoes.app width: 650, height: 200 do
+    test_widget
+end
+```
+Oooops ! Nothing ! No events, that's because, even though you provided some size to the Widget, in the perspective of the event mechanism there is no Thickness to the slot, hence no active surface to react to events.   
+If you add, say a para, to the default slot it gives "some" Thickness to it and you're going to get "some" active area but likely not the entirety of the slot, just the part the para is filling.   
+To workaround this, just make sure to wrap your code inside an "explicit" slot, which is going to bring proper Thickness to the widget.
+```ruby
+class TestWidget < Shoes::Widget
+    def initialize()
+        ## self.width = 300; self.height = 150 ## note that you might not need this anymore
+        flow width: 300, height: 150 do   ###### explicit slot
+            background gray
+            click { info "clicked" }
+            hover { info "hovering" }
+        end                               ######
+    end
+end
+
+Shoes.app width: 650, height: 200 do
+    test_widget
+end
+```
+(open the log console, Alt + / or ⌘ + / , if you happen to run the examples)
