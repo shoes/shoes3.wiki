@@ -8,7 +8,7 @@ This is not a widget for beginners to use in place of edit_box and may not respo
 
 ## What would it do?   
 
-That Gtk link above gives you a good idea. There is any array of lines in a scrolled window. The buffer. You can delete lines and characters, insert and append lines and characters. That is very painful to do with edit_box (to be kind).
+That Gtk link above gives you a good idea. There is an array of lines in a scrolled window. The buffer. You can delete lines and characters, insert and append lines and characters. That is very painful to do with edit_box (to be kind).
 
 ## What problems does it fix? What would it be used for?
 
