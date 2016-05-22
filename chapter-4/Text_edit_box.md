@@ -28,9 +28,9 @@ We'll try to implement the Shoe common methods and styles for widgets of course 
 
 ## text_mark, text_ranges and Selection
 
-The buffer (M in MVC) is just one long Ruby string. Except, Shoes is displaying it and to modify it you need to use Shoes classes and methods. We don't count pixels in. We can't manipulate characters in the buffer willy nilly or Shoes won't know that the VC of MVC has something to do. Those characters on screen may not be in a utf8 buffer (cocoa uses utf16le). That's a detail we really don't want to think about. Abstract it away.
+The buffer (M in MVC) is just one long Ruby string. Except, Shoes is displaying it and to modify it you need to use Shoes classes and methods. We don't count pixels inside edit_box or a text_edit_box. We can't manipulate characters in the buffer willy nilly with Ruby or Shoes won't know that the VC of MVC has something to do. Those characters on screen may not be in a utf8 buffer (cocoa uses utf16le). That's a detail we really don't want to think about. Abstract it away.
 
-Cocoa NSTextStorage doesn't know lines and columns very well. It tends to use NSRange(start,length) which is a run of text. start is a 0 based index into the buffer characters. So NSRange is more like a selection. Unless one uses a length of 0 (we can).
+Cocoa NSTextStorage doesn't know lines and columns very well. It tends to use NSRange(Start,length) which is a run of text. Start is a 0 based index into the buffer characters. So NSRange is more like a selection. Unless one uses a length of 0 (we can).
 
 GtkTextView has _Marks_ and _Iterators_. Marks are best for this purpose because iterators are fleeting creatures - Unicorn sparkles. Two marks in a structure would be equivalent to an NSRange.  Hopefully, this rough description can be matched up to the gui events for highlighting a block of chars with the mouse. See **Beware** notes.
 
@@ -46,13 +46,13 @@ We'll have some predefined text_marks.  Beginning of Buffer. End of Buffer. We n
   returns text_mark for current end of buffer. Might want to scroll to here. 
 
 ### text_edit_box.cursor
-  returns the text_mark of the cursor in the buffer. You could delete a character to left of this mark or insert a new character to the right of this. 
+  returns the text_mark of the cursor in the buffer. You could delete a character to the left of this mark or insert a new character to the right of this. 
 
 ### text_edit_box.insert(string, text_mark, {font_properties})
-  inserts the characters at the text_mark in the buffer and **returns** the text_mark after the last character(and line) inserted. If there is a hash in the optional third argument then its the Shoes font style hash and no guarantee of being completely cross platform). 
+  inserts the characters at the text_mark in the buffer and **returns** the text_mark after the last character(and line) inserted. If there is a hash in the optional third argument then its the Shoes font style hash with no guarantee of being completely cross platform). 
 
 ### text_edit_box.append (string, {font_properties])
-  Appends string at the end of the buffer. By default, this scrolls the view up. 
+  Appends string at the end of the buffer. By default, this scrolls the view up so the cursor mark in at the end of the widget display.
 
 ### text_edit_box.delete([text_range])
   deletes characters from text_range. If no argument is given, text is deleted to 
@@ -62,7 +62,7 @@ the left of the cursor mark (think backspace key). Returns a text_mark usable fo
   returns the string for the text range.
 
 ### text_edit_box.change {|self, _keycode_|}
- This proc {} is different from Shoes edit_box. Its called with an arg that is the utf8 character before actually modifying the contents. Shoes will respond to the return of the proc {}. Returning `true` will insert the _keycode_  where ever the cursor mark is. Return false or nil means Shoes won't insert the character. You might use this to implement your own definition of function keys behavior or only allowing numerals or... 
+ This proc {} is different from Shoes edit_box.change{}. Its called with an arg that is the utf8 character before actually modifying the contents. Shoes will respond to the return of your proc {}. Returning `true` will insert the _keycode_  where ever the cursor mark is. Return false or nil means Shoes won't insert the character. You might use this to implement your own definition of function keys behavior or only allowing numerals or... 
 
 ### text_edit_box.scroll_to_mark(text_mark)
   moves the widget view so the given text_mark is visible. Does not change the cursor text_mark
@@ -71,7 +71,7 @@ the left of the cursor mark (think backspace key). Returns a text_mark usable fo
   Like calling scroll_to_mark(text_edit_box.last())
 
 ## Beware ##
-Matching mouse movement/highlighting in a native widget to _text_range_ in Shoes is critical to this proposal and while I think it can be done, it hasn't been done.
+Matching mouse movement/highlighting in a native widget to _text_range_ in Shoes is critical to this proposal and while I think it can be done, it hasn't been done yet. 
 
 ## Edit History ##
 **2015-09-06** 
