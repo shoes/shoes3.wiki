@@ -1,4 +1,3 @@
-## text_edit_box
 This is a **proposed** design for a new widget that might appear in 3.3.2 (or later). It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
 
 This is [issue 144](https://github.com/Shoes3/shoes3/issues/144)
