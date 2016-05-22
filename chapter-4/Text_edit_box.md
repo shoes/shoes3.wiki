@@ -1,17 +1,8 @@
-**[update 2015-09-06]** 
-text_edit_box is the chosen name. Because that's how Shoes names things and I couldn't think of anything better. Not a permanent decision.
-
-**[update 2015-09-09]** 
-Changed names for some methods. Some of that is embedded in C now so it going to be harder to change.
-
-Insertion point is going to be troublesome. 
-
-Just add append and scroll_to methods to exiting edit_box. 
 
 ## text_edit_box
-This is a **proposed** design for a new widget that might appear in 3.2.25 (or later). I've called it multi_line_box (or maybe text_edit or ...) It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
+This is a **proposed** design for a new widget that might appear in 3.3.2 (or later). It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
 
-When writing the show_console code for Shoes 3.2.24 I used Gtk Widgets and OSX facilities that Shoes does not have a mappings to some very rich capabilities and that's OK for the consoles. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a new Shoes widget with it's own unique methods and simplified a bit (the native API's are huge)?
+When writing the show_console code for Shoes 3.2.24 and then rewriting it as Shoes.terminal in Shoes 3.3.2,  I used Gtk Widgets and OSX facilities that Shoes does not have a mappings to some very rich capabilities and that's OK for the consoles. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a new Shoes widget with it's own unique methods and simplified a bit (the native API's are huge)?
 
 This is not a widget for beginners to use in place of edit_box and may not respond to all styles and methods for a edit_box. Backwards compatibly with edit_box _is not a goal._
 
@@ -30,57 +21,63 @@ It could be used to write a much nicer IRB console for example. Think larger. On
 But first we need that widget and an API.
 
 ##  Proposed API - A work in progress.
-We'll try to implement the Shoe common methods for widgets of course where they make sense. We'll implement the current edit_box methods. focus() yes. text() and text= will work on the entire buffer. The string is suitable for writing to a file so it's got embedded new line characters in it. Just like it does now for edit_box.
+Note, both GtkTextView and NSTextView have an MVC oriented api. Slight differently visions, to be expected. Shoes wasn't designed to expose that. In fact, it may be counter to Shoes. So we won't pretend it's going to be MVC, because it probably isn't. 
 
-### change() {|self, keycode|}
- This will be different. Its called with an arg that is the keystroke before actually modifying the contents. Returning `true` will insert it where ever the insertion point is set. Return false or nil means don't insert the character.
+We'll try to implement the Shoe common methods and styles for widgets of course where they make sense. We'll implement the current edit_box methods like focus() and  text(), text= will work on the entire buffer. The string is suitable for writing to a file so it's got embedded new line characters in it. Just like it does now for edit_box.
 
-The insertion point is the place in the buffer (think line#+character# although the details are not determined yet) We will need some methods to get and set what ever that is.
+## text_mark, text_ranges and Selection
 
-### append (string)
-  Appends string at the end of the buffer. By default, this scrolls the view up. The internal insertion point is modified to be at the end of the modified buffer. If the string has newlines inside then new lines will be created.
+The buffer (M in MVC) is just one long Ruby string. Except, Shoes is displaying it and to modify it you need to use Shoes classes and methods. We don't count pixels in. We can't manipulate characters in the buffer willy nilly or Shoes won't know that the VC of MVC has something to do. Those characters on screen may not be in utf8 buffer (osx likes utf16le). That's a detail we really don't want to think about. Abstract it away.
 
-**[2015-09-09]** returns the updated insertion point
+Cocoa NSTextStorage doesn't know lines and columns very well. It tends to use NSRange(start,length) which is a run of text. start is a 0 based index of the buffer characters. So NSRange is more like a selection. Unless one uses a length of 0 (we can).
 
-### insert(string, :at => insertion_point)
-  puts the characters at the insertion point in the buffer and **returns** the insertion point after the last character(and line) inserted. It does not change the _internal_ insertion point. Think undo - see delete;
+GtkTextView has _Marks_ and _Iterators_. Marks are best for this usage because iterators are fleeting creatures. Two marks in a structure would be equivalent to an NSRange.  Hopefully, this rough description can be matched up to the gui events for highlighting a block of chars with the mouse. 
 
-### delete(insertion_point_1, insertion_point_2)
-  deletes characters from insertion_1 to insertion_2 and returns the deleted string. The internal insertion point does not change. If only one argument is given, text is deleted from internal insertion point to insertion_point_1) 
+Let's call them text_mark and text_range in this document. Assume they are new Shoes classes with some methods
+for creating new marks, perhaps changing the buffer position of a mark, shrinking or expanding a range or applying some visual change to the range (like bolding or a font change). 
 
-### get_from(insertion_point_1, insertion_point_2)
-  returns the string between point 1 and point 2. 
+We'll have some predefined text_marks.  Beginning of Buffer. End of Buffer. We need a mark that shows where the GUI cursor is in buffer. We'll need some methods to call to get those.
 
-### new_insertion(line_number, column_nuber)
-  For **this** buffer, creates an buffer relative pointer an returns a new object Shoes::insertion_point
+### text_edit_box.first
+  returns text_mark for beginning of buffer.
 
-## Insertion point
-  This may need to be another Shoes object with different platform implementations to fit this api. For now, assume its a Ruby array [line_number, character_number]. **This is not** GUI x and y pixels on the screen or widget. We need to get the internal one. Set the internal one and create one. 
+### text_edit_box.last
+  returns text_mark for current end of buffer. Might want to scroll to here. 
 
-**[update 2015-09-09]**  Insertion point is going to be troublesome. NSTextStorage doesn't know lines and columns just a NSRange(start,length). So  we need a Shoes (Ruby) class with native methods. Whether this is good enough to write a text editor - I don't know.
+### text_edit_box.cursor
+  returns the text_mark of the cursor in the buffer. You could delete a character to left of this mark or insert a new character to the right of this. 
 
+### text_edit.insert(string, text_mark, {font_properties})
+  inserts the characters at the text_mark in the buffer and **returns** the text_mark after the last character(and line) inserted. If there is a hash in the optional third argument then its the Shoes font style hash and no guarantee of being completely cross platform). 
 
-### current_insertion()
-  returns an Array [line_number, character_number] for the internal insertion point maintained by the native code.
+### text_edit.append (string, {font_properties])
+  Appends string at the end of the buffer. By default, this scrolls the view up. 
 
-## Selection
-  More thinking is needed. The native code does have them and may process them internally without our help. I'd like to have an implementations to work with before digging too deep here. 
+### text_edit.delete([text_range])
+  deletes characters from text_range. If no argument is given, text is deleted to 
+the left of the cursor mark (think backspace key). Returns a text_mark usable for undo or replace.
 
-## markup 
-  This is supported by both GTK and OSX and obviously it should to be mapped conceptually,syntacticly with  Shoes para styles if possible. Not trivial to implement (I expect). It would also change the API above: Add a :styles  hash arg to some methods and some returns might have to return [string, styles_hash] or something like that. May be very complicated. Or just create a new text_fragment object. Yes, that is the right thing to do. Plan ahead. 
+### text_edit.get(text_range)
+  returns the string for the text range.
 
-## keystrokes 
-  These will be the standard shoes keys unless the native code process them first (OSX). change(key) may not get cut/copy/paste and really that's what we want
-  
-## Scrolling
-  We will need a few methods. I don't know which ones until I've written some code or thought it about more.
+### text_edit.change {|self, _keycode_|}
+ This proc {} is different from Shoes edit_box. Its called with an arg that is the utf8 character before actually modifying the contents. Shoes will respond to the return of the proc {}. Returning `true` will insert the _keycode_  where ever the cursor mark is. Return false or nil means Shoes won't insert the character. You might use this to implement your own definition of function keys behavior or only allowing numerals or... 
 
-### scroll_to_insertion(insertion_point)
-  moves the widget view so the given insertion point is visible. Does not change the internal insertion point.
-  if no argument is given it uses the internal insertion_point.
+### text_edit.scroll_to_mark(text_mark)
+  moves the widget view so the given text_mark is visible. Does not change the cursor text_mark
 
-### scroll_to_end
-  like calling scroll_to_insertion() without an argument. 
+### text_edit.scroll_to_end
+  Like calling scroll_to_mark(text_edit.last)
 
-## Text fragments
-  If done properly this could be used to replace para although that is pango/cairo drawing and this is widget contents. Who hasn't tried to append to a para with `@mypara <<  para "new",:color =>"blue" and discovered para text segments only look like arrays. It could be different but that's outside the scope of the proposed widget and should be kept in mind when implementing this API.
+**Edit History**
+**2015-09-06** 
+text_edit_box is the chosen name. Because that's how Shoes names things and I couldn't think of anything better. Not a permanent decision.
+
+**2015-09-09** 
+Changed names for some methods. Some of that is embedded in C now so it going to be harder to change.
+
+Note: Shoes has added append and scroll_to_end methods to the existing edit_box. 
+
+**2016-05-21**
+More thoughts about selection and _insertion points_
+General rewrite of api
