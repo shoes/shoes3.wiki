@@ -28,11 +28,11 @@ We'll try to implement the Shoe common methods and styles for widgets of course 
 
 ## text_mark, text_ranges and Selection
 
-The buffer (M in MVC) is just one long Ruby string. Except, Shoes is displaying it and to modify it you need to use Shoes classes and methods. We don't count pixels in. We can't manipulate characters in the buffer willy nilly or Shoes won't know that the VC of MVC has something to do. Those characters on screen may not be in utf8 buffer (osx likes utf16le). That's a detail we really don't want to think about. Abstract it away.
+The buffer (M in MVC) is just one long Ruby string. Except, Shoes is displaying it and to modify it you need to use Shoes classes and methods. We don't count pixels in. We can't manipulate characters in the buffer willy nilly or Shoes won't know that the VC of MVC has something to do. Those characters on screen may not be in a utf8 buffer (cocoa uses utf16le). That's a detail we really don't want to think about. Abstract it away.
 
-Cocoa NSTextStorage doesn't know lines and columns very well. It tends to use NSRange(start,length) which is a run of text. start is a 0 based index of the buffer characters. So NSRange is more like a selection. Unless one uses a length of 0 (we can).
+Cocoa NSTextStorage doesn't know lines and columns very well. It tends to use NSRange(start,length) which is a run of text. start is a 0 based index into the buffer characters. So NSRange is more like a selection. Unless one uses a length of 0 (we can).
 
-GtkTextView has _Marks_ and _Iterators_. Marks are best for this usage because iterators are fleeting creatures. Two marks in a structure would be equivalent to an NSRange.  Hopefully, this rough description can be matched up to the gui events for highlighting a block of chars with the mouse. 
+GtkTextView has _Marks_ and _Iterators_. Marks are best for this purpose because iterators are fleeting creatures - Unicorn sparkles. Two marks in a structure would be equivalent to an NSRange.  Hopefully, this rough description can be matched up to the gui events for highlighting a block of chars with the mouse. See **Beware** notes.
 
 Let's call them text_mark and text_range in this document. Assume they are new Shoes classes with some methods
 for creating new marks, perhaps changing the buffer position of a mark, shrinking or expanding a range or applying some visual change to the range (like bolding or a font change). 
@@ -68,9 +68,12 @@ the left of the cursor mark (think backspace key). Returns a text_mark usable fo
   moves the widget view so the given text_mark is visible. Does not change the cursor text_mark
 
 ### text_edit_box.scroll_to_end
-  Like calling scroll_to_mark(text_edit.last)
+  Like calling scroll_to_mark(text_edit_box.last())
 
-**Edit History**
+## Beware ##
+Matching mouse movement/highlighting in a native widget to _text_range_ in Shoes is critical to this proposal and while I think it can be done, it hasn't been done.
+
+## Edit History ##
 **2015-09-06** 
 text_edit_box is the chosen name. Because that's how Shoes names things and I couldn't think of anything better. Not a permanent decision.
 
