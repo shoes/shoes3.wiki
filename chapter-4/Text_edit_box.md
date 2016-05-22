@@ -48,26 +48,26 @@ We'll have some predefined text_marks.  Beginning of Buffer. End of Buffer. We n
 ### text_edit_box.cursor
   returns the text_mark of the cursor in the buffer. You could delete a character to left of this mark or insert a new character to the right of this. 
 
-### text_edit.insert(string, text_mark, {font_properties})
+### text_edit_box.insert(string, text_mark, {font_properties})
   inserts the characters at the text_mark in the buffer and **returns** the text_mark after the last character(and line) inserted. If there is a hash in the optional third argument then its the Shoes font style hash and no guarantee of being completely cross platform). 
 
-### text_edit.append (string, {font_properties])
+### text_edit_box.append (string, {font_properties])
   Appends string at the end of the buffer. By default, this scrolls the view up. 
 
-### text_edit.delete([text_range])
+### text_edit_box.delete([text_range])
   deletes characters from text_range. If no argument is given, text is deleted to 
 the left of the cursor mark (think backspace key). Returns a text_mark usable for undo or replace.
 
-### text_edit.get(text_range)
+### text_edit_box.get(text_range)
   returns the string for the text range.
 
-### text_edit.change {|self, _keycode_|}
+### text_edit_box.change {|self, _keycode_|}
  This proc {} is different from Shoes edit_box. Its called with an arg that is the utf8 character before actually modifying the contents. Shoes will respond to the return of the proc {}. Returning `true` will insert the _keycode_  where ever the cursor mark is. Return false or nil means Shoes won't insert the character. You might use this to implement your own definition of function keys behavior or only allowing numerals or... 
 
-### text_edit.scroll_to_mark(text_mark)
+### text_edit_box.scroll_to_mark(text_mark)
   moves the widget view so the given text_mark is visible. Does not change the cursor text_mark
 
-### text_edit.scroll_to_end
+### text_edit_box.scroll_to_end
   Like calling scroll_to_mark(text_edit.last)
 
 **Edit History**
