@@ -1,6 +1,7 @@
-
 ## text_edit_box
 This is a **proposed** design for a new widget that might appear in 3.3.2 (or later). It would look similar to a Shoes edit_box but it is more complicated and feature rich. **This would not** replace edit_box.
+
+This is [issue 144](https://github.com/Shoes3/shoes3/issues/144)
 
 When writing the show_console code for Shoes 3.2.24 and then rewriting it as Shoes.terminal in Shoes 3.3.2,  I used Gtk Widgets and OSX facilities that Shoes does not have a mappings to some very rich capabilities and that's OK for the consoles. The console is just barely connected to Shoes. I was also struck by the common things I saw in the [GtkTextView](https://developer.gnome.org/gtk3/stable/TextWidget.html) widget and NSTextField + some Cocoa delegaters/protocols.  Could they merged into a new Shoes widget with it's own unique methods and simplified a bit (the native API's are huge)?
 
