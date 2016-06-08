@@ -35,7 +35,7 @@ nsis is the installer builder. [Get it here.](http://code.google.com/p/unsis/dow
 Now it gets ugly. There's a couple of ways to do this correctly and many ways to get it wrong. Expect trouble. Dependencies are Libraries (.dll) and Header files (.h). and other Windows required stuff. You need a directory to put the stuff in. I use E:\shoesdeps\mingw. If you want to use C:\shoesstuff or c:\sandbox that's your choice. It would be best not to use a space in the names. OK?  Where ever it is, lets call it DEPSDIR for short. 
 
 ### Easy way
-Download the pre-compiled libraries and headers [from here.](ttp://shoes.mvmanila.com/public/shoesdeps/mingw/ming-Shoes-3.3.1.tar.gz) It will expand into a `ShoesDeps` directory. Thats is your DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or two later to enter that information. 
+Download the pre-compiled libraries and headers [from here.](http://shoes.mvmanila.com/public/shoesdeps/mingw/ming-Shoes-3.3.1.tar.gz) It will expand into a `ShoesDeps` directory. Thats is your DEPSDIR, `e:\projects\shoesdeps\mingw` for me. Remember where that is - we need to edit a file or two later to enter that information. 
 
 Skip past the Hard way discussion(s).
 ### Hard way
