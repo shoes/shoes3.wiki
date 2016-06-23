@@ -21,8 +21,6 @@ The script above was minimal. In 3.3.2 we will have one that is better, in many 
 APPPATH="/Users/ccoupe/build/xmavericks/Shoes.app/Contents/MacOS"
 SHOES_RUBY_ARCH="x86_64-darwin14"
 THISDIR=`pwd`
-ARGC=$#
-#echo "ARGC = $ARGC"
 FLAGS=""
 SCRIPT=""
 OPTIND=1
@@ -42,12 +40,15 @@ else
   if [[ -n $1 ]]; then
     #echo "found " $1
     SCRIPT=$1
+    if [[ -z $FLAGS ]] ; then
+      FLAGS='-f'  # consider this a hack until shoes.rb is fixed for OSX
+    fi
   fi
   if [[ -n $SCRIPT ]] && (! [[ $SCRIPT =~ ^/.* ]]); then
     SCRIPT="$THISDIR/$SCRIPT"
   fi
 fi
-#echo "using shoes-bin $FLAGS $SCRIPT" 
+echo "using shoes-bin $FLAGS $SCRIPT" 
 unset DYLD_LIBRARY_PATH
 DYLD_LIBRARY_PATH="$APPPATH" PANGO_RC_FILE="$APPPATH/pangorc" SHOES_RUBY_ARCH="$SHOES_RUBY_ARCH" $APPPATH/shoes-bin $FLAGS $SCRIPT
 ```
