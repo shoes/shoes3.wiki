@@ -14,7 +14,7 @@ That example uses the Shoes I downloaded and expanded in my Downloads folder. No
 Since you can create as many cshoes as you like and place them all over you directories and they are hard-coded to where you installed Shoes, if you decide to move Shoes later, then all those old cshoes scripts will not work. Of course, if you put cshoes in /usr/local/bin and it pointed to /Applications/Shoes.app then you'd only have one copy that worked in all your projects. As a command line commando you knew that.
 
 **Update: 2016-06-22**
-The script above was minimal. In 3.3.2 we will have one that is better, in many ways. For one, it doesn't use `open` which means that the Shoes app is attached to the launching terminal so STDOUT and STDERR still work. This is useful for some scriptwriters and much more like Linux and Windows.  It also parses the command line more intelligently before calling Shoes. That said, bash is not a language I know well and delays on Shoes 3.3.2 are large. Here's a listing so might find useful
+The script above was minimal. In 3.3.2 we will have one that is better, in many ways. For one, it doesn't use `open` which means that the Shoes app is attached to the launching terminal so STDOUT and STDERR still work. This is useful for some scriptwriters and much more like Linux and Windows.  It also parses the command line more intelligently before calling Shoes. That said, bash is not a language I know well and delays on Shoes 3.3.2 are large. Here's a listing you might find useful
 ```sh
 #!/bin/sh
 # next two lines generated
