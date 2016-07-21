@@ -7,10 +7,11 @@ if ARGV.find_index('-me')
     require 'byebug'
     byebug
 end
-
 ```
 and then start shoes from the command line (cshoes.exe) `$> cshoes.exe myscript.rb -- -me` if you want debugging
 and `cshoes.exe myscript.rb` if you don't want debugging.
+
+Once you get the byebug prompt you'll want to set a breakpoint - possibly the first line of the Shoes.app block? Remember that Shoes.app is a {block} if you skip over it with a 'next' your program will run normally. But, you do not want to 'step' into Shoes.app. Trust me - you'll be deep inside Shoes if you do. Set a breakpoint at some line of interest **inside** your Shoes.app block and then 'c', (continue) past the Shoes.app line.
  
 **[end update]**
 
