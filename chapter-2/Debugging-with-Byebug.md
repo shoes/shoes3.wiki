@@ -1,3 +1,18 @@
+**[Update July, 21, 2016]** 
+
+Current versions of Shoes includes byebug v8.0.2 which changes how Shoes can use it. The remote debugger describe later works fine but is a little hard to setup.  The easier way, IMO is too ignore that -d switch on the command line
+and modify your main script (aka myscript.rb)  with these lines added to the top:
+```ruby
+if ARGV.find_index('-me')
+    require 'byebug'
+    byebug
+end
+
+```
+and then start shoes from the command line (cshoes.exe) `$> cshoes.exe myscript.rb -- -me` if you want debugging
+and `cshoes.exe myscript.rb` if you don't want debugging. 
+**[end update]**
+
 Shoes 3.2.23 has the capability for debugging Ruby (shoes scripts) Step in, step out, set breakpoints.  That kind of debugging. It's a bit clunky and it may not be what you think you want but you didn't have anything before so let's it call a partial win for the good guys. We use [byebug](https://github.com/deivid-rodriguez/byebug/blob/master/GUIDE.md) 
 
 There are multiple ways to invoke the debugger. One method does it from the command line (the best way and easiest) but you can also invoke the remote debugger facilities - harder to do and has some limitations.
