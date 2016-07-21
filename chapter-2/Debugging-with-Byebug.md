@@ -10,7 +10,8 @@ end
 
 ```
 and then start shoes from the command line (cshoes.exe) `$> cshoes.exe myscript.rb -- -me` if you want debugging
-and `cshoes.exe myscript.rb` if you don't want debugging. 
+and `cshoes.exe myscript.rb` if you don't want debugging.
+ 
 **[end update]**
 
 Shoes 3.2.23 has the capability for debugging Ruby (shoes scripts) Step in, step out, set breakpoints.  That kind of debugging. It's a bit clunky and it may not be what you think you want but you didn't have anything before so let's it call a partial win for the good guys. We use [byebug](https://github.com/deivid-rodriguez/byebug/blob/master/GUIDE.md) 
