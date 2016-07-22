@@ -1,6 +1,6 @@
 **[Update July, 21, 2016]** 
 
-Current versions of Shoes includes byebug v8.0.2 which changes how Shoes can use it. The remote debugger describe later works fine but is a little hard to setup.  The easier way, IMO is to ignore that -d switch on the command line
+Current versions of Shoes includes byebug v8.2.2 which changes how Shoes can use it. The remote debugger describe later works fine but is a little hard to setup.  The easier way, IMO is to ignore that -d switch on the command line
 and modify your main script (aka myscript.rb)  with these lines added to the top:
 ```ruby
 if ARGV.find_index('-me')
