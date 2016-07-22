@@ -1,20 +1,38 @@
 **[Update July, 21, 2016]** 
 
-Current versions of Shoes includes byebug v8.2.2 which changes how Shoes can use it. The remote debugger describe later works fine but is a little hard to setup.  The easier way, IMO is to ignore that -d switch on the command line
-and modify your main script (aka myscript.rb)  with these lines added to the top:
+Current versions of Shoes include byebug v8.2.2 which changed how Shoes can use it. The remote debugger described below works fine but is a little hard to setup.  The easier way, IMO is to ignore that -d switch on the command line
+(warning! It might go away soon) and modify your main script. Here's a simple script - myscript.rb for this example.
 ```ruby
+# some tests of debugging
+puts "Starting #{ARGV} __FILE__ #{__FILE__}"
 if ARGV.find_index('-me')
     require 'byebug'
     byebug
 end
+one = 1
+two = "two"
+
+Shoes.app do
+  stack do
+    para one
+    para two
+    flow do
+      button "rdb" do
+        require 'byebug'
+        byebug
+        para "rdb: #{one} #{two}"
+      end
+    end
+  end
+end
 ```
 and then start shoes from the command line (cshoes.exe) `$> cshoes.exe myscript.rb -- -me` if you want debugging
-and `cshoes.exe myscript.rb` if you don't want debugging.
+and `cshoes.exe myscript.rb` if you don't want debugging. '-me' is whatever string you and your script agree on. Everything after `--` is passed into ARGV[]
 
-Once you get the byebug prompt you'll want to set a breakpoint - possibly the first line of the Shoes.app block? Remember that Shoes.app is a {block} if you skip over it with a 'next' your program will run normally. But, you do not want to 'step' into Shoes.app. Trust me - you'll be deep inside Shoes if you do. Set a breakpoint at some line of interest **inside** your Shoes.app block and then 'c', (continue) past the Shoes.app line.
+Once you get the byebug prompt you'll want to set a breakpoint - possibly the first line of the Shoes.app block? Remember that Shoes.app is a {block} if you skip over it with a 'next' your program will run normally. But,** you do not want** to 'step' into Shoes.app. Trust me - you'll be deep inside Shoes if you do. Set a breakpoint at some line of interest **inside** your Shoes.app block and then 'c', (continue) past the Shoes.app line and hit your breakpoint.
 
-A few more comments: As of Shoes 3.3.2, you **can't** use irb or pry from the byebug console. It looks like a load path problem and that's a delicate dance with Shoes with lots of ways to get things wrong and not learn about the error for years.  As we say, _Shoes is not Ruby, it only looks like it._ Neither irb or byebug were designed to be inside an embedded Ruby so getting them work to with Shoes/byebug might be an intellectual challenge you can take on. If you've looked at the Shoes built-in irb then you know even it doesn't make Shoes things into simple Ruby. 
- 
+A few more comments: As of Shoes 3.3.2, you **can't** use irb or pry from the byebug console. It looks like a load path problem to me and that's a delicate dance with Shoes with lots of ways to get things wrong and not learn about the error for years.  As we say, _Shoes is not Ruby, it only looks like it._ Neither irb or byebug were designed to be inside an embedded Ruby so getting them work to with Shoes/byebug might be an intellectual challenge you can take on. If you've looked at the Shoes built-in irb then you know even it doesn't make Shoes things into simple Ruby. 
+
 **[end update]**
 
 Shoes 3.2.23 has the capability for debugging Ruby (shoes scripts) Step in, step out, set breakpoints.  That kind of debugging. It's a bit clunky and it may not be what you think you want but you didn't have anything before so let's it call a partial win for the good guys. We use [byebug](https://github.com/deivid-rodriguez/byebug/blob/master/GUIDE.md) 
