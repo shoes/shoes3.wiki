@@ -33,6 +33,8 @@ Once you get the byebug prompt you'll want to set a breakpoint - possibly the fi
 
 A few more comments: As of Shoes 3.3.2, you **can't** use irb or pry from the byebug console. It looks like a load path problem to me and that's a delicate dance with Shoes with lots of ways to get things wrong and not learn about the error for years.  As we say, _Shoes is not Ruby, it only looks like it._ Neither irb or byebug were designed to be inside an embedded Ruby so getting them work to with Shoes/byebug might be an intellectual challenge you can take on. If you've looked at the Shoes built-in irb then you know even it doesn't make Shoes things into simple Ruby. 
 
+Try removing that 'byebug' and require from the button push and set a breakpoint to the para call. 'c' and press the rdb button. 
+
 **[end update]**
 
 Shoes 3.2.23 has the capability for debugging Ruby (shoes scripts) Step in, step out, set breakpoints.  That kind of debugging. It's a bit clunky and it may not be what you think you want but you didn't have anything before so let's it call a partial win for the good guys. We use [byebug](https://github.com/deivid-rodriguez/byebug/blob/master/GUIDE.md) 
