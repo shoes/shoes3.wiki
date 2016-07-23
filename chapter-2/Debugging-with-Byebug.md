@@ -35,7 +35,7 @@ A few more comments: As of Shoes 3.3.2, you **can't** use irb or pry from the by
 
 **[end update]**
 
-**[update July 23, 2016]**
+**[Update July 23, 2016]**
 Shoes 3.3.2 treats the `-d` flag _specially_ If you're going to use on the command line, it must be the first arg - any following args and flags are just normal Shoes arguments.  Pay attention! `-d` will start byebug at the very beginning of Shoes (in shoes.rb), in Ruby you may not want to know about. Don't panic!.  `-d` has no idea what the other args are. This is by design -- it's a feature, not a bug.
 
 So, if you do `cshoes.exe -d myscript.rb` you will have use byebug commands to set a breakpoint in myscript.rb and `c` continue on to whatever causes execution to get the breakpoint. Note: byebug (and Shoes) doesn't always know where you script it so you may need absolute path names for the `b` command.
