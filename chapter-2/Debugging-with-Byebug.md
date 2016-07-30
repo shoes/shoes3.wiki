@@ -61,6 +61,10 @@ Of course that break point won't be reached until you actually click the button.
 
 It is strongly suggested to not use byebugs 'irb'. If you do and it complains about exit and quit alias, you can get back to byebug with a ^D keystroke. There is special place in hell if you try 'irb' at the very first byebug prompt when it's deep in Shoes startup. Don't be that person - set a breakpoint and continue.
 
+**CAUTION:**
+If your script uses exit or quit methods to terminate Shoes instead of the better Shoes.quit you may find that it
+doesn't work when debugging. Use the window close button and modify your script to call Shoes.quit.
+
 The other way of debugging is to explicitly ask for byebug in your script and you make it conditional on the command line arguments. If you start your Shoes app with a double click then the only argument is the script name (or perhaps nothing in the args - OSX). That's good for normal. Since you want to debug and that requires a terminal/console then you can add a small amount of Ruby in your script and call it differently.
 
 Add this at the very top of your main Shoes script (myscript.rb for this example)
