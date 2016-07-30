@@ -1,5 +1,7 @@
 **[update July, 29, 2016]**
-In Shoes 3.3.2 we have only two ways to debug a script. Both of them require a command line launch so use cshoes.exe on Windows or create a cshoes.sh script in OSX via the Cobbler (maintain shoes from the splash gets to cobbler). 
+
+Shoes has had some byebug capability since 3.2.25 but it was pretty difficult to use and pretty clunky. 
+In Shoes 3.3.2 we have two ways to debug a script. Three ways in try the remote debugger but that adds nothing but confusion so pretend it doesn't exist. all of them require a command line launch so use cshoes.exe on Windows or create a cshoes.sh script in OSX via the Cobbler (maintain shoes from the splash gets to cobbler) or the Linux equivalent. 
 
 For example, given a 'foo.rb' that looks like
 ```ruby
@@ -20,7 +22,7 @@ Shoes.app do
   end
 end
 ```
-Then start debugging with `cshoes.exe -d foo.rb` -- you will get terminal that looks like
+Then start debugging with `cshoes.exe -d foo.rb` -- you will get s terminal that looks like
 ```sh
 [12, 21] in /home/ccoupe/Projects/shoes3/lib/shoes.rb
    12: else
@@ -35,7 +37,7 @@ Then start debugging with `cshoes.exe -d foo.rb` -- you will get terminal that l
    21:   %w(UTF_7 UTF_16BE UTF_16LE UTF_32BE UTF_32LE).each do |enc|
 (byebug) 
 ```
-This is actually inside Shoes.rb. Where you may not want to be. **You must** set a breakpoint in your script and then continue Shoes until it gets to that breakpoint. Pretend we want to debug that Quit button behavior
+This is actually deep inside Shoes.rb. Where you may not want to be. **You must** set a breakpoint in your script and then continue Shoes until it gets to that breakpoint. Pretend we want to debug that Quit button behavior
 ```
 (byebug) b foo.rb:13
 Successfully created breakpoint with id 1
