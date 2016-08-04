@@ -31,3 +31,19 @@ The gui display:
 
 What does it mean? 
 
+You have to be **very** careful interpeting the results. On Windows, we can't 
+get the cpu time per method call. Just the wall clock time which includes how
+long it takes you to manipulate. OSX and Linux do get the cpu time for the process.
+Take it up with the MSFT and Ruby folks. God Speed. 
+
+Count is the number of calls and draw is always going to be near the vote count.
+I suggest `Method Time` or mtime is where you want to look. `Total Time` or t-time
+is a little confusing since it includes all the time in methods below it. 
+The text report does compute ms per call which can point to the real problem. 
+Remember - on Windows that's wall clock time not cpu time. 
+
+In this example svghandle is the pig. I knew that before profiling. If your Shoes app
+uses sqlite3 you'll want to think really hard about what is being measured and
+not measured on what platforms.
+
+
