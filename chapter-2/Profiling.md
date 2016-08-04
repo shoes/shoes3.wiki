@@ -22,7 +22,7 @@ The sampled app window tends to be centered on the screen and covering the
 Profiler screen. Move the Profiler to the side before starting or move sampled
 window until you can see the End Profile button.
 
-Here's the beginning shot for the test display
+Here's the beginning shot for the text report:
 ![profile-text](https://cloud.githubusercontent.com/assets/222691/17391634/ef25890a-59d4-11e6-8a25-057fa38ff0cd.png)
 
 
@@ -33,8 +33,9 @@ What does it mean?
 
 You have to be **very** careful interpeting the results. On Windows, we can't 
 get the cpu time per method call. Just the wall clock time which includes how
-long it takes you to manipulate. OSX and Linux do get the cpu time for the process.
-Take it up with the MSFT and Ruby folks. God Speed. 
+long it takes you to manipulate your buttons and navigate around. OSX and 
+Linux do get the cpu time for the process but there is still some slop in there.
+Take the clock time problem up with MSFT. And the Ruby. May the force be with you! 
 
 Count is the number of calls and draw is always going to be near the vote count.
 I suggest `Method Time` or mtime is where you want to look. `Total Time` or t-time
