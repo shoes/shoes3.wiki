@@ -1,0 +1,1 @@
+Shoes does have a simple profiler that can help you locate often used code and time consuming code. This is only available when run from the command line 
