@@ -36,4 +36,6 @@ so that's why we had to to copy paris.svg.
 
 ![screenshot from 2016-04-02 20 21 19](https://cloud.githubusercontent.com/assets/222691/14230387/a9aac3be-f911-11e5-8c9d-2a6263804aae.png)
 
-After you look at the code, one could easily imagine doing some more statistics or different presentations or saving the data to a file and then running different stats. 
+After you look at the code, one could easily imagine doing some more statistics or different
+presentations or saving the data to a file and then running different stats or presentations
+from the stored data. 

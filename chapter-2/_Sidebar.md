@@ -9,6 +9,7 @@ In This Section:
 * [[Gems]]
 * [[Cobbler]]
 * [[Debugging with Byebug]]
+* [[Profiling]]
 * [[Developers Tools]]
 * [[Shoes is not Ruby]]
 * [[Poking in Shoes.app]]
