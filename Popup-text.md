@@ -1,7 +1,7 @@
 Another useful Shoes widget is the *Popup*. 
 
 * If you already know Shoes, popup is meant to be a hidden slot that dynamically moves and presents information about Canvas elements chosen by the developer.
-* If you dont know shoes, imagine that popup is that you are in a mute Charlie Chaplin movie and the popup is that guy holding a sign with what happens in the situation. Basically a situation is the object and the sign is the message presented.
+* If you dont know shoes, imagine that you are in a mute Charlie Chaplin movie and the Popup is that guy holding a sign with what happens in the situation. Basically a situation is the object and the sign is the message presented.
 
 Enough with the talk lets start with the real stuff. 
 
