@@ -13,9 +13,9 @@ end
 That is about as minimal as we can get. It looks like this:
 ![foo1](https://cloud.githubusercontent.com/assets/222691/18075210/fdfecada-6e2f-11e6-8d62-3177925c789a.png)
 
-You'll notice that there are two parts. Creating the plot widget and saving it as @grf and adding the array to that @grf You can create the widget with out adding and data series to display and in truth, you could use `@grf = plot 600, 400, {}` but that's boring and the fun is in the {options} which we'll get to soon after a brief (?) discussion about that `add {}`
+You'll notice that there are two parts. Creating the plot widget and saving it as @grf and adding the array to that @grf. You can create the widget with out adding a data series to display so in truth, you could use `@grf = plot 600, 400, {}` but that's boring and the fun is in the {options} which we'll get to soon after a brief (?) discussion about that `add {}`
 
-You can graph multiple data series (up to 6). The {options} for **add** are important and not so obvious.  I call them "data series" because there is more information needed than just an Ruby array of values. For example, what if you wanted your own x-axis labels instead of the generated 1,2,3?
+You can graph multiple data series (up to 6). The {options} for **add** are important and not so obvious.  I call them "data series" because there is more information needed than just a Ruby array of values. For example, what if you wanted your own x-axis labels instead of the generated 1,2,3...?
 ```ruby
 Shoes.app width: 620, height: 500 do
   @values1 = [24, 22, 10, 13, 20, 8, 22]
@@ -26,12 +26,16 @@ Shoes.app width: 620, height: 500 do
        name: "foobar", minv: 6, maxv: 26
 end
 ```
-It's a major mistake if you don't have enough strings in the x observations (xobs: array) as you do in the value: array. Since xobs[] are strings they could be anything. Perhaps a Date or Time string? - up to you. You should have as many xobs[] and values[] as that num_obs: says. Yes, num_obs: is mandatory. Shoes will auto-size the data points (observations) to the range given. I could have used `minv: @values1.min, maxv: @values1.max` but specifying my own range is a very useful thing if your plot has two data series attached with very different scales. Shoes.plot
+It's a major mistake if you don't have enough strings in the x observations (xobs: array) as you do in the value: array. Since xobs[] are strings they could be anything. Perhaps a Date or Time string? - up to you. You should have as many xobs[] and values[] as that num_obs: says. Yes, num_obs: is mandatory. Shoes will auto-size the data points (observations) to the range given. I could have used `minv: @values1.min, maxv: @values1.max` but specifying my own range is a very useful thing if your plot has two data series attached with very different scales. 
 
-The first data series **add**ed to the plot also controls what is displayed in the x-axis (there is only one of those) and will control the number of ticks marks drawn on the left side y-axis. Ticks? I don't see any ticks? `auto_grid: true`
+Inside Shoes, each plot.add adds to an array so the first data series is 0 and the second is 1. Give the data series a name: "string". Mandatory. It displays in the legend part of the box.
+
+The first data series **add**ed to the plot also controls what is displayed in the x-axis (there is only one of those) and will control the number of ticks marks and labels drawn on the left side and right side y-axis. Ticks? I don't see any ticks? Add `auto_grid: true` to the **plot** creation.
 ```ruby
   @grf = plot 600, 400, title: "My Graph", caption:  "my caption could be long", 
     font: "Helvetica", auto_grid: true
 ```
 ![foo2](https://cloud.githubusercontent.com/assets/222691/18076413/f1120bba-6e3a-11e6-9e47-dc41ac41a3c0.png)
 
+It might be more clear about plot vs add options with a program that create two data series.
+![foo-3](https://cloud.githubusercontent.com/assets/222691/18076928/0f3a718c-6e3f-11e6-8c17-5fa53c840561.png)
