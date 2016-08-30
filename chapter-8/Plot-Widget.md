@@ -40,7 +40,7 @@ The first data series **add**ed to the plot also controls what is displayed in t
 Let's use many of the options for plot and add options with a program that creates two data series, one of which has a missing value (it's nil) and an xobs is nil too.
 ![foo-3](https://cloud.githubusercontent.com/assets/222691/18076928/0f3a718c-6e3f-11e6-8c17-5fa53c840561.png)
 
-Here is its:
+Here it is:
 ```ruby
 # good-graph.rb ?
 Shoes.app width: 620, height: 610 do
@@ -102,7 +102,7 @@ Now you can see why you have to give a name (a long_name is optional) to each da
 
 **[Aug-29-2016]** 
 
-Names and things could change. **It's only a beta!**. Try setting :missing to "min" or "max",  the default is "skip" when creating the plot.
+Names and things could change. **It's only a beta!**. Try setting :missing to "min" or "max",  the default is "skip" when creating the plot. One could also imagine that click, hover, and keydown Shoes events might return something useful. 
 
 Adding data points or chopping data points doesn't work unless you cover the window with a different window. You might imagine that is a big bug I want to fix soon. Correct.
 
