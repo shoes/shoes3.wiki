@@ -12,4 +12,5 @@ of it to have fun with Shoes. Complexity has section numbers
 * [[5.0 Building Shoes]]
 * [[6.0 Inside Shoes]]
 * [[7.0 Contributed Tips]]
+* [[8.0 New Widgets]]
 * [[Appendix-1 Wiki Organization]]
