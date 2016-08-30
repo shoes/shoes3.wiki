@@ -100,6 +100,9 @@ end
 ```
 Now you can see why you have to give a name (a long_name is optional) to each data series. They are displayed in the legend and colored to match the data series. Look harder and you can see that a script can get the Shoes internal data series index from the name, and the number of series.
 
-[Aug-29-2016] names and things could change. **It's only a beta!**. Try setting :missing to "min" or "max",  the default is "skip" when creating the plot.
+**[Aug-29-2016]** 
+Names and things could change. **It's only a beta!**. Try setting :missing to "min" or "max",  the default is "skip" when creating the plot.
+
+Adding data points or chopping data points doesn't work unless you cover the window with a different window. You might imagine that is a big bug I want to fix soon. Correct.
 
 I do think I can add export/save methods like the svg widget has if you want a png/ps/pdf/svg file but we're a long ways from that.
