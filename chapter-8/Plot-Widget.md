@@ -1,3 +1,15 @@
-Base plot widget page.
+Drawing a graph or a chart or a plot? Shoes 3.3.2 (beta r2649 or better) has a plot widget. It **is not** a replacement for programs like gnuplot or other professional quality programs. Shoes has a limited set of options and they don't alway work as you might expect. That's why this wiki page exists.
 
-nothing here yet
+Assume we have an array of numbers and we want to plot them. 
+```ruby
+Shoes.app width: 620, height: 500 do
+  @values1 = [24, 22, 10, 13, 20, 8, 22]
+  @grf = plot 600, 400, title:"My Graph", caption:  "my caption could be long", 
+    font: "Helvetica"
+  @grf.add num_obs: @values1.size, values: @values1,
+       name: "foobar", minv: 6, maxv: 26
+end
+```
+That is about as minimal as we can get. It looks like this:
+![foo1](https://cloud.githubusercontent.com/assets/222691/18075210/fdfecada-6e2f-11e6-8d62-3177925c789a.png)
+
