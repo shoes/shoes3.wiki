@@ -15,6 +15,23 @@ That is about as minimal as we can get. It looks like this:
 
 You'll notice that there are two parts. Creating the plot widget and saving it as @grf and adding the array to that @grf You can create the widget with out adding and data series to display and in truth, you could use `@grf = plot 600, 400, {}` but that's boring and the fun is in the {options} which we'll get to soon after a brief (?) discussion about that `add {}`
 
-You can graph multiple data series (up to 6). The {options} for **add** are important and not so obvious.  I call them "data series" because there is more information needed than just an Ruby array of values. 
+You can graph multiple data series (up to 6). The {options} for **add** are important and not so obvious.  I call them "data series" because there is more information needed than just an Ruby array of values. For example, what if you wanted your own x-axis labels instead of the generated 1,2,3?
+```ruby
+Shoes.app width: 620, height: 500 do
+  @values1 = [24, 22, 10, 13, 20, 8, 22]
+  @x_axis1 = ['a','b','c','d','e','f', 'g']
+  @grf = plot 600, 400, title:"My Graph", caption:  "my caption could be long", 
+    font: "Helvetica"
+  @grf.add num_obs: @values1.size, values: @values1, xobs: @x_axis1,
+       name: "foobar", minv: 6, maxv: 26
+end
+```
+It's a major mistake if you don't have enough strings in the x observations (xobs: array) as you do in the value: array. Since xobs[] are strings they could be anything. Perhaps a Date or Time string? - up to you. You should have as many xobs[] and values[] as that num_obs: says. Yes, num_obs: is mandatory. Shoes will auto-size the data points (observations) to the range given. I could have used `minv: @values1.min, maxv: @values1.max` but specifying my own range is a very useful thing if your plot has two data series attached with very different scales. Shoes.plot
 
+The first data series **add**ed to the plot also controls what is displayed in the x-axis (there is only one of those) and will control the number of ticks marks drawn on the left side y-axis. Ticks? I don't see any ticks? `auto_grid: true`
+```ruby
+  @grf = plot 600, 400, title: "My Graph", caption:  "my caption could be long", 
+    font: "Helvetica", auto_grid: true
+```
+![foo2](https://cloud.githubusercontent.com/assets/222691/18076413/f1120bba-6e3a-11e6-9e47-dc41ac41a3c0.png)
 
