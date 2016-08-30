@@ -37,8 +37,10 @@ The first data series **add**ed to the plot also controls what is displayed in t
 ```
 ![foo2](https://cloud.githubusercontent.com/assets/222691/18076413/f1120bba-6e3a-11e6-9e47-dc41ac41a3c0.png)
 
-Lets use many of the options for plot and add options with a program that create two data series, one of which has a missing value (it's nil) and and xobs is nil too.
+Let's use many of the options for plot and add options with a program that creates two data series, one of which has a missing value (it's nil) and an xobs is nil too.
 ![foo-3](https://cloud.githubusercontent.com/assets/222691/18076928/0f3a718c-6e3f-11e6-8c17-5fa53c840561.png)
+
+Here is its:
 ```ruby
 # good-graph.rb ?
 Shoes.app width: 620, height: 610 do
@@ -96,4 +98,8 @@ Shoes.app width: 620, height: 610 do
   end
 end
 ```
-Now you can see why you have to give a name to each data series. 
+Now you can see why you have to give a name (a long_name is optional) to each data series. They are displayed in the legend and colored to match the data series. Look harder and you can see that a script can get the Shoes internal data series index from the name, and the number of series.
+
+[Aug-29-2016] names and things could change. **It's only a beta!**. Try setting :missing to "min" or "max",  the default is "skip" when creating the plot.
+
+I do think I can add export/save methods like the svg widget has if you want a png/ps/pdf/svg file but we're a long ways from that.
