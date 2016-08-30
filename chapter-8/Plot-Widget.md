@@ -105,4 +105,4 @@ Names and things could change. **It's only a beta!**. Try setting :missing to "m
 
 Adding data points or chopping data points doesn't work unless you cover the window with a different window. You might imagine that is a big bug I want to fix soon. Correct.
 
-I do think I can add export/save methods like the svg widget has if you want a png/ps/pdf/svg file but we're a long ways from that.
+I thing it is possible add export/save methods like the svg widget has if you want a png/ps/pdf/svg file but there is more to do before that.
