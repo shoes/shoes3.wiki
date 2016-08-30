@@ -4,7 +4,7 @@ Assume we have an array of numbers and we want to plot them.
 ```ruby
 Shoes.app width: 620, height: 500 do
   @values1 = [24, 22, 10, 13, 20, 8, 22]
-  @grf = plot 600, 400, title:"My Graph", caption:  "my caption could be long", 
+  @grf = plot 600, 400, title: "My Graph", caption:  "my caption could be long", 
     font: "Helvetica"
   @grf.add num_obs: @values1.size, values: @values1,
        name: "foobar", minv: 6, maxv: 26
@@ -12,4 +12,9 @@ end
 ```
 That is about as minimal as we can get. It looks like this:
 ![foo1](https://cloud.githubusercontent.com/assets/222691/18075210/fdfecada-6e2f-11e6-8d62-3177925c789a.png)
+
+You'll notice that there are two parts. Creating the plot widget and saving it as @grf and adding the array to that @grf You can create the widget with out adding and data series to display and in truth, you could use `@grf = plot 600, 400, {}` but that's boring and the fun is in the {options} which we'll get to soon after a brief (?) discussion about that `add {}`
+
+You can graph multiple data series (up to 6). The {options} for **add** are important and not so obvious.  I call them "data series" because there is more information needed than just an Ruby array of values. 
+
 
