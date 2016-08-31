@@ -107,3 +107,7 @@ Names and things could change. **It's only a beta!**. Try setting :missing to "m
 Adding data points or chopping data points doesn't work unless you cover the window with a different window. You might imagine that is a big bug I want to fix soon. Correct.
 
 I think it is possible add export/save methods like the svg widget has if you want a png/ps/pdf/svg file but there is more to do before that.
+
+**[Aug-30-2016]**
+
+There are two other options for the plot widget creation. Shoes doesn't know the pixel width of the 'typical' xobs string. By default it's somewhere around 6 characters but you do get situations where the auto_sizing needs help (depends on your data and strings, the size of the widget....). So { x_ticks: 4, y_ticks: 20} would only draw four vertical lines on the grid and 20 horizontal lines, for example. This also introduces it's own visual artifacts so you'll need to play with what works best for you.  
