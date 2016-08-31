@@ -1,44 +1,74 @@
-Hello everyone !
+Another useful Shoes widget is the *tooltip*. 
 
-I am working with shoes for some time and really wanted to contribute! I am not a developer so I am not sure if my tips will come in handy but still here they are!
+* If you already know Shoes, tooltip is meant to be a hidden slot that dynamically moves and presents information about Canvas elements chosen by the developer.
+* If you dont know shoes, imagine that you are in a mute Charlie Chaplin movie and the tooltip is that guy holding a sign with what happens in the situation. Basically a situation is the object and the sign is the message presented.
 
-I am currently writing a small app which has 140 elements, each of which require description pop up which had to be presented next to the mouse pointer.
+Enough with the talk lets start with the real stuff. 
 
-I tried a few things (most of them unsuccessful). At the end I reached the desired behavior with the code.
-There is a hidden flow/stack named @menu. It appears where the mouse pointer is!
+**1 Create the tooltip window.** 
 
-X and Y define the current element in array of arrays called @box, each box is 40x40 slot and may have image inside. The problem is that when empty no action should happen during interaction. When there is image there is also a hidden semi transparent bright hidden colour defined for the slot which brights the image when hovered (defined as array of arrays named @select ).
+Once created it is always present but hidden under the Canvas. It only appears when requested to do so. tooltip block is called by the **pop_up()** function.
+```Ruby
+Shoes.app width: 500, height: 500 do
+     @the_sign_guy = pop_up()
+end
+```
+Now you have nothing but an empty canvas and a hidden block sitting patiently.
 
-Another problem I stumbled upon is how to dynamically configure the the width and height of the @menu so the text fits. I figured out this by placing a formula which reconfigure the @menu parameters based on the length of the text (@description array).
+**2 Create an object or situation and make it use the sign.**
+ 
+Lets put an image on our canvas.
+```Ruby
+Shoes.app width: 500, height: 500 do
+     @the_sign_guy = pop_up()
+     @object_to_describe = image "#{DIR}/static/app-icon.png", :top => 40, :left => 60
+end
+```
+Now you have the hidden sign and an image which can be seen on the canvas.
+Make the image interact with the sign when hovered using the *show* method. It requires the following variables that relate to how and what it is presented.
+* text: "my text" - this is the message shown on the sign. It is defined as a string.
+* width: 300 - the width of the sign.
+* height: 50 - the height of the sign.
 
-At the end there is the toggle action which shows the pop up !
+Right now I want a sign to appear when your mouse cursor is on top of the picture.
+Launch the code below and check try it out.
 
-```ruby 
-motion do |L, T|
-		@move_left=L
-		@move_top=T
-    end
+```Ruby
+Shoes.app width: 500, height: 500 do
+     @the_sign_guy = pop_up()
+     @object_to_describe = image "#{DIR}/static/app-icon.png", :top => 40, :left => 60
+     @object_to_describe.hover do
+        @the_sign_guy.show text: "Got your shoes on?", width: 300, height: 50
+     end
+end 
+```
+**3 Keep the sign guy away.**
 
-    def skillz  x, y    
-		@box[x][y].hover do
-			unless @select[x][y]==nil then 
-				@menu.style width: 210+text.length/3, height: 90+(text.length/7)*3 
-				menu_left=@move_left; menu_top=@move_top;
-				if @move_left+@menu.width >= app.width+10 then menu_left=@move_left-@menu.width end
-				if @move_top+@menu.height >= app.height+10 then menu_top=@move_top-@menu.height end
-				@menu.move(menu_left, menu_top)
-				@select[x][y].toggle;
-				@menu.clear do 
-					background rgb(80,100,120,0.8)
-					border(ghostwhite, strokewidth: 2)
-					para "#{@description[x][y]}", justify: true, align: "center", stroke: white
-				end
-				timer(0.1) { @menu.toggle }
-			end		
-		end	
-		@box[x][y].leave {  unless @select[x][y]==nil then @select[x][y].toggle; @menu.toggle end }
-    end 
- ```
+If you tested the code above you may have noticed that when the sign appeared it stayed there forever. Tell him to go away. You can do this by using the *hide* method. Lets say I want the sign to go away when mouse cursor leaves the object.
 
-I hope this is helpful! 
-@dredknight
+```Ruby
+Shoes.app width: 500, height: 500 do
+     @the_sign_guy = pop_up()
+     @object_to_describe = image "#{DIR}/static/app-icon.png", :top => 40, :left => 60
+     @object_to_describe.hover do
+        @the_sign_guy.show text: "Got your shoes on?", width: 300, height: 50
+     end
+     @object_to_describe.leave do
+        @the_sign_guy.hide
+     end
+end 
+```
+
+**4 You want to get freaky?**
+
+You like the idea but default design sucks? We got you covered. There are a handful of optional settings the user can adjust. Here is the full list:
+*stroke: "green" - Changes message text colour
+*size: 15 - Changes message text size
+*font: "Vivaldi" - Changes message font
+*border: rgb(80,122,25,0.5) - Changes sign border colour 
+*background: rgb(30,30,30,0.5) - Changes sign background colour
+
+**5 Transparent sign**
+
+Having a transparency is done by making the border and background colour semi transparent. 
+You do this by editing the transparency variable when setting the RGB colour scheme (red,green,blue,**transparency** of the alpha channel). Once both are transparent have in mind that the background colour of the sign will be a mix between the Border and the Background colour. Most useful range for transparency are numbers between 0.4 and 0.6.
