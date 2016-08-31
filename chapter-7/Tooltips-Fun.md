@@ -7,10 +7,10 @@ Enough with the talk lets start with the real stuff.
 
 **1 Create the tooltip window.** 
 
-Once created it is always present but hidden under the Canvas. It only appears when requested to do so. tooltip block is called by the **pop_up()** function.
+Once created it is always present but hidden under the Canvas. It only appears when requested to do so. tooltip block is called by the **tooltip()** function.
 ```Ruby
 Shoes.app width: 500, height: 500 do
-     @the_sign_guy = pop_up()
+     @the_sign_guy = tooltip()
 end
 ```
 Now you have nothing but an empty canvas and a hidden block sitting patiently.
@@ -20,7 +20,7 @@ Now you have nothing but an empty canvas and a hidden block sitting patiently.
 Lets put an image on our canvas.
 ```Ruby
 Shoes.app width: 500, height: 500 do
-     @the_sign_guy = pop_up()
+     @the_sign_guy = tooltip()
      @object_to_describe = image "#{DIR}/static/app-icon.png", :top => 40, :left => 60
 end
 ```
@@ -35,7 +35,7 @@ Launch the code below and check try it out.
 
 ```Ruby
 Shoes.app width: 500, height: 500 do
-     @the_sign_guy = pop_up()
+     @the_sign_guy = tooltip()
      @object_to_describe = image "#{DIR}/static/app-icon.png", :top => 40, :left => 60
      @object_to_describe.hover do
         @the_sign_guy.show text: "Got your shoes on?", width: 300, height: 50
@@ -48,7 +48,7 @@ If you tested the code above you may have noticed that when the sign appeared it
 
 ```Ruby
 Shoes.app width: 500, height: 500 do
-     @the_sign_guy = pop_up()
+     @the_sign_guy = tooltip()
      @object_to_describe = image "#{DIR}/static/app-icon.png", :top => 40, :left => 60
      @object_to_describe.hover do
         @the_sign_guy.show text: "Got your shoes on?", width: 300, height: 50
