@@ -111,3 +111,15 @@ I think it is possible add export/save methods like the svg widget has if you wa
 **[Aug-30-2016]**
 
 There are two other options for the plot widget creation. Shoes doesn't know the pixel width of the 'typical' xobs string. By default it's somewhere around 6 characters but you do get situations where the auto_sizing needs help (depends on your data and strings, the size of the widget....). So { x_ticks: 4, y_ticks: 20} would only draw four vertical lines on the grid and 20 horizontal lines, for example. This also introduces it's own visual artifacts so you'll need to play with what works best for you.  
+
+**[Sep-01-2016]**
+
+There is a beta to match at the  [Usual place](http://walkabout.mvmanila.com/public/shoes/). 
+
+There's more options! If you don't like the default colors, you can specify your own using the predefined names in Shoes (Manual->Shoes->Color) when you **add** a _data series_ tp the plot with the {color: "shoes_color_string"} option.
+
+You can also set a wider line width for a _data series_ with { strokewidth: small-int }. Anything less that one will be set to one, otherwise it wouldn't be visible. 
+
+![plot-nubs](https://cloud.githubusercontent.com/assets/222691/18192452/8afc0fd4-7091-11e6-8086-b4fdbe66a35a.png)
+
+You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { nubs: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _nubs_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many).  A data series with lots of observations (values) will turn off the nub display.
