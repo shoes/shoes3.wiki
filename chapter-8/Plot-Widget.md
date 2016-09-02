@@ -122,4 +122,6 @@ You can also set a wider line width for a _data series_ with { strokewidth: smal
 
 ![plot-nubs](https://cloud.githubusercontent.com/assets/222691/18192452/8afc0fd4-7091-11e6-8086-b4fdbe66a35a.png)
 
-You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { nubs: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _nubs_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many).  A data series with lots of observations (values) will turn off the nub display.
+You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { nubs: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _nubs_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many).  A data series with lots of observations (values) will turn off the nub display. It just makes it slightly easier to visually find the point and figure out the data value.
+
+Clever people would notice that if they set_first and and set_last that would zoom or unzoom or scroll left or right and if you get too zoomy you'll get the nubs. But only if you ask for them. Design goal? 
