@@ -125,3 +125,11 @@ You can also set a wider line width for a _data series_ with { strokewidth: smal
 You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { nubs: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _nubs_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many - if width can handle 1/10 of the data - you can get nubs).  A data series with lots of observations (values) will turn off the nub display. It just makes it slightly easier to visually find the point and figure out the data value.
 
 Clever people would notice that if they set_first and and set_last that would zoom or unzoom or scroll left or right and if you get too zoomy you'll get the nubs. But only if you ask for them. Design goal? 
+
+**[Sep-02-2016]**
+
+methods set_first and set_last change the **display** of data points.  It does not change the size of values and xobs arrays. They change the display of every data series on the plot/graph. You use then to zoom in and scroll left or right. Expect a zoom method soon that sets both start and last. 
+
+redraw_to(index) is working, so lets mention why it exists and how to use it. It exists to append new data to the currently drawn data series - perhaps you've collected a data value in real time from a sensor or some web app. **IT IS VERY IMPORTANT** that you must append the data to the values array **and** [create] append **and** string for the xobs: array **for all** displayed data series **BEFORE** calling redraw_to. 
+
+Simply, redraw_to(index) sets the num_obs: of the plot and it **also** sets the plot's visual end_point (display) to the new position. If you're managing zooming or scrolling, you need to know that.
