@@ -133,3 +133,85 @@ methods set_first and set_last change the **display** of data points.  It does n
 redraw_to(index) is working, so lets mention why it exists and how to use it. It exists to append new data to the currently drawn data series - perhaps you've collected a data value in real time from a sensor or some web app. **IT IS VERY IMPORTANT** that you must append the data to the values array **and** [create] append **and** string for the xobs: array **for all** displayed data series **BEFORE** calling redraw_to. 
 
 Simply, redraw_to(index) sets the num_obs: of the plot and it **also** sets the plot's visual end_point (display) to the new position. If you're managing zooming or scrolling, you need to know that.
+
+**[Sep-04-2016]**
+
+Nearly done.  I've added a plot.zoom(first, last) method which is the preferred method for zooming, unzooming, or horizontal scrolling around. You do have to manage the first and last indexes yourself. See this code (grtest.rb) with deals with a csv file with 1000's of data points and date. Performance is quite good.
+```ruby
+require 'csv'
+
+
+def load_test (filename, vals, obvs)
+  hdr_name = ''
+  CSV.foreach(filename, 'r') do |row|
+      hdr_name = row[0]
+      dts = row[1].to_str
+      #y = dts[0..3].to_i
+      #m = dts[4..5].to_i
+      #d = dts[6..7].to_i
+      #dt = DateTime.new(y,m,d,16,0,0,'-4')
+      v = row[2].to_f
+      obvs << "#{dts[2..3]}-#{dts[4..5]}-#{dts[6..7]}"
+      vals << v
+  end
+  return hdr_name
+end
+
+Shoes.app width: 620, height: 610 do
+  @vals = []
+  @obvs = []
+  @name = ''
+  zooming = false;
+  zoom_beg = 0
+  zoom_end = 0;
+  stack do
+    flow do 
+      button "quit" do Shoes.quit end
+      button "load csv..." do 
+        #short_name = load_test "/home/ccoupe/Projects/JModel-1.4/ruby/tstest.csv",  @vals, @obvs
+        filename = ask_open_file
+        if filename 
+          short_name = load_test filename, @vals, @obvs
+          para "loaded #{@vals.size}"
+          @grf.add  num_obs: @vals.size, values: @vals, maxv: @vals.max * 1.01,
+              minv: @vals.min, name: short_name, xobs: @obvs, nubs: :true
+          zoom_end = @vals.size
+        end
+      end
+      button "in %25" do
+       range = zoom_end - zoom_beg
+       zoom_beg = (zoom_beg + (range * 0.125)).to_i
+       zoom_end = (zoom_end - (range * 0.125)).to_i
+       @grf.zoom zoom_beg, zoom_end
+      end
+      button "out %25" do
+        range = zoom_end - zoom_beg
+        zoom_beg = (zoom_beg - (range * 0.125)).to_i
+        zoom_end = (zoom_end + (range * 0.125)).to_i
+        @grf.zoom zoom_beg, zoom_end
+      end
+      button "reset" do
+        zoom_beg = 0
+        zoom_end = @vals.size
+        @grf.zoom zoom_beg, zoom_end
+      end
+    end
+    @grf = plot 600, 400,  title: "Test - ^SPX ", caption: "1993 Jan 4 to May 25",
+      x_ticks: 8, y_ticks: 10,  auto_grid: true
+  end
+end
+```ruby
+
+In this example I want to zoom in (25%) by upping the start index 12.5% and reducing the end index by 12.5%. zoom out just reverses that.  NOTE: 12.5% is going to be result in some rounding fun depending on the length of the data. You'll learn to ignore that because it's just not worth your effort. Then again, it will be your code and your data so go for it. The zoom method does have some bounds checking - you can't zoom any smaller than 3 data points
+
+One other recent enhancement is the plot.save_as method 
+````ruby
+      button "save as" do
+        file = ask_save_file
+        @grf.save_as file if file
+      end
+```
+Allows you to save the plot (aka) graph as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. 
+
+
+I
