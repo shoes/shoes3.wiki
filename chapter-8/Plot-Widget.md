@@ -40,64 +40,8 @@ The first data series **add**ed to the plot also controls what is displayed in t
 Let's use many of the options for plot and add options with a program that creates two data series, one of which has a missing value (it's nil) and an xobs is nil too.
 ![foo-3](https://cloud.githubusercontent.com/assets/222691/18076928/0f3a718c-6e3f-11e6-8c17-5fa53c840561.png)
 
-Here it is:
-```ruby
-# good-graph.rb ?
-Shoes.app width: 620, height: 610 do
-  #@values1 = [24, 22, 10, 13, 20, 8, 22]
-  #@x_axis1 = ['a','b','c','d','e','f', 'g']
-  @values1 = [24, 22, nil, 13, 20, 8, 22]
-  @x_axis1 = ['a','b',nil,'d','e','f', 'g']
-  @values2 = [200, 150, 75, 125, 75, 50, 125]
-  stack do
-    para "Plot Widget Demo"
-    flow do 
-      button "quit" do Shoes.quit end
-    end
-    widget_width = 600
-    widget_height = 400
-    @grf = plot widget_width, widget_height, title: "My Graph", caption: 
-      "Look at that! Booyah!!" , font: "Helvetica", auto_grid: true,
-      missing: "skip"
-    @grf.add num_obs: @values1.size, values: @values1, xobs: @x_axis1,
-       name: "foobar", minv: 6, maxv: 26 , long_name: "foobar Yy"
-    flow do 
-      button "add #2" do
-        @grf.add num_obs: @values2.size, values: @values2,
-          name: "bartab", minv: @values2.min, maxv: @values2.max
-      end
-      button "delete #2" do
-        @grf.delete(1)
-      end
-      button "drop two right" do
-        last = @grf.last
-        puts "chopping #{last} bye two"
-        @grf.set_last last-2
-      end
-      button "drop one left" do
-        @grf.set_first (@grf.first + 1)
-      end
-    end
-    button "Add points to #1" do
-      s2 = @grf.id("bartab")
-      @grf.delete(s2) if s2  # make sure only series1 is on screen
-      idx = @values1.size
-      m =  @values1.min
-      rng = @values1.max - m
-      i = 0
-      tmr = every(1) do
-        tmr.stop if i >= 5 
-        rv = rand(rng) + m
-        idx = idx + 1
-        @values1 << rv
-        @x_axis1 << idx.to_s
-        @grf.redraw_to(idx) #problematic
-        i = i + 1
-      end
-    end
-  end
-end
-```
+See [gr1.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr1.rb)
+
 Now you can see why you have to give a name (a long_name is optional) to each data series. They are displayed in the legend and colored to match the data series. Look harder and you can see that a script can get the Shoes internal data series index from the name, and the number of series.
 
 **[Aug-29-2016]** 
@@ -116,7 +60,7 @@ There are two other options for the plot widget creation. Shoes doesn't know the
 
 There is a beta to match at the  [Usual place](http://walkabout.mvmanila.com/public/shoes/). 
 
-There's more options! If you don't like the default colors, you can specify your own using the predefined names in Shoes (Manual->Shoes->Color) when you **add** a _data series_ tp the plot with the {color: "shoes_color_string"} option.
+There's more options! If you don't like the default colors, you can specify your own using the predefined names in Shoes (Manual->Shoes->Color) when you **add** a _data series_ to the plot with the {color: "shoes_color_string"} option.
 
 You can also set a wider line width for a _data series_ with { strokewidth: small-int }. Anything less that one will be set to one, otherwise it wouldn't be visible. 
 
@@ -216,11 +160,16 @@ Allows you to save the plot (aka) graph as a png, pdf, ps or svg. Just make sure
 
 Lots of options have been added since the last update!!
 
-You can fill the background with a Shoes color name. You can specify the color name for a data series.
+You can fill the background with a Shoes color name. You can specify the color name for a data series. While the
+default colors can be used, you probably want one from the Shoes pallet.
 
 In the option hash, you can specify `chart: "column"` (default is `chart: "line"). Here's two plot widgets
 [source: gr3.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr3.rb):
 ![bar-graph](https://cloud.githubusercontent.com/assets/222691/18612528/827e11b0-7d19-11e6-9609-f041c99b1931.png)
 Looking at the code, it draws the same data into two different plots widgets, one line chart and one column chart. 
+If you're paying attention, you'll notice there is no boundary box drawn around the column chart (aka plot). It's an option `{boundary_box: boolean}`, default is `:true".
 
+A note or two about column graphs: It would be _your mistake_ to cram too many bars in a small space. strokewidth: is how you specify the width of column. Refer to that Shoes code link. If a column value matches the given minimum value, there is no column to draw so set your min and max by hand. 
+
+[gr2.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr2.rb) shows how Shoes line chart can handle missing data points and missing observation labels. **Top Tip:** Fix your data. 
 
