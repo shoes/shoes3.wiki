@@ -214,10 +214,13 @@ Allows you to save the plot (aka) graph as a png, pdf, ps or svg. Just make sure
 
 **[Sep 17, 2016]**
 
-Lots of things have been added!!
+Lots of options have been added since the last update!!
+
+You can fill the background with a Shoes color name. You can specify the color name for a data series.
 
 In the option hash, you can specify `chart: "column"` (default is `chart: "line"). Here's two plot widgets
-
+[source: gr3.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr3.rb):
 ![bar-graph](https://cloud.githubusercontent.com/assets/222691/18612528/827e11b0-7d19-11e6-9609-f041c99b1931.png)
+Looking at the code, it draws the same data into two different plots widgets, one line chart and one column chart. 
 
 
