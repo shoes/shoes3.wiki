@@ -1,4 +1,6 @@
-Drawing a graph or a chart or a plot? Shoes 3.3.2 (beta r2649 or better) has a plot widget. It **is not** a replacement for programs like gnuplot or other professional quality programs. Shoes has a limited set of options and they don't alway work as you might expect. That's why this wiki page exists.
+Drawing a graph or a chart or a plot? Shoes 3.3.2 (beta r2649 or better) has a plot widget. It **is not** a replacement for programs like gnuplot, LibreOffice, OpenOffice, or other professional quality programs. Shoes has a limited set of options and they don't alway work as you might expect. You can always export your data to csv and using a better program to display the data.
+
+Now that you know what to do when disappointed. Let's have fun!
 
 Assume we have an array of numbers and we want to plot them. 
 ```ruby
