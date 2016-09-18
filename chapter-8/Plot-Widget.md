@@ -146,7 +146,7 @@ Shoes.app width: 620, height: 610 do
 end
 ```
 In this example I want to zoom in (25%) by upping the start index 12.5% and reducing the end index by 12.5%. zoom out just reverses that.  NOTE: 12.5% is going to be result in some rounding fun depending on the length of the data. You'll learn to ignore that because it's just not worth your effort. Then again, it will be your code and your data so go for it. The zoom method does have one bounds checks - you can't zoom any smaller than 3 data points
-
+ 
 One other recent enhancement is the plot.save_as method 
 ````ruby
       button "save as" do
@@ -163,7 +163,7 @@ Lots of options have been added since the last update!!
 You can fill the background with a Shoes color name. You can specify the color name for a data series. While the
 default colors can be used, you probably want one from the Shoes pallet.
 
-In the option hash, you can specify `chart: "column"` (default is `chart: "line"). Here's two plot widgets
+In the option hash, you can specify `chart: "column"` (default is `chart: "line"`). Here's two plot widgets
 [source: gr3.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr3.rb):
 ![bar-graph](https://cloud.githubusercontent.com/assets/222691/18612528/827e11b0-7d19-11e6-9609-f041c99b1931.png)
 Looking at the code, it draws the same data into two different plots widgets, one line chart and one column chart. 
