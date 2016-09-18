@@ -210,5 +210,14 @@ One other recent enhancement is the plot.save_as method
         @grf.save_as file if file
       end
 ```
-Allows you to save the plot (aka) graph as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. Impressive. There might be a performance or file size issue with vector 5000 dots draw on the screen. I can't fix that so I haven't tested that.
+Allows you to save the plot (aka) graph as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. Impressive. There might be a performance or file size issue with a 6 data series of 5000 data points each drawn on the screen. They draw just fine, but I haven't tried saving that to a vector fix because I can't fix whatever might be wrong with the file.
+
+**[Sep 17, 2016]**
+
+Lots of things have been added!!
+
+In the option hash, you can specify `chart: "column"` (default is `chart: "line"). Here's two plot widgets
+
+![bar-graph](https://cloud.githubusercontent.com/assets/222691/18612528/827e11b0-7d19-11e6-9609-f041c99b1931.png)
+
 
