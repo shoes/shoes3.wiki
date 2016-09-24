@@ -185,3 +185,10 @@ Many changes.
 * added chart: "scatter"
 * added chart: "timeseries"
 
+For now, timeseries is just a type of line chart, but click and zooming only work on timeseries charts and are disabled for line charts and all other chart types. `redraw_to` only works on line and timeseries charts. _It's a good thing!_ and `redraw_to` for line charts is unlikely to survive the review.  
+
+Scatter charts are cumbersome and come with some odd rules and behavior in Shoes.
+
+![almost-good-scatter](https://cloud.githubusercontent.com/assets/222691/18806307/21df17ec-81e6-11e6-908a-16c79f199b08.png)
+
+The first rule
