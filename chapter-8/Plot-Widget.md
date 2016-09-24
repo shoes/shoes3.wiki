@@ -191,4 +191,8 @@ Scatter charts are cumbersome and come with some odd rules and behavior in Shoes
 
 ![almost-good-scatter](https://cloud.githubusercontent.com/assets/222691/18806307/21df17ec-81e6-11e6-908a-16c79f199b08.png)
 
-The first rule
+The first rule is that it takes two @grf.add {series} - no more and no less than two. It ignores the xobs: of both data series. The first series added is assumed to be the x (horizontal) value and the second series added is the y (vertical) values. It's what you see in Excel or OpenOffice. 
+
+The second rule is that you really should specify the minv and maxv values for both series and set them wisely. Sadly, wisely doesn't have and rules-of-thumb. 
+
+You'll also notice that a scatter plot has a different legend - the x-axis label is drawn under the x axis and the y-axis (second series) is drawn vertically on the left. You might notice that compared to a line or bar chart there is a smaller graph area. 
