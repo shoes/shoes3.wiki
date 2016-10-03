@@ -196,3 +196,8 @@ The first rule is that it takes two @grf.add {series} - no more and no less than
 The second rule is that you really should specify the minv and maxv values for both series and set them wisely. Sadly, wisely doesn't have any rules-of-thumb. 
 
 You'll also notice that a scatter plot has a different legend - the x-axis label is drawn under the x axis and the y-axis (second series) is drawn vertically on the left. You might notice that compared to a line or bar chart there is a smaller graph area to allow that.
+
+Pie charts also have to funny rules. First rule - only one data series can be added. Exactly one. And the x-axis labels (strings) are used to build the legend, which is display near the right-top. Auto-grid :true means to draw a box around the legend (not the chart space).
+![pie-finished](https://cloud.githubusercontent.com/assets/222691/19026410/d3440eea-88e2-11e6-9e5a-4d338e4b2701.png)
+
+One other thing you can do on a pie chart is specify `pie_percent: true` if you want the labels to be a percentage instead of the value. 
