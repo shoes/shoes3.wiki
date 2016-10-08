@@ -28,7 +28,7 @@ Shoes.app width: 620, height: 500 do
        name: "foobar", minv: 6, maxv: 26
 end
 ```
-It's a major mistake if you don't have enough strings in the x observations (xobs: array) as you do in the value: array. Since xobs[] are strings they could be anything. Perhaps a Date or Time string? - up to you. You should have as many xobs[] and values[] as that num_obs: says. Yes, num_obs: is mandatory. Shoes will auto-size the data points (observations) to the range given. I could have used `minv: @values1.min, maxv: @values1.max` but specifying my own range is a very useful thing if your plot has two data series attached with very different scales. 
+It's a major mistake if you don't have enough strings in the x observations (xobs: array) as you do in the value: array. Since xobs[] are strings they could be anything. Perhaps a Date or Time string? - up to you. You should have the same number of xobs[] and values[].  Shoes will auto-size the data points (observations) to the range given. I could have used `minv: @values1.min, maxv: @values1.max` but specifying my own range is a very useful thing if your plot has two data series attached with very different scales. Also, Ruby min and max don't like nil value which some chart types can handle.
 
 Inside Shoes, each plot.add adds to an array so the first data series is 0 and the second is 1. Give the data series a name: "string". Mandatory. It displays in the legend part of the box.
 
@@ -201,3 +201,6 @@ Pie charts also have to funny rules. First rule - only one data series can be ad
 ![pie-finished](https://cloud.githubusercontent.com/assets/222691/19026410/d3440eea-88e2-11e6-9e5a-4d338e4b2701.png)
 
 One other thing you can do on a pie chart is specify `pie_percent: true` if you want the labels to be a percentage instead of the value. 
+
+**[Oct-07-2016]**
+The option `num_obs:` is now ignored on @grf.add. We get the array length from Ruby. 
