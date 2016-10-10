@@ -1,6 +1,6 @@
 Drawing a graph or a chart or a plot? Shoes 3.3.2 (beta r2649 or better) has a plot widget. It **is not** a replacement for programs like gnuplot, LibreOffice, OpenOffice, or other professional quality programs. Shoes has a limited set of options and they don't alway work as you might expect. You can always export your data to csv and use a better program to display the data.
 
-Now that you know what to do when disappointed. Let's have fun!
+Now that you know what to do when disappointed. Let's have some fun!
 
 Assume we have an array of numbers and we want to plot them. 
 ```ruby
@@ -8,27 +8,31 @@ Shoes.app width: 620, height: 500 do
   @values1 = [24, 22, 10, 13, 20, 8, 22]
   @grf = plot 600, 400, title: "My Graph", caption:  "my caption could be long", 
     font: "Helvetica"
-  @grf.add num_obs: @values1.size, values: @values1,
-       name: "foobar", minv: 6, maxv: 26
+  @grf.add values: @values1,  name: "foobar", minv: 6, maxv: 26
 end
 ```
 That is about as minimal as we can get. It looks like this:
 ![foo1](https://cloud.githubusercontent.com/assets/222691/18075210/fdfecada-6e2f-11e6-8d62-3177925c789a.png)
 
-You'll notice that there are two parts. Creating the plot widget and saving it as @grf and adding the array to that @grf. You can create the widget with out adding a data series to display so in truth, you could use `@grf = plot 600, 400, {}` but that's boring and the fun is in the {options} which we'll get to soon after a brief (?) discussion about that `add {}`
+You'll notice that there are two parts. Creating the plot widget and saving it as @grf and adding the array to that @grf. You can create the widget with out adding a data series to display so in truth, you could use `@grf = plot 600, 400, {}` but that's boring and the fun is in the {options}. You can graph multiple data series (up to 6 for some chart types). The {options} for **add** are important and not so obvious.  I call them "data series" because there is more information needed than just a Ruby array of values. 
 
-You can graph multiple data series (up to 6). The {options} for **add** are important and not so obvious.  I call them "data series" because there is more information needed than just a Ruby array of values. For example, what if you wanted your own x-axis labels instead of the generated 1,2,3...?
+The min: and max: options could be calculated for you but aren't because it gives you some control on how the 
+graph looks. So much control, that you shouldn't use defaults, so are there are none. 
+
+What if you wanted your own x-axis labels instead of the generated 1,2,3...?
 ```ruby
 Shoes.app width: 620, height: 500 do
   @values1 = [24, 22, 10, 13, 20, 8, 22]
   @x_axis1 = ['a','b','c','d','e','f', 'g']
   @grf = plot 600, 400, title:"My Graph", caption:  "my caption could be long", 
     font: "Helvetica"
-  @grf.add num_obs: @values1.size, values: @values1, xobs: @x_axis1,
-       name: "foobar", minv: 6, maxv: 26
+  @grf.add values: @values1, labels: @x_axis1,
+       name: "foobar", min: 6, max: 26
 end
 ```
-It's a major mistake if you don't have enough strings in the x observations (xobs: array) as you do in the value: array. Since xobs[] are strings they could be anything. Perhaps a Date or Time string? - up to you. You should have the same number of xobs[] and values[].  Shoes will auto-size the data points (observations) to the range given. I could have used `minv: @values1.min, maxv: @values1.max` but specifying my own range is a very useful thing if your plot has two data series attached with very different scales. Also, Ruby min and max don't like nil value which some chart types can handle.
+It's a major mistake if you don't have enough strings in the x observations (labels: array) as you do in the values: array. Since labels[] are strings they could be anything. Perhaps a Date or Time string? - up to you. You should have the same number of labels[] and values[].  Shoes will auto-size the data points (observations) to the range given. I could have used `min: @values1.min, max: @values1.max` but specifying my own range is a very useful thing if your plot has two data series attached with very different scales.
+
+ **Note:**, don't be tempted to use Ruby's  min and max functions to compute the chart options. They don't like nil values which some chart types can handle.
 
 Inside Shoes, each plot.add adds to an array so the first data series is 0 and the second is 1. Give the data series a name: "string". Mandatory. It displays in the legend part of the box.
 
@@ -39,7 +43,7 @@ The first data series **add**ed to the plot also controls what is displayed in t
 ```
 ![foo2](https://cloud.githubusercontent.com/assets/222691/18076413/f1120bba-6e3a-11e6-9e47-dc41ac41a3c0.png)
 
-Let's use many of the options for plot and add options with a program that creates two data series, one of which has a missing value (it's nil) and an xobs is nil too.
+Let's use many of the options for plot and add options with a program that creates two data series, one of which has a missing value (it's nil) and an label is nil too.
 ![foo-3](https://cloud.githubusercontent.com/assets/222691/18076928/0f3a718c-6e3f-11e6-8c17-5fa53c840561.png)
 
 See [gr1.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr1.rb)
