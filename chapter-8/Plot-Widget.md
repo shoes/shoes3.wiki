@@ -72,7 +72,7 @@ You can also set a wider line width for a _data series_ with { **strokewidth:** 
 
 You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { points: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _points_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many - if width can handle 1/10 of the data - you can get points in a line or timeseries).  A data series with lots of observations (values) will turn off the points display. It just makes it slightly easier to visually find the point and figure out the data value.
 
-== Timeseries vs Line Charts
+### Timeseries vs Line Charts
 
 Clever people would notice that if they set_first and and set_last that would zoom or unzoom or scroll left or right and if you get too zoomy you'll get the nubs. But only if you ask for them. Design goal? 
 
