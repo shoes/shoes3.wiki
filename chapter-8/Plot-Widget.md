@@ -46,33 +46,33 @@ The first data series **add**ed to the plot also controls what is displayed in t
 Let's use many of the options for plot and add options with a program that creates two data series, one of which has a missing value (it's nil) and an label is nil too.
 ![foo-3](https://cloud.githubusercontent.com/assets/222691/18076928/0f3a718c-6e3f-11e6-8c17-5fa53c840561.png)
 
-See [gr1.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr1.rb)
+See [gr1.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr1.rb) and comment/uncomment the settings for which set of values an labels you'd like to see.
 
-Now you can see why you have to give a name (a long_name is optional) to each data series. They are displayed in the legend and colored to match the data series. Look harder and you can see that a script can get the Shoes internal data series index from the name, and the number of series.
+That example also shows some more options when creating a plot. 
+```ruby
+   chart: "timeseries",
+   default: "skip", click: proc {|btn, l, t| puts "click on #{@grf.near_x(l)}" }
+```
+There are several chart types - the default is "line". "Column", Scatter" and "Pie". "timeseries"  is like "line" on steroids. Not all options apply to all chart types and in this case only line and timeseries allow for a **click:** and default: only works on some chart types. 
 
-**[Aug-29-2016]** 
+From the gr1.rb example you can see a new option when adding a dataseries to the plot, 
+```ruby
+  desc: "foobar Yy"
+```
+That (**desc:**) is displayed in the legend and colored to match the data series. **name:** is used if **desc:** isn't given. **name:** is mandatory, **desc:** is optional.
 
-Names and things could change. **It's only a beta!**. Try setting :missing to "min" or "max",  the default is "skip" when creating the plot. One could also imagine that click, hover, and keydown Shoes events might return something useful. 
+There are two other options for the plot widget creation. Shoes doesn't know the pixel width of the 'typical' label string. By default it's somewhere around 6 characters but you do get situations where the auto_sizing needs help (depends on your data and strings, the size of the widget....). So { **x_ticks:** 4, **y_ticks:** 20} would only draw four vertical lines on the grid and 20 horizontal lines, for example. This also introduces it's own visual artifacts so you'll need to play with what works best for you and of course it only applies to plot/chart types that
+accept them.
 
-Adding data points or chopping data points doesn't work unless you cover the window with a different window. You might imagine that is a big bug I want to fix soon. Correct.
+Wait, there's more options you can use when adding a data series. If you don't like the default colors, you can specify your own using the predefined names in Shoes (Manual->Shoes->Color) when you **add** a _data series_ to the plot with the **color:** "shoes_color_string" option.
 
-I think it is possible add export/save methods like the svg widget has if you want a png/ps/pdf/svg file but there is more to do before that.
-
-**[Aug-30-2016]**
-
-There are two other options for the plot widget creation. Shoes doesn't know the pixel width of the 'typical' xobs string. By default it's somewhere around 6 characters but you do get situations where the auto_sizing needs help (depends on your data and strings, the size of the widget....). So { x_ticks: 4, y_ticks: 20} would only draw four vertical lines on the grid and 20 horizontal lines, for example. This also introduces it's own visual artifacts so you'll need to play with what works best for you.  
-
-**[Sep-01-2016]**
-
-There is a beta to match at the  [Usual place](http://walkabout.mvmanila.com/public/shoes/). 
-
-There's more options! If you don't like the default colors, you can specify your own using the predefined names in Shoes (Manual->Shoes->Color) when you **add** a _data series_ to the plot with the {color: "shoes_color_string"} option.
-
-You can also set a wider line width for a _data series_ with { strokewidth: small-int }. Anything less that one will be set to one, otherwise it wouldn't be visible. 
+You can also set a wider line width for a _data series_ with { **strokewidth:** small-int }. Anything less that one will be set to one, otherwise it wouldn't be visible. 
 
 ![plot-nubs](https://cloud.githubusercontent.com/assets/222691/18192452/8afc0fd4-7091-11e6-8086-b4fdbe66a35a.png)
 
-You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { nubs: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _nubs_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many - if width can handle 1/10 of the data - you can get nubs).  A data series with lots of observations (values) will turn off the nub display. It just makes it slightly easier to visually find the point and figure out the data value.
+You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { points: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _points_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many - if width can handle 1/10 of the data - you can get points in a line or timeseries).  A data series with lots of observations (values) will turn off the points display. It just makes it slightly easier to visually find the point and figure out the data value.
+
+== Timeseries vs Line Charts
 
 Clever people would notice that if they set_first and and set_last that would zoom or unzoom or scroll left or right and if you get too zoomy you'll get the nubs. But only if you ask for them. Design goal? 
 
