@@ -72,99 +72,27 @@ You can also set a wider line width for a _data series_ with { **strokewidth:** 
 
 ![plot-nubs](https://cloud.githubusercontent.com/assets/222691/18192452/8afc0fd4-7091-11e6-8086-b4fdbe66a35a.png)
 
-You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { points: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _points_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many - if width can handle 1/10 of the data - you can get points in a line or timeseries).  A data series with lots of observations (values) will turn off the points display. It just makes it slightly easier to visually find the point and figure out the data value.
+You might notice in the picture there is some sort of dot drawn at each data point in the picture above. That's option { **points**: boolean }. It only looks like a circle - it's really a wee small '+' or box. The _points_ , even if specified will only show up if Shoes thinks it has enough space for the given number of data points (not that many - if width can handle 1/10 of the data - you can get points in a line or timeseries).  A data series with lots of observations (values) will turn off the points display. It just makes it slightly easier to visually find the point and figure out the data value. In some charts (scatter) you can specify "dot", "box", "circle", "rect". Dot and box are filled in and circle and rect aren't. 
 
 ### Timeseries vs Line Charts
 
-Clever people would notice that if they set_first and and set_last that would zoom or unzoom or scroll left or right and if you get too zoomy you'll get the nubs. But only if you ask for them. Design goal? 
+They aren't the same except for a small number of observations. I've got timeseries data files with 4K points which doesn't fit in a 600 pixel width widget. Yet Shoes does draw all the points, you just can't see them. That is true for all charts - they draw everything given in the space they have.
 
-**[Sep-02-2016]**
+Timeseries charts have some special features. You set the display indices for the left side and right side. That allows you to scroll left and right in the display, zoom it and zoom out _if you write the code to handle that._
 
-methods set_first and set_last change the **display** of data points.  It does not change the size of values and xobs arrays. They change the display of every data series on the plot/graph. You use then to zoom in and scroll left or right. Expect a zoom method soon that sets both start and last. 
+See [grcsv.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/grcsv.rb)
 
-redraw_to(index) is working, so lets mention why it exists and how to use it. It exists to append new data to the currently drawn data series - perhaps you've collected a data value in real time from a sensor or some web app. **IT IS VERY IMPORTANT** that you must append the data to the values array **and** [create] append **and** string for the xobs: array **for all** displayed data series **BEFORE** calling redraw_to. 
+Methods set_first and set_last change the **display** of data points.  It does not change the size of the  values and label arrays. They change the _display_ of every data series on the plot/graph. You use them to zoom in, out and scroll left or right. It's a lot work for you but if you need it, you can do it.
 
-Simply, redraw_to(index) sets the num_obs: of the plot and it **also** sets the plot's visual end_point (display) to the new position. If you're managing zooming or scrolling, you need to know that.
-
-**[Sep-04-2016]**
-
-Nearly done.  I've added a plot.zoom(first, last) method which is the preferred method for zooming, unzooming, or horizontal scrolling around. You do have to manage the first and last indexes yourself. See this code (grtest.rb) with deals with a csv file with 1000's of data points and date. Performance is quite good.
-```ruby
-require 'csv'
-
-
-def load_test (filename, vals, obvs)
-  hdr_name = ''
-  CSV.foreach(filename, 'r') do |row|
-      hdr_name = row[0]
-      dts = row[1].to_str
-      #y = dts[0..3].to_i
-      #m = dts[4..5].to_i
-      #d = dts[6..7].to_i
-      #dt = DateTime.new(y,m,d,16,0,0,'-4')
-      v = row[2].to_f
-      obvs << "#{dts[2..3]}-#{dts[4..5]}-#{dts[6..7]}"
-      vals << v
-  end
-  return hdr_name
-end
-
-Shoes.app width: 620, height: 610 do
-  @vals = []
-  @obvs = []
-  @name = ''
-  zooming = false;
-  zoom_beg = 0
-  zoom_end = 0;
-  stack do
-    flow do 
-      button "quit" do Shoes.quit end
-      button "load csv..." do 
-        #short_name = load_test "/home/ccoupe/Projects/JModel-1.4/ruby/tstest.csv",  @vals, @obvs
-        filename = ask_open_file
-        if filename 
-          short_name = load_test filename, @vals, @obvs
-          para "loaded #{@vals.size}"
-          @grf.add  num_obs: @vals.size, values: @vals, maxv: @vals.max * 1.01,
-              minv: @vals.min, name: short_name, xobs: @obvs, nubs: :true
-          zoom_end = @vals.size
-        end
-      end
-      button "in %25" do
-       range = zoom_end - zoom_beg
-       zoom_beg = (zoom_beg + (range * 0.125)).to_i
-       zoom_end = (zoom_end - (range * 0.125)).to_i
-       @grf.zoom zoom_beg, zoom_end
-      end
-      button "out %25" do
-        range = zoom_end - zoom_beg
-        zoom_beg = (zoom_beg - (range * 0.125)).to_i
-        zoom_end = (zoom_end + (range * 0.125)).to_i
-        @grf.zoom zoom_beg, zoom_end
-      end
-      button "reset" do
-        zoom_beg = 0
-        zoom_end = @vals.size
-        @grf.zoom zoom_beg, zoom_end
-      end
-    end
-    @grf = plot 600, 400,  title: "Test - ^SPX ", caption: "1993 Jan 4 to May 25",
-      x_ticks: 8, y_ticks: 10,  auto_grid: true
-  end
-end
-```
-In this example I want to zoom in (25%) by upping the start index 12.5% and reducing the end index by 12.5%. zoom out just reverses that.  NOTE: 12.5% is going to be result in some rounding fun depending on the length of the data. You'll learn to ignore that because it's just not worth your effort. Then again, it will be your code and your data so go for it. The zoom method does have one bounds checks - you can't zoom any smaller than 3 data points
+**redraw_to(index)** allows you to append/change data in your values and labels, in a line chart or timeseries chart and then tell Shoes to draw everything to that **index** Perhaps you are collecting a data value in real time from a sensor or some web site. **IT IS VERY IMPORTANT** that you must append the data to the values array **and** to the labels array **BEFORE** calling redraw_to. If you're managing zooming or scrolling, you need to know that it will  reset the begin and end display indexes to the begining ([0])  and end (essentially unzoom, unscroll). Manage your scroll/zoom wisely. You have the tools.
  
-One other recent enhancement is the plot.save_as method 
-````ruby
-      button "save as" do
-        file = ask_save_file
-        @grf.save_as file if file
-      end
-```
-Allows you to save the plot (aka) graph as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. Impressive. There might be a performance or file size issue with a 6 data series of 5000 data points each drawn on the screen. They draw just fine, but I haven't tried saving that to a vector fix because I can't fix whatever might be wrong with the file.
+### Save a plot/chart
 
-**[Sep 17, 2016]**
+Again see that gr1.rb test. 
+
+You can save the plot (aka) chart as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. It's Impressive. There might be a performance or file size issue with a 6 data series of 5000 data points each drawn on the screen. They draw just fine, but I haven't tried saving that to a vector fix because since I can't fix whatever might be wrong with the file I haven't tried.
+
+### column chart
 
 Lots of options have been added since the last update!!
 
