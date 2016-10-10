@@ -92,11 +92,11 @@ Again see that gr1.rb test.
 
 You can save the plot (aka) chart as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. It's Impressive. There might be a performance or file size issue with a 6 data series of 5000 data points each drawn on the screen. They draw just fine, but I haven't tried saving that to a vector fix because since I can't fix whatever might be wrong with the file I haven't tried.
 
-### column chart
+### Column chart
 
-Lots of options have been added since the last update!!
+Shoes doesn't do horizontal "bar" charts or stacked columns or stacked bars -- life is short. 
 
-You can fill the background with a Shoes color name. You can specify the color name for a data series. While the
+You can fill the background with a Shoes color name. While the
 default colors can be used, you probably want one from the Shoes pallet.
 
 In the option hash, you can specify `chart: "column"` (default is `chart: "line"`). Here's two plot widgets
@@ -109,17 +109,14 @@ A note or two about column graphs: It would be _your mistake_ to cram too many b
 
 [gr2.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr2.rb) shows how Shoes line chart can handle missing data points and missing observation labels. **Top Tip:** Fix your data and don't depend on Shoes drawing what you think it should do if you data is wrong.
 
-**[Sep-19-2016]**
 
-The nubs: hash argument can now take a string argument as well as a :true, :fail", or nil. The string argument is one of "dot", "circle", "box", or "rect". Dot and box are filled with series color and Circle and Box are hollow so the background shows inside. The size of of the dot/circle/box/rect is related to or controlled by the strokewidth: setting and they only become visible if Shoes thinks the chart is "not too busy".
+The **points:** hash argument can now take a string argument as well as a :true, :false, or nil. The string argument is one of "dot", "circle", "box", or "rect". Dot and box are filled with series color and Circle and Box are hollow so the background shows inside. The size of of the dot/circle/box/rect is related to or controlled by the strokewidth: setting and they only become visible if Shoes thinks the chart is "not too busy".
 
 **[Sep-23-2016]**
 Many changes. 
 
 * added chart: "scatter"
-* added chart: "timeseries"
 
-For now, timeseries is just a type of line chart, but click and zooming only work on timeseries charts and are disabled for line charts and all other chart types. `redraw_to` only works on line and timeseries charts. _It's a good thing!_ and `redraw_to` for line charts is unlikely to survive the review.  
 
 Scatter charts are cumbersome and come with some odd rules and behavior in Shoes.
 
