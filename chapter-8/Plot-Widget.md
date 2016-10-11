@@ -10,7 +10,7 @@ Shoes.app width: 620, height: 500 do
   @values1 = [24, 22, 10, 13, 20, 8, 22]
   @grf = plot 600, 400, title: "My Graph", caption:  "my caption could be long", 
     font: "Helvetica"
-  @grf.add values: @values1,  name: "foobar", minv: 6, maxv: 26
+  @grf.add values: @values1,  name: "foobar", min: 6, max: 26
 end
 ```
 That is about as minimal as we can get. It looks like this:
@@ -90,7 +90,7 @@ Methods set_first and set_last change the **display** of data points.  It does n
 
 Again see that gr1.rb test. 
 
-You can save the plot (aka) chart as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. It's Impressive. There might be a performance or file size issue with a 6 data series of 5000 data points each drawn on the screen. They draw just fine, but I haven't tried saving that to a vector fix because since I can't fix whatever might be wrong with the file I haven't tried.
+You can save the plot (aka) chart as a png, pdf, ps or svg. Just make sure the filename extension is one of those four lower case, strings following the last `.` - it does parse the extension. The vector formats like .pdf are a lot of fun because you can stretch them or shrink them without pixel jaggies. It's Impressive. There might be a performance or file size issue with a 6 data series of 5000 data points each drawn on the screen. They draw just fine, but I haven't tried saving that to a vector fix because since I can't fix whatever might be wrong with the file then I haven't tried.
 
 ### Column chart
 
@@ -107,31 +107,22 @@ If you're paying attention, you'll notice there is no boundary box drawn around 
 
 A note or two about column graphs: It would be _your mistake_ to cram too many bars in a small space. strokewidth: is how you specify the width of column. Refer to that Shoes code link. If a column value matches the given minimum value, there is no column to draw so set your min and max by hand. Just a friendly warning if you think it's not displaying a value. Been there, done that.
 
-[gr2.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr2.rb) shows how Shoes line chart can handle missing data points and missing observation labels. **Top Tip:** Fix your data and don't depend on Shoes drawing what you think it should do if you data is wrong.
+[gr2.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr2.rb) shows how Shoes line chart can handle missing data points and missing observation labels. **Top Tip:** Fix your data and don't depend on Shoes drawing what you think it should do if your data is wrong.
+
+The **points:** hash argument can now take a string argument as well as a :true, :false, or nil. The string argument is one of "dot", "circle", "box", or "rect". Dot and box are filled with series color and Circle and Box are hollow so the background shows inside. The size of of the dot/circle/box/rect is related to or controlled by the strokewidth: setting and they only become visible if Shoes thinks the chart is "not too busy" and only for line, timeseries and scatter graphs.
 
 
-The **points:** hash argument can now take a string argument as well as a :true, :false, or nil. The string argument is one of "dot", "circle", "box", or "rect". Dot and box are filled with series color and Circle and Box are hollow so the background shows inside. The size of of the dot/circle/box/rect is related to or controlled by the strokewidth: setting and they only become visible if Shoes thinks the chart is "not too busy".
-
-**[Sep-23-2016]**
-Many changes. 
-
-* added chart: "scatter"
-
-
-Scatter charts are cumbersome and come with some odd rules and behavior in Shoes.
+Scatter charts are a little cumbersome and come with some odd rules and behavior in Shoes.
 
 ![almost-good-scatter](https://cloud.githubusercontent.com/assets/222691/18806307/21df17ec-81e6-11e6-908a-16c79f199b08.png)
 
-The first rule is that it takes two @grf.add {series} - no more and no less than two. It ignores the xobs: of both data series. The first series added is assumed to be the x (horizontal) value and the second series added is the y (vertical) values. It's what you see in Excel or OpenOffice. 
+The first rule is that it takes two @grf.add {series} - no more and no less than two. It ignores the **labels:** of both data series. The first series added is assumed to be the x (horizontal) values and the second series added is the y (vertical) values. 
 
-The second rule is that you really should specify the minv and maxv values for both series and set them wisely. Sadly, wisely doesn't have any rules-of-thumb. 
+The second rule is that you really should specify the minv and maxv values for both series and set them wisely. Sadly, wisely doesn't have any rules-of-thumb because Shoes chart auto_sizing rules are mysterious. 
 
 You'll also notice that a scatter plot has a different legend - the x-axis label is drawn under the x axis and the y-axis (second series) is drawn vertically on the left. You might notice that compared to a line or bar chart there is a smaller graph area to allow that.
 
-Pie charts also have to funny rules. First rule - only one data series can be added. Exactly one. And the x-axis labels (strings) are used to build the legend, which is display near the right-top. Auto-grid :true means to draw a box around the legend (not the chart space).
+Pie charts also have their own rules. First rule - only one data series can be added. Exactly one. And the x-axis labels (strings) are used to build the legend, which is displayed near the right-top. Auto-grid :true means to draw a box around the legend (not the chart space).
 ![pie-finished](https://cloud.githubusercontent.com/assets/222691/19026410/d3440eea-88e2-11e6-9e5a-4d338e4b2701.png)
 
-One other thing you can do on a pie chart is specify `pie_percent: true` if you want the labels to be a percentage instead of the value. 
-
-**[Oct-07-2016]**
-The option `num_obs:` is now ignored on @grf.add. We get the array length from Ruby. 
+One other thing you can do on a pie chart is specify `**pie_percent:** true` if you want the labels to be a percentage instead of their value. 
