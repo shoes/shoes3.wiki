@@ -126,3 +126,8 @@ Pie charts also have their own rules. First rule - only one data series can be a
 ![pie-finished](https://cloud.githubusercontent.com/assets/222691/19026410/d3440eea-88e2-11e6-9e5a-4d338e4b2701.png)
 
 One other thing you can do on a pie chart is specify `**pie_percent:** true` if you want the labels to be a percentage instead of their value. 
+
+**[Oct 19, 2016]**
+**Wait**, There is more! Don't like the default colors for the pie chart?  We've got an option when you create the _plot_ widget so you can specify your own default colors:
+
+`colors: ["yellow", "olive"]` sets the first two default colors. That replaces the default "blue" and "red" because we only have two colors, the other 12 default colors remain. Obviously, you don't want to do this without thinking about the details. Those defaults, Shoes or Yours show up when ever you don't explicitly set a color for a chart_series - in some charts like pie, its the only way to change the colors.
