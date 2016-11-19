@@ -111,18 +111,20 @@ A note or two about column graphs: It would be _your mistake_ to cram too many b
 
 The **points:** hash argument can now take a string argument as well as a :true, :false, or nil. The string argument is one of "dot", "circle", "box", or "rect". Dot and box are filled with series color and Circle and Box are hollow so the background shows inside. The size of of the dot/circle/box/rect is related to or controlled by the strokewidth: setting and they only become visible if Shoes thinks the chart is "not too busy" and only for line, timeseries and scatter graphs.
 
-
+### Scatter charts
 Scatter charts are a little cumbersome and come with some odd rules and behavior in Shoes.
 
 ![almost-good-scatter](https://cloud.githubusercontent.com/assets/222691/18806307/21df17ec-81e6-11e6-908a-16c79f199b08.png)
 
-The first rule is that it takes two @grf.add {series} - no more and no less than two. It ignores the **labels:** of both data series. The first series added is assumed to be the x (horizontal) values and the second series added is the y (vertical) values. 
+The first rule is that it takes two @grf.add {series} - **no more** and **no less** than two. It ignores the **labels:** of both data series. The first series added is assumed to be the x (horizontal) values and the second series added is the y (vertical) values. 
 
-The second rule is that you really should specify the minv and maxv values for both series and set them wisely. Sadly, wisely doesn't have any rules-of-thumb because Shoes chart auto_sizing rules are mysterious. 
+The second rule is that you really should specify the minv and maxv values for both series and set them wisely. Sadly, wisely doesn't have any rules-of-thumb because Shoes chart auto_sizing rules are a bit mysterious. 
 
 You'll also notice that a scatter plot has a different legend - the x-axis label is drawn under the x axis and the y-axis (second series) is drawn vertically on the left. You might notice that compared to a line or bar chart there is a smaller graph area to allow that.
 
-Pie charts also have their own rules. First rule - only one data series can be added. Exactly one. And the x-axis labels (strings) are used to build the legend, which is displayed near the right-top. Auto-grid :true means to draw a box around the legend (not the chart space).
+### Pie Charts
+
+Pie charts also have their own rules. First rule - only one data series can be added. **Exactly one**. And the x-axis labels (strings) are used to build the legend, which is displayed near the right-top. Auto-grid :true means to draw a box around the legend (not the chart space).
 ![pie-finished](https://cloud.githubusercontent.com/assets/222691/19026410/d3440eea-88e2-11e6-9e5a-4d338e4b2701.png)
 
 One other thing you can do on a pie chart is specify `**pie_percent:** true` if you want the labels to be a percentage instead of their value. 
@@ -134,7 +136,7 @@ One other thing you can do on a pie chart is specify `**pie_percent:** true` if 
 
 ### Radar Charts
 
-This may be confusing since it works differently than just adding some dataseries to the plot widget. We need to add some options to the plot creation and one of them is a Ruby array of arrays which is named `column_settings`
+This may be confusing since it works differently than just adding some dataseries to the plot widget. We need to add some options to the plot creation and one of them is a Ruby array of arrays which is named `column_settings:`
 
 ```ruby
 # Radar graph - 
@@ -176,4 +178,22 @@ end
 ```
 
 Lets look at that [it's gr7.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr7.rb) from the bottom up. We add three data series to the plot in @grf,  each with options we've seen before. Nothing new there. Scan up to creating the plot (our @grf). `chart: "radar"` - no surprise. `column_settings: @dimensions` @dimensions is the array of arrays that does this:
+
 ![radar-9](https://cloud.githubusercontent.com/assets/222691/20377785/07fb7878-ac4f-11e6-8af1-908c9d2b7953.png)
+
+Look hard and you will notice we did not tell the plot widget (@grf) what the x-axis labels are? If dataseries are thought of as rows across a spreadsheet or database, then Shoes need column information and a lot more of it than other chart types.  That's column_settings:
+
+It's an array of (you guessed it) a column setting and each of those can be an array or hash as demonstrated
+as an array its ["label", min_column_value, max_column_value, and an _optional_ format string]. In that order if using an array. I'm going to describe them below using the hash name. 
+
+#### label
+
+This is the string drawn that is drawn around the outer part of the radar. 
+
+#### min
+
+#### max
+
+#### format
+
+This is a ruby printf formatting string. 
