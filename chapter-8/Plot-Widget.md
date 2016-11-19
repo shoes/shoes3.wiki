@@ -131,3 +131,49 @@ One other thing you can do on a pie chart is specify `**pie_percent:** true` if 
 **Wait**, There is more! Don't like the default colors for the pie chart?  We've got an option when you create the _plot_ widget so you can specify your own default colors:
 
 `colors: ["yellow", "olive"]` sets the first two default colors. That replaces the default "blue" and "red" because we only have two colors, the other 12 default colors remain. Obviously, you don't want to do this without thinking about the details. Those defaults, Shoes or Yours show up when ever you don't explicitly set a color for a chart_series - in some charts like pie, its the only way to change the colors.
+
+### Radar Charts
+
+This may be confusing since it works differently than just adding some dataseries to the plot widget. We need to add some options to the plot creation and one of them is a Ruby array of arrays which is named `column_settings`
+
+```ruby
+# Radar graph - 
+Shoes.app width: 620, height: 480 do
+  @pre_test =  [71, 35, 62, 55, 88, 76, 55] 
+  @practice =  [70, 53, 83, 94, 71, 59, 82]
+  @post_test = [94, 93, 96, 89, 96, 88, 93]
+  @dimensions = [ ["Anger", 0, 100, "%3.0f%%"], 
+               ["Contempt", 0, 100, "%3.0f%%"],
+               {label: "Disgust", min: 0, max: 100, format: "%3.0f%%"},
+               ["Fear", 0, 100, "%3.0f%%"],
+               ["Joy", 0, 100, "%3.0f%%"],
+               ["Sadness", 0, 100, "%3.0f%%"],
+               ["Surprise", 0, 100, "%3.0f%%"]
+             ]
+  stack do
+    para "Plot Radar Demo 7"
+    flow do 
+      button "quit" do Shoes.quit end
+    end
+    widget_width = 600
+    widget_height = 400
+    stack do
+      flow do
+        @grf = plot widget_width, widget_height, title: "Microexpressions Scores", 
+          font: "Helvetica", auto_grid: true, grid_lines: 3, label_radius: 1.10,
+          default: "skip", chart: "radar", column_settings: @dimensions
+      end
+    end
+    @grf.add values: @pre_test, color: blue, 
+      name: "Pre-Test Score", min: 0, max: 100, strokewidth: 3
+    cs = app.chart_series values: @practice, color: red,
+      name: "Practice Score", min: 0, max: 100, strokewidth: 3
+    @grf.add cs
+    @grf.add values: @post_test, color: orange,
+      name: "Post-Test Score", min: 0, max: 100, strokewidth: 3
+  end
+end
+```
+
+Lets look at that [it's gr7.rb](https://github.com/Shoes3/shoes3/blob/master/Tests/plot/gr7.rb) from the bottom up. We add three data series to the plot in @grf,  each with options we've seen before. Nothing new there. Scan up to creating the plot (our @grf). `chart: "radar"` - no surprise. `column_settings: @dimensions` @dimensions is the array of arrays that does this:
+![radar-9](https://cloud.githubusercontent.com/assets/222691/20377785/07fb7878-ac4f-11e6-8af1-908c9d2b7953.png)
