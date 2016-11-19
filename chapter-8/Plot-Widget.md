@@ -197,3 +197,7 @@ This is the string drawn that is drawn around the outer part of the radar.
 #### format
 
 This is a ruby printf formatting string. 
+
+###
+
+There are other options to a radar chart. 
