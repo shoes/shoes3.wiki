@@ -192,12 +192,29 @@ This is the string drawn that is drawn around the outer part of the radar.
 
 #### min
 
+Since the radial line for all data_series starts at the center you can control what this radial thinks is the minimum value for the center. 
+
 #### max
+
+Since the radial line for all data_series starts at the center and draw towards the outer edge you can control what this radial thinks is the maximum value for the outer edge. 
 
 #### format
 
-This is a ruby printf formatting string. 
+This is a Ruby printf formatting string. Be careful. It has to accept a Ruby float/double argument. The default is "%4.2f" which is four digits to the left of the decimal point and two digits to the right of it. The default is probably not what you want.
 
-###
+### other options to a plot radar chart. 
 
-There are other options to a radar chart. 
+Shoes checks if all column minimums settings are the same number, and if all column maximum settings and if both are true then it only draws internal labels on the first (vertical) radial.  If not true you get a bunch of labels. See [gr6.rb](github.com/Shoes3/shoes3/blob/master/Tests/plot/gr6.rb)
+
+#### grid_lines:
+
+Shoes makes a guess at how many internal labels and y-axis 'rings' to draw. This is your place to tell Shoes how many you want. The argument of grid_line: is a little odd because it can be `true`, `false` or an integer number. False or 0 means you don't want any. True or 1 means you want Shoes to guess (the default). 2,3,4,5... means you want exactly that many. 
+
+#### label_radius:
+
+Depending on your data and settings and the size of the drawing space, Shoes does not always draw the outer (x axis) labels as closely to the edge as you want. label_radius: is a multiplier. The default 1.15. Setting it to 1.0 would draw on top of the outermost 'ring'  1.2 will probably collide with the plot title. Values less than 1.0 (say 0.5) works too but will probably confuse you and clutter up the chart.
+
+
+## Beware
+
+Plots are drawn with C code and it's not likely Shoes can detect all the ways your data and your calls don't make sense and can't be drawn or give you a nice error message. We try too but sometimes your going to get a segfault.
