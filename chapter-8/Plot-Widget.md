@@ -219,6 +219,6 @@ Depending on your data and settings and the size of the drawing space, Shoes doe
 
 Plots are drawn with C code and it's not likely Shoes can detect all the ways your data and your calls don't make sense and can't be drawn or give you a nice error message. We try too but sometimes your going to get a segfault.
 
-Testing [Radar Charts](radar-charts)
+Testing github anchors [Radar Charts](#radar-charts)
 
 
