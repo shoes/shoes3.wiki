@@ -111,14 +111,14 @@ Shoes.app width: 360, height: 200 do
     check_text "count me in", true
 end
 ```
-![checktext1](https://github.com/passenger94/shoes3/blob/wiki_images/checktext1.jpg?raw=true)
+![checktext1](https://github.com/passenger94/shoes3/blob/wiki_images/checktext1.jpg)
 
 Wait ! Here we are supposed to work only with Flows right ? : Widget's inside the app one !
 Shouldn't we have check buttons lining up, instead of piling like in a Stack ?
 
 See ! if we add a border to the widget : yes Flows ! as they have no specified width they occupy the maximum of available space and end up piling in the app Flow !
 
-![checktext2](https://github.com/passenger94/shoes3/blob/wiki_images/checktext2.jpg?raw=true)
+![checktext2](https://github.com/passenger94/shoes3/blob/wiki_images/checktext2.jpg)
 
 Shall we add some width then ?
 ```ruby
@@ -138,7 +138,7 @@ Shoes.app width: 360, height: 200 do
     check_text "count me in", active: true
 end
 ```
-![checktext3](https://github.com/passenger94/shoes3/blob/wiki_images/checktext3.jpg?raw=true)
+![checktext3](https://github.com/passenger94/shoes3/blob/wiki_images/checktext3.jpg)
 
 Voila ! Flows inside a Flow !
 
