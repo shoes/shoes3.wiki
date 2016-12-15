@@ -91,7 +91,7 @@ Create a desktop shortcut for your app should make sense. It's just a .lnk file.
 
 Delete Shoes from desktop. Users choice (according to the default secondary installer) - it's just .lnk. It wont remove Shoes from the Start menus (that would require registry magic - which you could invoke in your own custom install script - every thing you need is already in Shoes or Ruby libs if you want to poke the registry)
 
-The checkbox for install gems appeared because that download was packaged with a [[gempacks]]. That will happen for OSX and Linux too.
+The checkbox for install gems appeared because that download was packaged with a [[Gempacks]]. That will happen for OSX and Linux too.
 
 Here's the Ytm running
 ![ytm-running](https://cloud.githubusercontent.com/assets/222691/12864531/fe9409a6-cc4a-11e5-9cba-2796e62b8384.png)
@@ -101,4 +101,4 @@ Here's the Ytm running
 
 If you choose to use secondary packaging then It's _your_ job to manage your dependencies and user install experience. Study the default packaging script (you'll have it in static/stubs/app-install.tmpl) which you can copy to be your custom installer). Don't like my defaults? Do it your way. I encourage it. Put up your own background image for the installer. Make it pretty, your way. It's just a Shoes script. _Your_ script.  Will your app need changes if you use secondary installing. Probably. 
 
-I strongly recommend you get familiar with lib/shoes/packshoes and use the [[command-line-packager]] because it is very easy to make mistakes with the Packager GUI. The command line version is much faster and your choice of files is documented. 
+I strongly recommend you get familiar with lib/shoes/packshoes and use the [[Command-line-packager]] because it is very easy to make mistakes with the Packager GUI. The command line version is much faster and your choice of files is documented. 
