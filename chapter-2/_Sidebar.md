@@ -10,6 +10,7 @@ In This Section:
 * [[Cobbler]]
 * [[Debugging with Byebug]]
 * [[Profiling]]
+* [[Shoes terminal]]
 * [[Developers Tools]]
 * [[Shoes is not Ruby]]
 * [[Poking in Shoes.app]]

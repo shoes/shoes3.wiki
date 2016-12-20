@@ -28,7 +28,7 @@ end
 ```
 The `Shoes::show_console` method not only brings up a new Window but also redirects stdin/stdout/stderr to it.
 Keypress in that window can be read by by the Shoes script by reading STDIN. 
-![linux console](https://cloud.githubusercontent.com/assets/222691/8270124/b9afe3a0-178c-11e5-80db-616b998510f9.png)
+![linux-console](https://cloud.githubusercontent.com/assets/222691/8270124/b9afe3a0-178c-11e5-80db-616b998510f9.png)
 
 That example shoes that the Linux console responds to sending it a tab stop (8 chars wide) or a backspace (which you can't see, but trust me, it's in the created message sent to the console.
 
