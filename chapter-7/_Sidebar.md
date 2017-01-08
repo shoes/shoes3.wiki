@@ -4,5 +4,5 @@ Menu
 
 In This Section:
 * [[Tooltips Fun]]
-* [[Widget and Canvas]]
+* [[Widgets and Canvas]]
 
