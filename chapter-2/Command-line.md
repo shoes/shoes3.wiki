@@ -37,7 +37,7 @@ But that's just me.
 OSX:
 
   To use Shoes from the command line you'll need to create a `cshoes` script.
-It's easy to to. Open the installed Shoes, Select "Maintain Shoes" and push the
+It's easy to do. Quit Shoes, then click on Shoes.app, which will launch the Shoes welcome screen. Select "Maintain Shoes" and push the
 `cshoes` button. Then select the Shoes.app you installed and where you want to
 put the `cshoes` script. See [[Command line for OSX]]
 
