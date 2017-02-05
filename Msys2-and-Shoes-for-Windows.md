@@ -19,14 +19,17 @@ pacman -S make pkgconfig autoconf automake libtool intltool
 # gtk familiy
 pacman -S mingw-w64-i686-gtk3
 # Please install git (again)
-pacman -S git
+pacman -S git bison
 # necessary for GTK bundle and installer steps
 pacman -S rsync
 ```
 
-I like to sandbox things by putting Shoes dependencies in a directory of their own so I created C:\shoesdeps and inside that are minw/ and src/ Inside /c/shoesdeps/minw/ are the usual bin/, lib/, etc/, share/ directories and inside src/ are source tar balls (zip like archives), the expanded archive directory and a little configure script for each
+After some head scratching I've decided against sandboxing and any special we'll need to build for Shoes will go into
+/usr/local/bin, lib, include, etc, ...
 
-Lets start with something slightly difficult. Build our own Ruby. Once we can do this we can build anything. 
+That way we don't have to deal with setting the msys2 $PATH - saving many hours of huh? time.
+
+Lets start with something slightly difficult. Build our own Ruby. If we can do this we can build anything. 
 
 ### Ruby 2.2.6 
 
@@ -41,7 +44,7 @@ It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest 
 $ more msys2-ruby.sh
 #! /bin/bash
 # execute this instead of ./configure
-export dest="/shoesdeps/mingw"
+export dest="/usr/local"
 ./configure \
   --enable-shared \
   --enable-load-relative \
@@ -56,8 +59,5 @@ cd ruby-2.2.6
 make
 make install
 ```
-After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You don't need them for Shoes so don't build them.
+After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You don't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't build. pty didn't either and
 
-### Update PATH 
-
-Now that have our own Ruby we need to get the  PATH environment variables set. Because we have multiple shells we could have multiple PATHs to set.
