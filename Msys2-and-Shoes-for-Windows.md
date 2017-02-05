@@ -2,7 +2,7 @@
 
 This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a pretty complete implementation of Linux a commandline - with some odd twists. 
 
-For reference, guidelines [are here](https://wiki.geany.org/howtos/win32/msys2) Geany has many similarities to Shoes in its requirements - it's also a good cross platform text editor, just enough goodness without being an overbearing IDE. 
+For some reference, guidelines [are here](https://wiki.geany.org/howtos/win32/msys2). Geany has many similarities to Shoes in its requirements - it's also a good cross platform text editor, just enough goodness without being an overbearing IDE. I prefer it although I do use vim for small things (and its part of msys2 - yay! to the sky gods)
 
 ## Msys2 Layout
 
@@ -98,4 +98,6 @@ $ gem.bat -v
 2.6.8
 
 ## Building Shoes
+
+So, we got a 
 
