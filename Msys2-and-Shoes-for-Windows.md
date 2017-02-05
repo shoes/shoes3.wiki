@@ -1,6 +1,6 @@
 # Msys2 And Shoes
 
-This is likely to be preferred way to build Shoes, Ruby and anything they might need from on Windows. Msys2 is a pretty complete implementation of Linux distro - with some odd twists. 
+This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a pretty complete implementation of Linux a commandline - with some odd twists. 
 
 For reference, guidelines [are here](https://wiki.geany.org/howtos/win32/msys2) Geany has many similarities to Shoes in its requirements - it's also a good cross platform text editor, just enough goodness without being an overbearing IDE. 
 
@@ -10,7 +10,7 @@ There are 3 shells you can start and they set the $PATH differently. One for msy
 
 In that 32 bit shell we need to install all kinds of packages (aka dependencies) and Msys2 has pacman which make this easy. **Beware** you're going to get the latest of everything,  and like homebrew on OSX that may not be what you want for older system compatibility. We'll see if we like that situation.
 
-We need to install lots of packages with pacman before we build Ruby and build Shoes.  The Geany instructions are good enough but I'll show a slightly different script. Remember, you want to be in the Msys 32 bit Shell!
+We need to install lots of packages with pacman before we build Ruby and build Shoes.  The Geany instructions are good enough but I'll show a slightly different version that has some extras. Remember, you want to be in the Msys 32 bit Shell!
 ```sh
 # toolchain
 pacman -S mingw-w64-i686-binutils mingw-w64-i686-gcc mingw-w64-i686-gdb
@@ -18,33 +18,40 @@ pacman -S mingw-w64-i686-binutils mingw-w64-i686-gcc mingw-w64-i686-gdb
 pacman -S make pkgconfig autoconf automake libtool intltool
 # gtk familiy
 pacman -S mingw-w64-i686-gtk3
-# Please install git (again)
-pacman -S git bison
-# necessary for GTK bundle and installer steps
+# Please install git (again) and bison (used by Ruby)
+pacman -S git bison bison
+# because I may want it.
 pacman -S rsync
 ```
+### Paths
 
-After some head scratching I've decided against sandboxing and any special we'll need to build for Shoes will go into
-/usr/local/bin, lib, include, etc, ...
+Msys2 has an slight odd layout for Linux people. The main location is C:\msys64 or '/msys64' if your in the shell. You might want to remember that. Inside are what you would expect to see in a Linux root or '/'. Things like dev/ and 
+/usr - **wait** there is no lib/ or bin/ or /include. That's not right.  Magic appears. 
 
-That way we don't have to deal with setting the msys2 $PATH - saving many hours of huh? time.
-
-Lets start with something slightly difficult. Build our own Ruby. If we can do this we can build anything. 
+After some head scratching I've decided against sandboxing and anything special we'll need to build for Shoes will go into  /usr/local/bin, lib, include, etc, ... That way we don't have to deal with setting the msys2 $PATH - saving many hours of huh? time. 
 
 ### Ruby 2.2.6 
+Lets start with something slightly difficult. Building our own Ruby for Shoes because we don't want the system or pacman installed ruby. If we can do this we can build almost anything we might need.
 
-Can it be done? Yes Proof: 
+Can it be done? Yes! Proof: 
 ```text
-Cecil@bronco7 MINGW32 /c/shoesdeps/mingw/bin
-$ ./ruby.exe -v
+Cecil@bronco7 MINGW32 ~
+$ pwd
+/home/Cecil
+
+Cecil@bronco7 MINGW32 ~
+$ ruby -v
 ruby 2.2.6p396 (2016-11-15 revision 56800) [i386-mingw32]
+
+Cecil@bronco7 MINGW32 ~
+$
 ```
 It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. That's why we have a little configure scrip in /c/shoesdeps/src/msys2-ruby.sh:
 ```txt
 $ more msys2-ruby.sh
 #! /bin/bash
 # execute this instead of ./configure
-export dest="/usr/local"
+export dest="/msys64/usr/local"
 ./configure \
   --enable-shared \
   --enable-load-relative \
@@ -59,5 +66,36 @@ cd ruby-2.2.6
 make
 make install
 ```
-After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You don't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't build. pty didn't either and
+After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You don't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't configure, nor did pty and syslog. dbm is old and painful and we've got gdbm and sdbm which will be fine for Shoes. pty and syslog are not possible on Windows. 
+
+Did you notice that `export dest="/msys64/usr/local"` line in the configure script. It's important magic.
+
+### update the gem handling
+```txt
+Cecil@bronco7 MINGW32 ~
+$ gem.bat -v
+2.4.5.2
+```
+That's older than we want. 
+
+```txt
+Cecil@bronco7 MINGW32 /c/shoesdeps/src
+$ cp /e/shoesdeps/src/rubygems-2.6.8.tgz .
+
+Cecil@bronco7 MINGW32 /c/shoesdeps/src
+$ tar zxf rubygems-2.6.8.tgz
+
+Cecil@bronco7 MINGW32 /c/shoesdeps/src
+$ cd rubygems-2.6.8/
+
+Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
+$ ruby setup.rb
+RubyGems 2.6.8 installed
+...
+...
+Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
+$ gem.bat -v
+2.6.8
+
+## Building Shoes
 
