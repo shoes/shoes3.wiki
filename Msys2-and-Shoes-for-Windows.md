@@ -99,5 +99,6 @@ $ gem.bat -v
 
 ## Building Shoes
 
-So, we got a 
+So, we've got a Ruby to build with and a ruby to distribute. We need Shoes source code and a place to put it. 
+Most people should 'git clone https://github.com/Shoes3/shoes3.git' but I'm not most people. 
 
