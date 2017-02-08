@@ -19,19 +19,24 @@ pacman -S make pkgconfig autoconf automake libtool intltool
 # gtk familiy
 pacman -S mingw-w64-i686-gtk3
 # Please install git (again) and bison (used by Ruby)
-pacman -S git bison bison
+pacman -S git bison 
+# Get more 
+pacman -S mingw-w64-i686-giflib mingw-w64-i686-libjpeg mingw-w64-i686-libyaml
 # because I may want it.
 pacman -S rsync
 ```
 ### Paths
 
-Msys2 has an slight odd layout for Linux people. The main location is C:\msys64 or '/msys64' if your in the shell. You might want to remember that. Inside are what you would expect to see in a Linux root or '/'. Things like dev/ and 
-/usr - **wait** there is no lib/ or bin/ or /include. That's not right.  Magic appears. 
+Msys2 has an slightly odd layout for Linux people. The main location is C:\msys64 or '/msys64' if your in the shell. You want to remember that. Inside are what you would expect to see in a Linux root or '/'. Things like dev/ and 
+/usr - **wait** there is no lib/ or bin/ or /include. That's not normal.  Magic is in the /msys64/mingw32/ directory
 
-After some head scratching I've decided against sandboxing and anything special we'll need to build for Shoes will go into  /usr/local/bin, lib, include, etc, ... That way we don't have to deal with setting the msys2 $PATH - saving many hours of huh? time. 
+Paths take many forms, Windows, msys2 and Ruby has it's own way of dealing with Window. This complicates many things in building Shoes. 
+
+
 
 ### Ruby 2.2.6 
-Lets start with something slightly difficult. Building our own Ruby for Shoes because we don't want the system or pacman installed ruby. If we can do this we can build almost anything we might need.
+
+We need a Ruby that we can copy into Shoes and at the moment that is ruby 2.2.6. Pacman only supplies ruby 2.4 and we can't use that yet. So we build from source. If we can do this we can build almost anything we might need.
 
 Can it be done? Yes! Proof: 
 ```text
@@ -51,7 +56,7 @@ It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest 
 $ more msys2-ruby.sh
 #! /bin/bash
 # execute this instead of ./configure
-export dest="/msys64/usr/local"
+export dest="/msys64/mingw32"
 ./configure \
   --enable-shared \
   --enable-load-relative \
@@ -68,7 +73,7 @@ make install
 ```
 After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You don't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't configure, nor did pty and syslog. dbm is old and painful and we've got gdbm and sdbm which will be fine for Shoes. pty and syslog are not possible on Windows. 
 
-Did you notice that `export dest="/msys64/usr/local"` line in the configure script. It's important magic.
+Did you notice that `export dest="/msys64/mingw32"` line in the configure script. It's important path magic.
 
 ### update the gem handling
 ```txt
