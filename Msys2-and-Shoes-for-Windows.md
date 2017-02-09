@@ -30,33 +30,30 @@ pacman -S rsync
 Msys2 has an slightly odd layout for Linux people. The main location is C:\msys64 or '/msys64' if your in the shell. You want to remember that. Inside are what you would expect to see in a Linux root or '/'. Things like dev/ and 
 /usr - **wait** there is no lib/ or bin/ or /include. That's not normal.  Magic is in the /msys64/mingw32/ directory
 
-Paths take many forms, Windows, msys2 and Ruby has it's own way of dealing with Window. This complicates many things in building Shoes. 
+Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dealing with Windows paths. This complicates things mightily in building Shoes. I can't fix it. You can't fix it. We can adjust to it. 
 
+### Sandbox
 
+I prefer (have to) to build all Shoes dependent libraries myself. This is a time consuming pain but it's not hard, just tedious - we have scripts do each.  These libraries are outside of msys2 and pacman's knowledge or control. My sandbox is C:\shoesdeps
+
+One day, you may be able to download everything and not have to do anything below but that is not the current stateof affairs.
 
 ### Ruby 2.2.6 
 
-We need a Ruby that we can copy into Shoes and at the moment that is ruby 2.2.6. Pacman only supplies ruby 2.4 and we can't use that yet. So we build from source. If we can do this we can build almost anything we might need.
+We need a Ruby that we can copy into Shoes and to run the build process and at the moment that is ruby 2.2.6. Msys2/Pacman only supplies ruby 2.4 and we can't use that new a version. So we have to build from source. If we can do this we can build almost anything we might need.
 
 Can it be done? Yes! Proof: 
 ```text
 Cecil@bronco7 MINGW32 ~
-$ pwd
-/home/Cecil
-
-Cecil@bronco7 MINGW32 ~
 $ ruby -v
 ruby 2.2.6p396 (2016-11-15 revision 56800) [i386-mingw32]
-
-Cecil@bronco7 MINGW32 ~
-$
 ```
-It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. That's why we have a little configure scrip in /c/shoesdeps/src/msys2-ruby.sh:
+It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. That's why we have a little configure script in /c/shoesdeps/src/msys2-ruby.sh:
 ```txt
 $ more msys2-ruby.sh
 #! /bin/bash
 # execute this instead of ./configure
-export dest="/msys64/mingw32"
+export dest="/shoesdeps/mingw"
 ./configure \
   --enable-shared \
   --enable-load-relative \
@@ -73,20 +70,26 @@ make install
 ```
 After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You don't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't configure, nor did pty and syslog. dbm is old and painful and we've got gdbm and sdbm which will be fine for Shoes. pty and syslog are not possible on Windows. 
 
-Did you notice that `export dest="/msys64/mingw32"` line in the configure script. It's important path magic.
+**Notice that** `export dest="/shoesdeps/mingw"` line in the configure script? It's important path magic And we're going to use it a lot.
+
+### set $PATH
+
+We need to put our new Ruby ahead of anything that might be installed by Msys2 and you.  Msys3 has vim and you can install nano with a `pacman -s nano` if you prefer. So `cd` to your Msys3 home msys dirctory and edit the .bash_profile and at the bottom, you'll want something like this and save it.
+```txt
+#PS1='\[\e[1;32m\]\u:\[\e[1;34\]\w \$ \e[0m'
+PS1='\u@\h:\w\$ '
+export PATH=/C/shoesdeps/mingw/bin:$PATH
+export EDITOR=/usr/bin/vim
+set -o noclobber
+```txt
+
+You will need to open a new shell window to see the effect. The PS1 setting is what I like, you do what you like. That's cosmetic. The important point is to prepend out deps directory to the $PATH.
 
 ### update the gem handling
-```txt
-Cecil@bronco7 MINGW32 ~
-$ gem.bat -v
-2.4.5.2
-```
-That's older than we want. 
+
+Ruby never comes with the lastest version of rubygems and I prefer to use something more current so download rubygems
 
 ```txt
-Cecil@bronco7 MINGW32 /c/shoesdeps/src
-$ cp /e/shoesdeps/src/rubygems-2.6.8.tgz .
-
 Cecil@bronco7 MINGW32 /c/shoesdeps/src
 $ tar zxf rubygems-2.6.8.tgz
 
@@ -101,6 +104,8 @@ RubyGems 2.6.8 installed
 Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
 $ gem.bat -v
 2.6.8
+
+ 
 
 ## Building Shoes
 
