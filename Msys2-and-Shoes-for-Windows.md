@@ -1,6 +1,6 @@
 # Msys2 And Shoes
 
-This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a pretty complete implementation of Linux a commandline - with some odd twists. 
+This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a fairly complete implementation of Linux a commandline - with some odd twists. 
 
 For some reference, guidelines [are here](https://wiki.geany.org/howtos/win32/msys2). Geany has many similarities to Shoes in its requirements - it's also a good cross platform text editor, just enough goodness without being an overbearing IDE. I prefer it although I do use vim for small things (and its part of msys2 - yay! to the sky gods)
 
@@ -34,9 +34,21 @@ Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dea
 
 ### Sandbox
 
-I prefer (have to) to build all Shoes dependent libraries myself. This is a time consuming pain but it's not hard, just tedious - we have scripts do each.  These libraries are outside of msys2 and pacman's knowledge or control. My sandbox is C:\shoesdeps
+I prefer (have to) to build all Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts do each.  These libraries are outside of msys2 and pacman's knowledge or control. My sandbox is C:\shoesdeps and I'm going to have directories in there - ruby, mingw and src. `src` will be downloaded and expanded tar balls with some configure scripts. `ruby` will contain a ruby we build so we know what's in it.  `mingw` will a hold a bunch of is really where the dependent libs live. 
 
-One day, you may be able to download everything and not have to do anything below but that is not the current stateof affairs.
+If you are lucky you can download a 100MB file that has all of that pre-complied. otherwise it going to take a few days to build everything yourself. Look for the [download here](https://shoes.mvmanila.com/public/shoesdeps/mingw/) I going to pick mingw-shoes-3.3.3 in this tutorial. If there is a newer one, you'd probably want to use that.
+So, fire up the msys232 window and we'll copy that big file from where the browser put it and expand it with tar  - it does take some time.
+```text
+Cecil@bronco7:/c/shoesdeps$ cp /c/Users/Cecil/Downloads/mingw-shoes-3.3.3.gz .
+Cecil@bronco7:/c/shoesdeps$ tar zxf mingw-shoes-3.3.3.gz
+```
+You'll probably get a screen full of errors complaining about symbolic links. Ignore. Don't worry. Let's see what in `mingw`
+```text
+Cecil@bronco7:/c/shoesdeps$ cd mingw/
+Cecil@bronco7:/c/shoesdeps/mingw$ ls
+bin  etc  include  lib  libexec  man  README.txt  share  ssl
+```
+That looks a lot like a minimal linux `/usr`. It is. I know some of you will want see what is in `bin/` (gtk-demo.exe for a hint) but Shoes doesn't use those many of the exes and many of them may not run or will confuse you - we don't need that! You might see a ruby.exe too. Please ignore that unless you know better - it's older than we want.
 
 ### Ruby 2.2.6 
 
@@ -48,12 +60,12 @@ Cecil@bronco7 MINGW32 ~
 $ ruby -v
 ruby 2.2.6p396 (2016-11-15 revision 56800) [i386-mingw32]
 ```
-It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. That's why we have a little configure script in /c/shoesdeps/src/msys2-ruby.sh:
+It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. So download ruby source tar ball,copy in in `src` and expand it with tar. Now create a little configure script in /c/shoesdeps/src/msys2-ruby.sh:
 ```txt
 $ more msys2-ruby.sh
 #! /bin/bash
 # execute this instead of ./configure
-export dest="/shoesdeps/mingw"
+export dest="/shoesdeps/ruby"
 ./configure \
   --enable-shared \
   --enable-load-relative \
@@ -68,9 +80,9 @@ cd ruby-2.2.6
 make
 make install
 ```
-After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You don't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't configure, nor did pty and syslog. dbm is old and painful and we've got gdbm and sdbm which will be fine for Shoes. pty and syslog are not possible on Windows. 
+After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You won't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't configure, nor did pty and syslog. dbm is old and painful and we've got gdbm and sdbm which will be fine for Shoes. pty and syslog are not possible on Windows. 
 
-**Notice that** `export dest="/shoesdeps/mingw"` line in the configure script? It's important path magic And we're going to use it a lot.
+**Notice that** `export dest="/shoesdeps/ruby"` line in the configure script? It's important path magic And we're going to use it a lot.
 
 ### set $PATH
 
@@ -78,12 +90,12 @@ We need to put our new Ruby ahead of anything that might be installed by Msys2 a
 ```txt
 #PS1='\[\e[1;32m\]\u:\[\e[1;34\]\w \$ \e[0m'
 PS1='\u@\h:\w\$ '
-export PATH=/C/shoesdeps/mingw/bin:$PATH
+export PATH=/C/shoesdeps/ruby/bin:$PATH
 export EDITOR=/usr/bin/vim
 set -o noclobber
 ```txt
 
-You will need to open a new shell window to see the effect. The PS1 setting is what I like, you do what you like. That's cosmetic. The important point is to prepend out deps directory to the $PATH.
+You will need to open a new shell window to see the effect. That PS1 setting is what I like, you do what you like. That's cosmetic. The important point is to prepend our ruby/bin directory to the $PATH.
 
 ### update the gem handling
 
@@ -92,21 +104,15 @@ Ruby never comes with the lastest version of rubygems and I prefer to use someth
 ```txt
 Cecil@bronco7 MINGW32 /c/shoesdeps/src
 $ tar zxf rubygems-2.6.8.tgz
-
 Cecil@bronco7 MINGW32 /c/shoesdeps/src
 $ cd rubygems-2.6.8/
-
 Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
 $ ruby setup.rb
 RubyGems 2.6.8 installed
-...
-...
 Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
 $ gem.bat -v
 2.6.8
-
- 
-
+...
 ## Building Shoes
 
 So, we've got a Ruby to build with and a ruby to distribute. We need Shoes source code and a place to put it. 
