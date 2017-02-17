@@ -113,8 +113,74 @@ Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
 $ gem.bat -v
 2.6.8
 ...
+
+## Gems for Shoes
+
+Shoes needs to include some gems. You can install gems into that new Ruby with `gem.bat install` and they would be included in the Shoes you build. Thats also a way to get newer gems than Shoes will work with and create subtle problems for you and your users.  
+
+Or you can download [pre-built gems](http://shoes.mvmanila.com/public/shoes/shoesdeps/mingw) Select  msys2-gems-3.3.3.tgz in this case and then the copy it into you he C:\shoesdeps is what I'll show. Don't worry, there are many ways to stitch things together. 
+
+```text
+Cecil@bronco7:/C/shoesdeps$ cp /C/Users/Cecil/Downloads/msys2-gems-3.3.3.tgz .
+Cecil@bronco7:/C/shoesdeps$ tar zxf msys2-gems-3.3.3.tgz
+Cecil@bronco7:/C/shoesdeps$ cd msys2/
+Cecil@bronco7:/C/shoesdeps/msys2$ ls
+activesupport-5.0.0.1  mini_portile2-2.0.0           sqlite3
+byebug-8.2.1           multi_json-1.12.1             thread_safe-0.3.5
+chipmunk               nokogiri-1.6.7.1-x86-mingw32  tzinfo-1.2.2
+concurrent-ruby-1.0.2  picky-4.31.3                  url_escape-2009.06.24
+ftsearch               rack_fast_escape-2009.06.24   win32-shortcut-0.2.5
+hpricot                rb-readline-0.5.3             yajl-ruby-1.3.0
+i18n-0.7.0             serialport-1.3.1
+Cecil@bronco7:/C/shoesdeps/msys2$ cd ..
+Cecil@bronco7:/C/shoesdeps$ mv msys2 gems
+Cecil@bronco7:/C/shoesdeps$
+``` 
+
+Notice how I changed the name that extract created. I think gems/ is better that msys2/ 
+
 ## Building Shoes
 
-So, we've got a Ruby to build with and a ruby to distribute. We need Shoes source code and a place to put it. 
-Most people should 'git clone https://github.com/Shoes3/shoes3.git' but I'm not most people. 
+So, we've got a Ruby to build with, **and** a ruby to distribute. (two different things, perhaps). We need Shoes source code and a place to put it.  Most people should 
+```text
+git clone https://github.com/Shoes3/shoes3.git
+```
+and cd into that shoes3 directory. I happen to have my shoes3 source code on network in drive E:\shoes3
 
+### msys2-custom.yaml
+
+Building Shoes is configured with msys2-custom.yaml. Mine happens to be:
+```text
+Cecil@bronco7:/e/shoes3$ more msys2-custom.yaml
+Ruby: C:/shoesdeps/ruby
+Deps: C:/shoesdept/mingw
+Gemloc: C:/shoesdeps/gems
+Extloc: C:/shoesdeps/gems
+Exts:
+#  - ftsearch
+  - chipmunk
+Gems:
+  - hpricot
+  - sqlite3
+InclGems:
+  - sqlite3
+  - nokogiri-1.6.7.1-x86-mingw32
+  - mini_portile2-2.0.0
+  - byebug-8.2.1
+  - rb-readline-0.5.3
+  - win32-shortcut-0.2.5
+  # picky needs:
+  - activesupport-5.0.0.1
+  - concurrent-ruby-1.0.2
+  - i18n-0.7.0
+  - multi_json-1.12.1
+  - picky-4.31.3
+  - rack_fast_escape-2009.06.24
+  - thread_safe-0.3.5
+  - tzinfo-1.2.2
+  - url_escape-2009.06.24
+  - yajl-ruby-1.3.0
+MS-Theme: true
+Debug: false
+GtkVersion: 3
+```
