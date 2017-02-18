@@ -214,3 +214,8 @@ copy_files_to_dist dir=E:/shoes3
 copy_deps_to_dist dir=E:/shoes3
 Cecil@bronco7:/e/shoes3$
 ```
+Can we run the new Shoes we built? It was placed in a msys2 sub-directory. 
+```text
+Cecil@bronco7:/e/shoes3$ ./msys2/cshoes.exe
+```
+Congratulations if you get the Shoes splash screen. Way to go.
