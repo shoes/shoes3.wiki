@@ -182,4 +182,35 @@ Debug: false
 GtkVersion: 3
 ```
 
-Now let's build Shoes. 
+Now let's build Shoes. Cd to where ever the Shoes source code is stored and see what options you have.
+
+```text
+Cecil@bronco7:~$ cd /e/shoes3
+Cecil@bronco7:/e/shoes3$ rake.bat -T
+rake build                     # Build using your OS setup
+rake clean                     # Remove any temporary products
+rake clobber                   # Remove any generated file
+rake default                   # Same as `rake build'
+...
+rake package                   # Package Shoes for distribution
+...
+rake win32:setup:clean         # remove win32 setup
+rake win32:setup:msys2         # Windows build with msys2
+rake win32:setup:win7          # Windows build with devkit
+```
+I only show the options available for Windows and normal building. `rake` defaults to `rake build` so we have to tell it what the default is. We do that by telling to use msys2 or devkit. Since this is a msys2 tutorial we're going to select that one.
+```text
+Cecil@bronco7:/e/shoes3$ rake.bat win32:setup:msys2
+echo TGT_ARCH=msys2 >crosscompile
+```
+It is a very good idea to `rake.bat clean` now. This removes anything leftover from the last build. Now we can build
+Shoes with a `rake.bat` which is going to take some time with a lot of messages displayed. There are progress messages - doing this and warning messages (most of you can ignore warnings). error messages stop things and and you'll have to figure out what's missing or wrong (in that custom.yaml?)
+
+Success looks like
+```text
+Copying prebuilt gem C:/shoesdeps/gems/built/msys2/yajl-ruby-1.3.0
+Lib copy = lib
+copy_files_to_dist dir=E:/shoes3
+copy_deps_to_dist dir=E:/shoes3
+Cecil@bronco7:/e/shoes3$
+```
