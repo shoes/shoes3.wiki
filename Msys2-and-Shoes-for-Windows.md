@@ -37,7 +37,7 @@ Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dea
 I prefer (have to) to build all Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts do each.  These libraries are outside of msys2 and pacman's knowledge or control. My sandbox is C:\shoesdeps and I'm going to have directories in there - ruby, mingw and src. `src` will be downloaded and expanded tar balls with some configure scripts. `ruby` will contain a ruby we build so we know what's in it.  `mingw` will a hold a bunch of is really where the dependent libs live. 
 
 If you are lucky you can download a 100MB file that has all of that pre-complied. otherwise it going to take a few days to build everything yourself. Look for the [download here](https://shoes.mvmanila.com/public/shoesdeps/mingw/) I going to pick mingw-shoes-3.3.3 in this tutorial. If there is a newer one, you'd probably want to use that.
-So, fire up the msys232 window and we'll copy that big file from where the browser put it and expand it with tar  - it does take some time.
+So, fire up the msys32 window and we'll copy that big file from where the browser put it and expand it with tar  - it does take some time.
 ```text
 Cecil@bronco7:/c/shoesdeps$ cp /c/Users/Cecil/Downloads/mingw-shoes-3.3.3.gz .
 Cecil@bronco7:/c/shoesdeps$ tar zxf mingw-shoes-3.3.3.gz
@@ -72,6 +72,9 @@ export dest="/shoesdeps/ruby"
   --disable-install-doc \
   --without-tk --without-tcllib --without-tcltk \
   --prefix=${dest}
+
+**Notice that** `export dest="/shoesdeps/ruby"` line in the configure script? It's important path magic to understand. For unknown reasons **you can't** have a Windows drive letter: at the front. It defaults to a hidden 'C:' and can't be changed by you or me.
+
 ```
 so `cd` into the expanded ruby-2.2.6 dir and do `../msys2-ruby.sh 
 ```txt
@@ -81,8 +84,6 @@ make
 make install
 ```
 After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You won't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't configure, nor did pty and syslog. dbm is old and painful and we've got gdbm and sdbm which will be fine for Shoes. pty and syslog are not possible on Windows. 
-
-**Notice that** `export dest="/shoesdeps/ruby"` line in the configure script? It's important path magic And we're going to use it a lot.
 
 ### set $PATH
 
