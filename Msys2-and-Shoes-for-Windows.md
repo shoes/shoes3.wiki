@@ -34,7 +34,7 @@ Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dea
 
 ### Sandbox
 
-I prefer (have to) to build all Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts do each.  These libraries are outside of msys2 and pacman's knowledge or control. My sandbox is C:\shoesdeps and I'm going to have directories in there - ruby, mingw and src. `src` will be downloaded and expanded tar balls with some configure scripts. `ruby` will contain a ruby we build so we know what's in it.  `mingw` will a hold a bunch of is really where the dependent libs live. 
+I prefer (have to) to build all Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts to do each.  These libraries are outside of msys2 and pacman's knowledge or control. My sandbox is C:\shoesdeps and I'm going to have directories in there - ruby, gems, mingw and src. `src` will be downloaded and expanded tar balls with some configure scripts. `ruby` will contain a ruby we build so we know what's in it.  `mingw`  where the built dependent libs live. `gems` is for pre-compiled ruby gems.
 
 If you are lucky you can download a 100MB file that has all of that pre-complied. otherwise it going to take a few days to build everything yourself. Look for the [download here](https://shoes.mvmanila.com/public/shoesdeps/mingw/) I going to pick mingw-shoes-3.3.3 in this tutorial. If there is a newer one, you'd probably want to use that.
 So, fire up the msys32 window and we'll copy that big file from where the browser put it and expand it with tar  - it does take some time.
@@ -60,7 +60,7 @@ Cecil@bronco7 MINGW32 ~
 $ ruby -v
 ruby 2.2.6p396 (2016-11-15 revision 56800) [i386-mingw32]
 ```
-It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. So download ruby source tar ball,copy in in `src` and expand it with tar. Now create a little configure script in /c/shoesdeps/src/msys2-ruby.sh:
+It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. So download the [ruby source here](https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.6.tar.gz),copy or move it into `src` and expand it with `tar -zxf ruby-2.2.6.tar.gz` command . Now create a little configure script in /c/shoesdeps/src/msys2-ruby.sh
 ```txt
 $ more msys2-ruby.sh
 #! /bin/bash
