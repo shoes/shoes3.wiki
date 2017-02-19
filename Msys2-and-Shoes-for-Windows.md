@@ -93,7 +93,7 @@ PS1='\u@\h:\w\$ '
 export PATH=/C/shoesdeps/ruby/bin:$PATH
 export EDITOR=/usr/bin/vim
 set -o noclobber
-```txt
+```
 
 You will need to open a new shell window to see the effect. That PS1 setting is what I like, you do what you like. That's cosmetic. The important point is to prepend our ruby/bin directory to the $PATH.
 
@@ -198,7 +198,7 @@ rake win32:setup:clean         # remove win32 setup
 rake win32:setup:msys2         # Windows build with msys2
 rake win32:setup:win7          # Windows build with devkit
 ```
-I only show the options available for Windows and normal building. `rake` defaults to `rake build` so we have to tell it what the default is. We do that by telling to use msys2 or devkit. Since this is a msys2 tutorial we're going to select that one.
+I only show the options available for Windows and normal building. `rake` defaults to `rake build` so we have to tell it what the default is. We do that by telling it to use msys2 or devkit. Since this is a msys2 tutorial we're going to select that one.
 ```text
 Cecil@bronco7:/e/shoes3$ rake.bat win32:setup:msys2
 echo TGT_ARCH=msys2 >crosscompile
