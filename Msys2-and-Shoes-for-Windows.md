@@ -72,11 +72,10 @@ export dest="/shoesdeps/ruby"
   --disable-install-doc \
   --without-tk --without-tcllib --without-tcltk \
   --prefix=${dest}
-
+```
 **Notice that** `export dest="/shoesdeps/ruby"` line in the configure script? It's important path magic to understand. For unknown reasons **you can't** have a Windows drive letter: at the front. It defaults to a hidden 'C:' and can't be changed by you or me.
 
-```
-so `cd` into the expanded ruby-2.2.6 dir and do `../msys2-ruby.sh 
+Now `cd` into the expanded ruby-2.2.6 dir and do `../msys2-ruby.sh`
 ```txt
 cd ruby-2.2.6
 ../msys2-ruby.sh
