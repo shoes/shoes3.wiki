@@ -1,27 +1,22 @@
 # Msys2 And Shoes
 
-This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a fairly complete implementation of Linux a commandline - with some odd twists. 
+This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a fairly complete implementation of a Linux a commandline - with some odd twists. 
 
-For some reference, guidelines [are here](https://wiki.geany.org/howtos/win32/msys2). Geany has many similarities to Shoes in its requirements - it's also a good cross platform text editor, just enough goodness without being an overbearing IDE. I prefer it although I do use vim for small things (and its part of msys2 - yay! to the sky gods)
 
 ## Msys2 Layout
 
 There are 3 shells you can start and they set the $PATH differently. One for msys2 internals - you don't that want that one and one for build 64 bit things. We don't want that one either because Shoes and Ruby on Windows is easier on 32 bits. So after Msys2 is installed then open that 32 bit shell.  
 
-In that 32 bit shell we need to install all kinds of packages (aka dependencies) and Msys2 has pacman which make this easy. **Beware** you're going to get the latest of everything,  and like homebrew on OSX that may not be what you want for older system compatibility. We'll see if we like that situation.
+In that 32 bit shell we need to install all kinds of packages (aka dependencies) and Msys2 has pacman which makes this easy. **Beware** you're going to get the latest of everything,  and like homebrew on OSX that may not be what you want for older system compatibility. We'll see if we like that situation.
 
-We need to install lots of packages with pacman before we build Ruby and build Shoes.  The Geany instructions are good enough but I'll show a slightly different version that has some extras. Remember, you want to be in the Msys 32 bit Shell!
+Remember, you want to be in the Msys 32 bit Shell!
 ```sh
 # toolchain
 pacman -S mingw-w64-i686-binutils mingw-w64-i686-gcc mingw-w64-i686-gdb
 # make and Autotools
-pacman -S make pkgconfig autoconf automake libtool intltool
-# gtk familiy
-pacman -S mingw-w64-i686-gtk3
+pacman -S make pkgconfig autoconf automake libtool intltool, patch
 # Please install git (again) and bison (used by Ruby)
 pacman -S git bison 
-# Get more 
-pacman -S mingw-w64-i686-giflib mingw-w64-i686-libjpeg mingw-w64-i686-libyaml
 # because I may want it.
 pacman -S rsync
 ```
