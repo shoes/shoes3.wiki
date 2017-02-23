@@ -1,6 +1,6 @@
 # Msys2 And Shoes
 
-This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a fairly complete implementation of a Linux a commandline - with some odd twists. 
+This is likely to be the preferred way to build Shoes, Ruby and anything they might need on Windows. Msys2 is a fairly complete implementation of a Linux a commandline - with some odd twists. [Download instructions](http://www.msys2.org/) . You'll want 20GB of disk space to be safe.
 
 
 ## Msys2 Layout
@@ -14,11 +14,11 @@ Remember, you want to be in the Msys 32 bit Shell!
 # toolchain
 pacman -S mingw-w64-i686-binutils mingw-w64-i686-gcc mingw-w64-i686-gdb
 # make and Autotools
-pacman -S make pkgconfig autoconf automake libtool intltool, patch
+pacman -S make pkgconfig autoconf automake libtool intltool patch
 # Please install git (again) and bison (used by Ruby)
 pacman -S git bison 
-# because I may want it.
-pacman -S rsync
+# because I want it.
+pacman -S rsync vim
 ```
 ### Paths
 
