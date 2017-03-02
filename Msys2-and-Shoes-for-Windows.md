@@ -48,6 +48,10 @@ tar xf yaml-0.1.4.tar.gz
 cd yaml-0.1.4
 patch -p1 <../yaml.patch
 ```
+Since the patch changes the autoconf files we need to regenerate them with
+```sh
+autoreconf -fvi
+```
 I like to have little scripts to do the configure so I created this one shoesdeps/src/msys2-yaml.sh 
 You might need to `chmod +x shoesdeps/src/msys2-yaml.sh if you are cutting and pasting from this page.
 
@@ -64,39 +68,57 @@ We're still in the yaml-0.1,4 directory so we configure with a
 ```sh
 ../msys2-yaml.sh
 ```
+Configure takes a while to run and is chatty. Get used to it. If it doesn't tell about an error at the end then
+we can proceed to build and install it in msys2.
 
-
-
-
-Can it be done? Yes! Proof: 
-```text
-Cecil@bronco7 MINGW32 ~
-$ ruby -v
-ruby 2.2.6p396 (2016-11-15 revision 56800) [i386-mingw32]
+```sh
+make
+make install
 ```
-It's not _that hard_ to do but it does takes time (msys2/gcc is not the fastest animal on the planet) and you might need to do it over until its what you want. So download the [ruby source here](https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.6.tar.gz),copy or move it into `src` and expand it with `tar -zxf ruby-2.2.6.tar.gz` command . Now create a little configure script in /c/shoesdeps/src/msys2-ruby.sh
-```txt
-$ more msys2-ruby.sh
+Both make and make install will complain and stop when something is not right. Do not assume that just repeating will fix anything. Let's `cd ..` up to our shoesdeps/src. You could do a `ls -ldh /mingw32/bin/*yaml*` and make verify the there is a libyaml-0-2.dll with a very, very recent date if you like and something around 450K in size.
+
+For the curious, the patch allows building a dll if you define (-DYAML_DECLARE_EXPORT) which is something Shoes really, really needs.
+
+### Building Ruby 2.2.6
+
+Time to build Ruby 2.2.6 - download, extract, patch, make, make install **BUT** first we need a sandbox for it. I did a 
+```sh
+mkdir -p ~/shoedeps/ruby-2.2.6
+```
+Be in the shoesdeps/src directory and create an msys2-ruby.sh that looks like
+
+#### msys2-ruby.sh
+```text
 #! /bin/bash
-# execute this instead of ./configure
-export dest="/shoesdeps/ruby"
+# execute it instead of ./configure
+export dest="$(cygpath -m $HOME)/shoesdeps/ruby-2.2.6"
+export CFLAGS="-I/lib/libffi-3.2.1/include"
 ./configure \
   --enable-shared \
   --enable-load-relative \
   --disable-install-doc \
+  --with-yaml \
   --without-tk --without-tcllib --without-tcltk \
   --prefix=${dest}
 ```
-**Notice that** `export dest="/shoesdeps/ruby"` line in the configure script? It's important path magic to understand. For unknown reasons **you can't** have a Windows drive letter: at the front. It defaults to a hidden 'C:' and can't be changed by you or me.
-
-Now `cd` into the expanded ruby-2.2.6 dir and do `../msys2-ruby.sh`
-```txt
+In the shoesdeps/src we do
+```sh
+wget https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.6.tar.gz
+tar xf ruby-2.2.6.tar.gz
 cd ruby-2.2.6
 ../msys2-ruby.sh
-make
-make install
 ```
-After a while and some long console output that you **should** pay attention to, you'll get a ruby.exe that didn't install the doc and doesn't have tk/tcl. You won't need them for Shoes so don't build them. If you paid attention then you'll wonder about why the dbm module didn't configure, nor did pty and syslog. dbm is old and painful and we've got gdbm and sdbm which will be fine for Shoes. pty and syslog are not possible on Windows. 
+This configure takes a few minutes. Some people might want to save the terminal output to a file. if it ends like
+```text
+checking for awf... no
+.ext/include/i386-mingw32/ruby/config.h updated
+ruby library version = 2.2.0
+configure: creating ./config.status
+config.status: creating GNUmakefile
+config.status: creating Makefile
+config.status: creating ruby-2.2.pc
+``` 
+You're good for the next, lengthy step - compiling ruby. Be patient. I do like to do `clear; clear` here so the terminal has only this steps output. Basically, it's going to compile some base ruby stuff and then it's going to check if you have some dlls so it can configure the build of some optional standard library routines Those 'configuring' messages are important to you.
 
 ### set $PATH
 
