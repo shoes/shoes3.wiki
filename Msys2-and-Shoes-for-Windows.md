@@ -122,38 +122,58 @@ config.status: creating ruby-2.2.pc
 ``` 
 You're good for the next lengthy step - compiling ruby. Be patient. I do like to do `clear; clear; make` here so the terminal has only this steps output, because I might want to save it or study it. Basically, it's going to compile some base ruby stuff and then it's going to check if you have some dlls so it can configure the build of some optional standard library routines Those 'configuring' messages are important to you. It would be normal for 'dbm' not to configure as well as a pty and syslog because Windows just can't do that. Openssl and socket take a long time.  Then the build compiles those configured things and then compiles character set handlers -- there are many.
 
-If you think is good let's install into the sandbox. `clear; clear; make install`
+If you think is good let's install into the sandbox. `clear; clear; make install`. Life could be good if you get
+```text
+installing default gems:      C:/msys64/home/Cecil/shoesdeps/ruby-2.2.6/lib/ruby/gems/2.2.0 (build_info, cache, doc, extensions, gems, specifications)
+                              bigdecimal 1.2.6
+                              io-console 0.4.3
+                              json 1.8.1
+                              psych 2.0.8
+                              rake 10.4.2
+                              rdoc 4.2.0
+installing bundle gems:       C:/msys64/home/Cecil/shoesdeps/ruby-2.2.6/lib/ruby/gems/2.2.0 (build_info, cache, doc, extensions, gems, specifications)
+                              minitest-5.4.3.gem
+                              power_assert-0.2.2.gem
+                              test-unit-3.0.8.gem
+$
+```
 
 
 ### set $PATH
 
-We need to put our new Ruby ahead of anything that might be installed by Msys2 and you.  Msys3 has vim and you can install nano with a `pacman -s nano` if you prefer. So `cd` to your Msys3 home msys dirctory and edit the .bash_profile and at the bottom, you'll want something like this and save it.
+We need to put our new Ruby ahead of anything that might be installed by Msys2.  Msys3 has vim and you can install nano with a `pacman -s nano` if you prefer. So `cd` to your Msys3 home msys dirctory and edit the .bash_profile and at the bottom, you'll want something like this and save it.
 ```txt
 #PS1='\[\e[1;32m\]\u:\[\e[1;34\]\w \$ \e[0m'
 PS1='\u@\h:\w\$ '
-export PATH=/C/shoesdeps/ruby/bin:$PATH
+export PATH="$HOME/shoesdeps/ruby-2.2.6/bin:$PATH"
 export EDITOR=/usr/bin/vim
 set -o noclobber
 ```
+You will need to open a new shell window to see the effect or you can do a `source .bash_profile' tp refresh you shell settings. That PS1 setting is what I like, you do what you like. That's a cosmetic thing. The important point is to pre-pend our ruby/bin directory to the $PATH.
 
-You will need to open a new shell window to see the effect. That PS1 setting is what I like, you do what you like. That's cosmetic. The important point is to prepend our ruby/bin directory to the $PATH.
-
+Test:
+```text
+$ ruby -v
+ruby 2.2.6p396 (2016-11-15 revision 56800) [i386-mingw32]
+```
 ### update the gem handling
 
-Ruby never comes with the lastest version of rubygems and I prefer to use something more current so download rubygems
+Ruby never comes with the latest version of rubygems and I prefer to use something more current so download a newer rubygems ( 2.6.10 at this time). Get into your shoesdeps/src dir and
 
-```txt
-Cecil@bronco7 MINGW32 /c/shoesdeps/src
-$ tar zxf rubygems-2.6.8.tgz
-Cecil@bronco7 MINGW32 /c/shoesdeps/src
-$ cd rubygems-2.6.8/
-Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
-$ ruby setup.rb
-RubyGems 2.6.8 installed
-Cecil@bronco7 MINGW32 /c/shoesdeps/src/rubygems-2.6.8
-$ gem.bat -v
-2.6.8
-...
+```sh
+wget https://rubygems.org/rubygems/rubygems-2.6.10.tgz
+tar xf rubygems-2.6.10.tgz
+cd rubygems-2.6.10
+ruby setup.rb --no-doc
+```
+Test it 
+```sh
+gem.bat -v
+2.6.10
+gem.bat list -l
+```
+
+**[update Mar 01, 2017] The text below is out of date.**
 
 ## Gems for Shoes
 
