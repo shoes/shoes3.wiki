@@ -101,11 +101,13 @@ export CFLAGS="-I/lib/libffi-3.2.1/include"
   --without-tk --without-tcllib --without-tcltk \
   --prefix=${dest}
 ```
-In the shoesdeps/src we do
+In the shoesdeps/src directory, we download the ruby source  and patch, expand it, cd inside  and apply the patch and configure.
 ```sh
 wget https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.6.tar.gz
+wget https://walkabout.mvmanila.com/public/patch/msys2/ruby.patch
 tar xf ruby-2.2.6.tar.gz
 cd ruby-2.2.6
+patch -p1 <../ruby.patch
 ../msys2-ruby.sh
 ```
 This configure takes a few minutes. Some people might want to save the terminal output to a file. if it ends like
@@ -118,7 +120,10 @@ config.status: creating GNUmakefile
 config.status: creating Makefile
 config.status: creating ruby-2.2.pc
 ``` 
-You're good for the next, lengthy step - compiling ruby. Be patient. I do like to do `clear; clear` here so the terminal has only this steps output. Basically, it's going to compile some base ruby stuff and then it's going to check if you have some dlls so it can configure the build of some optional standard library routines Those 'configuring' messages are important to you.
+You're good for the next lengthy step - compiling ruby. Be patient. I do like to do `clear; clear; make` here so the terminal has only this steps output, because I might want to save it or study it. Basically, it's going to compile some base ruby stuff and then it's going to check if you have some dlls so it can configure the build of some optional standard library routines Those 'configuring' messages are important to you. It would be normal for 'dbm' not to configure as well as a pty and syslog because Windows just can't do that. Openssl and socket take a long time.  Then the build compiles those configured things and then compiles character set handlers -- there are many.
+
+If you think is good let's install into the sandbox. `clear; clear; make install`
+
 
 ### set $PATH
 
