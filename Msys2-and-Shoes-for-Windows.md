@@ -27,27 +27,46 @@ Msys2 has an slightly odd layout for Linux people. The main location is C:\msys6
 
 Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dealing with Windows paths. This complicates things mightily in building Shoes. I can't fix it. You can't fix it. We can adjust to it. 
 
-### Sandbox
+### Sandboxes
 
-I prefer (have to) to build all Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts to do each.  These libraries are outside of msys2 and pacman's knowledge or control. My sandbox is C:\shoesdeps and I'm going to have directories in there - ruby, gems, mingw and src. `src` will be downloaded and expanded tar balls with some configure scripts. `ruby` will contain a ruby we build so we know what's in it.  `mingw`  where the built dependent libs live. `gems` is for pre-compiled ruby gems.
+I prefer (have to) to build some Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts to do each.  Some of the libraries are outside of msys2 and pacman's knowledge or control. Some deps we will use pacman, some we will build and install in msys2 instead of what's in pacman and some will be stored in a Sandboxes (ruby and gtk) primarily. Because it's easier  we will create the sandboxes in the login folder that msys2 gives you. My sandbox is C:\shoesdeps and I'm going to have directories in there - ruby, gems, mingw and src. `src` will be downloaded and expanded tar balls with the configure scripts. `ruby` `gems` is for pre-compiled ruby gems.
 
-If you are lucky you can download a 100MB file that has all of that pre-complied. otherwise it going to take a few days to build everything yourself. Look for the [download here](https://shoes.mvmanila.com/public/shoesdeps/mingw/) I going to pick mingw-shoes-3.3.3 in this tutorial. If there is a newer one, you'd probably want to use that.
-So, fire up the msys32 window and we'll copy that big file from where the browser put it and expand it with tar  - it does take some time.
+
+### Ruby Dependencies 
+
+We need a Ruby that we can copy into Shoes **and** to run the build process and at the moment that is ruby 2.2.6. Msys2/Pacman only supplies ruby 2.4 and we can't use that new a version. So we have to build from source. If we can do this we can build almost anything we might need.
+
+Sadly, Ruby has dependent libraries too and msys2/pacman doesn't always do the right thing. Let use pacman to get libgdbm and libffi 
 ```text
-Cecil@bronco7:/c/shoesdeps$ cp /c/Users/Cecil/Downloads/mingw-shoes-3.3.3.gz .
-Cecil@bronco7:/c/shoesdeps$ tar zxf mingw-shoes-3.3.3.gz
+pacman -S gdbm libffi
 ```
-You'll probably get a screen full of errors complaining about symbolic links. Ignore. Don't worry. Let's see what in `mingw`
+We can use the existing openssl but libyaml is not correct for Shoes so we build that from source. `wget` will do the downloading so lets get our self into the shoesdep/src and expand it. We also need to download a patch file. Then will expand the tarball (an archive), and apply the patch
 ```text
-Cecil@bronco7:/c/shoesdeps$ cd mingw/
-Cecil@bronco7:/c/shoesdeps/mingw$ ls
-bin  etc  include  lib  libexec  man  README.txt  share  ssl
+wget http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz
+wget https://walkabout.mvmanila.com/public/patch/msys2/yaml.patch
+tar xf yaml-0.1.4.tar.gz
+cd yaml-0.1.4
+patch -p1 <../yaml.patch
 ```
-That looks a lot like a minimal linux `/usr`. It is. I know some of you will want see what is in `bin/` (gtk-demo.exe for a hint) but Shoes doesn't use those many of the exes and many of them may not run or will confuse you - we don't need that! You might see a ruby.exe too. Please ignore that unless you know better - it's older than we want.
+I like to have little scripts to do the configure so I created this one shoesdeps/src/msys2-yaml.sh 
+You might need to `chmod +x shoesdeps/src/msys2-yaml.sh if you are cutting and pasting from this page.
 
-### Ruby 2.2.6 
+#### msys2-yaml.sh
 
-We need a Ruby that we can copy into Shoes and to run the build process and at the moment that is ruby 2.2.6. Msys2/Pacman only supplies ruby 2.4 and we can't use that new a version. So we have to build from source. If we can do this we can build almost anything we might need.
+```text
+#! /bin/bash
+# execute it instead of ./configure
+export CFLAGS="-DYAML_DECLARE_EXPORT"
+./configure \
+  --enable-shared 
+```
+We're still in the yaml-0.1,4 directory so we configure with a
+```sh
+../msys2-yaml.sh
+```
+
+
+
 
 Can it be done? Yes! Proof: 
 ```text
