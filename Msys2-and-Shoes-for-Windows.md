@@ -101,7 +101,7 @@ export CFLAGS="-I/lib/libffi-3.2.1/include"
   --without-tk --without-tcllib --without-tcltk \
   --prefix=${dest}
 ```
-In the shoesdeps/src directory, we download the ruby source  and patch, expand it, cd inside  and apply the patch and configure.
+In the shoesdeps/src directory, we download the ruby source a and patch, expand it, cd inside apply the patch and configure.
 ```sh
 wget https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.6.tar.gz
 wget https://walkabout.mvmanila.com/public/patch/msys2/ruby.patch
@@ -120,9 +120,9 @@ config.status: creating GNUmakefile
 config.status: creating Makefile
 config.status: creating ruby-2.2.pc
 ``` 
-You're good for the next lengthy step - compiling ruby. Be patient. I do like to do `clear; clear; make` here so the terminal has only this steps output, because I might want to save it or study it. Basically, it's going to compile some base ruby stuff and then it's going to check if you have some dlls so it can configure the build of some optional standard library routines Those 'configuring' messages are important to you. It would be normal for 'dbm' not to configure as well as a pty and syslog because Windows just can't do that. Openssl and socket take a long time.  Then the build compiles those configured things and then compiles character set handlers -- there are many.
+You're good for the next lengthy step - compiling ruby. Be patient. I like to do `clear; clear; make` here so the terminal has only this steps output, because I might want to save it or study it. Basically, it's going to compile some base ruby stuff and then it's going to check if you have some dlls so it can configure the build of some standard library routines Those 'configuring' messages are important to you. It would be normal for 'dbm' not to configure as well as a pty and syslog because Windows just can't do that. Openssl and socket take a long time.  Then the build compiles those configured things and then compiles character set handlers -- there are many.
 
-If you think is good let's install into the sandbox. `clear; clear; make install`. Life could be good if you get
+If you think is good, (no error you haven't be warned about) let's install into the sandbox. `clear; clear; make install`. Life could be good if you get
 ```text
 installing default gems:      C:/msys64/home/Cecil/shoesdeps/ruby-2.2.6/lib/ruby/gems/2.2.0 (build_info, cache, doc, extensions, gems, specifications)
                               bigdecimal 1.2.6
@@ -138,10 +138,9 @@ installing bundle gems:       C:/msys64/home/Cecil/shoesdeps/ruby-2.2.6/lib/ruby
 $
 ```
 
-
 ### set $PATH
 
-We need to put our new Ruby ahead of anything that might be installed by Msys2.  Msys3 has vim and you can install nano with a `pacman -s nano` if you prefer. So `cd` to your Msys3 home msys dirctory and edit the .bash_profile and at the bottom, you'll want something like this and save it.
+We need to put our new Ruby ahead of anything that might be installed by Msys2.  Msys3 has vim and you can install nano with a `pacman -s nano` if you prefer. So `cd` to your msys2 home msys dirctory and edit the .bash_profile. At the bottom, you'll want something like this and save it.
 ```txt
 #PS1='\[\e[1;32m\]\u:\[\e[1;34\]\w \$ \e[0m'
 PS1='\u@\h:\w\$ '
@@ -149,7 +148,7 @@ export PATH="$HOME/shoesdeps/ruby-2.2.6/bin:$PATH"
 export EDITOR=/usr/bin/vim
 set -o noclobber
 ```
-You will need to open a new shell window to see the effect or you can do a `source .bash_profile' tp refresh you shell settings. That PS1 setting is what I like, you do what you like. That's a cosmetic thing. The important point is to pre-pend our ruby/bin directory to the $PATH.
+You will need to open a new shell window to see the effect or you can do a `source .bash_profile' to refresh you shell settings. That PS1 setting is what I like, you do what you like. That's a cosmetic thing. The important point is to prepend our ruby/bin directory to the $PATH.
 
 Test:
 ```text
@@ -168,12 +167,34 @@ ruby setup.rb --no-doc
 ```
 Test it 
 ```sh
-gem.bat -v
+gem -v
 2.6.10
-gem.bat list -l
+gem list -l
 ```
-
 **[update Mar 01, 2017] The text below is out of date.**
+
+### Less bat, more better.
+
+For linux or osx folks, typing rake.bat is just wrong. We can fix it by borrowing what the RubyInstaller folks did and create a couple of scripts. So cd into your new ruby location.
+```sh
+ cd ~/shoesdeps/ruby-2.2.6//bin/
+Cecil@bronco7:~/shoesdeps/ruby-2.2.6/bin$ ls
+erb.bat  gem.bat  msvcrt-ruby220.dll  rdoc.bat  ruby.exe
+gem      irb.bat  rake.bat            ri.bat    rubyw.exe
+```
+Since our Ruby wasn't build with ri or rdoc you could delete those bat files.  Your Cosmetic choice.  Create and save
+
+#### irb
+
+```sh
+#!/usr/bin/env ruby
+require "irb"
+
+IRB.start(__FILE__)
+```
+Test.
+
+
 
 ## Gems for Shoes
 
