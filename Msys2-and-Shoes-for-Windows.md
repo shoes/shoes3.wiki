@@ -84,7 +84,7 @@ cd yaml-0.1.7
 patch -p1 <../yaml.patch
 autoreconf -fvi
 ```
-We're still in the yaml-0.1,4 directory so we configure with a
+We're still in the yaml-0.1.7 directory so we configure with a
 ```sh
 ../msys2-yaml.sh
 ```
@@ -95,7 +95,7 @@ we can proceed to build and install it in msys2.
 make
 make install
 ```
-Both make and make install will complain and stop when something is not right. Do not assume that just repeating will fix anything. Let's `cd ..` up to our shoesdeps/src. You could do a `ls -ldh /mingw32/bin/*yaml*` and make verify the there is a libyaml-0-2.dll with a very, very recent date if you like and something around 450K in size.
+Both make and make install will complain and stop when something is not right. Do not assume that just repeating will fix anything. Let's `cd ..` up to our shoesdeps/src. Check to make sure you have libyaml-0-2.dll where in your mingw/bin directory.
 
 For the curious, the patch allows building a dll if you define (-DYAML_DECLARE_EXPORT) which is something Shoes really, really needs.
 
@@ -122,15 +122,85 @@ patch -p1 <../yaml.patch
 make
 make install
 ```
-You should check that the dlls end up (/c/shoesdepe/mingw/bin for me)
+You should check that the dlls end up where you expect them (/c/shoesdepe/mingw/bin for me)
 
+#### gmp 6.1.0.
+The multi-precision library is new with ruby 2.2.6 and it may be used by openssl (below). This takes some
+time to compile and insists on running it tests which takes even more time. Remember. suffering makes you virtuous. Your msys2-gmp script:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-shared \
+  --disable-static \
+  --prefix="$dest"
+```
+You know the drill. You may want to use 6.1.12 - your risk.
+```sh
+wget https://gmplib.org/download/gmp/gmp-6.1.0.tar.xz
+tar xf gmp-6.1.0.tar.xz
+cd gmp-6.1.0
+../msys2-gmp.sh
+make
+make test # or make check or whatever it tells you to do. Take a break.
+make install
+```
 
+#### libffi 3.2.1
+msys2-ffi.sh
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+and 
+```sh
+wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
+tar xf libffi-3.2.1.tar.gz
+cd libffi-3.2.1
+../msys2-ffi.sh
+make
+make install
+```
+Check the dll is where it should be.
+
+#### openssl 1.0.2k
+This is a tiny bit different. Create your msys2-openssl.sh script:
+```sh
+#! /bin/bash
+# execute it instead of ./Configure
+export dest=/c/shoesdeps/mingw
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./Configure \
+   mingw zlib-dynamic shared \
+  -I${dest}/include \
+  --prefix="${dest}"
+```
+
+And -take a break while this runs.
+```sh
+wget https://www.openssl.org/source/openssl-1.0.2k.tar.gz
+tar xf openssl-1.0.2k.tar.gz
+cd openssl-1.0.2k
+../msys2-openssl.sh
+make
+make install
+```
+do you have libeay32.dll and ssleay32.dll ? 
 
 ### Building Ruby 2.2.6
 
-Time to build Ruby 2.2.6 - download, extract, patch, make, make install **BUT** first we need a sandbox for it. I did a 
+Time to build Ruby 2.2.6 - We want it to only use the libraries (deps) in our general sandbox (/c/shoesdeps for me). We also want our ruby to be in different sandbox.  
 ```sh
-mkdir -p ~/shoedeps/ruby-2.2.6
+mkdir -p /c/shoedeps/ruby-2.2.6
 ```
 Be in the shoesdeps/src directory and create an msys2-ruby.sh that looks like
 
@@ -138,13 +208,13 @@ Be in the shoesdeps/src directory and create an msys2-ruby.sh that looks like
 ```text
 #! /bin/bash
 # execute it instead of ./configure
-export dest="$(cygpath -m $HOME)/shoesdeps/ruby-2.2.6"
-export CFLAGS="-I/lib/libffi-3.2.1/include"
+export dest="C:/shoesdeps/ruby-2.2.6"
+export LDFLAGS="-L${dest/lib"
+export CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
 ./configure \
   --enable-shared \
   --enable-load-relative \
   --disable-install-doc \
-  --with-yaml \
   --without-tk --without-tcllib --without-tcltk \
   --prefix=${dest}
 ```
