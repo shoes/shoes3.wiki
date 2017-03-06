@@ -16,9 +16,9 @@ pacman -S mingw-w64-i686-binutils mingw-w64-i686-gcc mingw-w64-i686-gdb
 # make and Autotools
 pacman -S make pkgconfig autoconf automake libtool intltool patch
 # Please install git (again) and bison (used by Ruby)
-pacman -S git bison 
-# because I want it.
-pacman -S rsync vim
+pacman -S git bison vim nano
+# because I want it:
+pacman -S rsync
 ```
 ### Paths
 
@@ -29,46 +29,66 @@ Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dea
 
 ### Sandboxes
 
-I prefer (have to) to build some Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts to do each.  Some of the libraries are outside of msys2 and pacman's knowledge or control. Some deps we will use pacman, some we will build and install in msys2 instead of what's in pacman and some will be stored in a Sandboxes (ruby and gtk) primarily. Because it's easier  we will create the sandboxes in the login folder that msys2 gives you. My sandbox is C:\shoesdeps and I'm going to have directories in there - ruby, gems, mingw and src. `src` will be downloaded and expanded tar balls with the configure scripts. `ruby` `gems` is for pre-compiled ruby gems.
+I prefer to (have to, really) build all Ruby and Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts to do each.  These libraries are outside of msys2 and pacman's knowledge or control. I like having ruby in another sandbox you it can updated later without changing everything else.  My main sandbox is `C:\shoesdeps` (aka `/c/shoesdeps/` - for _most _things). and I'm going to have directories in there: mingw, ruby-2.2.6, gems, and src. `src` will be downloaded and expanded tar balls with the configure scripts in there. `mingw` will contain most of low level stuff. Ruby will them and Shoes use both of them 
 
 
 ### Ruby Dependencies 
 
-We need a Ruby that we can copy into Shoes **and** to run the build process and at the moment that is ruby 2.2.6. Msys2/Pacman only supplies ruby 2.4 and we can't use that new a version. So we have to build from source. If we can do this we can build almost anything we might need.
+We need a Ruby that we can copy into Shoes **and** to run the build process and at the moment that is ruby 2.2.6. Msys2/Pacman only supplies ruby 2.4 and we can't use that new a version. So, we have to build from source. If we can do this we can build almost anything we might need.
 
-Sadly, Ruby has dependent libraries too and msys2/pacman doesn't always do the right thing. Let use pacman to get libgdbm and libffi 
-```text
-pacman -S gdbm libffi
-```
-We can use the existing openssl but libyaml is not correct for Shoes so we build that from source. `wget` will do the downloading so lets get our self into the shoesdep/src and expand it. We also need to download a patch file. Then will expand the tarball (an archive), and apply the patch
-```text
-wget http://pyyaml.org/download/libyaml/yaml-0.1.4.tar.gz
-wget https://walkabout.mvmanila.com/public/patch/msys2/yaml.patch
-tar xf yaml-0.1.4.tar.gz
-cd yaml-0.1.4
-patch -p1 <../yaml.patch
-```
-Since the patch changes the autoconf files we need to regenerate them with
+Sadly, Ruby has dependent libraries too and msys2/pacman doesn't always do the right thing. We first need to build the ruby dependencies We need to build yaml, gdbm, gmp, ffi, openssl. We may need to patch one or more of them to be msys2 friendly. 
+
+#### libz - 1.2.8
+
+This needs to be done first because lots of things use it. We will start a pattern of creating a configure script, downloading, running the confiure and make, make install. With variations of the general pattern. Zlib is the first divergence.  Create msys2-zlib.sh in your`src` directory. 
 ```sh
-autoreconf -fvi
-```
-I like to have little scripts to do the configure so I created this one shoesdeps/src/msys2-yaml.sh 
-You might need to `chmod +x shoesdeps/src/msys2-yaml.sh if you are cutting and pasting from this page.
-
-#### msys2-yaml.sh
-
-```text
 #! /bin/bash
 # execute it instead of ./configure
-export CFLAGS="-DYAML_DECLARE_EXPORT"
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export INCLUDE_PATH=${dest}/include
+export LIBRARY_PATH=${dest}/lib
+export BINARY_PATH=${dest}/bin
+make -fwin32/Makefile.gcc
+make install -fwin32/Makefile.gcc SHARED_MODE=1
+```
+Now, lets download it, expand it, configure a make and install it.
+```text
+wget http://zlib.net/zlib-1.2.8.tar.xz
+tar xf zlib-1.2.8.tar.xz
+cd zlib-1.2.8
+../msys2-zlib.sh
+```
+You should have `zlib1.dll` in your deps bin/ (/c/shoesdeps/mingw/bin). 
+
+#### yaml 0.1.7
+
+Create a msys2-yaml.sh in your src directory. Mine looks like:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-DYAML_DECLARE_EXPORT -I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
 ./configure \
-  --enable-shared 
+  --enable-shared \
+  --prefix="$dest"
+```
+Yaml needs a patch and the patch happens to require some extra jiggery. 
+```text
+wget http://pyyaml.org/download/libyaml/yaml-0.1.7.tar.gz
+wget https://walkabout.mvmanila.com/public/patch/msys2/yaml.patch
+tar xf yaml-0.1.7.tar.gz
+cd yaml-0.1.7
+patch -p1 <../yaml.patch
+autoreconf -fvi
 ```
 We're still in the yaml-0.1,4 directory so we configure with a
 ```sh
 ../msys2-yaml.sh
 ```
-Configure takes a while to run and is chatty. Get used to it. If it doesn't tell about an error at the end then
+Configure takes a while to run and is chatty. Get used to it. If it doesn't tell you about an error at the end then
 we can proceed to build and install it in msys2.
 
 ```sh
@@ -78,6 +98,33 @@ make install
 Both make and make install will complain and stop when something is not right. Do not assume that just repeating will fix anything. Let's `cd ..` up to our shoesdeps/src. You could do a `ls -ldh /mingw32/bin/*yaml*` and make verify the there is a libyaml-0-2.dll with a very, very recent date if you like and something around 450K in size.
 
 For the curious, the patch allows building a dll if you define (-DYAML_DECLARE_EXPORT) which is something Shoes really, really needs.
+
+#### gdbm 1.1.12
+Another patch, sigh. So, get back to that src directory and create a msys2-gdbm.sh script:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-shared \
+  --prefix=${dest}
+```
+Then you can do
+```text
+wget ftp://ftp.gnu.org/gnu/gdbm/gdbm-1.12.tar.gz
+wget https://walkabout.mvmanila.com/public/patch/msys2/gdbm.patch
+tar xf gdbm-1.12.tar.gz
+cd gdbm-1.12.tar.gz
+patch -p1 <../yaml.patch
+../msys2-gdbm.sh
+make
+make install
+```
+You should check that the dlls end up (/c/shoesdepe/mingw/bin for me)
+
+
 
 ### Building Ruby 2.2.6
 
