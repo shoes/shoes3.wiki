@@ -209,8 +209,9 @@ Be in the shoesdeps/src directory and create an msys2-ruby.sh that looks like
 #! /bin/bash
 # execute it instead of ./configure
 export dest="C:/shoesdeps/ruby-2.2.6"
-export LDFLAGS="-L${dest/lib"
-export CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+export deps="/c/shoesdeps/mingw"
+export LDFLAGS="-L${deps}/lib"
+export CFLAGS="-I{deps}/include -I${deps}/lib/libffi-3.2.1/include"
 ./configure \
   --enable-shared \
   --enable-load-relative \
