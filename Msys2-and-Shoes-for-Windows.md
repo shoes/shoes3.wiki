@@ -289,31 +289,119 @@ gem -v
 2.6.10
 gem list -l
 ```
-**[update Mar 06, 2017] The text below is out of date.**
-
 ### Less bat, more better.
 
-For linux or osx folks, typing rake.bat is just wrong. We can fix it by borrowing what the RubyInstaller folks did and create a couple of scripts. So cd into your new ruby location.
+For linux or osx folks, typing rake.bat just feels wrong. We can fix it by copying the rake script from a unix ruby
 ```sh
- cd ~/shoesdeps/ruby-2.2.6//bin/
+cd /c/shoesdeps/ruby-2.2.6//bin/
 Cecil@bronco7:~/shoesdeps/ruby-2.2.6/bin$ ls
 erb.bat  gem.bat  msvcrt-ruby220.dll  rdoc.bat  ruby.exe
 gem      irb.bat  rake.bat            ri.bat    rubyw.exe
 ```
-Since our Ruby wasn't build with ri or rdoc you could delete those bat files.  Your Cosmetic choice.  Create and save
+Since our Ruby wasn't build with ri or rdoc you could delete those bat files.  Your Cosmetic choice.  
+
+#### rake
+For linux or osx folks, typing rake.bat just feels wrong. We can fix it by copying the rake script from a unix ruby or you could ignore the oss copyright and create file named rake (no extension) with the following 
+```sh
+#!/usr/bin/env ruby
+begin
+  require 'rubygems'
+  gem 'rake'
+rescue LoadError
+end
+require 'rake'
+Rake.application.run
+```
 
 #### irb
-
+Sadly, the following doesn't work. You'll have to use irb.bat
 ```sh
 #!/usr/bin/env ruby
 require "irb"
 
 IRB.start(__FILE__)
 ```
-Test.
+## Build Gtk and friends
+
+This going to take some time unless you can find some prebuilt libraries -not available yet. We going to use the familiar pattern. cd in /c/shoesdeps/src, download the file and any patches , expand the tar, cd into the directory
+run the optional path, run the config script, make, make install.  I'm only going show the configure script from now on with comments on less obvious things.  Most of these have to be built in the order given. We'll start with a couple of easier ones, libpng and libjpeg.  BTW, if you want to know what other options are possible do `./configure --help`
+It would not be wise to change them without knowledge - other that editing the dest var to point to your deps lib. 
+
+### [libpng 1.6.28](https://sourceforge.net/projects/libpng/files/libpng16/1.6.28/libpng-1.6.28.tar.gz/download?use_mirror=svwh&r=http%3A%2F%2Fwww.libpng.org%2Fpub%2Fpng%2Flibpng.html&use_mirror=svwh)
+```sh
+#! /bin/bash7 /c/shoesdeps/src/libpng-1.6.28:$ more ../msys2-png.sh
+# execute it instead of ./configure
+export dest=/c/shoesdeps/mingw
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH=${dest}/lib/pkgconfig
+./configure \
+  --prefix=${dest}
+```
+
+### [libjpeg-9](http://freecode.com/urls/6228c609a20bb6f87b2fef4fd4b6a30c)
+
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+### [libiconv-1.15](https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.15.tar.gz)
+
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+This one can take a while to configure. 
 
 
+### [libxml2-2.9.2](ftp://xmlsoft.org/libxml2/libxml2-2.9.2.tar.gz)
 
+```
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --with-zlib=${dest} \
+  --without-python \
+  --prefix=${dest}
+```
+Without python means we aren't going to create python bindings - which we couldn't use anyway. Note: this uses that iconv we built. 
+
+### [libintl - gettext-0.19.8](https://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.8.tar.xz)
+
+This will take some time. 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+
+### [libcroco-0.6.11](http://ftp.gnome.org/pub/GNOME/sources/libcroco/0.6/libcroco-0.6.11.tar.xz)
+needs glib-2 - expect issues.
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
 ## Gems for Shoes
 
 Shoes needs to include some gems. You can install gems into that new Ruby with `gem.bat install` and they would be included in the Shoes you build. Thats also a way to get newer gems than Shoes will work with and create subtle problems for you and your users.  
