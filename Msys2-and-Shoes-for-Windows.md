@@ -378,15 +378,65 @@ export LDFLAGS="-L${dest}/lib"
 ```
 Without python means we aren't going to create python bindings - which we couldn't use anyway. Note: this uses that iconv we built. 
 
-### [libintl - gettext-0.19.8](https://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.8.tar.xz)
+### glib-2.50.2
 
-This will take some time. 
+Takes a while. 
+```
+#! /bin/bash
+# execute this instead of ./configure
+export dest=/c/shoesdeps/mingw
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+./configure \
+  --with-pcre=internal \
+  --cache-file=win32.cache \
+  --with-threads=win32 \
+  --prefix="${dest}"
+```
+If you're wondering about that --with-thread setting - me too!
+
+### [libcroco-0.6.11](http://ftp.gnome.org/pub/GNOME/sources/libcroco/0.6/libcroco-0.6.11.tar.xz)
 ```
 #! /bin/bash
 # execute it instead of ./configure
 export dest="/c/shoesdeps/mingw"
 export CFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --prefix=${dest}
+```
+### [libintl - gettext-0.19.8](https://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.8.tar.xz)
+
+This will take some time and patches. Lots and lots of time and patches. If you think building Ruby was slow,
+this will change that belief! Lets download the patches into our src directory - we'll change the name for less clutter and to be in the order that pacman uses.
+```sh
+wget -O gettext.patch.1 https://raw.githubusercontent.com/Alexpux/MSYS2-packages/master/gettext/0.18.1.1-autopoint-V.patch
+wget -O gettext.patch.2 https://raw.githubusercontent.com/Alexpux/MSYS2-packages/master/gettext/0.19.3-localename.patch
+wget -O gettext.patch.3 https://raw.githubusercontent.com/Alexpux/MSYS2-packages/master/gettext/0.18.1.1-no-woe32dll.patch
+wget -O gettext.patch.4 https://raw.githubusercontent.com/Alexpux/MSYS2-packages/master/gettext/0.19.3-tests-cygwin.patch
+wget -O gettext.patch.5 https://raw.githubusercontent.com/Alexpux/MSYS2-packages/master/gettext/gettext-0.18.3.1-msys2.patch
+wget -O gettext.patch.6 https://raw.githubusercontent.com/Alexpux/MSYS2-packages/master/gettext/gettext-0.19.7-archive.patch
+```
+"Today, we patch!" **Pay attention** -pn varies. If patch complains and rejects, you have a problem to solve!
+```
+tar xf gettext-0.19.8.tar.xz;
+cd gettext-0.19.8
+patch -p2 <../gettext.patch.1
+patch -p2 <../gettext.patch.2
+patch -p2 <../gettext.patch.3
+patch -p2 <../gettext.patch.4
+FAIL!
+```
+
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ./configure \
   --prefix=${dest}
 ```
