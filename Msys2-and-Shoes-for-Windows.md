@@ -468,23 +468,33 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ```
 
 ## Funny Font Farm
-Evidently, some fonts could be bzip2 encoded. We need to build that. 
+Evidently, some newer fonts could be bzip2 encoded. We need to build that. 
 
-### [bzip-1.0.6]()
+### bzip-1.0.6
+You will need some patches in your src/ directory along with this msys2-bzlib.sh
 ```sh
 #! /bin/bash
 # execute it instead of ./configure
 export dest="/c/shoesdeps/mingw"
-export CPFLAGS="-I${dest}/include"
+export CFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
-export INCLUDE_PATH=${dest}/include
-export LIBRARY_PATH=${dest}/lib
-export BINARY_PATH=${dest}/bin
-make #-f Makefile-libbz2_so
-make install -n PREFIX={$dest}
+./configure \
+  --enable-shared \
+  --prefix=${dest}
 ```
 
-There is a circular dependency between harfbuzz and freetype you may need 3 (or 4 builds?) with slightly different configure scripts. Lets start with freetype
+```sh
+wget http://www.bzip.org/1.0.6/bzip2-1.0.6.tar.gz
+tar xf bzip2-1.0.6.tar.gz
+wget https://walkabout.mvmanila.com/public/patch/msys2/bzip2-patch.1
+wget https://walkabout.mvmanila.com/public/patch/msys2/bzip2-patch.2
+cd bzip2-1.0.6
+patch -p1 <../bzip2-patch.1
+patch -p1 <../bzip2-patch.2
+```
+Now you can do a `make; make install`
+
+There is a circular dependency between harfbuzz and freetype so you may need 3 (or 4 builds?) with slightly different configure scripts. Lets start with freetype
 
 ### [freetype-2.7.1](https://sourceforge.net/projects/freetype/files/latest/download?source=typ_redirect)
 **msys2-freetype1.sh**
@@ -502,6 +512,7 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
   --with-harfbuzz=no \
   --prefix=${dest}
 ```
+We build without harfbuzz (because we don't have one yet).
 
 ## Gems for Shoes
 
