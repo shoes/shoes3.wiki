@@ -468,7 +468,9 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ```
 
 ## Funny Font Farm
-Evidently, some newer fonts could be bzip2 encoded. We need to build that. 
+Evidently, some newer fonts could be bzip2 encoded. We need to build that dll.
+
+There is a circular dependency between harfbuzz and freetype so you may need 3 (or 4 builds?) with slightly different configure scripts. Lets start with freetype, and build the things that harfbuzz wants then and back to freetype.
 
 ### bzip-1.0.6
 You will need some patches in your src/ directory along with this msys2-bzlib.sh
@@ -494,7 +496,6 @@ patch -p1 <../bzip2-patch.2
 ```
 Now you can do a `make; make install`
 
-There is a circular dependency between harfbuzz and freetype so you may need 3 (or 4 builds?) with slightly different configure scripts. Lets start with freetype
 
 ### [freetype-2.7.1](https://sourceforge.net/projects/freetype/files/latest/download?source=typ_redirect)
 **msys2-freetype1.sh**
