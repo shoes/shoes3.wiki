@@ -408,7 +408,9 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ./configure \
   --prefix=${dest}
 ```
-### [libintl - gettext-0.19.8](https://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.8.tar.xz)
+### [libintl - gettext-0.19.7](https://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.tar.xz)
+
+NOTE: building this from source fails. Even when build the the msys2 patches. It's also a very slow process. So skip to the next library to build, we'll deal with it later. libintl requires libiconv4 (plus the normal Windows stuff) so we'll deal with that later.
 
 This will take some time and patches. Lots and lots of time and patches. If you think building Ruby was slow,
 this will change that belief! Lets download the patches into our src directory - we'll change the name for less clutter and to be in the order that pacman uses.
@@ -442,16 +444,65 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ```
 
 ### [libcroco-0.6.11](http://ftp.gnome.org/pub/GNOME/sources/libcroco/0.6/libcroco-0.6.11.tar.xz)
-needs glib-2 - expect issues.
+
 ```
 #! /bin/bash
 # execute it instead of ./configure
 export dest="/c/shoesdeps/mingw"
 export CFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ./configure \
   --prefix=${dest}
 ```
+### [giflib-5.1.4](https://sourceforge.net/projects/giflib/files/latest/download)
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --prefix=${dest}
+```
+
+## Funny Font Farm
+Evidently, some fonts could be bzip2 encoded. We need to build that. 
+
+### [bzip-1.0.6]()
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export INCLUDE_PATH=${dest}/include
+export LIBRARY_PATH=${dest}/lib
+export BINARY_PATH=${dest}/bin
+make #-f Makefile-libbz2_so
+make install -n PREFIX={$dest}
+```
+
+There is a circular dependency between harfbuzz and freetype you may need 3 (or 4 builds?) with slightly different configure scripts. Lets start with freetype
+
+### [freetype-2.7.1](https://sourceforge.net/projects/freetype/files/latest/download?source=typ_redirect)
+**msys2-freetype1.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export LIBPNG_CFLAGS="-I ${dest}/include/libpng16"
+export LIBPNG_LIBS="-L${dest}/lib -lpng16"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --enable-shared \
+  --with-harfbuzz=no \
+  --prefix=${dest}
+```
+
 ## Gems for Shoes
 
 Shoes needs to include some gems. You can install gems into that new Ruby with `gem.bat install` and they would be included in the Shoes you build. Thats also a way to get newer gems than Shoes will work with and create subtle problems for you and your users.  
