@@ -468,9 +468,10 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ```
 
 ## Funny Font Farm
-Evidently, some newer fonts could be bzip2 encoded. We need to build that dll.
+Evidently, some newer fonts could be bzip2 encoded. We need to build that dll. NOTE: This feature is not 
+used. 
 
-There is a circular dependency between harfbuzz and freetype so you may need 3 (or 4 builds?) with slightly different configure scripts. Lets start with freetype, and build the things that harfbuzz wants then and back to freetype.
+There is a circular dependency between harfbuzz and freetype so you may need with slightly different configure scripts. Lets start with freetype, and build the things that harfbuzz wants and will go back to freetype and some others again. 
 
 ### bzip-1.0.6
 You will need some patches in your src/ directory along with this msys2-bzlib.sh
@@ -503,17 +504,97 @@ Now you can do a `make; make install`
 #! /bin/bash
 # execute it instead of ./configure
 export dest="/c/shoesdeps/mingw"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
+export CFLAGS="-I${dest}include"
+export LDFLAGS="-L${dest}lib"
 export LIBPNG_CFLAGS="-I ${dest}/include/libpng16"
 export LIBPNG_LIBS="-L${dest}/lib -lpng16"
-export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export BZIP2_CFLAGS="-I${dest}/include"
+export BZIP2_LIBS="-L${dest}/lib"
+export PKG_CONFIG_LIBIR="${dest}/lib/pkgconfig:$PKG_CONFIG_PATH"
 ./configure \
   --enable-shared \
   --with-harfbuzz=no \
+  --with-bzip2=no \
   --prefix=${dest}
 ```
-We build without harfbuzz (because we don't have one yet).
+We build without harfbuzz (because we don't have one yet). Then we'll build some things harfbuzz might like, build it
+and build freetype again and may rebuild some other things too. 
+
+### [fontconfig-2.11.1]()
+**msys2-fontconfig.sh**:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+export LIBXML2_CFLAGS="-I${dest}/include/libxml2"
+export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
+./configure \
+  --enable-libxml2 \
+  --prefix=${dest}
+```
+
+### [harfbuzz-0.9.38]()
+**msys2-harfbuzz.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+./configure \
+  --enable-shared \
+  --enable-static \
+  --prefix=${dest}
+```
+
+### freetype - pass two
+**msys2-freetype2.sh** -- there are some differences from msys-freetype1.sh. They might be important.
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}include"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}lib"
+export LIBPNG_CFLAGS="-I ${dest}/include/libpng16"
+export LIBPNG_LIBS="-L${dest}/lib -lpng16"
+export BZIP2_CFLAGS="-I${dest}/include"
+export BZIP2_LIBS="-L${dest}/lib"
+export HARFBUZZ_CFLAGS
+export HARFBUFF_CFLAGS="-I${dest}/include"
+export HARFBUZZ_LIBS="-I${dest}/lib -lharfbuzz"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --enable-shared \
+  --with-harfbuzz=yes \
+  --with-bzip2=no \
+  --prefix=${dest}
+```
+
+## Back to Gtk
+Now that we are out of the _font funny farm_ we can get to some drawing libraries.
+
+### [pixman-0.32.6](https://www.cairographics.org/releases/pixman-0.32.6.tar.gz)
+**msys2-pixman.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --prefix=${dest}
+```
 
 ## Gems for Shoes
 
