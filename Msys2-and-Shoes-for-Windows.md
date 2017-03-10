@@ -596,7 +596,7 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --prefix=${dest}
 ```
 ### [cairo-14.0](https://www.cairographics.org/releases/cairo-1.14.0.tar.xz)
-This is not the newest cairo. One could try later versions after we get everything put together. You should pay attention to what is found in configuration. 
+This is not the newest cairo. One could try later versions after we get everything put together. You should pay attention to what is found in configuration -perhaps copy/paste the nice report at the end?
  
 **msys2-cairo.sh**
 ```
@@ -605,14 +605,64 @@ This is not the newest cairo. One could try later versions after we get everythi
 export dest="/c/shoesdeps/mingw"
 export CFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
-export png_CFLAGS="-I${dest}/include/libpng16"
-export png_LIBS="-L${dest}/lib -lpng16"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+#export png_CFLAGS="-I${dest}/include/libpng16"
+#export png_LIBS="-L${dest}/lib -lpng16"
 ./configure \
   --enable-xcb=no \
   --enable-xlib=no \
   --enable-xlib-xrender=no \
   --prefix=${dest}
 ```
+### [pango-1.38.0](http://ftp.gnome.org/pub/GNOME/sources/pango/1.38/pango-1.38.0.tar.xz)
+
+unlike cairo, this is a newer version. Once Shoes is working, you can experiment with newer versions. Gtk checks for minimal versions so we will be back. Make sure pangocairo is built -- it's a dll in shoesdeps/mingw/bin.
+
+**msys2-pango.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig:${PKG_CONFIG_PATH}"
+#export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"
+#export FONTCONFIG_CFLAGS="-I${dest}/include/fontconfig"
+#export CAIRO_CFLAGS="-I${dest}/include/cairo"
+#export GLIB_CFLAGS="-I${dest}/include/glib-2.0 -I${dest}/lib/glib-2.0/include"
+#export HARFBUZZ_CFLAGS="-I${dest}/include/harfbuzz"
+./configure \
+  --disable-debug --disable-gtk-doc \
+  --disable-installed-tests \
+  --prefix=${dest}
+```
+**!!! WARNING !!!**
+You have to set the $PATH before running `make` so it finds some programs in your {deps}/mingw/bin. You should set it in your ~/bash_profile because the gtk build is going to use some programs in there too. You could do something like this `$ PATH="/c/shoesdeps/mingw/bin:$PATH" make` but that's going to get tedious. In my ~/.bash_profile the path now looks like this. 
+```sh 
+export PATH="/c/shoesdeps/ruby-2.2.6/bin:/c/shoesdeps/mingw/bin:$PATH"
+```
+and `source ~/.bash_profile`
+Now you can make and make install.
+
+### [atk-2.14.0] ()
+
+**msys2-atk.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --disable-debug \
+  --prefix=${dest}
+```
+### [gdk-pixbuf-2.30.8]()
+
+Shoes needs this but many Gtk programs don't - we're just _special._
 
 ## Gems for Shoes
 
