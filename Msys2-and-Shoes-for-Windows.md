@@ -595,6 +595,24 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
 ./configure \
   --prefix=${dest}
 ```
+### [cairo-14.0](https://www.cairographics.org/releases/cairo-1.14.0.tar.xz)
+This is not the newest cairo. One could try later versions after we get everything put together. You should pay attention to what is found in configuration. 
+ 
+**msys2-cairo.sh**
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export png_CFLAGS="-I${dest}/include/libpng16"
+export png_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --enable-xcb=no \
+  --enable-xlib=no \
+  --enable-xlib-xrender=no \
+  --prefix=${dest}
+```
 
 ## Gems for Shoes
 
