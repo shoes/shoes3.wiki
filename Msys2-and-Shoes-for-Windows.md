@@ -432,7 +432,7 @@ patch -p2 <../gettext.patch.3
 patch -p2 <../gettext.patch.4
 FAIL!
 ```
-
+```
 #! /bin/bash
 # execute it instead of ./configure
 export dest="/c/shoesdeps/mingw"
