@@ -684,12 +684,10 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --disable-debug \
   --prefix=${dest}
 ```
-### [gtk-3.10.9](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.10/gtk+-3.10.9.tar.xz)
+### [gtk+-3.14.15](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.14/gtk+-3.14.15.tar.xz)
 
-This is not a current version of gtk+-3 but it's what Shoes is cross compiled with (working) so that's the starting point for building on msys2. Expect to find and apply patches. In fact, we need [this one.](http:/walkabout.mvmanila.com/public/patch/msys2/gtk.patch) 
-
-So, untar, cd, `patch -p1 <../gtk.patch`
-
+This is medium age version of gtk+-3 - newer that an a cross compiled Shoes so there may be issues. On the
+positive note - it builds without a lot of huh? - it does take some time. 
 **msys2-gtk3.sh**
 ```sh
 #! /bin/bash
@@ -709,9 +707,6 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 
 after the `../msys2-gtk.sh` to configure you should have a report at the end that looks like:
 ```text
-        GTK+ 3.10.9
-        ===========
-
         GDK backends:         win32
         Print backends:       file lpr
         Dynamic modules:      yes
@@ -723,8 +718,25 @@ after the `../msys2-gtk.sh` to configure you should have a report at the end tha
         Documentation:        no
 ```
 Now `make` and if everything is OK, `make install`
-### librsvg 
 
+### [librsvg-2.40.16](http://ftp.gnome.org/pub/GNOME/sources/librsvg/2.40/librsvg-2.40.16.tar.xz)
+
+**msys2-svg.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+#export GTK3_CFLAGS="-I${dest}/include"
+#export GTK3_LIBS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"
+./configure \
+  --disable-introspection \
+  --disable-tools \
+  --prefix=${dest}
+```
 ## Gems for Shoes
 
 Shoes needs to include some gems. You can install gems into that new Ruby with `gem.bat install` and they would be included in the Shoes you build. Thats also a way to get newer gems than Shoes will work with and create subtle problems for you and your users.  
