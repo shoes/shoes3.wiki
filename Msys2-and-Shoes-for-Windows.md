@@ -660,9 +660,48 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
   --disable-debug \
   --prefix=${dest}
 ```
-### [gdk-pixbuf-2.30.8]()
+### [gdk-pixbuf-2.36.5](https://ftp.gnome.org/pub/gnome/sources/gdk-pixbuf/2.36/gdk **Note:** this is very recent version which fixes some building issues. 
 
-Shoes needs this but many Gtk programs don't - we're just _special._
+**msys2-gdk-pixbuf.sh**
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --enable-shared \
+  --enable-static \
+  --with-included-loaders=yes \
+  --disable-always-build-tests \
+  --disable-man \
+  --disable-gtk-doc \
+  --disable-debug \
+  --prefix=${dest}
+```
+### [gtk-3.10.9](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.10/gtk+-3.10.9.tar.xz)
+
+This is not a current version of gtk+-3 but it's what Shoes is cross compiled with (working) so that's the starting point for building on msys2. Expect to find and apply patches. In fact, we need [this one.](http:/walkabout.mvmanila.com/public/patch/msys2/gtk.patch)
+
+So, untar, cd, `patch -p1 <../gtk.patch`
+
+**msys2-gtk3.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+./configure \
+  --disable-installed-tests \
+  --enable-explicit-deps=no \
+  --disable-debug --disable-gtk-doc \
+  --prefix=${dest}
+```
+### librsvg 
 
 ## Gems for Shoes
 
