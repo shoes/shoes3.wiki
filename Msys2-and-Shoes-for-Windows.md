@@ -686,7 +686,7 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
 ```
 ### [gtk-3.10.9](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.10/gtk+-3.10.9.tar.xz)
 
-This is not a current version of gtk+-3 but it's what Shoes is cross compiled with (working) so that's the starting point for building on msys2. Expect to find and apply patches. In fact, we need [this one.](http:/walkabout.mvmanila.com/public/patch/msys2/gtk.patch)
+This is not a current version of gtk+-3 but it's what Shoes is cross compiled with (working) so that's the starting point for building on msys2. Expect to find and apply patches. In fact, we need [this one.](http:/walkabout.mvmanila.com/public/patch/msys2/gtk.patch) 
 
 So, untar, cd, `patch -p1 <../gtk.patch`
 
