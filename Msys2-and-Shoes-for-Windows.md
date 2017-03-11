@@ -695,12 +695,34 @@ So, untar, cd, `patch -p1 <../gtk.patch`
 #! /bin/bash
 # execute it instead of ./configure
 export dest="/c/shoesdeps/mingw"
+export CFLAGS="-I${dest}/include"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ./configure \
   --disable-installed-tests \
   --enable-explicit-deps=no \
   --disable-debug --disable-gtk-doc \
   --prefix=${dest}
 ```
+
+after the `../msys2-gtk.sh` to configure you should have a report at the end that looks like:
+```text
+        GTK+ 3.10.9
+        ===========
+
+        GDK backends:         win32
+        Print backends:       file lpr
+        Dynamic modules:      yes
+        Included immodules:   none
+        PackageKit support:   no
+        colord support:       no
+        Introspection:        no
+        Debugging:            no
+        Documentation:        no
+```
+Now `make` and if everything is OK, `make install`
 ### librsvg 
 
 ## Gems for Shoes
