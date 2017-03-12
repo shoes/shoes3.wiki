@@ -719,6 +719,24 @@ after the `../msys2-gtk.sh` to configure you should have a report at the end tha
 ```
 Now `make` and if everything is OK, `make install`
 
+**Wait **- we're not done yet. Make install didn't copy the pkg-config.pc files. It should have. It didnn't.
+```sh
+cp gtk+-3.0.pc ../../mingw/lib/pkgconfig/
+cp gdk-3.0.pc ../../mingw/lib/pkgconfig/
+```
+
+### [hi-color-theme-0.15]()
+
+We need get themes and icons. In theory, this should sort of match up with with the Gtk version but they are quasi-independent. In theory, we don't need a script, but lets use one, just in case.
+**msys2-hicolor.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+./configure --prefix=${dest}
+```
+`make` does nothing but `make install` does.
+
 ### [librsvg-2.40.16](http://ftp.gnome.org/pub/GNOME/sources/librsvg/2.40/librsvg-2.40.16.tar.xz)
 
 **msys2-svg.sh**
@@ -736,6 +754,16 @@ export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"
   --disable-introspection \
   --disable-tools \
   --prefix=${dest}
+```
+### [sqlite3-3.8.5](https://walkabout.mvmanila.com/public/patch/sqlite-autoconf-3080500.tar.gz)
+
+This is a pretty old version -for example `./configure -h` only uses one hypthen. untar, cd and
+**msys2-sql.sh**
+```sh 
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+./configure --prefix=${dest}
 ```
 ## Gems for Shoes
 
@@ -773,7 +801,8 @@ Building Shoes is configured with msys2-custom.yaml. Mine happens to be:
 ```text
 Cecil@bronco7:/e/shoes3$ more msys2-custom.yaml
 Ruby: C:/shoesdeps/ruby
-Deps: C:/shoesdept/mingw
+Deps: C:/shoesdeps/mingw
+GtkLoc: C:/shoesdeps/gems
 Gemloc: C:/shoesdeps/gems
 Extloc: C:/shoesdeps/gems
 Exts:
@@ -809,7 +838,7 @@ Now let's build Shoes. Cd to where ever the Shoes source code is stored and see 
 
 ```text
 Cecil@bronco7:~$ cd /e/shoes3
-Cecil@bronco7:/e/shoes3$ rake.bat -T
+Cecil@bronco7:/e/shoes3$ rake -T
 rake build                     # Build using your OS setup
 rake clean                     # Remove any temporary products
 rake clobber                   # Remove any generated file
