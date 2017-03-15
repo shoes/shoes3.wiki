@@ -25,8 +25,13 @@ pacman -S rsync
 Msys2 has an slightly odd layout for Linux people. The main location is C:\msys64 or '/msys64' if your in the shell. You want to remember that. Inside are what you would expect to see in a Linux root or '/'. Things like dev/ and 
 /usr - **wait** there is no lib/ or bin/ or /include. That's not normal.  Magic is in the /msys64/mingw32/ directory
 
-Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dealing with Windows paths. This complicates things mightily in building Shoes. I can't fix it. You can't fix it. We can adjust to it. 
+Paths take many forms: Windows, msys2 and Ruby/rake each has it's own way of dealing with Windows paths. This complicates things mightily in building Shoes. I can't fix it. You can't fix it. We can only adjust to it. 
 
+### Pre-built dependencies
+This is the easiest way to get started because you can most ignore of the lengthly work. You still have to learn some things that might not be obvious. You'll need a few GB of disk space. First we download a huge 47MB tar.gz of dependenent libraries, then a slightly smaller 14MB Ruby that requires the big one. Then we expand them and build Shoes. 
+
+#### [msys2-deps](https://walkabout.mvmanila.com/public/msys2/msys2-deps-mingw.tar.gz)
+ 
 ### Sandboxes
 
 I prefer to (have to, really) build all Ruby and Shoes dependent libraries myself. This is a time consuming pain in the behind but it's not hard, just tedious - we have scripts to do each.  These libraries are outside of msys2 and pacman's knowledge or control. I like having ruby in another sandbox you it can updated later without changing everything else.  My main sandbox is `C:\shoesdeps` (aka `/c/shoesdeps/` - for _most _things). and I'm going to have directories in there: mingw, ruby-2.2.6, gems, and src. `src` will be downloaded and expanded tar balls with the configure scripts in there. `mingw` will contain most of low level stuff. Ruby will them and Shoes use both of them 
