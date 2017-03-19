@@ -772,26 +772,26 @@ export dest="/c/shoesdeps/mingw"
 ```
 ## Gems for Shoes
 
-Shoes needs to include some gems. You can install gems into that new Ruby with `gem.bat install` and they would be included in the Shoes you build. Thats also a way to get newer gems than Shoes will work with and create subtle problems for you and your users.  
+Shoes needs to include some gems. You can install gems into that new Ruby with `gem install` and they would be included in the Shoes you build. Thats also a way to get newer gems than Shoes knows about and create subtle problems for you and your users. Then again, it's your Shoes.
 
-Or you can download [pre-built gems](http://shoes.mvmanila.com/public/shoes/shoesdeps/mingw) Select  msys2-gems-3.3.3.tgz in this case and then the copy it into your C:\shoesdeps\gems\built . Don't worry, there are many ways to stitch things together. 
+Or you can download [pre-built gems](http://shoes.mvmanila.com/public/shoes/shoesdeps/mingw) Select cdmsys2-gems-tgz in this case and then the copy it into your C:\shoesdeps\gems\built . Don't worry, there are many ways to stitch things together. 
 
 ```text
 Cecil@bronco7:/C/shoesdeps$ mkdir -p gems/built
 Cecil@bronco7:/C/shoesdeps$ cd gems/built
-Cecil@bronco7:/C/shoesdeps/gems/built$ cp /C/Users/Cecil/Downloads/msys2-gems-3.3.3.tgz .
-Cecil@bronco7:/C/shoesdeps/gems/built$ tar zxf msys2-gems-3.3.3.tgz
+Cecil@bronco7:/C/shoesdeps/gems/built$ cp /C/Users/Cecil/Downloads/msys2-gems.tgz .
+Cecil@bronco7:/C/shoesdeps/gems/built$ tar zxf msys2-gems.tgz
 Cecil@bronco7:/C/shoesdeps/gems/built$ cd msys2/
 Cecil@bronco7:/C/shoesdeps/gems/built/msys2$ ls
 activesupport-5.0.0.1  mini_portile2-2.0.0           sqlite3
 byebug-8.2.1           multi_json-1.12.1             thread_safe-0.3.5
-chipmunk               nokogiri-1.6.7.1-x86-mingw32  tzinfo-1.2.2
+chipmunk-6.1.3.4       nokogiri-1.6.7.1-x86-mingw32  tzinfo-1.2.2
 concurrent-ruby-1.0.2  picky-4.31.3                  url_escape-2009.06.24
 ftsearch               rack_fast_escape-2009.06.24   win32-shortcut-0.2.5
 hpricot                rb-readline-0.5.3             yajl-ruby-1.3.0
 i18n-0.7.0             serialport-1.3.1
 ```
-
+Do not be confused by the sqlite3 vs the sqlite3-3.8.5. One is the gem wrapper to the other. 
 ## Building Shoes
 
 So, we've got a Ruby to build with, **and** a ruby to distribute. (two different things, perhaps). We need Shoes source code and a place to put it.  Most people should 
@@ -811,12 +811,10 @@ GtkLoc: C:/shoesdeps/gems
 Gemloc: C:/shoesdeps/gems
 Extloc: C:/shoesdeps/gems
 Exts:
-#  - ftsearch
-  - chipmunk
 Gems:
-  - hpricot
   - sqlite3
 InclGems:
+  - chipmunk-6.1.3.4
   - sqlite3
   - nokogiri-1.6.7.1-x86-mingw32
   - mini_portile2-2.0.0
