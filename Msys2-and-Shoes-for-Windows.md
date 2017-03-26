@@ -712,11 +712,13 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 
 after the `../msys2-gtk.sh` to configure you should have a report at the end that looks like:
 ```text
+        GTK+ 3.14.15
+        ===========
+
         GDK backends:         win32
         Print backends:       file lpr
         Dynamic modules:      yes
-        Included immodules:   none
-        PackageKit support:   no
+        Included immodules:   ime
         colord support:       no
         Introspection:        no
         Debugging:            no
