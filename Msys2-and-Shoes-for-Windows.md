@@ -154,8 +154,13 @@ make test # or make check or whatever it tells you to do. Take a break.
 make install
 ```
 
-#### libffi 3.2.1
-msys2-ffi.sh
+#### [libffi 3.2.1](ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz)
+ffi wants to put its .h files in `lib/libffi-3.2.1/include` instead of include/ No doubt the authors had there reasons but it's kind of confusing to me. There is a [patch here](https://walkabout.mvmanila.com/public/msys2/patch/ffi.patch) which I'm going to use.  Note: we'll have edit the .pc file after we install it - the patch is incomplete. 
+So, in libffi-3.2.1 dir do
+```sh
+patch -p1 <../ffi.patch
+```
+**msys2-ffi.sh**
 ```sh
 #! /bin/bash
 # execute it instead of ./configure
@@ -165,16 +170,29 @@ export LDFLAGS="-L${dest}/lib"
 ./configure \
   --prefix=${dest}
 ```
-and 
+and then configure, make, make install
 ```sh
-wget ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz
-tar xf libffi-3.2.1.tar.gz
 cd libffi-3.2.1
 ../msys2-ffi.sh
 make
 make install
 ```
-Check the dll is where it should be.
+Check that the dll is where it should be. If you used the patch you need to edit /c/shoesdeps/mingw/lib/pkgconfig/ so it looks like this:
+```text
+ more /c/shoesdeps/mingw/lib/pkgconfig/libffi.pc
+prefix=/c/shoesdeps/mingw
+exec_prefix=${prefix}
+libdir=${exec_prefix}/lib
+toolexeclibdir=${exec_prefix}/lib/../lib
+includedir=${exec_prefix}/include
+
+Name: libffi
+Description: Library supporting Foreign Function Interfaces
+Version: 3.2.1
+Libs: -L${toolexeclibdir} -lffi
+Cflags: -I${includedir}
+```
+Of course, if you put shoesdeps on e: or named it something else you'd want to fix that prefix line.
 
 #### openssl 1.0.2k
 This is a tiny bit different. Create your msys2-openssl.sh script:
