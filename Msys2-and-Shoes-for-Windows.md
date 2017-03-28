@@ -689,10 +689,37 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --disable-debug \
   --prefix=${dest}
 ```
+### [hi-color-theme-0.15]()
+
+We need get themes and icons. In theory, this should sort of match up with with the Gtk version but they are quasi-independent. In theory, we don't need a script, but lets use one, just in case.
+**msys2-hicolor.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/c/shoesdeps/mingw"
+./configure --prefix=${dest}
+```
+`make` does nothing but `make install` does do something.
+
+### [ adwaita-icon-theme-3.14.1]()
+
+If you attempt to use the built in MS-Theme (which you probably do want to use), you'll need the icons to match. There is a performance penalty in Shoes when first used but the appearance is probably worth it.
+**msys2-adwaita.sh**
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/c/shoesdeps/mingw
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH=${dest}/lib/pkgconfig
+./configure \
+  --prefix=${dest}
+```
+
 ### [gtk+-3.14.15](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.14/gtk+-3.14.15.tar.xz)
 
-This is medium age version of gtk+-3 - newer that an a cross compiled Shoes so there may be issues. On the
-positive note - it builds without a lot of huh? - it does take some time. 
+This is a medium age version of gtk+-3 - newer that an a cross compiled Shoes and there are issues. 
+
 **msys2-gtk3.sh**
 ```sh
 #! /bin/bash
@@ -701,12 +728,15 @@ export dest="/c/shoesdeps/mingw"
 export CFLAGS="-I${dest}/include"
 export CPPFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
-export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig:${PKG_CONFIG_PATH}"
+export PKG_CONFIG_LIBDIR="${dest}/lib/pkgconfig"
 export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ./configure \
+  --disable-debug \
   --disable-installed-tests \
   --enable-explicit-deps=no \
-  --disable-debug --disable-gtk-doc \
+  --disable-glibtest \
+  --disable-gtk-doc \
+  --disable-man \
   --prefix=${dest}
 ```
 
@@ -718,31 +748,31 @@ after the `../msys2-gtk.sh` to configure you should have a report at the end tha
         GDK backends:         win32
         Print backends:       file lpr
         Dynamic modules:      yes
-        Included immodules:   ime
+        Included immodules:   none
         colord support:       no
         Introspection:        no
         Debugging:            no
         Documentation:        no
 ```
-Now `make` and if everything is OK, `make install`
+Now `make`. Odds are high that after 30 to 45 minutes go by that it will halt with an error 127 a GEN line related to immodules.cache and `gtk-query-immodules-3.0.exe`.  Against everything you've every done when faced with an error -- do another `make` and it will continue building things with complaints that exe's may not run. That complaint is valid, they won't run _here_. After another long time it will finish and you do a `make install` which will copy them to where they will run.
 
-**Wait **- we're not done yet. Make install didn't copy the pkg-config.pc files. It should have. It didnn't.
+It gets worse. We do want the immodules.cache file that wasn't built. The easiest way is to do it all over again!
+`make clean` and `make` which will die after a long time for the same reason. But now we can fix it. `cd modules/input` and `rm immodules.cache` We'll can use the properly installed gtk-query-immodules-3.0.exe to build it.
+```sh
+gtk-query-immodules-3.0.exe *.la  >immodules.cache
+```
+Now 'make' and after another painful build, `make install` 
+
+**Wait **- we're not done yet. Make install didn't copy the pkg-config.pc files. It should have. It didn't.
 ```sh
 cp gtk+-3.0.pc ../../mingw/lib/pkgconfig/
 cp gdk-3.0.pc ../../mingw/lib/pkgconfig/
 ```
+Now would be a good time to test that gtk3 working. run the 'gtk3-demo.exe` it takes a while to start up, just like Shoes does. Coincidence? No.
 
-### [hi-color-theme-0.15]()
+**Advanced** builders might question the need to do a full second rebuild. You _could_ try this (I haven't). When it dies on the first build, `cp ../../gtk/gtk-query-immodules-3.0.exe /c/shoesdeps/mingw/bin` or wherever you put that. Now it's in your $PATH. do the `rm immodules.cache` and the `gtk-query-immodules-3.0.exe *.la  >immodules.cache` and `make` to continue the build and 'make install`. In theory that should work and you won't have to do the second rebuild of gtk.
 
-We need get themes and icons. In theory, this should sort of match up with with the Gtk version but they are quasi-independent. In theory, we don't need a script, but lets use one, just in case.
-**msys2-hicolor.sh**
-```sh
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/c/shoesdeps/mingw"
-./configure --prefix=${dest}
-```
-`make` does nothing but `make install` does.
+
 
 ### [librsvg-2.40.16](http://ftp.gnome.org/pub/GNOME/sources/librsvg/2.40/librsvg-2.40.16.tar.xz)
 
