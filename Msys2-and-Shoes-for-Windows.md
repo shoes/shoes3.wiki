@@ -284,8 +284,8 @@ $
 We need to put our new Ruby ahead of anything that might be installed by Msys2. We installed the vim and nano above  So `cd` to your msys2 home msys dirctory and edit the ~/.bash_profile. At the bottom, you'll want something like this and save it.
 ```txt
 #PS1='\[\e[1;32m\]\u:\[\e[1;34\]\w \$ \e[0m'
-PS1='\u@\h \e[1;34m\]\w:$ \e[0m'
-export PATH="/c/shoesdeps/ruby-2.2.6/bin:$PATH"
+#PS1='\u@\h \e[1;34m\]\w:$ \e[0m'
+export PATH="/c/shoesdeps/ruby-2.2.6/bin:/c/shoesdeps/mingw/bin:$PATH"
 export EDITOR=/usr/bin/vim
 set -o noclobber
 ```
@@ -324,7 +324,7 @@ gem      irb.bat  rake.bat            ri.bat    rubyw.exe
 Since our Ruby wasn't build with ri or rdoc you could delete those bat files.  Your Cosmetic choice.  
 
 #### rake
-For linux or osx folks, typing rake.bat just feels wrong. We can fix it by copying the rake script from a unix ruby or you could ignore the oss copyright and create file named rake (no extension) with the following 
+For linux or osx folks, typing rake.bat just feels wrong. We can fix it by copying the rake script from a unix ruby or you could ignore the oss copyright and create a file named rake (no extension) with the following 
 ```sh
 #!/usr/bin/env ruby
 begin
@@ -411,7 +411,7 @@ export dest=/c/shoesdeps/mingw
 export CFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
 export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
-export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+#export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
 ./configure \
   --with-pcre=internal \
   --cache-file=win32.cache \
@@ -433,7 +433,7 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ```
 ### [libintl - gettext-0.19.7](https://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.tar.xz)
 
-NOTE: building this from source fails. Even when build the the msys2 patches. It's also a very slow process. So skip to the next library to build, we'll deal with it later. libintl requires libiconv4 (plus the normal Windows stuff) so we'll deal with that later.
+NOTE: building this from source fails. Even when using the the msys2 patches. It's also a very slow process. So skip to the next library to build, we'll deal with it later. libintl requires libiconv4 (plus the normal Windows stuff) so we'll deal with that later.
 
 This will take some time and patches. Lots and lots of time and patches. If you think building Ruby was slow,
 this will change that belief! Lets download the patches into our src directory - we'll change the name for less clutter and to be in the order that pacman uses.
@@ -668,7 +668,7 @@ export PATH="/c/shoesdeps/ruby-2.2.6/bin:/c/shoesdeps/mingw/bin:$PATH"
 and `source ~/.bash_profile`
 Now you can make and make install.
 
-### [atk-2.14.0] ()
+### [atk-2.16.0] (http://ftp.gnome.org/pub/gnome/sources/atk/2.22/atk-2.16.0.tar.xz)
 
 **msys2-atk.sh**
 ```sh
@@ -707,7 +707,7 @@ export PNG_LIBS="-L${dest}/lib -lpng16"
   --disable-debug \
   --prefix=${dest}
 ```
-### [hi-color-theme-0.15]()
+### [hi-color-theme-0.14](http://icon-theme.freedesktop.org/releases/hicolor-icon-theme-0.14.tar.xz)
 
 We need get themes and icons. In theory, this should sort of match up with with the Gtk version but they are quasi-independent. In theory, we don't need a script, but lets use one, just in case.
 **msys2-hicolor.sh**
@@ -719,9 +719,9 @@ export dest="/c/shoesdeps/mingw"
 ```
 `make` does nothing but `make install` does do something.
 
-### [ adwaita-icon-theme-3.14.1]()
+### [ adwaita-icon-theme-3.14.1](http://ftp.gnome.org/pub/gnome/sources/adwaita-icon-theme/3.14/adwaita-icon-theme-3.14.0.tar.xz)
 
-If you attempt to use the built in MS-Theme (which you probably do want to use), you'll need the icons to match. There is a performance penalty in Shoes when first used but the appearance is probably worth it.
+The Adwaita theme is built into Gtk but we don't have the icons - hicolor sort of works if you don't look too hard. If you want to use the built in MS-Theme (which you probably do want to use), you'll need the icons to match. There is a performance penalty in Shoes when first used but the appearance is probably worth it.
 **msys2-adwaita.sh**
 ```sh
 #! /bin/bash
