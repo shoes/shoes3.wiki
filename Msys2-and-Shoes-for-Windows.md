@@ -155,7 +155,7 @@ make install
 ```
 
 #### [libffi 3.2.1](ftp://sourceware.org/pub/libffi/libffi-3.2.1.tar.gz)
-ffi wants to put its .h files in `lib/libffi-3.2.1/include` instead of include/ No doubt the authors had there reasons but it's kind of confusing to me. There is a [patch here](https://walkabout.mvmanila.com/public/msys2/patch/ffi.patch) which I'm going to use.  Note: we'll have edit the .pc file after we install it - the patch is incomplete. 
+ffi wants to put its .h files in `lib/libffi-3.2.1/include` instead of include/ No doubt the authors had their reasons but it's kind of confusing to me. There is a [patch here](https://walkabout.mvmanila.com/public/msys2/patch/ffi.patch) which I'm going to use.  Note: we'll have edit the .pc file after we install it - the patch is incomplete. 
 So, in libffi-3.2.1 dir do
 ```sh
 patch -p1 <../ffi.patch
@@ -219,11 +219,11 @@ make install
 ```
 do you have libeay32.dll and ssleay32.dll ? 
 
-### Building Ruby 2.2.6
+### Building Ruby 2.2.7
 
-Time to build Ruby 2.2.6 - We want it to only use the libraries (deps) in our general sandbox (/c/shoesdeps for me). We also want our ruby to be in different sandbox.  
+Time to build Ruby 2.2.7 - We want it to only use the libraries (deps) in our general sandbox (/c/shoesdeps for me). We also want our ruby to be in different sandbox.  
 ```sh
-mkdir -p /c/shoedeps/ruby-2.2.6
+mkdir -p /c/shoedeps/ruby-2.2.7
 ```
 Be in the shoesdeps/src directory and create an msys2-ruby.sh that looks like
 
@@ -231,10 +231,10 @@ Be in the shoesdeps/src directory and create an msys2-ruby.sh that looks like
 ```text
 #! /bin/bash
 # execute it instead of ./configure
-export dest="C:/shoesdeps/ruby-2.2.6"
+export dest="C:/shoesdeps/ruby-2.2.7"
 export deps="/c/shoesdeps/mingw"
 export LDFLAGS="-L${deps}/lib"
-export CFLAGS="-I{deps}/include -I${deps}/lib/libffi-3.2.1/include"
+export CFLAGS="-I{deps}/include"
 ./configure \
   --enable-shared \
   --enable-load-relative \
@@ -244,10 +244,10 @@ export CFLAGS="-I{deps}/include -I${deps}/lib/libffi-3.2.1/include"
 ```
 In the shoesdeps/src directory, we download the ruby source a and patch, expand it, cd inside apply the patch and configure.
 ```sh
-wget https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.6.tar.gz
+wget https://cache.ruby-lang.org/pub/ruby/2.2/ruby-2.2.7.tar.gz
 wget https://walkabout.mvmanila.com/public/patch/msys2/ruby.patch
-tar xf ruby-2.2.6.tar.gz
-cd ruby-2.2.6
+tar xf ruby-2.2.7.tar.gz
+cd ruby-2.2.7
 patch -p1 <../ruby.patch
 ../msys2-ruby.sh
 ```
@@ -285,7 +285,7 @@ We need to put our new Ruby ahead of anything that might be installed by Msys2. 
 ```txt
 #PS1='\[\e[1;32m\]\u:\[\e[1;34\]\w \$ \e[0m'
 #PS1='\u@\h \e[1;34m\]\w:$ \e[0m'
-export PATH="/c/shoesdeps/ruby-2.2.6/bin:/c/shoesdeps/mingw/bin:$PATH"
+export PATH="/c/shoesdeps/ruby-2.2.7/bin:/c/shoesdeps/mingw/bin:$PATH"
 export EDITOR=/usr/bin/vim
 set -o noclobber
 ```
@@ -304,9 +304,9 @@ Ruby never comes with the latest version of rubygems and I prefer to use somethi
 wget https://rubygems.org/rubygems/rubygems-2.6.10.tgz
 tar xf rubygems-2.6.10.tgz
 cd rubygems-2.6.10
-ruby setup.rb --no-doc
+ruby setup.rb --no-dococument
 ```
-Test it (the setup creates a `gem` command but your can use `gem.bat` if so inclined. I don't like typing .bat and we will fix rake/rake.bat too.
+Test it (the setup creates a `gem` command but your can use `gem.bat` if so inclined. I don't like typing .bat and we will fix rake/rake.bat later.
 ```sh
 gem -v
 2.6.10
@@ -324,7 +324,7 @@ gem      irb.bat  rake.bat            ri.bat    rubyw.exe
 Since our Ruby wasn't build with ri or rdoc you could delete those bat files.  Your Cosmetic choice.  
 
 #### rake
-For linux or osx folks, typing rake.bat just feels wrong. We can fix it by copying the rake script from a unix ruby or you could ignore the oss copyright and create a file named rake (no extension) with the following 
+For linux or osx folks, typing rake.bat just feels wrong. We can fix it by copying the rake script from a unix ruby or you could ignore the oss copyright and create a file named `rake` (no extension) with the following 
 ```sh
 #!/usr/bin/env ruby
 begin
