@@ -48,3 +48,13 @@ I: Configuring build-essential...
 I: Base system installed successfully.
 ccoupe@bronco:~$ 
 ```
+get back to a normal terminal (not sudo)
+
+## Install Packages
+```sh
+ccoupe@bronco:~$ schroot -c wzyX86
+(wzyX86)ccoupe@bronco:~$ su 
+Password: 
+(wzyX86)root@bronco:/home/ccoupe# 
+(wzyX86)root@bronco:/home/ccoupe# apt-get install libgtk-3-dev
+```
