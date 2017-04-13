@@ -73,5 +73,70 @@ ccoupe@bronco:~$ schroot -c wzyX86
 (wzyX86)ccoupe@bronco:~$ su 
 Password: 
 (wzyX86)root@bronco:/home/ccoupe# apt-get install build-essential
-(wzyX86)root@bronco:/home/ccoupe# apt-get install libgtk-3-dev
 ```
+Continue with installing these: libgtk-3-dev  libxml2-dev  libxslt1-dev libcroco3-dev librsvg2-dev libjpeg-dev libgif-dev . If we need more, we know how to do it - but only if we know the package name. 
+
+Notice one other thing. Your home directory is shared is in the schroot and you can write to it.  ^D to exit su status. Also notice the your PATH env variable is NOT the same. `$ echo $PATH` . We are going to exploit that. 
+
+## Ruby dependencies
+Debian does not come with a Ruby installed, but if it did we need to use one configured our way.
+As a normal user, we want to build Ruby 2.2.7 ( this example) .  I happen to have a place in my home directory were I keep all these things `cd ~/Projects/shoesdeps/src/` for me, and I have a copy of ruby-2.2.7.tar.gz in there. So we, untar it create a build script and see what else is missing. We are going to install it in the schroot's /usr/local/ because /usr/local/bin is at the front of PATH. 
+
+First, we need to install some packages that Ruby wants. 
+```
+$ su
+# apt-get install libgdbm-dev
+# apt-get libssl-dev
+# apt-get libreadline6-dev
+# apt-get libyaml-dev
+^d
+$
+```
+
+## Ruby build
+We want a build script,  'wheezy-ruby.sh' :+1: 
+```sh
+#! /bin/bash
+# copy this to the ruby dir or soft link it.
+# execute it instead of ./configure
+export dest="/usr/local"
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-shared \
+  --enable-load-relative \
+  --disable-install-doc \
+  --without-tk --without-tcllib --without-tcltk \
+  --prefix="${dest}"
+```
+Untar, cd, configure: 
+```sh
+...$ tar xf ruby-2.2.7.tar.gz 
+...$ cd ruby-2.2.7
+.../ruby-2.2.7$ ../wheezy-ruby.sh
+.... many lines out configure output
+config.status: creating ruby-2.2.pc
+.../ruby-2.2.7$
+```
+`make` You will want to pay attention to the configure and compile phases of the Ruby options. If you think it has all the right optional libraries then do the `su` and `make install` dance. Verify that you have a ruby 2.2.7
+```
+# ruby -v
+ruby 2.2.7p470 (2017-03-28 revision 58194) [x86_64-linux]
+# gem -v
+2.4.5.2
+```
+## rubygems
+Ruby includes really old versions of rubygems when you build from source (we did)- it's kind-of easy to fix. I prefer wget instead of curl so lets install wget. You know the drill. be `su` and `apt-get install wget`. I suggest to get back to a normal user in your schoot (not root user) and your cd'd into that src/. 
+```
+$ wget https://github.com/rubygems/rubygems/archive/v2.6.10.tar.gz
+$ #grrr
+$  mv v2.6.10.tar.gz  rubygems-2.6.10.gz
+$ tar xf rubygems-2.6.10.gz
+$ cd rubygems-2.6.10
+$ su
+# ruby setup.rb --no-rdoc --no-ri
+^d
+$ gem -v
+2.6.10
+```
+We should be good to build Shoes inside our schroot. cd to ~Projects/shoes3 where my shoe3 source lives. `rm crosscompile' if it exists. `rake -T`. `rake linux:setup:x86_64_linux` and `rake` Don't panic if it dies because it can't find something. We can fix that.
