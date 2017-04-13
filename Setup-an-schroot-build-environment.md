@@ -50,11 +50,28 @@ ccoupe@bronco:~$
 ```
 get back to a normal terminal (not sudo)
 
-## Install Packages
+## Update Packages
+Lets login to the new chroot. `$ schroot -c wzyX86` and then `su`. We need to edit the /etc/apt/source.list file. It only has one line inside and we need more repos. Make it look like this: (for wheezy - Debian 7.x obviously)
+```text
+deb http://ftp.us.debian.org/debian/ wheezy main
+deb-src http://ftp.us.debian.org/debian/ wheezy main
+
+deb http://security.debian.org/ wheezy/updates main
+deb-src http://security.debian.org/ wheezy/updates main
+
+# wheezy-updates, previously known as 'volatile'
+deb http://ftp.us.debian.org/debian/ wheezy-updates main
+deb-src http://ftp.us.debian.org/debian/ wheezy-updates main
+deb http://http.debian.net/debian wheezy-backports main
+```
+Now do `apt-get updates` and then `apt-get dist-upgrade`
+
+## Install the missing packages Shoes needs
+Login and become root.
 ```sh
 ccoupe@bronco:~$ schroot -c wzyX86
 (wzyX86)ccoupe@bronco:~$ su 
 Password: 
-(wzyX86)root@bronco:/home/ccoupe# 
+(wzyX86)root@bronco:/home/ccoupe# apt-get install build-essential
 (wzyX86)root@bronco:/home/ccoupe# apt-get install libgtk-3-dev
 ```
