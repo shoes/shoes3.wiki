@@ -9,13 +9,13 @@ Most people will need to **setup** a build target to match their build system an
 
 Yes, there are many other tasks shown - Ignore them - half probably don't work for you and the ones that do will be discussed later.
 
-In the autoconf paradigm you've _partially_  done a './configure`. Now you need to do the rest by creating a custom.yaml file where you specify where Ruby is, where you put the dependent libs and which gems you want and where they are. Some people put them on the E: drive or the C:drive or drive:? with a name of their choice. Nearly Impossible learn that from a script. win7-custom.yaml allows yours to be different than mine. Also true of xmavericks-custom.yaml. Linux is a little easier but it needs a x86_64-linux.custom.yaml | i686-linux.yaml | pi2-custom.yaml. Copy one and modify to fit your situation.  
+In the autoconf paradigm you've _partially_  done a './configure`. Now you need to do the rest by creating a [custom.yaml](https://github.com/Shoes3/shoes3/wiki/Custom.yaml) file where you specify where Ruby is, where you put the dependent libs and which gems you want and where they are. Some people put them on the E: drive or the C:drive or drive:? with a name of their choice. Nearly Impossible learn that from a script. win7-custom.yaml allows yours to be different than mine. Also true of xmavericks-custom.yaml. Linux is a little easier but it needs a x86_64-linux.custom.yaml | i686-linux.yaml | pi2-custom.yaml. Copy one and modify to fit your situation.  
 
-With a proper custom.yaml and the correct rake setup command then you've done the equivalent of ./configure in the autoconf world. In that world there's usually 'make distclean' or make 'realclean' that undoes the configure -- start anew, I did something really wrong for configure.  Shoes has `rake clobber` If you use that then you need to start again with the proper `rake *:setup:*` command. 
+With a proper custom.yaml and the correct rake setup command then you've done the equivalent of ./configure in the autoconf world. In that world there's usually a 'make distclean' or make 'realclean' that undoes the configure -- to start anew, I did something really wrong and want to start over.  Shoes has `rake clobber` If you use that then you need to start again with the proper `rake *:setup:*` command. 
 
 Now you can do `rake` and `rake clean`, just like `make` and `make clean` in a autoconf open source project. 
 
-On the first 'rake', our scripts will determine you haven't done what we call the 'setup' which copies a butt load of code and files to a semi-permanent directory in your shoes3 directory (win7, xmavericks, x86_64-linux....) it also copies the gems you asked for.  This only happens once - unless you do `rake clobber` (to really start over). Inside the Rakefile(s) that location is TGT_DIR
+On the first 'rake', our scripts will determine you haven't done what we call the 'setup' which copies a butt load of code and files to a semi-permanent directory in your shoes3 directory (win7, xmavericks, x86_64-linux....) it also copies the gems you asked for.  This only happens once - unless you do `rake clobber` (to really start over). Inside the Rakefile(s) that location is known as TGT_DIR
 
 The `rake`  will proceed to compile C/Cocoa files that are newer than the object files in TGT_DIR/tmp which will be all of them on the first 'rake' If it ends w/o fatal error messages, you can run it `win7\cshoes.exe`  or `./cshoes` for osx or ./x86_64-linux/shoes for Linux (or ./pi2/shoes or ...)
 
@@ -27,11 +27,29 @@ If you want fix a bug in Shoes or add some code then just edit the C file, `rake
 
 You can do as many `rake` as you like as you update and test things and just like the autoconf `make` it only compiles/copies what is needed and nothing more. Note: like autoconf there maybe bugs in the scripts so be developer wise. 
 
-`rake clean` clears out the object file - so that will cause a recompile of everything (but the setup is still good) `rake clobber` removes the setup (e.g. ./configure)
+`rake clean` clears out the object files - so that will cause a recompile of everything (but the setup is still good) `rake clobber` removes the setup (e.g. ./configure)
 
 ### Performance Issues.
 
-I build Shoes from a network drive seen in Windows (samba/CFS mount) or NFS mount (pi, osx). Write speed is not an NFS feature and the pi network device is not a speed demon. R/W from a flash chip(pi) is very not speedy either and Shoes building does a lot of I/O. Samba is fast enough, for me.  Anyway, that TGT_DIR which would normally be in your shoes3 source directory can be redirected. For example, I have an external USB drive on the pi3 as /mnt/backup which is many time faster than NFS. Still slow but not gawd awful. In the shell (.bashrc or .profile or somewhere) I set `export NFS_ALTP=/mnt/backup/build/` and most of the writes(setup, compile output, horsing around) go to there.  That trailing '/' on the export is important if you're going to use this feature.
+I build Shoes from a network drive seen in Windows (samba/CFS mount) or NFS mount (pi, osx). Write speed is not an NFS feature and the pi network device is not a speed demon. R/W from a flash chip(pi) is very not speedy either and Shoes building does a lot of I/O. Samba is fast enough, _for me_ because I only use it once a week.  Anyway, that TGT_DIR which would normally be in your shoes3 source directory can be redirected. For example, I have an external USB drive on the pi3 as /mnt/backup which is many times faster than NFS and the pi2 flash chip. Still slow but not gawd awful slow. In the shell (.bashrc or .profile) I set `export NFS_ALTP=/mnt/backup/build/` and most of the writes(setup, compile output, horsing around) go to there.  That trailing '/' on the export is important if you're going to use this feature. I use this for OSX too. It should work for Windows and Linux in general if you have different drives with better write performance.  Also, rake is not a speedy citizen and we're push 100's of files around, perhaps 1000's of files. 
+
+## Internals
+
+Obviously, we have a `Rakefile`.  Most of that  deals with rake -T and then responding to  a *:setup:* from the command line if it sees that you've have a target set (stored in the 'crosscompile' file) then it requires a group files for that target - env.rb, tasks.rb, [stubs.rb], setup.rb and the 'for every build' gems.rb and subsys.rb  the Rakefile also sets some tasks it expects to find (in subsys.rb) and methods that should be defined in tasks.rb. You  can call it a contract if you like. 
+
+env.rb parses the custom.yaml and sets some variables/constants - it figures out all the -I and -L locations and the compiler and linker command line flags. Depending on platform, it is also sets a SOLOCS hash of all the system or {ShoesDeps} so/dll that need to be copied (SOLOCS) in the setup phase. 
+
+As mentioned above, setup.rb(static_setup)  is called once (until a rake clobber happens). Setup basically copies the ruby libs,(C and Ruby), some Shoes things that don't change (very often) like fonts and the manual images and the manual text. At this point,  TGT_DIR is a container just waiting for newly a compiled libshoes.so or libshoes.dll and and the launch program to be put there.  We're still talking conceptually - details should not confuse the concept. Yet aka OSX.
+
+Rakefile has a few rules about building source into object files and keeping track of what's been build and what's not done or needs to be done. Most of those details are in make/subsys.rb and it's specific to the source layout for various subsystems of Shoes.  One could invent a different set of rules if one has all the build machines and a lot of time for testing. So, when `rake` or `rake build` is given to a _setup_ TGT_DIR it compiles any changed files since the last `rake`
+
+Rakefile also calls some Builder methods (in task.rb) to turn those object files into an so/dylib/dll (new_so) and link a shoes executable (new_link) and create some startup scripts. Highly platform specific.  You can test the new Shoes in TGT_DIR. 
+
+`rake package` is also handled by a method in the chosen task.rb 
+
+While you might think we don't need all those many similar files, almost alike, it's actually a good thing.
+
+
 
 
 
