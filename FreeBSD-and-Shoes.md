@@ -5,8 +5,8 @@ Shoes 3.3.4 users can package and app to run on FreeBSD and it will work if the 
 Shoes does not have port package for bsd for the same reason it does not have a .deb or .rpm installer for Linux -- too many authorities about what to do, all different and too little time.  
 
 ## Window managers with FreeBSD
-I installed XFCE and it needs some additional ports installed.
-`sudo pkg install xdg-menu`
+
+I chose to install Xcfe for a window manager. Although Shoes runs fine there, the xgd-desktop-menu program doesn't seem to be available. So, I changed to cinnamon (mate is known to work) 
 
 ## Building Loose Shoes
 
