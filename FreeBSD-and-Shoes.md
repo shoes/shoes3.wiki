@@ -1,8 +1,14 @@
-We can support Shoes on FreeBSD 11.1 (very new). **But There a trade offs.** and **Bewares**. 
+We can support Shoes on FreeBSD 11.1 (very new bsd). **But There are trade offs.** and **Bewares**. 
 
 Shoes 3.3.4 users can package and app to run on FreeBSD and it will work if the end user has some dependencies already installed. There is no rational reason to expect your end users will have done that. They can do a `pkg info gtk3` and there is gtk3 port available then they can do `pkg install gtk3`  Not Shoes thing to do just to try out an app but it's the only way.  It's also the case that freebsd users are sophisticated enough to figure out what is missing.
 
 Shoes does not have port package for bsd for the same reason it does not have a .deb or .rpm installer for Linux -- too many authorities about what to do, all different and too little time.  
+
+## Window managers with FreeBSD
+I installed XFCE and it needs some additional ports installed.
+`sudo pkg install xdg-menu`
+
+## Building Loose Shoes
 
 **Now**, if you want build Shoes from source on your FreeBSD box (or VM) - which you probably want to do then there is another rule or two or three. First rule - you'll want two rubies - Your system ruby and the one you package up with Shoes. So install a system ruby. `sudo pkg install ruby` which hints that you should `pkg install devel/ruby-gems` and
 `pkg install rubygem-rake` and `pkg install databases/ruby-gdbm`. Take the hints! Do it.
@@ -31,7 +37,7 @@ rake win32:setup:msys2         # Windows build with msys2
 rake win32:setup:win7        
 $
 ```
-We have a choice 'freebsd' and 'minbsd'.  minbsd links against the system ruby and uses gems in that Ruby. This is a _loose_ Shoes. Odds are high it's not built for redistribution. Loose Shoes also uses symlinks back into the source source tree so there is less copying. Perfect to just playing around. Let's build that first.
+We have a choice 'freebsd' and 'minbsd'.  minbsd links against the system ruby and uses gems in that Ruby. This is a _loose_ Shoes. Odds are high it's not built for redistribution. Loose Shoes also uses symlinks back into the source source tree so there is less copying. It also includes symbols. Perfect for playing around and debugging C. Let's build that first.
 ```
 rake bsd:setup:minbsd
 rake
@@ -116,3 +122,28 @@ Successfully installed typhoeus-1.3.0
 ```
 Now ./minbsd/shoes does work.  It would be a good idea to take a look inside the minbsd directory and subdirectories to see how every thing is put together.
 
+A couple of notes: My shoes source is NFS mounted and writing to NFS is slow. I direct where to place that minbsd directory by setting a shell environment variable.`export NFS_ALTP=/usr/home/ccoupe/build/` That trailing slash is required. That's not a network place so builds are faster for me. 
+
+How to run gdb on a Loose Shoes:
+```txt
+$ gdb ~/build/minbsd/shoes
+GNU gdb 6.1.1 [FreeBSD]
+Copyright 2004 Free Software Foundation, Inc.
+GDB is free software, covered by the GNU General Public License, and you are
+welcome to change it and/or distribute copies of it under certain conditions.
+Type "show copying" to see the conditions.
+There is absolutely no warranty for GDB.  Type "show warranty" for details.
+This GDB was configured as "amd64-marcel-freebsd"...
+(gdb) br main
+Breakpoint 1 at 0x427289: file shoes/main.c, line 31.
+(gdb) r
+Starting program: /usr/home/ccoupe/build/minbsd/shoes 
+
+Breakpoint 1, main (argc=1, argv=0x7fffffffe8a0) at shoes/main.c:31
+31	  char *path = NULL;
+Current language:  auto; currently minimal
+(gdb)
+```
+
+## Building Tight Shoes
+Tight Shoes is more button downed (or laced tight). It's what you can use to build and distribute your apps. It's what I build and put up on the website for download. If that's what you want build from source I encourage you to do 
