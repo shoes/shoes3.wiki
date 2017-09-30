@@ -3,6 +3,8 @@ Menu
 * [[7.0 Contributed Tips]]
 
 In This Section:
+* [[Create_A Button with Image]]
 * [[Tooltips Fun]]
+* [[Tooltip experimentation]]
 * [[Widgets and Canvas]]
 
