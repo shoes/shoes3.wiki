@@ -1,7 +1,7 @@
 h/t to @dredknight and @backorder
 
-Sometimes you might want an image as a button and Shoes doesn't all that. You can 
-get pretty close on your own. Consider:
+Sometimes you might want an image in  a button and Shoes doesn't allow that. You can 
+get pretty close on your own by turning an Image into a button. Consider:
 
 ```ruby
 Shoes.app do
