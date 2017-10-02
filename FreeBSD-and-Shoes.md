@@ -43,7 +43,12 @@ rake bsd:setup:minbsd
 rake
 ```
 Assuming it doesn't error out, this creates a minbsd directory, so ./minbsd/shoes is what to type to try it out.
-If you're following these instructions you'll notice that nothing useful is displayed. Alt-/ brings up the console which informs us the several gems failed to load.  Easy solution, get those gems installed.
+If you're following these instructions you'll notice that nothing useful is displayed. Alt-/ brings up the console which informs us the several gems failed to load.  Easy solution, get those gems installed. If you like one-liners
+```sh
+$ su
+# echo chipmunk sqlite3 nokogiri rb-readline byebug ffi picky yajl-ruby typhoeus | xargs -n 1 gem install --no-doc 
+```
+or you can do them individually:
 ```txt
 $ sudo -s
 Password:
