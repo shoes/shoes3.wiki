@@ -41,8 +41,11 @@ Branch foobar set up to track remote branch foobar from origin.
 Point your web browser at [the Mothership](https://github.com/Shoes3/shoes3) and look in the pull down for 
 'branches` Do you see your branch? I sure hope so. Again, you'll  replace 'foobar' in this example with the name of your branch. 
 
+### using your local branch with a remote
+Just modify your local files and 'git add' them to your commit. Commit `$ git commit` and `$ git push`. Repeat as you like. If someone modifies your remote branch after **your** last push you'll get an error message when you push next. You'll have to `$ git pull` to get their changes and resolve the conflict. It happens.
+
 ### Remove branches
-Some people like a tidy git experience. Mr Cranky does, others - not so much. When foobar is merged into master, there is no reason for foobar on your machine or the website unless you want to keep working on it and pushing new commits to your remote branch. Eventually, you'll be done with your branch.
+Some people like a tidy git experience. Mr Cranky does, others - not so much. When foobar is merged into master or rejected, there is no reason for foobar on your machine or at the website, unless you want to keep working on it and pushing new commits to your remote branch. Eventually, you'll be done with your branch.
 
 To remove the remote (tracking) branch - aka the branch at github:
 `git push origin --delete foobar`
@@ -62,5 +65,5 @@ Deleted branch foobar (was 1812bef).
 In this example, Mr Cranky did not merge your commit to master or it was bad idea on your part. Just get rid of my local branch damn it.  That is when you use `-D`
 
 ### Deleting your copy of dead remotes
-If you have forked Shoes3 then you might have a bunch of remote branches on your machine that don't really exist at the mother ship. You'll want trim them down to what does exist. I, "Mr Cranky, but not really that cranky" can't test this because his branches are up to date. For example, you might have a local 'svg' branch that does not exist at the mother ship.  Since the mother ship doesn't have a remote you can delete, just delete your local branch as shown above.
+If you have forked Shoes3 then you might have a bunch of remote branches on your machine that don't really exist at the mother ship. You'll want to trim them down to what does exist. I, "Mr Cranky, but not really that cranky" can't test this because his branches are up to date. For example, you might have a local 'svg' branch that does not exist at the mother ship.  Since the mother ship doesn't have a remote you can just delete your local branch as shown above.
 
