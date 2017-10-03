@@ -1,6 +1,6 @@
 If you want to ask questions or answer them on [github](https://github.com/Shoes3/shoes3) you'll need a github account - it's free. I you want you want to work on the Shoes internals (C, Obj-C, and Ruby) then you'll need three more things - A copy of the Shoes code, an invitation/role at the Shoes3 repo and you'll need the git program on your machine.
 
-## Prerequisite 
+## Prerequisites
 
 ## Getting a Role
 All you have to do is request an invitation. File a new issue or ask on the mailing list. No need for a long description of what you want to do or your background unless you'd like give that info as an introduction. Then respond to the email that you'll receive. That email could take a while to arrive - invitations are processed by hand.
