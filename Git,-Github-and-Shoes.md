@@ -59,8 +59,8 @@ If you are sure you want to delete it, run 'git branch -D foobar'.
 $ git branch -D foobar
 Deleted branch foobar (was 1812bef).
 ```
-In this example, Mr Cranky did not merge your commit to master or it was bad idea on your part, just get rid of my local branch that is when you use `-D`
+In this example, Mr Cranky did not merge your commit to master or it was bad idea on your part. Just get rid of my local branch damn it.  That is when you use `-D`
 
 ### Deleting your copy of dead remotes
-If your forked Shoes3 then you might have a bunch if remote branchs on your machine that don't exist at the mother ship. 
+If you have forked Shoes3 then you might have a bunch of remote branches on your machine that don't really exist at the mother ship. You'll want trim them down to what does exist. I, "Mr Cranky, but not really that cranky" can't test this because his branches are up to date. For example, you might have a local 'svg' branch that does not exist at the mother ship.  Since the mother ship doesn't have a remote you can delete, just delete your local branch as shown above.
 
