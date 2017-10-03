@@ -1,4 +1,4 @@
-If you want to ask questions or answer them on [github](https://github.com/Shoes3/shoes3) you'll need a github account - it's free. I you want you want to work on the Shoes internals (C, Obj-C, and Ruby) then you'll need three more things - A copy of the Shoes code, an invitation/role at the Shoes3 repo and you'll need the git program on your machine.
+If you want to ask questions or answer them on [github](https://github.com/Shoes3/shoes3) you'll need a github account - it's free. If you want you want to work on the Shoes internals (C, Obj-C, and Ruby) then you'll need three more things - A copy of the Shoes code, an invitation/role at the Shoes3 repo and you'll need the git program on your machine.
 
 ## Prerequisites
 
