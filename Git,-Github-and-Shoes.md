@@ -2,10 +2,10 @@ If you want to ask questions or answer them on [github](https://github.com/Shoes
 
 ## Prerequisites
 
-## Getting a Role
+### Getting a Role
 All you have to do is request an invitation. File a new issue or ask on the mailing list. No need for a long description of what you want to do or your background unless you'd like give that info as an introduction. Then respond to the email that you'll receive. That email could take a while to arrive - invitations are processed by hand.
 
-## Getting Git 
+### Getting Git 
 The git program runs on your machine and communicates with github repo (short for repository). Getting the cmd line git on Windows may take some effort. [need an update here]
 
 ### Getting a copy of Shoes
