@@ -10,7 +10,7 @@ The git program runs on your machine and communicates with github repo (short fo
 
 ### Getting a copy of Shoes
 
-You have a choice to make: fork, clone, or download a zip. Do not download the zip. Fork is the most flexible but slightly harder to work with.  Keep reading before making that choice.
+You have a choice to make: fork, clone, or download a zip. **Do not download the zip**. Fork is the most flexible but slightly harder to work with.  Keep reading before making that choice.
 
 ## How Shoes and Github like to work.
 
