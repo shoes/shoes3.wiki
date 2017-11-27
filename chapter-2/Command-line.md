@@ -18,7 +18,7 @@ The last two deserve some explanations.  Shoes has its own copy of ruby and gem 
 * --ruby -e "puts RUBY_PLATFORM"
 * --ruby my-non-gui-script.rb
 
-Profiling and debuggin have their own Wiki pages. 
+Profiling and debugging have their own Wiki pages. 
 
 You wouldn't want to launch a Webrick or Jekyll server that way but you could try and it might work. Note: Shoes will with call itself with a --ruby command when installing some Gems from a Shoes Gem.setup. Don't push the --ruby too hard, that Ruby inside is not a substitute for installing Ruby if you want a general purpose Ruby command line. One final note: There are SHOES unique constants and ENV settings defined in the Ruby started by --ruby and -g.  It's handy for some situations.
 
