@@ -4,9 +4,9 @@ It's not well documented but you can create a primitive book-like structure
 of menus and articles with the github wiki tools and if you dare to, it could
 be partially generated using git hooks. 
 
-Step One is to glone the wiki because most of the work will have to be done
+Step One is to clone the wiki because most of the work will have to be done
 on a local copy using commandline tools and text editors using features
-that don't have a web equivalent. Note: once its properly setup it may be 
+that don't have a web equivalent. Note: once it's properly set up it may be possible 
 to _edit_ certain things with the web site interface but don't depend on it.
 
 Step Two: Create subdirectories for each "chapter". Move articles (or create
