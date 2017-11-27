@@ -12,7 +12,7 @@ The switches:
 * -g   sends the rest of the command line to Ruby gems
 * --ruby send the rest of the command line to Ruby (no Shoes gui)
 
-The last two deserve some explanations.  Shoes has its own copy of ruby and gem programs. You can use them to anything `$ gem <strings>` and `$ ruby <strings>` would do. Examples:
+The last two deserve some explanations.  Shoes has its own copy of ruby and gem programs. You can use them to do anything `$ gem <strings>` and `$ ruby <strings>` would do. Examples:
 * -g env   is equivalent to gem env - tells about the Gem setup
 * -g install xxx   would install gem xxx
 * --ruby -e "puts RUBY_PLATFORM"
