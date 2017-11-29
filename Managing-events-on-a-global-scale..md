@@ -1,6 +1,7 @@
 Shoes as we know it is a little graphical toolkit but combined with some wits can seamlessly manage hundreds of elements and events.
 
-Begin with something small. There are a bunch of pictures in a slot that the user wants to trigger specific text event  when click is triggered.
+## Begin with something small
+There are a bunch of pictures in a slot that the user wants to trigger specific text event  when click is triggered.
 
 ```Ruby
 Shoes.app do
