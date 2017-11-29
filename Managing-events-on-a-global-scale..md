@@ -33,6 +33,7 @@ Shoes.app do
 
 end
 ```
+
 Try the app. Notice how clicking on each picture change the text in the edit box.
 The code is a bit repetitive isn't it? Lets use loop.
 
@@ -56,7 +57,7 @@ Shoes.app do
 	
 end
 ```
-
+## Same simple example, just increase the scale
 Same result, easy to read code. 
 Lets make a second group of similar elements this time with yellow background.
 
@@ -133,6 +134,8 @@ Shoes.app do
 	
 end
 ```
+## Where the magic lies - The hash gateway
+
 When certain circumstances yellow and red groups elements events should be disabled. For this particular example the circumstances will be a button click.
 
 1. Create a gate keeper - This is an instance variable hash (event_enabler) that serves as a switch for group events.
