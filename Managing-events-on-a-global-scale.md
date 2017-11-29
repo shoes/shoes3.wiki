@@ -35,7 +35,7 @@ end
 ```
 
 Try the app. Notice how clicking on each picture change the text in the edit box.
-The code is a bit repetitive isn't it? Lets use loop.
+The code is a bit repetitive isn't it? Use loop.
 
 ```Ruby
 Shoes.app do
@@ -59,7 +59,7 @@ end
 ```
 ## Same simple example, just increase the scale
 Same result, easy to read code. 
-Lets make a second group of similar elements this time with yellow background.
+Make a second group of similar elements this time with yellow background.
 
 ```Ruby
 Shoes.app do
