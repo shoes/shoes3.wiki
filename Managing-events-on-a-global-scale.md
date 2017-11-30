@@ -1,7 +1,60 @@
 Shoes as we know it is a little graphical toolkit but combined with some wits can seamlessly manage hundreds of elements and events.
+# Abstract definition
+Without further ado here are 2 snippets with the minimum code you need to do achieve event management.
+## Example 1
+```Ruby
+Shoes.app do
+   stack do
+      image "#{DIR}/static/shoes-icon.png"
+      click do
+         if @clickable
+            para "hey"
+         end
+      end
+   end
+
+   button "enable" do
+      @clickable = true
+   end
+
+   button "disable" do
+      @clickable = false
+   end
+
+   start do
+      @clickable = true
+   end
+end
+```
+## Example 2
+```Ruby
+Shoes.app do
+   @b = proc do
+      para "hey"
+   end
+
+   @s = stack do
+      image "#{DIR}/static/shoes-icon.png"
+      click &@b
+   end
+
+   button "enable" do
+      @s.click &@b
+   end
+
+   button "disable" do
+      @s.click do; end
+   end
+end
+```
+
+# Practical example
+## Define the task
+    Create an application with numerous items that trigger events.
+    Events interaction can be disabled on demand for one or many groups of objects.
 
 ## Begin with something small
-There are a bunch of pictures in a slot that the user wants to trigger specific text event  when click is triggered.
+There are a bunch of pictures in a slot that the user wants to trigger click event drawing a text that specifies the group the pictures are in and its order in the group.
 
 ```Ruby
 Shoes.app do
