@@ -1,7 +1,7 @@
 Shoes as we know it is a little graphical toolkit but combined with some wits can seamlessly manage hundreds of elements and events.
 # Abstract definition
-Without further ado here are 2 snippets with the minimum code you need to do achieve event management.
-## Example 1
+Without further ado here are 2 snippets with the minimum code you need to create simple event management.
+## Approach 1
 ```Ruby
 Shoes.app do
    stack do
@@ -26,7 +26,7 @@ Shoes.app do
    end
 end
 ```
-## Example 2
+## Approach 2
 ```Ruby
 Shoes.app do
    @b = proc do
@@ -191,9 +191,9 @@ end
 
 When certain circumstances yellow and red groups elements events should be disabled. For this particular example the circumstances will be a button click.
 
-1. Create a gate keeper - This is an instance variable hash (event_enabler) that serves as a switch for group events.
+1. Create a gate keeper - This is an instance variable hash (event handler) that serves as a switch for group events.
 
-2. Setting gate keeper keys and values - For the purpose of this event I will be using colours for group names. Hash will consist of group names for keys which will be equal to true (events enabled) and false ( events disabled ). Set values to true for all hash elements.
+2. Setting gate keeper keys and values - For the purpose of this event colours will be used as a group names. Hash will consist of group names for keys which will be equal to true (events enabled) and false ( events disabled ). Set values to true for all hash elements.
 
 3. Add a gatekeeper condition when event is triggered - Next in the click event we add a condition that says only if particular hash value is set to true trigger the event.
 
@@ -220,7 +220,7 @@ Shoes.app do
 	
 	colours = [green, yellow, red, orange ]
 	colour_names = ["green", "yellow", "red", "orange" ]
-	@event_disabler = { "green" => true,
+	@event_handler = { "green" => true,
 	                    "yellow" => true,
 					    "red" => true,
 					    "orange" => true }
@@ -232,7 +232,7 @@ Shoes.app do
 	@groups.each_with_index do |g, i|
 		g.contents[1..-1].each_with_index do |c, ii|
 		    c.click do
-				if @event_disabler[colour_names[i]] == true then
+				if @event_handler[colour_names[i]] == true then
 					@box.text = "Group #{colour_names[i]}, picture #{ii+1}"
 				end
 		    end
@@ -240,9 +240,11 @@ Shoes.app do
 	end
 	
 	button "Disable Red and Yellow groups events", left: 80, top: 350 do
-		@event_disabler["red"] = false
-		@event_disabler["yellow"] = false
+		@event_handler["red"] = false
+		@event_handler["yellow"] = false
 	end
 	
 end
 ```
+===============================================================================
+Credits: @Backorder, @dredknight
