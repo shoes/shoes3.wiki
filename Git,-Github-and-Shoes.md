@@ -1,4 +1,4 @@
-If you want to ask questions or answer them on [github](https://github.com/Shoes3/shoes3) you'll need a github account - it's free. If you want you want to work on the Shoes internals (C, Obj-C, and Ruby) then you'll need three more things - A copy of the Shoes code, an invitation/role at the Shoes3 repo and you'll need the git program on your machine.
+If you want to ask questions or answer them on [github](https://github.com/Shoes3/shoes3) you'll need a github account - it's free. If you want to work on the Shoes internals (C, Obj-C, and Ruby) then you'll need three more things - a copy of the Shoes code, an invitation/role at the Shoes3 repo and you'll need the git program on your machine.
 
 ## Prerequisites
 
@@ -17,7 +17,7 @@ You have a choice to make: fork, clone, or download a zip. **Do not download the
 ### Branches
 Shoes uses branches - that means you want to use branches too.  The `master` branch is the one we use to build the Shoes releases that we distribute and people download and install. We _strive_ for the master branch to alway be build-able for all platforms, anytime. Someone gets cranky when master is broken so there is a rule or best practice - don't push to master unless you issue a pull request or create a branch. It's hard to create a pull request from a forked repo. [info needed] [does a git clone only allow PR?] 
 
-It's best to create a branch on your machine, do your work and when your ready, create a remote branch (aka tracking) at github and push your commits to that remote tracking branch. That way, Mr Cranky can review your changes, and eventually merge them into 'master'
+It's best to create a branch on your machine, do your work and when you're ready, create a remote branch (aka tracking) at github and push your commits to that remote tracking branch. That way, Mr Cranky can review your changes, and eventually merge them into 'master'.
 
 ### Create a branch and commit
 
@@ -25,7 +25,7 @@ It's best to create a branch on your machine, do your work and when your ready, 
 
 ### Create a remote (tracking) branch
 
-So branch 'foobar' on you machine is ready for a review by Mr Not-That-Really-Cranky. Create a remote branch by
+So branch 'foobar' on your machine is ready for a review by Mr Not-That-Really-Cranky. Create a remote branch by
 ```txt
 $ git push -u origin foobar
 Counting objects: 12, done.
@@ -39,9 +39,9 @@ To git@github.com:Shoes3/shoes3.git
 Branch foobar set up to track remote branch foobar from origin.
 ```
 Point your web browser at [the Mothership](https://github.com/Shoes3/shoes3) and look in the pull down for 
-'branches` Do you see your branch? I sure hope so. Again, you'll  replace 'foobar' in this example with the name of your branch. 
+'branches'. Do you see your branch? I sure hope so. Again, you'll  replace 'foobar' in this example with the name of your branch. 
 
-### using your local branch with a remote
+### Using your local branch with a remote
 Just modify your local files and 'git add' them to your commit. Commit `$ git commit` and `$ git push`. Repeat as you like. If someone modifies your remote branch after **your** last push you'll get an error message when you push next. You'll have to `$ git pull` to get their changes and resolve the conflict. It happens.
 
 ### Remove branches
@@ -62,7 +62,7 @@ If you are sure you want to delete it, run 'git branch -D foobar'.
 $ git branch -D foobar
 Deleted branch foobar (was 1812bef).
 ```
-In this example, Mr Cranky did not merge your commit to master or it was bad idea on your part. Just get rid of my local branch damn it.  That is when you use `-D`
+In this example, Mr Cranky did not merge your commit to master or it was a bad idea on your part. Just get rid of my local branch damn it.  That is when you use `-D`.
 
 ### Deleting your copy of dead remotes
 If you have forked Shoes3 then you might have a bunch of remote branches on your machine that don't really exist at the mother ship. You'll want to trim them down to what does exist. I, "Mr Cranky, but not really that cranky" can't test this because his branches are up to date. For example, you might have a local 'svg' branch that does not exist at the mother ship.  Since the mother ship doesn't have a remote you can just delete your local branch as shown above.
