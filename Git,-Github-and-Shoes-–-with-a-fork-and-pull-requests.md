@@ -10,6 +10,8 @@ In order to edit the fork on your computer, you need to clone it. On the page of
 ### Connecting your local repository to the official repository
 In order to get updates from the official Shoes3 repository, you need first to add it as a remote. You can check your current remotes: <code>$&nbsp;git&nbsp;remote&nbsp;-v</code>. Right now, you should only have one remote, named `origin`: your GitHub fork. To add the official repository as a remote named `upstream`, type <code>$&nbsp;git&nbsp;remote&nbsp;add&nbsp;upstream&nbsp;URL</code>. (You can get the URL from the [official page of the Shoes3 repository](https://github.com/shoes/shoes3) with the _Clone_ button.) You can check again your list of remotes: <code>$&nbsp;git&nbsp;remote&nbsp;-v</code>.
 
+***
+
 ## Workflow
 ### Syncing your local clone with the official repository
 Go to your local master branch: <code>$&nbsp;git&nbsp;checkout&nbsp;master</code>. Assuming you named the official repository `upstream`, integrate the changes from the official master branch into your branch: <code>$&nbsp;git&nbsp;pull&nbsp;upstream master</code>. You can use <code>$&nbsp;git&nbsp;log</code> to see the latest commits.
@@ -37,7 +39,9 @@ Even once a pull request for a branch is open, you can still commit to that bran
 
 When the pull request for a branch is closed, GitHub invites you to delete the branch. If you delete it, GitHub allows you to restore it. Either way, the discussion board remains open.
 
-# Resources
+***
+
+## Resources
 This guide was mostly based on the following resources:
 * https://git-scm.com/book/en/
 * https://www.atlassian.com/git/tutorials
