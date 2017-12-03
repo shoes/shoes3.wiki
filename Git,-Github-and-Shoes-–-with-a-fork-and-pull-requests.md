@@ -14,19 +14,23 @@ In order to get updates from the official Shoes3 repository, you need first to a
 
 ## Workflow
 ### Syncing your local clone with the official repository
-Go to your local master branch: <code>$&nbsp;git&nbsp;checkout&nbsp;master</code>. Assuming you named the official repository `upstream`, integrate the changes from the official master branch into your branch: <code>$&nbsp;git&nbsp;pull&nbsp;upstream master</code>. You can use <code>$&nbsp;git&nbsp;log</code> to see the latest commits.
+Go to your local `master` branch: <code>$&nbsp;git&nbsp;checkout&nbsp;master</code>. Assuming you named the official repository `upstream`, integrate the changes from the official `master` branch into your branch: <code>$&nbsp;git&nbsp;pull&nbsp;upstream&nbsp;master</code>. You can use <code>$&nbsp;git&nbsp;log</code> to see the latest commits.
 
 ### Branching
-Create a branch named `testing`: <code>$&nbsp;git&nbsp;checkout&nbsp;-b&nbsp;testing</code>. List your branches: <code>$&nbsp;git&nbsp;branch -v</code>. Check that the `testing` branch points to the latest commit: the commit ID of the branches `testing` and `master` must be the same. If they don't, type <code>$&nbsp;git&nbsp;reset&nbsp;COMMIT_ID</code> to make the branch point to the latest commit.
+You can list your branches with <code>$&nbsp;git&nbsp;branch</code> If you want details: <code>$&nbsp;git&nbsp;branch&nbsp;-v</code> or <code>$&nbsp;git&nbsp;branch&nbsp;-vv</code>.
+
+Create a branch named `testing` based on your `master` branch: <code>$&nbsp;git&nbsp;checkout&nbsp;-b&nbsp;testing&nbsp;master</code>. (If you omit the last argument, Git may base the new local `testing` branch on a `testing` branch of your GitHub fork if there is already such a branch there. Here, we prefer to base our new branch on the local master branch, because we just updated that branch at the previous step.)
 
 Make your changes to the code. You can check your changes with <code>$&nbsp;git&nbsp;status</code> and <code>$&nbsp;git&nbsp;diff</code>. Mark any file you want to commit: <code>$&nbsp;git&nbsp;add&nbsp;FILE</code>. Save the changes to the branch: <code>$&nbsp;git&nbsp;commit</code>.
 
+If you made commits you dislike and that you did not publish online, you can make the branch come back to a past commit:<code>$&nbsp;git&nbsp;reset&nbsp;COMMIT_ID</code>. (You can get commit IDs with <code>$&nbsp;git&nbsp;branch&nbsp;-v</code> and <code>$&nbsp;git&nbsp;log</code>.)
+
 ### Cleaning (optional)
-Once you are satisfied with your committed changes, you may want to create a specific branch for your pull request: <code>$&nbsp;git&nbsp;checkout&nbsp;-b&nbsp;patch-1</code>. You can have only one open pull request by branch. Another reason for making that new branch is that if you make the decision to rebase (as explained below), doing so on a new branch allows you to come back to the `testing` branch in case you dislike the result.
+Once you are satisfied with your committed changes, you may want to create a specific branch for your pull request: <code>$&nbsp;git&nbsp;checkout&nbsp;-b&nbsp;patch-1&nbsp;testing</code>. You can have only one open pull request by branch. Another reason for making that new branch is that if you make the decision to rebase (as explained below), doing so on a new branch allows you to come back to the `testing` branch in case you dislike the result.
 
-To simplify the commit history of that new `patch-1` branch (to make it easier for maintainers to understand your changes), you can type <code>$&nbsp;git&nbsp;rebase&nbsp;-i&nbsp;BASE_BRANCH</code>, which allows you to manually omit commits, reorder them, change their description, or squash (combine) them into a single commit. The command uses `BASE_BRANCH` as the new base for these commits, so it makes sense in our case to use `master` as the base branch. If you are unhappy with the result, you can still come back to the `testing` branch and delete the `patch-1` branch: <code>$&nbsp;git&nbsp;checkout&nbsp;testing;&nbsp;git&nbsp;branch&nbsp;-d&nbsp;patch-1</code>.
+To simplify the commit history of that new `patch-1` branch (to make it easier for maintainers to understand your changes), you can type <code>$&nbsp;git&nbsp;rebase&nbsp;-i&nbsp;BASE_BRANCH</code>, which allows you to manually omit commits, reorder them, change their description, or squash (combine) them into a single commit. The command uses `BASE_BRANCH` as the new base for these commits, so it makes sense in our case to use `master` as the base branch. (As a rule of thumb, never rebase a branch which is already public. Here, it's ok because `patch-1` is a branch which is only on your private local repository, assuming you created that branch there and did not push it to any repository.)
 
-(As a rule of thumb, never rebase a branch which is already public. Here, it's ok because `patch-1` is a branch which is only on your private local repository, assuming you created that branch there and did not push it to any repository.)
+If you are unhappy with your `patch-1` branch, you can still come back to the `testing` branch and delete the `patch-1` branch: <code>$&nbsp;git&nbsp;checkout&nbsp;testing;&nbsp;git&nbsp;branch&nbsp;-d&nbsp;patch-1</code>.
 
 If you are happy with the `patch-1` branch, you can remove the `testing` branch: <code>$&nbsp;git&nbsp;branch&nbsp;-d&nbsp;testing</code>.
 
