@@ -46,8 +46,8 @@ When the pull request for a branch is closed, GitHub invites you to delete the b
 ***
 
 ## Resources
-This guide was mostly based on the following resources:
-* https://git-scm.com/book/en/
+This guide was mostly based on these wonderful resources:
 * https://www.atlassian.com/git/tutorials
+* https://git-scm.com/book/en/
 * https://help.github.com/articles/
 * http://rogerdudler.github.io/git-guide/
