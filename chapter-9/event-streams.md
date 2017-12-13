@@ -131,6 +131,8 @@ Clicks on a Widget (native or non-native) will report a valid height for the wid
 
 #### button **Read/Only**
 The button that was clicked. Highly platform and hardware dependent. Don't make assumptions about any number > 3.
+In wheel created events the button is actually the direction of the scroll. 1 for scrolling up and 0 for scrolling
+down. This may be changeable in the OS and Theme so you should discount it's usefulness.
 
 #### key
 This is only valid for keyup, keydown, and keypress events and they don't report the same.  Press ^R and key down and key up will provide 'r' and keypress will provide 'control_r'. I'm certain that depression is ahead for anyone trying to 'front run' that mess in an event block. Use Keypress if you have to
@@ -141,6 +143,6 @@ _Currently_ you can change the key before the event is passed to normal Shoes ha
 
 #### modifiers **Read/Only**
 
-Many Mouse based events handlers like click, release, motion and wheel handlers have a new modifiers argument available in Shoes 3.3.5 (native widgets don't).  So, the event block and the ShoesEvent object passed to it needs to provide them. There is only 3 possible `'control`, `shift` and `control_shift`, 4 states if you count nil. 
+Many Mouse based events handlers like click, release, motion and wheel handlers have a new modifiers argument available in Shoes 3.3.5 (native widgets don't).  So, the event block and the ShoesEvent object passed to it needs to provide them. There is only 3 possible: `'control`, `shift` and `control_shift`, 4 states if you count nil. 
 
 
