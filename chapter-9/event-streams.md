@@ -109,8 +109,9 @@ Shoes.app do
   end
 end
 ```
-Other events maybe included over time but that shows that not a fields are valid for all events. They won't crash anything but they aren't useful. Keypress for example does report x,y and pressing on a button won't tell you which 
-button was pressed. Slippery rules, all different. Accept it.
+Other events maybe included over time but the above sample shows that not a fields are valid for all events. They won't crash anything but they aren't useful. Keypress for example does report x,y and pressing on a button won't tell you which  button was pressed. Slippery rules, all different. 
+
+Native Button events are not :clicks, they are :btn_activate when sent to the event block/handler. 
 
 #### object **Read/Only**
 This gets set for native widgets like a button, checkbox or radio. x and y are valid as is height and width. but keep reading. You will have to keep track of the widget in the window, Shoes just notifies you that the use clicked this one. For non native widgets like Image, Svg, and Plot your event block can get  modifiers like 'shift' and 'control'
@@ -145,4 +146,6 @@ _Currently_ you can change the key before the event is passed to normal Shoes ha
 
 Many Mouse based events handlers like click, release, motion and wheel handlers have a new modifiers argument available in Shoes 3.3.5 (native widgets don't).  So, the event block and the ShoesEvent object passed to it needs to provide them. There is only 3 possible: `'control`, `shift` and `control_shift`, 4 states if you count nil. 
 
+## Check the source
 
+Tests/events/*.rb is the real source of what event handlers can do. There is capture/replay that works with samples/simple/chipmunk.rb as a proof of concept for GUI testing
