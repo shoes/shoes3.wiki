@@ -148,4 +148,4 @@ Many Mouse based events handlers like click, release, motion and wheel handlers 
 
 ## Check the source
 
-Tests/events/*.rb is the real source of what event handlers can do. There is capture/replay that works with samples/simple/chipmunk.rb as a proof of concept for GUI testing
+Tests/events/*.rb is the real source of what event handlers can do. There is capture/replay that works with samples/simple/chipmunk.rb as a proof of concept for GUI testing There is an undocumented and unfinished `app.replay_event hash` method. 
