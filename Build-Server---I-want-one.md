@@ -1,9 +1,0 @@
-Here's how I build everything. There are many ways to do this. Your choice is yours but lets discuss some requirements.  I have a command to build everything that I can put in cron ie invoke by hand. It calls scripts for each of the platforms I'm building. There is a pattern in each of those subordinate scripts - create the environment, connect to it, do a `rake <os>:setup:<target>`, `rake`, `rake package`, `rake clobber`
-
-There are assumptions in that simple scheme you need to understand. The first is that all the 'builders, be they real boxes or virtual machines need to access the (1)source code and (2) they need a place to build to, **and** (3) we need a way to test that build and then we (4) need a way to copy it to the download site. I use an NFS server for (1) and (4) because Linux and osx machines can connec to NFS without a lot of trouble. Could you use a Windows/Samba/CIFS server- you could but you'll not be a happy camper.  
-
-Consider those _Machines_ on the network. Some are real and some are Virtual Machines (VM) and some are/could be slightly less light weight chroots. But they are machines - with their own OS installed. If I can build Shoes for 6 (say) machines then there are 6 OS, virtual or physical, that have the build tools installed and the capability to connect to the source (1), deposit their build (4) and can be tested(3) if something goes wrong on build - it will.
-
-I have a physical Mac Mini with monitor/keyboard/mouse/desk-space and a Raspberry Pi3 with all the hardware it need to be a standalone computer.  I have  Virtual Machines (I use Oracle's Virtualbox) for the Window 7 testing and another VM for testing Win10 and a couple more VM for testing non debian Linux like Suse or Fedora/Red Hat. Onc can do this in OSX or FreeBSD instead of Linux.
-
-A Mac system with a licensed ability to run Mac VM's (and you have valid Windows and OSX licenses) would be ideal. That is not what I have.
