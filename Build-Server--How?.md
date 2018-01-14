@@ -72,6 +72,51 @@ I've declared where my Ruby is, (/usr/local/[bin,lib,etc,share..]) which just ha
 "OK, I guess, Then what does that Gemloc: and the Deps: line do?" 
 
 ### Deps
-Shoes needs many libraries (,dll, .so, .dylib) like libcairo, libpango and many more just to compile and link. In Shoes we call these _the Dependencies_. 
-### Gems
+Shoes needs many libraries (,dll, .so, .dylib) like libcairo, libpango and many more just to compile and link. In Shoes we call these _the Dependencies_.  Remember how I said I had to do a bunch of `apt-get installs` when setting my schroot? That put those libraries in /usr/lib locations of the chroot (**not** in my outer Mint 18.1's /usr/lib)
+Since this Dep: line is empty it means to use the system locations. When we get to Windows and OSX this won't be so simple or pleasant so we provide a way to pre-compile them and distribute them separately. We'll talk more about this.
 
+### Gems
+Gemloc: in the custom.yaml is where the gems enumerated with InclGems: are located. "Why aren't they in that /usr/local/lib/ruby you created?". They were, might still be, once you install them by hand from the schroot cmd line, `gem install --no-doc` . There is no way to know if Windows, OSX, or Linux users have all the tools and libraries needed to build **'native'**. Most your end users will not the tools - **You** have to build the gems for them. Once you've done that, why not save the prebuild gems somewhere for other developers to quickly use?  There are tools in gemutils/ to make that easier for you.
+
+### Blank Extloc, Ext, and Gem lines in yaml
+These are historical. Some gems were actually extentions but anymore. Once you've got things working you can try deleting them from your custom.yaml and see what happens.  You'll be be pretty savvy by then. Do it later. 
+
+## Recap
+We've take a peek at the build process - time for a recap. I export ~/home/ccoupe/Projects via NFS or VirtualBox's shared folder or schroot. Those _machines_ can connect to and R/W to Projects/shoes3, Projects/gems, Projects/shoesdeps. Projects/shoes3 has the git clone/repo and .gitignore and other git setup, _usually_. Each of those machines has pre-built dependencies, pre-built Ruby and pre-built gems. I hesitate to call it a design pattern but its a design concept you should accept until have enough cross platform hardware and skills to fix. Every platform has it's unique quirks. I'm going to go through in increased complexity.
+
+## Machine Details
+Don't get overwhelmed. Read once or twice or thrice. 
+
+### Raspberry PI
+Just another Debian right?  It's actually a pi3 with its own boot dive (USB) The pi2-custom.yam has this (abbreviated) 
+```sh
+Ruby: /home/ccoupe/shoesdeps/pi3 
+Deps: 
+Gemloc: /home/ccoupe/Projects/gems/rb23
+Extloc: /home/ccoupe/Projects/gems/rb23
+...
+...
+```
+Lets parse and think. I built a Ruby **on** the Pi3 and it put on the Pi3's disk `/home/ccoupe/shoesdeps/` which IS NOT THE SAME AS '/home/ccoupe/Projects/shoesdeps.  PI compiles are slow and NFS writing just makes 'very slow' into "I may dies before this finishes!" What about the ~/bin/nbuild-shoes-rpi? Pay attention, it gets fun.
+```sh
+#!/bin/bash
+ssh ccoupe@pi3 <<'ENDSSH'
+echo "Build Shoes rpi3"
+export NFS_ALTP=/home/ccoupe/build/
+cd ~/Projects/shoes3
+rm -f build_target
+rake linux:setup:pi2
+rake
+rake package
+rake clobber
+ENDSSH
+ls -ld /home/ccoupe/Projects/shoes3/pkg/*armhf.install
+```
+Whoa! We create a script from the bash script and ssh in to run that script. So we have ssh setup between 'bronco' my big Linux box and machine named pi3. Thats a pain (hint: man ssh-copy-id). 
+
+What is is that NFS_ALTP env var doing? Instead of writing the compiled files (.o, .so, ..) via slow NFS it puts them on local (to pi3) disk. Still slow but way faster than NFS. It gets sorted out in the `package` step which detects the env var has been set. Yes, you do need the trailing slash on that export NFS_ALTP=  well see this again with OSX.
+
+Like x86_64_linux, we compiled our own Ruby and the deps (via apt-get install) and installed gems and copied the gems  to the NFS server at /home/ccoupe/Projects/gems/rb23 
+
+### OSX 
+Not weird enough?  For me, I have a real mac mini - cheapest, underpowered that I cared to buy. Slow disk but a lot faster than NFS writing so it's going to use the NFS_ALTP trick and a few more huh, do I have to?
