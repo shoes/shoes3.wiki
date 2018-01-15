@@ -118,5 +118,102 @@ What is is that NFS_ALTP env var doing? Instead of writing the compiled files (.
 
 Like x86_64_linux, we compiled our own Ruby and the deps (via apt-get install) and installed gems and copied the gems  to the NFS server at /home/ccoupe/Projects/gems/rb23 
 
-### OSX 
-Not weird enough?  For me, I have a real mac mini - cheapest, underpowered that I cared to buy. Slow disk but a lot faster than NFS writing so it's going to use the NFS_ALTP trick and a few more huh, do I have to?
+### OSX 10.9 Mavericks 
+We have to build Ruby by hand (just like we have to do for Linux) and we have to install and copy the gems. But we have to build those dependencies libraries. More about below.
+ 
+I have a real mac mini -the cheapest, underpowered that I cared to buy. A slow disk but it is a lot faster than NFS writing. It also uses the NFS_ALTP trick to speed up compiling. Here's the relevant part of mavericks-custom.yaml
+```sh
+Ruby: /Users/ccoupe/shoesdeps/10.9
+Deps: /Users/ccoupe/shoesdeps/10.9
+Zlib: /Users/ccoupe/shoesdeps/10.9/lib
+Gemloc: /Users/ccoupe/gems/rb23
+Extloc: /Users/ccoupe/gems/rb23
+Exts:
+Gems:
+InclGems:
+```
+`/Users/ccoupe is an OSX home directory - not linux. Its on that mac mini the NFS Project is mounted as /Users/ccoupe/Projects. The build script - nbuild-osx-yosemite shows some oddities 
+```sh
+#!/bin/bash
+ssh ccoupe@192.168.1.3 <<'ENDSSH'
+echo "Build Shoes OSX 10.0.9 Mavericks
+source .bashrc
+export PATH=$PATH:/usr/local/bin
+echo $PATH
+rvm use 2.3.4
+cd /Users/ccoupe/Projects/shoes3
+rm -f build_target
+rake osx:setup:yosemite
+rake
+rake package
+rake clobber
+ENDSSH
+ls -ld /home/ccoupe/Projects/shoes3/pkg/*osx-10.9.tgz
+```
+It's does that clever thing of feeding a script to ssh. Why does it `source .bashrc`? 1) That's where the NFS_ALTP is declared and 2) that sets up rvm. so it do the rvm use. "Wait, I thought we weren't using RVM?" Not entirely true.  We need a Ruby of the same major.minor (2.3) to run the rake files but we don't want to put that `/Users/ccoupe/shoesdeps/10.9` in my $PATH. Just don't do it. I probably don't need the /usr/local/bin, a hangover from playing with HomeBrew which we definitely **do not use**. Home brew installed libraries (Shoes Deps) tend to be bleeding edge, and not stable enough for an orderly Shoes. I speak from experience. 
+
+We build our dependent libraries (Shoes Deps) from source and it is a pain in the behind so we don't do it very often or lightly. What is in shoesdeps/10.9? bin/ etc/ include/ lib/ share/ and ssl/ directories where the deps build placed them.  So Ruby: /Users/ccoupe/shoesdeps/10.9/bin/ruby is where we installed the Ruby we built by hand. How to build the deps and Ruby is already documented in the Wiki (hint: there is a shoesdep/src the NFS ~/Project mount) 
+
+One saving grace in the scheme is the shoesdeps/10.9 can be zipped up and shared with other C developers.
+
+### OSX 10.10 Yosemite
+Apple changes and deprecates their OSX much more often than Microsoft or Linux. In fact, Shoes OSX 10.9 is broken for 10.13 users so I created a different build that works for 10.10 up - might work for 10.9. Let's look at the top part of yosemite-custom.yaml
+```sh
+Ruby: /Users/ccoupe/shoesdeps/10.10
+Deps: /Users/ccoupe/shoesdeps/10.10
+Gemloc: /Users/ccoupe/gems/rb23
+InclGems:
+  - chipmunk-6.1.3.4
+  - sqlite3-1.3.13
+```
+Less legacy declares.  Can we modify the build script to be less legacy? 
+```sh
+#!/bin/bash
+ssh ccoupe@mini <<'ENDSSH'
+echo "Build Shoes OSX 10.10 Yosemite"
+source .bashrc
+rvm use 2.3.4
+cd /Users/ccoupe/Projects/shoes3
+rm -f build_target
+rake osx:setup:yosemite
+rake
+rake package
+rake clobber
+ENDSSH
+ls -ld /home/ccoupe/Projects/shoes3/pkg/*osx-10.10.tgz
+```
+**Important secret**  - I copied (cp -r) shoesdep/10.9 to shoesdeps/10.10 and then built my Ruby (2.3.6) and installed that in shoesdeps/10.10/[bin|include|lib] This not always safe since it doesn't remove the old ruby inside 10.10 (copy of of 10.9)  - since both were Ruby 2.3 it's likely to succeed. I speak with experience. 
+
+### Windows - Native compile
+I rarely fire up the Win7 VM to _build_ shoes. It's just an awful experience but if you want to, it used to work after a lot and Ruby Installer msys/msy2 configuration - Not worth you're time, IMO. However, I often fire up that Win7 VM to _test_ the cross compile. It's documented in the wiki. 
+
+### Windows - Cross compile. 
+The nbuild-shoes-xwin7, gets called by the master build script. It fits into the general pattern but it is different. On Linux (or bsd, osx) build hosts you have to install the Mingw-64 toolchain. Lets look at xwin7-custom.yaml (x stands for cross compile)
+```sh
+Deps: /home/ccoupe/Projects/shoesdeps/mingw
+Ruby: /home/ccoupe/Projects/shoesdeps/mingw/ruby234
+Gemloc: /home/ccoupe/Projects/gems/rb23
+Extloc: /home/ccoupe/Projects/gems/rb23
+Gems:
+InclGems:
+```
+Don't Panic yet! You'll plenty of time to get vapors with the build script
+```sh
+#!/bin/bash
+echo "Build Shoes GTK Widgets for MinGW32 Windows"
+source ~/bin/bash-chroot
+source ~/.rvm/scripts/rvm
+cd /home/ccoupe/Projects/shoes3
+rm -f build_target
+rvm use 2.3.6
+rake linux:setup:xwin7
+rake
+rake package
+rake clobber
+ls -ld pkg/*.exe
+```
+We **don't** login to a different box, VM, or chroot Just running on the Linux box. You should peek at make/linux/xwin/env.rb Let's heighten the panic level one step at a time :-) shoesdeps/mingw can be downloaded or you could gain some knowledge after a day or two of building libraries from the command line. (the wiki has instructions).
+
+Ruby is a very difficult thing to cross compile to Windows- all to often it wants to run an .exe at some step and that won't work. Note: building the gtk3 libraries also has this problem. Sometimes Ruby and Gtk fix this and sometimes they regress. It's not something the developers think about. So, hang on to your head,  I copy a RubyInstaller ruby to /home/ccoupe/Projects/shoesdeps/mingw/ruby234 which means I installed RubyInstaller in the win7 VM. The RubyInstaller folks have no intention of doing a 2.3.6. The only way to break he cycle is to build 2Ruby Windows 2.3.6 myself and i'm not going in that rabbit hole.
+
+### FreeBSD
