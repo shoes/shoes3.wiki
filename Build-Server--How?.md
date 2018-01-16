@@ -214,6 +214,7 @@ ls -ld pkg/*.exe
 ```
 We **don't** login to a different box, VM, or chroot Just running on the Linux box. You should peek at make/linux/xwin/env.rb Let's heighten the panic level one step at a time :-) shoesdeps/mingw can be downloaded or you could gain some knowledge after a day or two of building libraries from the command line. (the wiki has instructions).
 
-Ruby is a very difficult thing to cross compile to Windows- all to often it wants to run an .exe at some step and that won't work. Note: building the gtk3 libraries also has this problem. Sometimes Ruby and Gtk fix this and sometimes they regress. It's not something the developers think about. So, hang on to your head,  I copy a RubyInstaller ruby to /home/ccoupe/Projects/shoesdeps/mingw/ruby234 which means I installed RubyInstaller in the win7 VM. The RubyInstaller folks have no intention of doing a 2.3.6. The only way to break he cycle is to build 2Ruby Windows 2.3.6 myself and i'm not going in that rabbit hole.
+Ruby is a very difficult thing to cross compile to Windows- all to often it wants to run an .exe at some step and that won't work. Note: building the gtk3 libraries also has this problem. Sometimes Ruby and Gtk fix this and sometimes they regress. It's not something the developers think about. So, hang on to your head,  I copy a RubyInstaller ruby to /home/ccoupe/Projects/shoesdeps/mingw/ruby234 which means I installed RubyInstaller in the win7 VM. The RubyInstaller folks have no intention of doing a 2.3.6. The only way to break he cycle is to build Ruby Windows 2.3.6 myself and that is two much work. After I
+### FreeBSD 11.1
 
-### FreeBSD
+This is pretty much the worst of all things Shoes wise and not a high priority. 
