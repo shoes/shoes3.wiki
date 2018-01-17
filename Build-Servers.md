@@ -271,3 +271,5 @@ Assume the 'single maintainer' has (Virtual) Machines for all the platforms with
 
 ## Don't Forget
 Your build host/controller needs to send email (logs) about what worked or didn't which means to you need to configure email  I use exmi4 smarthost but it can take many days and tests and head scratching to get that working.
+
+You also need to get /etc/hosts working and all kinds of system admin stuff working for your build host and all the VM's or machines.
