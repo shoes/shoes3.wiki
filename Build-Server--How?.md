@@ -185,10 +185,12 @@ ls -ld /home/ccoupe/Projects/shoes3/pkg/*osx-10.10.tgz
 **Important secret**  - I copied (cp -r) shoesdep/10.9 to shoesdeps/10.10 and then built my Ruby (2.3.6) and installed that in shoesdeps/10.10/[bin|include|lib] This not always safe since it doesn't remove the old ruby inside 10.10 (copy of of 10.9)  - since both were Ruby 2.3 it's likely to succeed. I speak with experience. 
 
 ### Windows - Native compile
-I rarely fire up the Win7 VM to _build_ shoes. It's just an awful experience but if you want to, it used to work after a lot and Ruby Installer msys/msy2 configuration - Not worth you're time, IMO. However, I often fire up that Win7 VM to _test_ the cross compile. It's documented in the wiki. 
+I rarely fire up the Win7 VM to _build_ shoes. It's just an awful experience but if you want to, it can  work. However, I often fire up that Win7 VM to _test_ the cross compile. Native building is documented in the wiki. I recommend installing RubyInstaller (2.3.4) and it's msys devkit
 
 ### Windows - Cross compile. 
-The nbuild-shoes-xwin7, gets called by the master build script. It fits into the general pattern but it is different. On Linux (or bsd, osx) build hosts you have to install the Mingw-64 toolchain. Lets look at xwin7-custom.yaml (x stands for cross compile)
+The nbuild-shoes-xwin7, gets called by the master build script. It fits into the general pattern but it is different. On Linux (or bsd, osx) build hosts you have to install the Mingw-64 toolchain.  I recommend installing RubyInstaller (2.3.4) and it's msys devkit on the VM - we need to use it for getting our gems built.
+
+Lets look at xwin7-custom.yaml (x stands for cross compile). 
 ```sh
 Deps: /home/ccoupe/Projects/shoesdeps/mingw
 Ruby: /home/ccoupe/Projects/shoesdeps/mingw/ruby234
@@ -197,7 +199,7 @@ Extloc: /home/ccoupe/Projects/gems/rb23
 Gems:
 InclGems:
 ```
-Don't Panic yet! You'll plenty of time to get vapors with the build script
+Don't Panic yet! 
 ```sh
 #!/bin/bash
 echo "Build Shoes GTK Widgets for MinGW32 Windows"
@@ -212,9 +214,57 @@ rake package
 rake clobber
 ls -ld pkg/*.exe
 ```
-We **don't** login to a different box, VM, or chroot Just running on the Linux box. You should peek at make/linux/xwin/env.rb Let's heighten the panic level one step at a time :-) shoesdeps/mingw can be downloaded or you could gain some knowledge after a day or two of building libraries from the command line. (the wiki has instructions).
+We **don't** login to a different box, VM, or chroot - Just running on the host Linux box. You should peek at make/linux/xwin/env.rb Let's heighten the panic level one step at a time :-) shoesdeps/mingw can be downloaded or you could gain some knowledge after a day or two of building libraries from the command line. (the wiki has instructions).
 
-Ruby is a very difficult thing to cross compile to Windows- all to often it wants to run an .exe at some step and that won't work. Note: building the gtk3 libraries also has this problem. Sometimes Ruby and Gtk fix this and sometimes they regress. It's not something the developers think about. So, hang on to your head,  I copy a RubyInstaller ruby to /home/ccoupe/Projects/shoesdeps/mingw/ruby234 which means I installed RubyInstaller in the win7 VM. The RubyInstaller folks have no intention of doing a 2.3.6. The only way to break he cycle is to build Ruby Windows 2.3.6 myself and that is two much work. After I
+Ruby is a very difficult thing to cross compile to Windows- all to often it wants to run an .exe at some step and that won't work. Note: building the gtk3 libraries also has this problem. Sometimes Ruby and Gtk fix this and sometimes they regress. It's not something those developers think about often. 
+
+As you know the Ruby that runs the build (rake tasks) does not have to be the Ruby included in Shoes. In fact they rarely are the same set of files.  If you don't want to build Ruby, or it fails to build in a cross compile setup you can copy the Ruby from the RubyInstaller's ruby on your Windows VM. That's likely what I did for `Ruby: /home/ccoupe/Projects/shoesdeps/mingw/ruby234` I installed all the Shoes required gems in Windows too. Then copy things to shoesdeps/ming/ruby234 and move the gems to `Gemloc: /home/ccoupe/Projects/gems/rb23`
+
 ### FreeBSD 11.1
 
-This is pretty much the worst of all things Shoes wise and not a high priority. 
+FreeBSD 11.1 is difficult to setup. It has dependencies several years newer that Shoes prefers and as a VirtualBox Guest OS, it has issues. It worked once and it was a lot like linux except when it wasn't. The freebsd-custom.yaml snippet:
+```
+Ruby: /opt
+Deps: 
+Gemloc: /usr/home/ccoupe/gems/rb23
+InclGems: 
+```
+We do have to build **our** Ruby and since you shouldn't put user code /usr/local in freebsd, I used /opt when build ruby. `Deps:` are empty so we'll use whatever freebsd 11.1 `pkg install <name>` provides. And. we built the Shoes gems  with the ruby in /opt and copied them to /usr/home/ccoupe/rb23 which is virtualbox shared folder of ~/Projects - same as the nfs export or the Win7 shared folder.
+
+The build script has a timing problem - some time's it worked, mostly not:
+```sh
+#!/bin/bash
+VBoxHeadless --startvm "freebsd 11.1" &
+echo "waiting"
+sleep 40
+echo "logging in"
+ssh -p 3022 ccoupe@127.0.0.1 <<'ENDSSH'
+echo "Build Shoes FreeBSD"
+export PATH=/opt/bin:$PATH
+export NFS_ALTP=/usr/home/ccoupe/build/
+cd Projects/shoes3
+pwd
+echo $PATH
+rm -rf build-target
+rake bsd:setup:freebsd
+rake
+rake package
+cp /usr/home/ccoupe/build/pkg/*freebsd*.install pkg
+rm -rf /usr/home/ccoupe/build/freebsd
+rake clobber
+ENDSSH
+ls -ld /home/ccoupe/Projects/shoes3/pkg/*freebsd*.install
+VBoxManage controlvm "freebsd 11.1" powerof
+```
+What's new and interesting is we attempt to fire up a headless VM in the background, wait 40 seconds and then ssh log in running our script. We put our ruby's /opt/bin first in the $PATH. We use the NFS_ALTP/ to speed up writes but that leaves the packaged .install in /usr/home/ccoupe/build/pkg so we have to copy that to shared folder.
+
+## Work Flow and Alternatives
+
+### The original, Raisins work flow
+Assume 3 people, 3 different physical machines, Win7, OSX, and Linux. All developers push their commits for next release. All developers pull any git changes. Each builds Shoes for his machines and they send there Shoes installer  to the distribution website or maintainer. Conceptually, this should work if you can maintain discipline since there is no guarantee that each of 3 machines actually did sync to the git source and the branches are correct
+
+### My Workflow as documented above
+One network shared copy of the sources for all builds (~/Projects for me.) that source **is** the github source. One person build everything for a Release. It does not preclude pull requests and commits from other developers via git and does not preclude use VMs (assuming the freebsd build script can work)
+
+### Git and VM's, Containers and ...
+Assume the 'single maintainer' has (Virtual) Machines for all the platforms with the correct ruby and gems and deps. The build scripts start with a `git clone <shoes> `, and then a `git checkout <branch>`, default 'master', do the build dance: rake <os>:setup:<target>, rake, rake package. Repeat for all VM's. Seems simple unless you want to fix a Mac bug (say) but if you know how things work, that too can be done, if you have the discipline and know the secrets. 
