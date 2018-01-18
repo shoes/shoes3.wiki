@@ -1,12 +1,15 @@
 We can support Shoes on FreeBSD 11.1 (very new bsd). **But There are trade offs.** and **Bewares**. 
 
-Shoes 3.3.4 users can package and app to run on FreeBSD and it will work if the end user has some dependencies already installed. There is no rational reason to expect your end users will have done that. They can do a `pkg info gtk3` and there is gtk3 port available then they can do `pkg install gtk3`  Not Shoes thing to do just to try out an app but it's the only way.  It's also the case that freebsd users are sophisticated enough to figure out what is missing.
+Shoes 3.3.4 users can package and app to run on FreeBSD and it will work if the end user has some dependencies already installed. There is **no rational reason to** expect your end users will have done that. They can do a `pkg info gtk3` and there is gtk3 port available then they can do `pkg install gtk3`  Not Shoes thing to do just to try out an app but it's the only way.  It's also the case that freebsd users are sophisticated enough to figure out what is missing.
 
 Shoes does not have port package for bsd for the same reason it does not have a .deb or .rpm installer for Linux -- too many authorities about what to do, all different and too little time.  
 
+## configuring freebsd 11.1 as a guest OS
+This is very painful. 
+
 ## Window managers with FreeBSD
 
-I chose to install Xcfe for a window manager. Although Shoes runs fine there, the xgd-desktop-menu program doesn't seem to be available. So, I changed to cinnamon (mate is known to work) 
+I chose to install Mate for a window manager and once it's all debugged then install slim if you want to boot to a graphical login screen. I don't. `startx` will be fine
 
 ## Building Loose Shoes
 
