@@ -4,17 +4,170 @@ Shoes 3.3.4 users can package and app to run on FreeBSD and it will work if the 
 
 Shoes does not have port package for bsd for the same reason it does not have a .deb or .rpm installer for Linux -- too many authorities about what to do, all different and too little time.  
 
-## configuring freebsd 11.1 as a guest OS
-This is very painful. 
+## configuring freebsd 11.1 as a guest OS in VirtualBox
+Only freebsd users think this is simple. It isn't, but you can get it done. You need to install some packages (ports in their lingo)
 
-## Window managers with FreeBSD
+You need to install the emulators/virtualbox-ose-additions instead of the Guest Additions ISO
 
-I chose to install Mate for a window manager and once it's all debugged then install slim if you want to boot to a graphical login screen. I don't. `startx` will be fine
+### Networking 
+emulators/virtualbox-ose-additions **does not** support Shared Folders. I mount an nfs export from the VB host machihne. My /etc/fstab entry is
+```
+# mount nfs
+bronco:/Projects /home/ccoupe/Projects nfs rw 0 0
+```
+That requires a /etc/hosts entry for bronco was setup first  mine looks like
+```
+::1                     localhost localhost.local
+127.0.0.1               localhost localhost.local
+127.0.0.1               flaco flaco.local
+192.168.1.2             bronco
+...
+```
+The Virtualbox host is 'bronco' at 192.168.1.2. The freebsd guest is 'flaco'  127.0.0.1 means it does hot have regular IP number - it can only reached from the host via domain sockets. This is a meaningful distinction.
+
+I want to ssh from bronco into the freebsd VM `flaco` - named after [Flaco Jimenez](https://www.youtube.com/watch?v=7R13MFULyqg) I did `pkg install sshd` and set the /etc/ssh/sshd_config to look like
+```
+
+Port 22
+#AddressFamily any
+#ListenAddress 0.0.0.0
+#ListenAddress ::
+
+# The default requires explicit activation of protocol 1
+Protocol 2
+
+# HostKey for protocol version 1
+#HostKey /etc/ssh/ssh_host_key
+# HostKeys for protocol version 2
+HostKey /etc/ssh/ssh_host_rsa_key
+#HostKey /etc/ssh/ssh_host_dsa_key
+HostKey /etc/ssh/ssh_host_ecdsa_key
+HostKey /etc/ssh/ssh_host_ed25519_key
+
+# Lifetime and size of ephemeral version 1 server key
+KeyRegenerationInterval 1h
+ServerKeyBits 1024
+
+# Ciphers and keying
+#RekeyLimit default none
+
+# Logging
+# obsoletes QuietMode and FascistLogging
+SyslogFacility AUTH
+LogLevel INFO
+
+# Authentication:
+
+LoginGraceTime 2m
+PermitRootLogin yes
+StrictModes yes
+#MaxAuthTries 6
+#MaxSessions 10
+
+RSAAuthentication yes
+PubkeyAuthentication yes
+
+# The default is to check both .ssh/authorized_keys and .ssh/authorized_keys2
+#AuthorizedKeysFile .ssh/authorized_keys .ssh/authorized_keys2
+
+#AuthorizedPrincipalsFile none
+
+#AuthorizedKeysCommand none
+#AuthorizedKeysCommandUser nobody
+
+# For this to work you will also need host keys in /etc/ssh/ssh_known_hosts
+RhostsRSAAuthentication no
+# similar for protocol version 2
+HostbasedAuthentication no
+# Change to yes if you don't trust ~/.ssh/known_hosts for
+# RhostsRSAAuthentication and HostbasedAuthentication
+#IgnoreUserKnownHosts no
+# Don't read the user's ~/.rhosts and ~/.shosts files
+IgnoreRhosts yes
+
+# Change to yes to enable built-in password authentication.
+#PasswordAuthentication no
+PermitEmptyPasswords no
+
+# Change to no to disable PAM authentication
+ChallengeResponseAuthentication no 
+
+# Kerberos options
+#KerberosAuthentication no
+#KerberosOrLocalPasswd yes
+#KerberosTicketCleanup yes
+#KerberosGetAFSToken no
+
+# GSSAPI options
+#GSSAPIAuthentication no
+#GSSAPICleanupCredentials yes
+
+# Set this to 'no' to disable PAM authentication, account processing,
+# and session processing. If this is enabled, PAM authentication will
+# be allowed through the ChallengeResponseAuthentication and
+# PasswordAuthentication.  Depending on your PAM configuration,
+# PAM authentication via ChallengeResponseAuthentication may bypass
+# the setting of "PermitRootLogin without-password".
+# If you just want the PAM account and session checks to run without
+# PAM authentication, then enable this but set PasswordAuthentication
+# and ChallengeResponseAuthentication to 'no'.
+UsePAM yes
+
+#AllowAgentForwarding yes
+#AllowTcpForwarding yes
+#GatewayPorts no
+X11Forwarding yes
+X11DisplayOffset 10
+#X11UseLocalhost yes
+#PermitTTY yes
+PrintMotd no
+#PrintLastLog yes
+TCPKeepAlive yes
+#UseLogin no
+#UsePrivilegeSeparation sandbox
+#PermitUserEnvironment no
+#Compression delayed
+#ClientAliveInterval 0
+#ClientAliveCountMax 3
+#UseDNS yes
+#PidFile /var/run/sshd.pid
+#MaxStartups 10:30:100
+#PermitTunnel no
+#ChrootDirectory none
+#UseBlacklist no
+#VersionAddendum FreeBSD-20161230
+
+# no default banner path
+#Banner none
+
+# override default of no subsystems
+Subsystem       sftp    /usr/libexec/sftp-server
+
+# Example of overriding settings on a per-user basis
+#Match User anoncvs
+#       X11Forwarding no
+#       AllowTcpForwarding no
+#       PermitTTY no
+#       ForceCommand cvs server
+
+```
+It works for me in my situation:  I want to ssh login even if X11 is not started. I chose to use port forwarding -- `$ ssh -p 3022 ccoupe@127.0.0.1` from bronco (the VB host). We need a port mapping from port 3022 to VM  port 22 and we do this using the Virtual-box Settings (Network -> Advanced-> Port Forward for on the  freebsd guest.
+
+![vbox-pf](https://user-images.githubusercontent.com/222691/35181001-233d02ee-fd77-11e7-9bd6-629b8dc41ac8.png)
+
+### Window managers with FreeBSD
+
+I chose to install Mate for a window manager and once it's all debugged then you install slim if you want to boot to a graphical login screen (GDM). I don't - yet. `startx` will be fine
+
+### Ports you need to install
+
+### Build your ruby for Tight Shoes
+
+### Build your Ruby for Loose Shoes
 
 ## Building Loose Shoes
 
-**Now**, if you want build Shoes from source on your FreeBSD box (or VM) - which you probably want to do then there is another rule or two or three. First rule - you'll want two rubies - Your system ruby and the one you package up with Shoes. So install a system ruby. `sudo pkg install ruby` which hints that you should `pkg install devel/ruby-gems` and
-`pkg install rubygem-rake` and `pkg install databases/ruby-gdbm`. Take the hints! Do it.
+**Now**, if you want build Shoes from source on your FreeBSD box (or VM) - which you probably want to do then there is another rule or two or three. First rule - you'll want two rubies - Your system ruby and the one you package up with Shoes. So install a system ruby. `sudo pkg install ruby` which hints that you should `pkg install devel/ruby-gems` and `pkg install rubygem-rake` and `pkg install databases/ruby-gdbm`. Take the hints! Do it.
 
 cd into the directory with your Shoes source (from git clone).
 ```txt
