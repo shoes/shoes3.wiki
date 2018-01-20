@@ -27,7 +27,6 @@ The Virtualbox host is 'bronco' at 192.168.1.2. The freebsd guest is 'flaco'  12
 
 I want to ssh from bronco into the freebsd VM `flaco` - named after [Flaco Jimenez](https://www.youtube.com/watch?v=7R13MFULyqg) I did `pkg install sshd` and set the /etc/ssh/sshd_config to look like
 ```
-
 Port 22
 #AddressFamily any
 #ListenAddress 0.0.0.0
@@ -160,6 +159,7 @@ It works for me in my situation:  I want to ssh login even if X11 is not started
 I chose to install Mate for a window manager and once it's all debugged then you install slim if you want to boot to a graphical login screen (GDM). I don't - yet. `startx` will be fine
 
 ### Ports you need to install
+In no particular order, you'll want to `pkg install`  git, makeself, vim, devel/ruby-gems, devel/rubygem-rake, databases/ruby-gdbm, xorg, and many more.
 
 ### Build your ruby for Tight Shoes
 
