@@ -10,7 +10,7 @@ Only freebsd users think this is simple. It isn't, but you can get it done. You 
 You need to install the emulators/virtualbox-ose-additions instead of the Guest Additions ISO
 
 ### Networking 
-emulators/virtualbox-ose-additions **does not** support Shared Folders. I mount an nfs export from the VB host machihne. My /etc/fstab entry is
+emulators/virtualbox-ose-additions **does not** support Shared Folders. I mount an nfs export from the VB host machihne. My /etc/fstab entry has the line(s) at the end
 ```
 # mount nfs
 bronco:/Projects /home/ccoupe/Projects nfs rw 0 0
@@ -156,14 +156,15 @@ It works for me in my situation:  I want to ssh login even if X11 is not started
 
 ### Window managers with FreeBSD
 
-I chose to install Mate for a window manager and once it's all debugged then you install slim if you want to boot to a graphical login screen (GDM). I don't - yet. `startx` will be fine
+I chose to install Mate for a window manager and once it's all debugged then you install slim if you want to boot to a graphical login screen (GDM). I don't - yet. `startx` will be fine. Configure as needed. 
 
 ### Ports you need to install
 In no particular order, you'll want to `pkg install`  git, makeself, vim, devel/ruby-gems, devel/rubygem-rake, databases/ruby-gdbm, xorg, and many more.
 
-### Build your ruby for Tight Shoes
+### Build your Ruby for Tight Shoes
 
 ### Build your Ruby for Loose Shoes
+Although I don't _need_ a Loose Shoes It's something I might want if freebsd was the main machine. Tight shoes has it's ruby in /opt and we can use that for Loose Shoes. I choose to set bash as the default 
 
 ## Building Loose Shoes
 
