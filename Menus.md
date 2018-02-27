@@ -31,7 +31,7 @@ A menuitem has a title, shown in the menu, an optional accelerator key like ^h a
 
 ## Simple example
 Let add a Help menu to the menubar with an About menuitem and and a Cobbler menuitem
-'''ruby
+```ruby
 Shoes.app menus: true, width: 300, height: 200 do  
   mb = menubar
   helpmenu = menu "Help"
