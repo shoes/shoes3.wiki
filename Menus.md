@@ -2,7 +2,7 @@
 
 This a future enhancement to Shoes if all the wrinkles can be smoothed. 
 
-This was never part of the original philosophy of Shoes or the design goals. However, it appears possible to get some minimal menus implemented.  As anyone who has used osx and linux or windows know, OSX is different. I has one menubar for all the windows in your application.  If you think about it harder it becomes even more difficult to figure out how Shoes could emulate one model on the other system because there's more got-cha tricks in those competing models that you appreciate. 
+This was never part of the original philosophy of Shoes or the design goals. However, it appears possible to get some minimal menus implemented.  As anyone who has used osx and linux (or windows) knows, **OSX** is different. It has one menubar for all the windows in your application.  If you think about it harder it becomes even more difficult to figure out how Shoes could emulate one model on the other system because there's more got-cha tricks in those competing models that you first appreciate. 
 
 Menus are totally optional - you have to ask for them.
 
@@ -13,7 +13,7 @@ If you need menus for your application **and you want to be cross platform** the
 Shoes doesn't allow submenus (yet). We don't have icons in the menus (yet) or mnemonics (yet). We do have accelerators and separators.  
 
 ## Third Simplification
-Not everything has to be done or be perfect.
+Not everything that could be done **has** to be done. 
 
 ## Definition
 Shoes defines things this way. These definitions(widgets) will differ from what you know in OSX and Gtk3 even though some names are shared. 
