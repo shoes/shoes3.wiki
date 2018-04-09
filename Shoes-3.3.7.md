@@ -17,7 +17,9 @@ Some information is needed very early in the startup, before Shoes and Gtk3 is f
 * Theme: <string>
 * Have_Memus: <t/f>
 * MDI: <t/f> 
-And probably some more things. App_Name changes from "Shoes" to your string just anywhere the name is displayed to the user.  It nullifies some confusing name changing methods you had to call in your scripts.
+And probably some more things. 
+
+App_Name changes from "Shoes" to your string just anywhere the name is displayed to the user.  It nullifies some confusing name changing methods you had to call in your scripts.
 
 The theme name is planned to match a theme you have created and modified and installed in your copy of Shoes. Or it might be and theme installed in the system, different from the normal theme you use. It too soon to say how well this will work - Downloaded themes can throw out a lot of warnings and error message to the console.
 
