@@ -35,3 +35,16 @@ Dbus support might be as easy as using an existing gem so your Shoes app can lau
 
 Gtk3 themes are going to take time to figure out. Conceptually easy except not a Shoes widgets in Shoes 3.3.6 use theme - button is a particular problem. However it might help with those looming Gtk 3.20 problems. 
 
+### Monitors
+There will be simple support for multiple monitor systems.  Monitor numbers start with 0. There is always a default monitor (0 for 1 monitor systems). You can get the number of monitors and the default monitor (number) 
+```ruby
+st = Shoes.settings
+st.monitor_count -> returns the number of monitors
+st.monitor_default -> returns the default number number
+st.monitor_geometry[<int>] - returns array [x, y, width, heigth] for given monitor <int>
+
+app.monitor = <number> - moves the app (window) to monitor <num>
+Shoes.app { :monitor => <num>} do ... end
+```
+Dialogs may not adhere to being moved or set to a monitor.
+
