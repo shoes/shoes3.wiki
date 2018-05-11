@@ -29,4 +29,4 @@ NSIS creates the installer and if you don't customize it the installer is going 
 
 ![win-wizard2](https://user-images.githubusercontent.com/222691/39909071-4525b44e-54ae-11e8-93d4-292da7ca0d01.PNG)
 
-[link to Win-Wizard3.png]
+![win-wizard3](https://user-images.githubusercontent.com/222691/39909140-ac0ab858-54ae-11e8-807c-1c8c0b96bc14.PNG)
