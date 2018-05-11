@@ -14,7 +14,7 @@ You can do both. There is a GUI wizard to help you define your app and build a c
 
 You can find Merge Packaging as a menu option in Cobbler. That launches the GUI. It is recommended you use the GUI to build the configuration file. 
 
-## Windows
+## Windows GUI
 
 Did I mention this result will install on Window 10? 
 
@@ -30,3 +30,26 @@ NSIS creates the installer and if you don't customize it the installer is going 
 ![win-wizard2](https://user-images.githubusercontent.com/222691/39909071-4525b44e-54ae-11e8-93d4-292da7ca0d01.PNG)
 
 ![win-wizard3](https://user-images.githubusercontent.com/222691/39909140-ac0ab858-54ae-11e8-807c-1c8c0b96bc14.PNG)
+
+I chose to save the configuration is an `isp.yaml` file. 
+
+## Windows command line
+
+You need to create a short ruby script and we want the yaml file we created from the Wizard. Cd to where you saved the yaml file and create another cmd-merge.rb file. Then we use command line Shoes to the merge with
+`cshoes.exe --ruby cmd-merge isp.yaml
+
+Here is cmd-merge.rb.
+```ruby
+# run this with cshoes.exe --ruby cmd-merge.rb file.yaml
+require 'yaml'
+require 'package/merge-exe'
+opts = YAML.load_file(ARGV[0])
+appdata = ENV['LOCALAPPDATA']
+appdata  = ENV['APPDATA'] if ! appdata
+exes = YAML.load_file("#{appdata}\\Shoes\\package\\util.yaml")
+opts['NSIS'] = exes['nsp']
+opts['RESH'] = exes['rhp']
+# packdir needs to be forward '/'
+opts['packdir'] = "#{appdata.gsub'\\','/'}/Shoes/package/temp"
+PackShoes::merge_exe(opts) {|msg| $stderr.puts msg }
+```
