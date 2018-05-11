@@ -25,6 +25,8 @@ This scheme requires two additional programs be installed. ResourceHacker and NS
 
 NSIS creates the installer and if you don't customize it the installer is going to look a lot like Shoes and not like your application. Sadly NSIS has funny rules about Image formats. They have two old-time .bmp images (bmp-1) and you really want the sizes to match what is expected (or very, very close). You should have a couple of icons. One for the application that you store in your app folder and that you tell Shoes code to use `app.set_window_icon_path`. You also need an Icon for the installer created exe. They can be different files and probably should be. In the screen shots below the app is just one file 'isp.rb' in the dropouts folder.
 
-[link to Win-Wizard1.png]
-[link to Win-Wizard2.png]
+![win-wizard1](https://user-images.githubusercontent.com/222691/39909019-093ab114-54ae-11e8-8e11-81ece3158fd9.PNG)
+
+![win-wizard2](https://user-images.githubusercontent.com/222691/39909071-4525b44e-54ae-11e8-93d4-292da7ca0d01.PNG)
+
 [link to Win-Wizard3.png]
