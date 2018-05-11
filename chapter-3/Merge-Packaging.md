@@ -2,7 +2,7 @@
 
 This is the way to build and package an application that hides Shoes-ness as much as possible. It's called Merge because it copies your app and files into a copy of Shoes and arranges to your app to start instead of shoes.rb (the splash screen). Then we create an installer for that combination. 
 
-The result is an application that **doesn**'t depend of Shoes being installed somewhere. The app is installed in  system locations like `Program Files (x86)` or /usr/local/bin
+The result is an application that **doesn't** depend of Shoes being installed somewhere. The app is installed in  system locations like `Program Files (x86)` or /usr/local/bin
 
 For Windows, the result **will install** in Windows 10. That's HUUGE! 
 
@@ -10,5 +10,20 @@ There is a downside to all this goodness. You will have to do some more work and
 
 ## Command Line or GUI?
 
-You can do both. There is a GUI to help you define your app and build a configuration file. That configuration file can be used by the GUI to create the installer. Or, if you like scripting your builds, you can pass the configuration file to a tiny Ruby command line program that you create. 
+You can do both. There is a GUI wizard to help you define your app and build a configuration file. That configuration file can be used by the GUI to create the installer. Or, if you like scripting your builds, you can pass the configuration file to a tiny Ruby command line program that you create. 
 
+You can find Merge Packaging as a menu option in Cobbler. That launches the GUI. It is recommended you use the GUI to build the configuration file. 
+
+## Windows
+
+Did I mention this result will install on Window 10? 
+
+This scheme requires two additional programs be installed. ResourceHacker and NSIS Unicode. The Cobbler screen will help you download and install them but you do have to tell Cobbler where you installed them and you should save that so you don't have to do it over and over. 
+
+[link to  Merge-Windows.png]
+
+NSIS creates the installer and if you don't customize it the installer is going to look a lot like Shoes and not like your application. Sadly NSIS has funny rules about Image formats. They have two old-time .bmp images (bmp-1) and you really want the sizes to match what is expected (or very, very close). You should have a couple of icons. One for the application that you store in your app folder and that you tell Shoes code to use `app.set_window_icon_path`. You also need an Icon for the installer created exe. They can be different files and probably should be. In the screen shots below the app is just one file 'isp.rb' in the dropouts folder.
+
+[link to Win-Wizard1.png]
+[link to Win-Wizard2.png]
+[link to Win-Wizard3.png]
