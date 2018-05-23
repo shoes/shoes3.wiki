@@ -8,10 +8,24 @@ There is a downside to all this goodness. You will have to do some more work and
 
 ## Command Line or GUI?
 
-You will do both. There is a GUI wizard to help you define your app and build a configuration file. That configuration file can be used by the GUI to create another script that you have to run. Linux packaging uses the the [fpm program](https://github.com/jordansissel/fpm). It's going to get a bit confusing so some ascii art to help
+You will do both. There is a GUI wizard to help you define your app and build a configuration file. That configuration file can be used by the GUI to create another script that you have to run. Linux packaging uses the the [fpm program](https://github.com/jordansissel/fpm). It's going to get a bit confusing so some ascii art might help
 `
-Cobbler-Gui -----> {name}.yaml ------> merge-lin.rb --------> fp.sh   ---------> {name}-app.deb
-                                        /             \------>{name}-app/ -----/
-                 cmd-merge.rb ---------/
+
+Cobbler-Gui -----> {name}.yaml ------> merge-lin.rb --------> fpm.sh   ---------> {name}-app.deb
+build-lin.rb                            /             \------>{name}-app/ -----/
+                 cmd-merge.rb ---------/                    /
+my_app/ ---------------------------------------------------/
+files
+
 `
-You can find Merge Packaging as a menu option in Cobbler. That launches the GUI. It is recommended you use the GUI to build the configuration file (yaml) at least once. 
+There's another complication - Shoes won't call the fpm.sh for you. It turns out that fpm is actually a Ruby gem so you need to install it in an available Ruby `gem install fpm` That IS NOT the Ruby inside Shoes, probably your system installed ruby (or rvm/rbenv if using them. cmd-merge.rb you'll have to write for youself but we have a template down below.
+
+build-lin.rb and merge-lin.rb are scripts _inside_ Shoes.
+
+You can find Merge Packaging as a menu option in Cobbler. That launches the GUI. It is recommended you use the GUI to build the configuration file (yaml) at least once. While you can modify the fpm.sh file you probably shouldn't do it lightly.
+
+## Linux GUI
+
+![lin-cobbler](https://user-images.githubusercontent.com/222691/40400982-c10b8b18-5e01-11e8-8ff2-a1ada56c974f.png)
+
+![lin-page1](https://user-images.githubusercontent.com/222691/40401142-5fe3fdba-5e02-11e8-9c1f-bdb3f2fe4132.png)
