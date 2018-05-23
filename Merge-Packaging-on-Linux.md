@@ -29,3 +29,7 @@ You can find Merge Packaging as a menu option in Cobbler. That launches the GUI.
 ![lin-cobbler](https://user-images.githubusercontent.com/222691/40400982-c10b8b18-5e01-11e8-8ff2-a1ada56c974f.png)
 
 ![lin-page1](https://user-images.githubusercontent.com/222691/40401142-5fe3fdba-5e02-11e8-9c1f-bdb3f2fe4132.png)
+
+![lin-page2](https://user-images.githubusercontent.com/222691/40401333-1c375f2a-5e03-11e8-8e83-9d7e6b4e4094.png)
+
+![lin-page3](https://user-images.githubusercontent.com/222691/40401401-73bd22f2-5e03-11e8-9e74-818b53ff61d6.png)
