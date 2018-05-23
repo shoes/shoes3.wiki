@@ -12,9 +12,13 @@ You will do both. There is a GUI wizard to help you define your app and build a 
 `
 
 Cobbler-Gui -----> {name}.yaml ------> merge-lin.rb --------> fpm.sh   ---------> {name}-app.deb
+
 build-lin.rb                            /             \------>{name}-app/ -----/
+
                  cmd-merge.rb ---------/                    /
+
 my_app/ ---------------------------------------------------/
+
 files
 
 `
@@ -33,3 +37,27 @@ You can find Merge Packaging as a menu option in Cobbler. That launches the GUI.
 ![lin-page2](https://user-images.githubusercontent.com/222691/40401333-1c375f2a-5e03-11e8-8e83-9d7e6b4e4094.png)
 
 ![lin-page3](https://user-images.githubusercontent.com/222691/40401401-73bd22f2-5e03-11e8-9e74-818b53ff61d6.png)
+
+It is a very good idea to save the yaml file and reload it at the beginning to the GUI. Saves much typing.
+
+### Command line
+
+Lets get the .deb built.  The gui 'deploy' copied things to ~/.shoes/package so cd there. Mine has a fpm.sh and a Ytm-app/ directory. That -app directory has your code mixed in with a slightly modified Shoes and your desired gems.
+
+`./fpm.sh` that's it. Now you have a .deb, Ytm-app.deb in this example. 
+
+You probably like to automate the build and not have to go through the GUI is nothing has changed there. Lets create the script to do it. Call it cmd-merge.rb if you like.
+```ruby
+require 'yaml'
+opts = YAML.load_file(ARGV[0])
+if Module.constants.include? :Shoes
+  require 'package/merge-lin'
+else
+  DIR = "/home/ccoupe/.shoes/walkabout"
+  require "#{DIR}/lib/package/merge-lin"
+end
+home = ENV['HOME']
+GEMS_DIR = File.join(home, '.shoes','+gem')
+PackShoes::merge_linux(opts) {|msg| $stdout.puts msg }  
+```
+Yes. it could be improved slightly. You can run this with your installed Shoes with a `~/.shoes/walkabout/shoes --ruby <path-to-cmd-merge.rb> <path-to-yaml>` [note: if you use a different Ruby but same ruby version 2.x as Shoes then, set DIR to where Shoes is]  
