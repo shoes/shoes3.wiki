@@ -38,7 +38,7 @@ Use_Menus sets the default for where shoes apps (windows) launch with space for 
 Gtk3 themes are going to take time to figure out. Conceptually easy. Details are not nearly so simple. Does not apply to OSX. 
 
 ### Monitors
-There will be simple support for multiple monitor systems. In Shoes, nonitor numbers start with 0. There is always a default monitor (0 for a single monitor systems). There is a default monitor (almost always 0 -it's an OS thing). You can get the number of monitors and the default monitor (number) and the monitor the Shoes.app is currently on.
+There will be simple support for multiple monitor systems. In Shoes, monitor numbers start with 0. There is always a default monitor (0 for a single monitor systems). There is a default monitor (almost always 0 -it's an OS thing). You can get the number of monitors and the default monitor (number) and the monitor the Shoes.app is currently on.
 
 If the given monitor number doesn't exist, 0 will be used.
 
