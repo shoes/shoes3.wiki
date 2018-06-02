@@ -35,21 +35,28 @@ I chose to save the configuration is an `isp.yaml` file.
 
 ## Windows command line
 
-You need to create a short ruby script and we want the yaml file we created from the Wizard. Cd to where you saved the yaml file and create another cmd-merge.rb file. Then we use command line Shoes to the merge with
+You need to create a short ruby script and we want the yaml file we created from the Wizard. Cd to where you saved the yaml file and create win-merge.rb file. Then we use command line Shoes to the merge with
 `cshoes.exe --ruby cmd-merge isp.yaml
 
-Here is cmd-merge.rb.
+Here is win-merge.rb.
 ```ruby
-# run this with cshoes.exe --ruby cmd-merge.rb file.yaml
+# run this with cshoes.exe --ruby win-merge.rb file.yaml
+require 'fileutils'
+include FileUtils
 require 'yaml'
-require 'package/merge-exe'
 opts = YAML.load_file(ARGV[0])
-appdata = ENV['LOCALAPPDATA']
-appdata  = ENV['APPDATA'] if ! appdata
-exes = YAML.load_file("#{appdata}\\Shoes\\package\\util.yaml")
-opts['NSIS'] = exes['nsp']
-opts['RESH'] = exes['rhp']
-# packdir needs to be forward '/'
-opts['packdir'] = "#{appdata.gsub'\\','/'}/Shoes/package/temp"
-PackShoes::merge_exe(opts) {|msg| $stderr.puts msg }
+opts['packdir'] = Dir.getwd
+home = ENV['HOME']
+#appdata = ENV['APPDATALOCAL']
+appdata = "#{home}\\APPDATA\\Local" if !appdata
+appdata = appdata.tr("\\",'/')
+util = YAML.load_file("#{appdata}/shoes/package/util.yaml")
+opts['RESH'] = util['rhp']
+opts['NSIS'] = util['nsp']
+GEMS_DIR = File.join(appdata, '.shoes','+gem')
+puts "DIR = #{DIR}"
+puts "GEMS_DIR = #{GEMS_DIR}"
+require "package/merge-exe"
+PackShoes::merge_exe(opts) {|t| $stderr.puts t}
 ```
+The only trick here is that it knows where cobbler downloaded and installed ResourceHacker and NSIS. If you didn't do that then set the opts[] to point to where you did install them
