@@ -5,6 +5,8 @@ You'll need a Macintosh running Shoes. You also need the `hdiutil` and possibly 
 
 You also need a license file, some .icns or two and a background image. See the options section below.
 
+Sadly, to run the command line packaging you need a system Ruby or a Ruby from rvm. You can't use the Ruby inside of shoes for that. 
+
 ## GUI
 ![osx-cobbler-merge](https://user-images.githubusercontent.com/222691/40871326-d712067e-65f6-11e8-8488-1843b2eb47cf.png)
 
@@ -15,6 +17,7 @@ You also need a license file, some .icns or two and a background image. See the 
 ![osx-mrg3](https://user-images.githubusercontent.com/222691/40871333-ec645fb8-65f6-11e8-8a7a-094cff0e6a7c.png)
 
 ## Command line
+The osx-merge.rb script differs a little from the Windows and Linux variations.  It needs the 'shoes_at' option  to point to where you installed Shoes and it needs the ruby version and arch settings. Get them Cobbler->Info. You also have to use a system (or rvm) ruby to run the script - ./cshoes --ruby doesn't work.  Setting the ruby constant DIR is required. 
 
 ```ruby
 # run this with ruby osx-merge.rb file.yaml
