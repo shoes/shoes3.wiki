@@ -28,4 +28,4 @@ With _merge_ packaging you merge your scripts and files **into** a copy of Shoes
 ## Links
 * [[Merge Packaging on Windows]]
 * [[Merge Packaging on OSX]]
-* [[Merge Packagin on Linux]]
+* [[Merge Packaging on Linux]]
