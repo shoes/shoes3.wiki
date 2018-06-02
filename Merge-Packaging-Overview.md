@@ -26,6 +26,6 @@ With _merge_ packaging you merge your scripts and files **into** a copy of Shoes
  * package dir
 
 ## Links
-* [[Merge Packaging for Windows]]
-* [[Merge Packaging for OSX]]
-* [[Merge Packagin for Linux]]
+* [[Merge Packaging on Windows]]
+* [[Merge Packaging on OSX]]
+* [[Merge Packagin on Linux]]
