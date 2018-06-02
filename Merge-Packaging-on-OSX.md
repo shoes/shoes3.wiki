@@ -1,6 +1,6 @@
 # OSX Merge Packaging
 
-# requirements 
-# GUI
-# command line
-# options 
+## requirements 
+## GUI
+## command line
+## options 
