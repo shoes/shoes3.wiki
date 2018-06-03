@@ -1,6 +1,6 @@
 Menu
 * [Home](https://github.com/Shoes3/shoes3/wiki)
-* [[4.0 - Nice Ideas]] 
+* [[4.0 - Futures]] 
 
 In This Section:
 * [[Shoes 3.3.7]]
