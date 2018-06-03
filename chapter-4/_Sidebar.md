@@ -1,6 +1,6 @@
 Menu
 * [Home](https://github.com/Shoes3/shoes3/wiki)
-* [[4.0 - Futures]] 
+* [[4.0 Futures]] 
 
 In This Section:
 * [[Shoes 3.3.7]]
@@ -8,3 +8,5 @@ In This Section:
 * [[The Future of Shoes]]
 * [[Text_edit_box]]
 * [[OSX and Gtk3]]
+* [[Audio]]
+* [[Layouts]]
