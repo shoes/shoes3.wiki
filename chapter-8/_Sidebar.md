@@ -6,4 +6,6 @@ In This Section:
 * Svg
 * Video
 * [[Plot Widget]]
+* [[Menus]]
+* [[Monitors]]
 

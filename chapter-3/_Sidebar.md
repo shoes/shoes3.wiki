@@ -10,3 +10,6 @@ In This Section:
 * [[Custom Install Scripts]]
 * [[Gempacks]]
 * [[Merge Packaging]]
+* [[Merge Packaging on Windows]]
+* [[Merge Packaging on Linux]]
+* [[Merge Packaging on OSX]]
