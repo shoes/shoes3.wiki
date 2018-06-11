@@ -1,19 +1,11 @@
 ## Layouts
 
-It's difficult to get certain layouts implemented with just stacks and flows.
+It's difficult to get certain layouts implemented using just stacks and flows. Not impossible but difficult.
+For examples - here's one, designed(?) in Glade.
+![gridlayout](https://user-images.githubusercontent.com/222691/41259633-82402f34-6d91-11e8-89c2-db2160798a43.png)
 
-The Gtk Grid layout could be added. We'd need an Cocoa implementaion a non
-trivial bit of code if we can't find one in the open source world, As for the
-api consider stack. 
-```ruby
-stack {options} do
-  button "title", width: 100
-  edit_line  width: 200
-end
+How could that be done in Shoes?
 
-grid {rows: 2, columns: 2) do
-  button "title", row: 0, column: 0, width: 1, height: 1
-  edit_line row: 1, column: 0, width: 2, height:1 
-end
-```
-Would that produce similar results? Should it? 
+
+
+
