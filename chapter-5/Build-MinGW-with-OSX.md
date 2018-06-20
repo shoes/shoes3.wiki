@@ -1,17 +1,27 @@
 I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail 
-1. Install Mint 18.3 Xfce 64 in VM
+## Install Mint 18.3 Xfce 64 in VM
    a Ubuntu Xenial based distro. 
    Install Guest Additions
    reboot
-2. Install updates and synaptic if your like it. 
+## Install updates and synaptic if your like it. 
    reboot
-3. install packages
+## install packages
    build-essential
    libgtk-3-dev
    libyaml-dev
    librsvg2-dev
-4. Where to put things?
-5. Build ruby 2.3.7 from source. 
+   libjpeg-dev
+   libgif-dev
+   git
+## Where to put things?
+   git clone or network mount
+   Network Mount
+   1. mkdir ~/Projects
+   2. sudo apt-get install nfs-common
+   3. sudo mount -t nfs 192.168.1.2:/Projects /home/ccoupe/Projects
+   4. Test
+   5. modify /etc/fstab
+## Build ruby 2.3.7 from source. 
    Download
    Shell script install to /usr/local/bin - tweak $PATH
 6. Update gems
@@ -19,11 +29,13 @@ I'm using OracleBox on a Mac Mini but you could do in anything that has a VM cap
    Git clone
    NFS mount
 8. Build Shoes and test
+   rake
+   custom-yaml
 9. Cross Compile Shoes for Windows
 
 
 
-# outdated instructions
+# outdated instructions:
 I picked Debian because the UI is simple, old school and we don't want to fight GUI's just to get a couple of command line terminals. I prefer apt to other package managers. 
 
 We'll start with getting a Debian netinst iso. Download [The 7.8 64 bit.](http://cdimage.debian.org/debian-cd/7.8.0/amd64/iso-cd/debian-7.8.0-amd64-netinst.iso). 
