@@ -6,16 +6,16 @@ I'm using OracleBox on a Mac Mini but you could do in anything that has a VM cap
 ## Install updates and synaptic if your like it. 
    reboot
 ## install packages
-   build-essential
-   libgtk-3-dev
-   libyaml-dev
-   librsvg2-dev
-   libjpeg-dev
-   libgif-dev
-   git
+   * build-essential
+   * libgtk-3-dev
+   * libyaml-dev
+   * librsvg2-dev
+   * libjpeg-dev
+   * libgif-dev
+   * git
 ## Where to put things?
    git clone or network mount
-   Network Mount
+### Network Mount
    1. mkdir ~/Projects
    2. sudo apt-get install nfs-common
    3. sudo mount -t nfs 192.168.1.2:/Projects /home/ccoupe/Projects
@@ -28,25 +28,30 @@ I'm using OracleBox on a Mac Mini but you could do in anything that has a VM cap
 ## Build ruby 2.3.7 from source. 
    Download
    Missing libraries
+```sh
      apt-get install libgdbm-dev, libssl-dev, libreadline-dev libcurl4-openssl-dev
-   mkdir ~/src; cd ~/srv
+```
+```sh
+   mkdir ~/src; cd ~/src
     mv ../Downloads/ruby-2.3.7.tar.gz .
    tar xf ruby-2.3.7.tar.gz
    cd ruby-2.3.7
    ./configure --enable-load-relative --disable-install-doc
    make
    sudo make install
+```
    close terminal. open new terminal to get update to $PATH
    which ruby
    ruby -v
 
-6. Update gems
-7  Get Shoes
+## Update gems
+## Get Shoes
    Git clone
    NFS mount
-8. Build Shoes and test
+## Build Shoes and test
    rake
-   custom-yaml
+   lin64-custom-yaml
+
 9. Cross Compile Shoes for Windows
 
 
