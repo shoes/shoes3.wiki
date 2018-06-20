@@ -21,6 +21,10 @@ I'm using OracleBox on a Mac Mini but you could do in anything that has a VM cap
    3. sudo mount -t nfs 192.168.1.2:/Projects /home/ccoupe/Projects
    4. Test
    5. modify /etc/fstab
+      `192.168.1.2:/Projects    /home/ccoupe/Projects   nfs auto,noatime,nolock,bg,intr
+,tcp,actimeo=1800 0 0`
+   6. reboot and test
+
 ## Build ruby 2.3.7 from source. 
    Download
    Shell script install to /usr/local/bin - tweak $PATH
