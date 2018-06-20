@@ -1,10 +1,11 @@
 I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail 
 ## Install Mint 18.3 Xfce 64 in VM
-   a Ubuntu Xenial based distro. 
-   Install Guest Additions
-   reboot
+   It's an Ubuntu Xenial based distro because I like apt-get and synaptic and Xfce because I don't like Unity or Gnome desktops. 
+1. Install Guest Additions
+2. reboot
 ## Install updates and synaptic if your like it. 
-   reboot
+1. software updater
+2. reboot
 ## install packages
    * build-essential
    * libgtk-3-dev
@@ -36,18 +37,95 @@ I'm using OracleBox on a Mac Mini but you could do in anything that has a VM cap
     mv ../Downloads/ruby-2.3.7.tar.gz .
    tar xf ruby-2.3.7.tar.gz
    cd ruby-2.3.7
-   ./configure --enable-load-relative --disable-install-doc
+   ./configure --enable-shared --enable-load-relative --disable-install-doc
    make
    sudo make install
 ```
-   close terminal. open new terminal to get update to $PATH
-   which ruby
-   ruby -v
-
+   Close terminal. Open new terminal to get updates to $PATH
+```sh
+$ which ruby
+/usr/local/bin/ruby
+$ ruby -v
+ruby 2.3.7p456 (2018-03-28 revision 63024) [x86_64-linux]
+```
 ## Update gems
+get the latest Ruby gems, untar it (in src) 
+```sh
+mv Downloads/rubygems-2.7.7.tgz src/
+cd src
+tar xf rubygems-2.7.7.tgz
+cd rubygems-2.7.7 
+$ sudo ruby setup.rb --no-document
+$ gem -v
+2.7.7
+```
 ## Get Shoes
-   Git clone
-   NFS mount
+There are two ways to move forward. The first method applies to using a NFS mount which has the Shoes source and prebuilt gems. The second method doesn't use a network drive. 
+### For networks:
+```sh
+$ cd Projects/shoes3
+ccoupe@mintvm ~/Projects/shoes3 $ rake -T
+mkdir -p minlin
+rake bsd:setup:freebsd     # freebsd 11.1 x86_64
+rake bsd:setup:minbsd      # freebsd minimal
+rake build                 # Build using your OS setup
+rake clean                 # Remove any temporary products
+rake clobber               # Remove any generated file
+rake default               # Same as `rake build'
+rake install               # Not Recommended! Install min Shoes in your ~/....
+rake linux:setup:lin64     # chroot build for x86_64 (64bit linux)
+rake linux:setup:minlin    # build non-portable linux
+rake linux:setup:rpi       # Native Raspberry Pi build - 2+
+rake linux:setup:xwin7     # Cross compile with  MingW32
+rake osx:setup:xmavericks  # Setup to build Shoes for 10.9+ from 10.10+
+rake osx:setup:yosemite    # Setup to build Shoes for 10.10+ from 10.10
+rake package               # Package Shoes for distribution
+rake version               # create VERSION.txt
+rake win32:setup:msys2     # Windows build with msys2
+rake win32:setup:win7      # Winodws build with devkit
+ccoupe@mintvm ~/Projects/shoes3 $ 
+```
+Good enough for now. Shoes wants some gems installed in that Ruby before we can build Shoes or we can
+point to a location that has the gems already compiled for us. We tell the Shoes build where things are with
+a custom.yaml - since we want to build the lin64 target we need a `lin64-custom.yaml`
+```
+$ more lin64-custom.yaml 
+Ruby: /usr/local
+Deps: 
+Gemloc: /home/ccoupe/Projects/gems/rb23
+Extloc: /home/ccoupe/Projects/gems/rb23
+Exts:
+Gems:
+InclGems: 
+  - chipmunk-6.1.3.4
+  - sqlite3-1.3.13
+  - mini_portile2-2.2.0
+  - nokogiri-1.8.0
+  - rb-readline-0.5.4
+  - byebug-9.0.6
+  - ffi-1.9.18
+    # picky needs:
+  - activesupport-5.1.2
+  - concurrent-ruby-1.0.5
+  - i18n-0.8.6
+  - multi_json-1.12.1
+  - picky-4.31.3
+  - rack_fast_escape-2009.06.24
+  - thread_safe-0.3.6
+  - tzinfo-1.2.3
+  - url_escape-2009.06.24
+  - yajl-ruby-1.3.0
+  # typhoeus
+  - ethon-0.10.1
+  - typhoeus-1.1.2
+Debug: false
+Deprecations: false
+```
+Notice how the yaml tells the Rakefile where ruby is (/usr/local/) and where the gems are and what version numbers of the gem to use.  You can get a copy
+
+### No network drive
+
+$ sudo gem install --no-doc
 ## Build Shoes and test
    rake
    lin64-custom-yaml
