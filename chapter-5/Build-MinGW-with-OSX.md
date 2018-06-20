@@ -27,7 +27,19 @@ I'm using OracleBox on a Mac Mini but you could do in anything that has a VM cap
 
 ## Build ruby 2.3.7 from source. 
    Download
-   Shell script install to /usr/local/bin - tweak $PATH
+   Missing libraries
+     apt-get install libgdbm-dev, libssl-dev, libreadline-dev libcurl4-openssl-dev
+   mkdir ~/src; cd ~/srv
+    mv ../Downloads/ruby-2.3.7.tar.gz .
+   tar xf ruby-2.3.7.tar.gz
+   cd ruby-2.3.7
+   ./configure --enable-load-relative --disable-install-doc
+   make
+   sudo make install
+   close terminal. open new terminal to get update to $PATH
+   which ruby
+   ruby -v
+
 6. Update gems
 7  Get Shoes
    Git clone
