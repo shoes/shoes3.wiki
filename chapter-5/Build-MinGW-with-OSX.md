@@ -1,15 +1,25 @@
-I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail
-1. Install Ubuntu 16.04 in VM
-   Guest Additions
+I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail 
+1. Install Mint 18.3 Xfce 64 in VM
+   a Ubuntu Xenial based distro. 
+   Install Guest Additions
+   reboot
 2. Install updates and synaptic if your like it. 
+   reboot
 3. install packages
-4. Build ruby. 
-5. Update gems
-6  Get Shoes
+   build-essential
+   libgtk-3-dev
+   libyaml-dev
+   librsvg2-dev
+4. Where to put things?
+5. Build ruby 2.3.7 from source. 
+   Download
+   Shell script install to /usr/local/bin - tweak $PATH
+6. Update gems
+7  Get Shoes
    Git clone
    NFS mount
-7. Build Shoes and test
-8. Cross Compile Shoes for Windows
+8. Build Shoes and test
+9. Cross Compile Shoes for Windows
 
 
 
