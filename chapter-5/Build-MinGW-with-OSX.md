@@ -1,5 +1,19 @@
 I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail
+1. Install Ubuntu 16.04 in VM
+   Guest Additions
+2. Install updates and synaptic if your like it. 
+3. install packages
+4. Build ruby. 
+5. Update gems
+6  Get Shoes
+   Git clone
+   NFS mount
+7. Build Shoes and test
+8. Cross Compile Shoes for Windows
 
+
+
+# outdated instructions
 I picked Debian because the UI is simple, old school and we don't want to fight GUI's just to get a couple of command line terminals. I prefer apt to other package managers. 
 
 We'll start with getting a Debian netinst iso. Download [The 7.8 64 bit.](http://cdimage.debian.org/debian-cd/7.8.0/amd64/iso-cd/debian-7.8.0-amd64-netinst.iso). 
