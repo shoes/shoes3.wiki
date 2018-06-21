@@ -121,195 +121,187 @@ InclGems:
 Debug: false
 Deprecations: false
 ```
-Notice how the yaml tells the Rakefile where ruby is (/usr/local/) and where the gems are and what version numbers of the gem to use.  You can get a copy
+Notice how the yaml tells the Rakefile where ruby is (/usr/local/) and where the gems are and what version numbers of the gem to use.  You can get a copy [here](https://shoes.mvmanila.com/public/gems) Please, get a copy! Yes, there is another way to get the gems but its more work for you. [link to that method here]
 
-### No network drive
-
-$ sudo gem install --no-doc
-## Build Shoes and test
-   rake
-   lin64-custom-yaml
-
-9. Cross Compile Shoes for Windows
-
-
-
-# outdated instructions:
-I picked Debian because the UI is simple, old school and we don't want to fight GUI's just to get a couple of command line terminals. I prefer apt to other package managers. 
-
-We'll start with getting a Debian netinst iso. Download [The 7.8 64 bit.](http://cdimage.debian.org/debian-cd/7.8.0/amd64/iso-cd/debian-7.8.0-amd64-netinst.iso). 
-
-Create a 64 bit VM and Mount the .iso in the VM manager so the new VM will boot from the iso. Go through the delightful old time installer. It even knows its in a VM! It does take some time to download but we the time to plan the next steps. We'll probably have to remove the dvd (iso) and reboot. Then we'll have login, find a terminal, find a webrowser and check that we are communicating. I'll want to change the VM screen size to be a bit larger. Sounds simple. It was. I chose to only allocated 128MB to the video system which isn't enough for the fancy gnome3 system to run so I got the fallback GUI. Yay!
-
-We have gcc-4.7.2.5. We don't have sudo but we do have su
-* enable sudo  -- google for instruction
-
-## Lets get a Ruby 
-* `sudo apt-get install git`
-* `sudo apt-get install build-essentials`
-* `sudo apt-get install ruby`     # this got me 1.9.3 
-* `sudo apt-get install curl`     # because rvm says to
-* Install rvm   [Follow these instructions.](https://rvm.io/rvm/install) You'll have to deal with .bashrc/.profile mess yourself
-
-## Tight Shoes
-* `rvm install 2.1.5 -C --enable-load-relative --enable-shared`
-* `rvm use 2.1.5 --default`
-* `sudo apt-get install libgtk2.0-dev libungif4-dev libjpeg8-dev` 
-* `git clone https://github.com/Shoes3/shoes3.git`
-* `cd shoes3`
-* `rake`
-* `test with `dist/shoes``
-
-Now you have Loose Shoes. You can run from ~/shoes3/dist/shoes or you could install it into the menu with a 'rake install'. I had to log out and back in for Shoes to show in the Programming menu (debian)
-
-## Cross Compile
-Now we want to setup for Tight Shoes - a Shoes you can distribute. In this example we want to go more extreme we want to build for Windows, not Linux.  We have several tasks ahead. We'll need to cross compile Ruby and before we do that we have to cross compile some libraries that Ruby wants. Then we have to get the Shoes dependent libs (gtk2, gif, jpeg) built for Windows and finally we can build Shoes for Windows.  Don't despair. It's not that hard. 
-
-###
-Let's get the gcc cross compiler.
-
-`sudo apt-get install gcc-mingw-w64-i686`  That's gcc 4.6.3 - we might need to know that.
-
-### Set up the cross building directories
-
-We need a directory that the mingw compiler and the Shoes rakefiles can use to find all the stuff that might be in Linux /usr.  Places like /usr/bin and /usr/include and /usr/lib. Only we don't it to be /usr because that's what we are running on and is write protected from us stuffing mingw libs in a running Linux system.
-
-`mkdir -p /home/ccoupe/shoesdeps/mingw`
-
-I strongly suggest you use the gtk+-bundle_2.24.10-20120208_win32.zip from gnome or [my copy.](http://shoes.mvmanila.com/public/shoessrcdeps/gtk+-bundle_2.24.10-20120208_win32.zip). Download it, move it into that shoesdeps/mingw directory and `unzip` it. It should look like
+Once everything is in place
+```sh
+$ rake linux:setup:lin64
+mkdir -p lin64
+Native complile for x86_64 Linux
+echo 'TGT_ARCH=lin64' >build_target
+$ rake
 ```
-ccoupe@d78:~/shoesdeps/mingw$ ls
-bin  gtk+-bundle_2.24.10-20120208_win32.README.txt  include  man       share
-etc  gtk+-bundle_2.24.10-20120208_win32.zip         lib      manifest  src
-```
-There's all the bin, lib, and soon. Windows style (.dll's are in bin/, for example).
+That simple rake defaults to rake build and you'll get a long list of compiling output and hopefully no fatal errors.  The build is in the lin64 directory. Test by starting Shoes with `lin64/shoes`
 
-We also need a directory to download all the source code libraries to and then when we build them, they'll get installed to the --/prefix. We are going to use that src directory.
+### Without a network drive
+For this example I'm going to clone Shoes from github. Create a directory to hold Shoes and friends - lets call it 'proj'
 
-`mkdir -p /home/ccoupe/deps-src`
-`cd /home/ccoupe/deps-src`
+```sh
+$ mkdir proj
+$ cd proj
+$ git clone https://github.com/shoes/shoes3.git
+```
+Lets take a shortcut and copy the prebuilt gems and extract them. 
+```
+$ wget https://shoes.mvmanila.com/public/gems/lin64gems.tgz
+$ tar xf lin64gems.tgz 
+$ ls
+lin64gems.tgz  rb23  shoes3
+```
+rb23/built/lin64/ has the gems. Now we need to tell the Shoes build system where we have things. cd into proj and create a file named lin64-custom.yaml with this content
+```sh
+Ruby: /usr/local
+Deps: 
+Gemloc: /home/ccoupe/proj/rb23
+Extloc: /home/ccoupe/proj/rb23
+Exts:
+Gems:
+InclGems: 
+  - chipmunk-6.1.3.4
+  - sqlite3-1.3.13
+  - mini_portile2-2.2.0
+  - nokogiri-1.8.0
+  - rb-readline-0.5.4
+  - byebug-9.0.6
+  - ffi-1.9.18
+    # picky needs:
+  - activesupport-5.1.2
+  - concurrent-ruby-1.0.5
+  - i18n-0.8.6
+  - multi_json-1.12.1
+  - picky-4.31.3
+  - rack_fast_escape-2009.06.24
+  - thread_safe-0.3.6
+  - tzinfo-1.2.3
+  - url_escape-2009.06.24
+  - yajl-ruby-1.3.0
+  # typhoeus
+  - ethon-0.10.1
+  - typhoeus-1.1.2
+Debug: false
+Deprecations: false
+```
+Obviously you would set Ruby: and GemLoc: and Extloc: to where you put them. Not see if rake is working and
+pick your build target.
+```
+$ rake -T
+rake bsd:setup:freebsd     # freebsd 11.1 x86_64
+rake bsd:setup:minbsd      # freebsd minimal
+rake build                 # Build using your OS setup
+rake clean                 # Remove any temporary products
+rake clobber               # Remove any generated file
+rake default               # Same as `rake build'
+rake install               # Not Recommended! Install min Shoes in your ~/....
+rake linux:setup:lin64     # chroot build for x86_64 (64bit linux)
+rake linux:setup:minlin    # build non-portable linux
+rake linux:setup:rpi       # Native Raspberry Pi build - 2+
+rake linux:setup:xwin7     # Cross compile with  MingW32
+rake osx:setup:xmavericks  # Setup to build Shoes for 10.9+ from 10.10+
+rake osx:setup:yosemite    # Setup to build Shoes for 10.10+ from 10.10
+rake package               # Package Shoes for distribution
+rake version               # create VERSION.txt
+rake win32:setup:msys2     # Windows build with msys2
+rake win32:setup:win7      # Winodws build with devkit
+$ rake linux:setup:lin64
+Native complile for x86_64 Linux
+echo 'TGT_ARCH=lin64' >build_target
+```
+Now do the build with a simple
+```sh
+$ rake 
+mkdir -p lin64
+setup: dir=/home/ccoupe/proj/shoes3
+copy_gems dir=/home/ccoupe/proj/shoes3 x86_64-linux
+Copying prebuilt gem /home/ccoupe/proj/rb23/built/lin64/chipmunk-6.1.3.4
+Lib copy = lib
+Copying prebuilt gem /home/ccoupe/proj/rb23/built/lin64/sqlite3-1.3.13
+Lib copy = lib
+Copying prebuilt gem /home/ccoupe/proj/rb23/built/lin64/mini_portile2-2.2.0
+...
+...
+...
+...
+new_link: arg=lin64/shoes
+gcc -o lin64/shoes-bin lin64/tmp/main.o  -Llin64 -lshoes -Llin64  -lgif -ljpeg  -rdynamic -Wl,-export-dynamic -L/usr/local/lib -lruby -L/usr/lib/x86_64-linux-gnu -lrt -ldl -lcrypt -lm  -lcairo -lpango-1.0 -lgobject-2.0 -lglib-2.0  /usr/lib/x86_64-linux-gnu/librsvg-2.so
+echo 'cd "$OLDPWD"
+LD_LIBRARY_PATH=$APPPATH $APPPATH/shoes-bin "$@"' >> lin64/shoes
+echo 'cd "$OLDPWD"
+LD_LIBRARY_PATH=$APPPATH gdb $APPPATH/shoes-bin "$@"' >> lin64/debug
+```
+That's the beginning and end snips of lots of terminal output. Run shoes with
+```sh
+$ lin64/shoes
+```
+You have Shoes! 
 
-### Get Source code
-What do we need? Ruby 2.1.5 - we want to compile it for Windows. The build process for Ruby will check for certain libraries and if they don't exist it will leave that feature out of the new Ruby.  For example Tk wouldn't make sense for Shoes whereas yaml is important for Shoes. You can find the source on the web. For convenience, I've put up copies [you can download](http://shoes.mvmanila.com/public/rubydeps/). You should download the *cfg.sh files to see what is needed even if you decide to get your source code from somewhere else. If you value your time, you will want to get the gdbm-1.8.3.patched.bin.tgz. I recommend you just grab it all because we know it works. 
+## Cross Compile Shoes for Windows
+This must be done on a Linux system (or Linux VM guest). In theory, Homebrew on OSX can do it but you'll be sorry if you go down that path. 
+This process is very similar to building Shoes **for Linux** except we need Windows cross compilers, a windows Ruby,  the 'dreaded dependencies' libraries, the pre-built gems and NSIS cross-installer. 
 
-You'll have to move the download files into the deps-src directory. Mine looks like:
-```
-ccoupe@d78:~/deps-src$ ls
-cjc-ffi-cfg.sh      cjc-yaml-cfg.sh             openssl-1.0.2.tar.gz
-cjc-gdbm-cfg.sh     gdbm-1.8.3.patched.bin.tgz  patch-gdbm-1.8.3
-cjc-iconv-cfg.sh    gdbm-1.8.3.tar.gz           ruby-2.1.5.tar.gz
-cjc-openssl-cfg.sh  libffi-3.0.9.tar.gz         yaml-0.1.4.tar.gz
-cjc-ruby-2.1.4.sh   libiconv-1.14.tar.gz
-```
-Now we have to unzip one, modify the cfg.sh , run it, and then make; make install. Ruby will be last. I'll show one example, ffi.
-```
-ccoupe@d78:~$ cd deps-src/
-ccoupe@d78:~/deps-src$ tar zxf libffi-3.0.9.tar.gz 
-ccoupe@d78:~/deps-src$ cd libffi-3.0.9/
-ccoupe@d78:~/deps-src/libffi-3.0.9$ vi ../cjc-ffi-cfg.sh
-``` 
-Of course you can use pico or any other text editor that you like (or tolerate). The script is pretty simple.
-```
-#! /bin/bash
-# copy this to the ruby dir or soft link it.
-# execute it instead of ./configure
-export CC=i686-w64-mingw32-gcc
-export CPPFLAGS="-I/srv/chroot/mingwgtk2/include"
-export LDFLAGS="-L/srv/chroot/mingwgtk2/lib"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host=i686-w64-mingw32 \
-  --prefix="/srv/chroot/mingwgtk2"
-```
-We need to set CPPFLAGS and LDFLAGS and we need to change that --prefix line to point to where things are. Do not fool with the --build and --host unless you know enough that you're not even reading this.
-It's important to use absolute paths. no .. or ~. 
+### cross compiler
+`sudo apt-get install gcc-mingw-w64` That's the debian/ubuntu name. 
 
-I modified to look like 
+### Windows ruby
+This can be a pain in the behind to build from source.  Fortunately you can download one and the dreaded deps.
+`https://shoes.mvmanila.com/public/shoesdeps/mingw-deps.tgz` It's a big file (109MB) so it's going take some time. Expand the tar ball. `tar xf mingw-deps.tgz` - that creates a mingw directory so `cd mingw` and `ls`
 ```
-#! /bin/bash
-# copy this to the ruby dir or soft link it.
-# execute it instead of ./configure
-export CC=i686-w64-mingw32-gcc
-export CPPFLAGS="-I/home/ccoupe/shoesdeps/mingw/include"
-export LDFLAGS="-L/home/ccoupe/shoesdeps/mingw/lib"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host=i686-w64-mingw32 \
-  --prefix="/home/ccoupe/shoesdeps/mingw"
-```
-
-Lets run the configure and see what happens.
-```
-ccoupe@d78:~/deps-src/libffi-3.0.9$ chmod +x ../cjc-ffi-cfg.sh 
-ccoupe@d78:~/deps-src/libffi-3.0.9$ ../cjc-ffi-cfg.sh 
-``` 
-There will be an error message if it fails and a long list of checks. Look for 
-`checking whether the C compiler works... yes`  That means build and host are setup properly.
-now its just a `make`. If it seems OK, try `make install`. Look for the line 
-```
-Libraries have been installed in:
-   /home/ccoupe/shoesdeps/mingw/lib
-```
-NOTE: any tests will fail (because we aren't running the test in Windows). Carry on. Do a check if your are unsure.
-```
-ls -ld /home/ccoupe/shoesdeps/mingw/lib/libffi*
-ls -ld /home/ccoupe/shoesdeps/mingw/bin/libffi-5.dll
+~/proj/mingw $ ls
+bin  etc  include  lib  libexec  man  README.txt  ruby234  share  ssl
 ```
 
-Now, we just repeat the process for all the other Ruby dependencies.  Except for Ruby.  Make sure you use the gdbm-patched.tgz and you should make clean in it before configuring.
+### Dependent libraries
+These are even harder to build from source and it takes a long time (days?) Use the pre-built setup above.
 
-You might notice that a lot of the *-cfg.sh are almost identical and you could write a master shell script to do them all. You could. I've seen it. Here's a secret. I've only had to do twice in once in a year and the second time was only for this tutorial. You just won't be reconfiguring often enough to get all systematic about it. 
-
-open-ssl uses Configure not configure. A fine example of why you want individual configure scripts. If you get open-ssl to compile and install it gets easier from here.
-
-### Lets build Ruby
-It's similar. untar, cd into ruby-2.1.5, edit ../cjc-ruby-2.1.4.sh (yes its not named with 2.1.5). Notice it installs into 
-`/home/ccoupe/shoesdeps/mingw/usr/local` - this gets sorted out in the Shoes rake files. Lets configure:
-`../cjc-ruby-2.1.4`
-and 
-`make`
-It's going to take some time. Watch for the configure phase to see if it picks up fiddle, gdbm, openssl, and psych which are our dependent libs ffi, gdbm, openssl and yaml. I had trouble with ffi on Debian 7.8 but Ubuntu 14.04 is fine. Shoes doesn't use fiddle/ffi so I'm going to move on, for tutorial purposes.
-`make install`
-
-You can't test it on Linux - don't waste your time with Wine.
-
-### Rubygems update
-
-## Shoes
-
-### Shoes dependencies
-We need to build libgif, libjpeg and sqlite3 dlls and install them into ? /home/ccoupe/shoesdeps/ming/! Download them [from my location](http://shoes.mvmanila.com/public/shoessrcdeps/) or whatever place you like. You'll notice the pattern, a tgz to expand, a shell script to do the configure, make, make install.   Sqlilte is different.  So, download them and move them from ~/Downloads to ~/deps-src
-
+### Windows Gems
 ```
-tar -jxf giflib-4.2.3.tar.bz2
-cd giflib-4.2.3/
-vi ../cross-gif.sh  # edit for your locations
- ../cross-gif.sh
-make
-make install
+~/proj $ wget https://shoes.mvmanila.com/public/gems/win7gems.tgz
+~/proj $ tar xf win7gems.tgz 
+~/proj $ ls
+lin64gems.tgz  mingw  mingw-deps.tgz  rb23  shoes3  win7gems.tgz
+~/proj $ ls rb23/built/
+lin64  win7
 ```
-Repeat for jpeg.
+Hmm. we want an xwin7. Easy. cd to rb23/built and `cp -R win7 xwin7` If you forget to do this, the build will fail early on try to copy something that doesn't exist. You'll notice it. 
+### 
+Lets craft a xwin7-custom.yaml to tell the build system where things are stored. cd into shoes3 and create a xwin7-custom.yaml with contents:
+```sh
+Deps: /home/ccoupe/proj/mingw
+Ruby: /home/ccoupe/proj//mingw/ruby234
+Gemloc: /home/ccoupe/proj/rb23
+Extloc: /home/ccoupe/proj/rb23
+Gems:
+InclGems:
+  - chipmunk-6.1.3.4
+  - sqlite3-1.3.13-x86-mingw32
+  - nokogiri-1.8.0-x86-mingw32
+  - mini_portile2-2.2.0
+  - byebug-9.0.6 
+  - rb-readline-0.5.4
+  - win32-shortcut-0.3.0
+  - ffi-1.9.18-x86-mingw32
+  # picky needs:
+  - activesupport-5.1.2
+  - concurrent-ruby-1.0.5
+  - i18n-0.8.6
+  - multi_json-1.12.1
+  - picky-4.31.3
+  - rack_fast_escape-2009.06.24
+  - thread_safe-0.3.6
+  - tzinfo-1.2.3
+  - url_escape-2009.06.24
+  - yajl-ruby-1.3.0
+  # typhoeus
+  - ethon-0.10.1
+  - typhoeus-1.1.2
+  # because
+  #- bloopsaphone-0.4
+MS-Theme: true 
+Debug: false 
+Deprecations: true 
+```
+Of course, Deps:, Ruby: Gemloc: and Extloc: should point to where you stored things.  Remember, we're going to do the build with our linux ruby (in /usr/local) and the cross compilers and then we're going to _copy_ from the deps, windows ruby, and gems specified in the xwin7-custom.yaml. Lets try it. Make sure the previous build is removed (clobber) setup the build
+```sh
+$ rake clobber
+$ rake linux:setup:xwin7
+$ rake
 
-Untar the sqlite3-min.tgz and cd into sqlite3. You'll notice there is no source to build. The zip inside is from the sqlite website - the latest binary download for Windows. I've already expanded it. We just just need to copy the .dll to bin an the *.h to include.
-```
-cp sqlite3.dll /home/ccoupe/shoesdeps/mingw/bin/
-cp *.h /home/ccoupe/shoesdeps/mingw/include/
-```
-
-## Shoes
-Now that we have all the dependencies in /home/ccoupe/shoesdeps/mingw we are ready to build Shoes. Let cd into that shoes3 directory.
-`rake -T` will list all we can do. We want
-`rake linux:setup:mingw32`
-
-That tells the Rakefile what we want build for and what set of subsidiary set of rake files with be used for build, clean, stub, and package tasks.  We have to edit the make/xmingw32/env.rb to it where those dependencies are are. Find the line that sets CHROOT if it's for 'gtk2' (it is).
-```
-if ENV['GTK'] == "gtk+-2.0"
-  CHROOT = "/srv/chroot/mingwgtk2"
-```
-change that CHROOT to point to "/home/ccoupe/shoesdeps/mingw" or where ever you have them.
-Just one more change. A few lines below we have
-`EXT_RUBY = "/srv/chroot/mingwgtk2/usr/local"`
-set that to "/home/ccoupe/shoesdeps/mingw/usr/local"
-
-If there were no mistakes then a simple
-`rake` will build Shoes.
