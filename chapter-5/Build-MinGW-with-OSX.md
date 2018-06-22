@@ -1,4 +1,4 @@
-I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail. Do Not blindly copy and paste these instructions. 
+I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail. Do Not blindly copy and paste these instructions. The top view is to create a linux guest vm, get the VM and networking up. Build Ruby, build Shoes, package Shoes with an installer. There are lots of options and there are notes at the end you might consider.
 
 ## Install Mint 18.3 Xfce 64 in VM
    Mint is a Ubuntu Xenial based distro because I like apt-get and synaptic and Xfce because I don't like Unity or Gnome desktops. 
@@ -373,3 +373,15 @@ $ scons -h
 $ scons SKIPSTUBS=all SKIPPLUGINS=all SKIPUTILS=all SKIPMISC=all NSIS_CONFIG_CONST_DATA=no UNICODE=yes PREFIX=/home/ccoupe/proj/nsis/nsis-2.46 install-compiler
 ```
 That "should work" -- it doesn't. 
+
+## Notes
+1. Yes you can use RVM to install the ruby used to build the xwin7 target. It's not a lot easier or faster because you have to figure out how to pass the `-C --enable-shared --enable-load-relative --no-doc` flags. 
+
+2. Someone should figure out how to really build nsis-2.45-unicode.
+
+3. Could the osx host also be the nfs server? Yes. Could the xwin7 build be done with OSX/clang - probably but only the very brave would attempt to get homebrew working well for that. You'd need to fix the Rake files for and osx:setup:xwin7 target, the least of the problems. 
+
+4. Qt has a Windows install maker. It works and there's some code in the rake files to use it. It only runs on Windows which is just too annoying. 
+
+4. Someone should figure out how to build NSIS-3.x and fix Shoes to use it.
+
