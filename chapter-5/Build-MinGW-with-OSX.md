@@ -1,9 +1,10 @@
-I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail 
+I'm using OracleBox on a Mac Mini but you could do in anything that has a VM capability. I'm not going to discuss how to set up the VM in any detail. Do Not blindly copy and paste these instructions. 
+
 ## Install Mint 18.3 Xfce 64 in VM
-   It's an Ubuntu Xenial based distro because I like apt-get and synaptic and Xfce because I don't like Unity or Gnome desktops. 
+   Mint is a Ubuntu Xenial based distro because I like apt-get and synaptic and Xfce because I don't like Unity or Gnome desktops. 
 1. Install Guest Additions
 2. reboot
-## Install updates and synaptic if your like it. 
+## Install system updates (patches) and install synaptic, if you needed it. 
 1. software updater
 2. reboot
 ## install packages
