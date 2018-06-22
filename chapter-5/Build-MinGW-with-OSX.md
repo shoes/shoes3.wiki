@@ -250,7 +250,7 @@ bin  etc  include  lib  libexec  man  README.txt  ruby234  share  ssl
 ```
 
 ### Dependent libraries
-These are even harder to build from source and it takes a long time (days?) Use the pre-built setup above.
+These are even harder to build from source and it takes a long time (days?) Use the pre-built setup above. Sadly, you have do some cleanup/prep on the pkgconfig files in a few minutes.
 
 ### Windows Gems
 ```
@@ -299,9 +299,53 @@ MS-Theme: true
 Debug: false 
 Deprecations: true 
 ```
-Of course, Deps:, Ruby: Gemloc: and Extloc: should point to where you stored things.  Remember, we're going to do the build with our linux ruby (in /usr/local) and the cross compilers and then we're going to _copy_ from the deps, windows ruby, and gems specified in the xwin7-custom.yaml. Lets try it. Make sure the previous build is removed (clobber) setup the build
+Of course, Deps:, Ruby: Gemloc: and Extloc: should point to where you stored things.  
+
+We have to cleanup/fix the pkgconfig .pc files for some hardcoded dependencies. Cd into the Deps:lib/. 
+`cd /home/ccoupe/proj/mingw/lib` and make a backup of the pkgconfig directory. `tar cf pkgconfig.tar pkgconfig` We're going to run a sed script to change those files. The backup is there in case we make a mistake. 
+```sh
+sed -i s@/home/ccoupe/Projects/shoesdeps@/home/ccoupe/proj@ *.pc
+```
+That command replaces `home/ccoupe/Projects/shoesdeps` with /home/ccoupe/proj`. You want to put your Deps: location in the second part. We are not done fixing things. Ruby has .pc file that needs correcting. `cd /home/ccoupe/proj/mingw/ruby234/lib/pkgconfig` and run the same sed command (that you modified with the correct directory path)
+```sh
+sed -i s@/home/ccoupe/Projects/shoesdeps@/home/ccoupe/proj@ *.pc
+```
+Failure to fix this will results in fatal errors compiling - files not found kinds of errors. Don't panic - you made that backup, right? Lets try some compiling.
+
+Remember, we're going to do the build with our linux ruby (in /usr/local) and the cross compilers and then we're going to _copy_ from the deps, windows ruby, and gems specified in the xwin7-custom.yaml. Lets try it. Make sure the previous build is removed (clobber) setup the build
 ```sh
 $ rake clobber
 $ rake linux:setup:xwin7
+mkdir -p xwin7
+Deps: /home/ccoupe/proj/mingw
+Cross compile for Windows MingW32
+echo 'TGT_ARCH=xwin7' >build_target
 $ rake
+....
+....
+....
+i686-w64-mingw32-windres -I. shoes/appwin32.rc xwin7/tmp/appwin32.o
+i686-w64-mingw32-gcc -o xwin7/shoes.exe xwin7/tmp/main.o xwin7/tmp/appwin32.o -Lxwin7 -lshoes -mwindows   -L/home/ccoupe/proj/mingw/bin -lgif-7 -ljpeg -llibrsvg-2 -llibffi -Wl,-export-all-symbols -L/home/ccoupe/proj/mingw/ruby234/lib -lmsvcrt-ruby230  -L/home/ccoupe/proj/mingw/lib -lcairo -L/home/ccoupe/proj/mingw/lib -lpango-1.0 -lm -lgobject-2.0 -lglib-2.0 -lintl  -lgtk-3 -lgdk-3 -lfontconfig-1 -lpangocairo-1.0
+strip -x xwin7/shoes.exe
+i686-w64-mingw32-gcc -o xwin7/cshoes.exe xwin7/tmp/main.o xwin7/tmp/appwin32.o -Lxwin7 -lshoes  -L/home/ccoupe/proj/mingw/bin -lgif-7 -ljpeg -llibrsvg-2 -llibffi -Wl,-export-all-symbols -L/home/ccoupe/proj/mingw/ruby234/lib -lmsvcrt-ruby230  -L/home/ccoupe/proj/mingw/lib -lcairo -L/home/ccoupe/proj/mingw/lib -lpango-1.0 -lm -lgobject-2.0 -lglib-2.0 -lintl   -lgtk-3 -lgdk-3 -lfontconfig-1 -lpangocairo-1.0
+strip -x xwin7/cshoes.exe
+$
+```
 
+Shoes is in xwin7/shoes.exe. If ~/proj was mapped as a network drive In Windows, it should run. The rest of use need to create and installer that bundles up xwin7/* into Shoes-3.3.7-gtk3-32.exe. That would be the NSIS installer.
+
+## NSIS Installer
+Debian have an nsis package you can apt-get install. Do you know if it has the unicode and large strings patches? Me neither (It appears that 'no' is the answer) What I do know is you can screw up a users system, majorly if your installer does not have those patches. I do mean major screw up. They will not be pleased. 
+
+Download the source [from here](https://code.google.com/archive/p/unsis/downloads). [I picked nsis-2.46.unicode-src.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/unsis/nsis-2.46.5-Unicode-src.zip) Oddly, or maybe not, its needs a fix or two - Scons vs SCons. We also have to get a zlib.dll 
+
+```sh
+$ mkdir nsis
+$ mv ~/Downloads/nsis-2.46.5-Unicode-src.zip nsis
+$ cd nsis
+$ unzip  nsis-2.46.5-Unicode-src.zip
+$ sudo apt-get install scons
+$ chmod +755 *
+$ mv Scons SCons
+$ scons -h
+```
