@@ -337,7 +337,28 @@ Shoes is in xwin7/shoes.exe. If ~/proj was mapped as a network drive In Windows,
 ## NSIS Installer
 Debian have an nsis package you can apt-get install. Do you know if it has the unicode and large strings patches? Me neither (It appears that 'no' is the answer) What I do know is you can screw up a users system, majorly if your installer does not have those patches. I do mean major screw up. They will not be pleased. 
 
-Download the source [from here](https://code.google.com/archive/p/unsis/downloads). [I picked nsis-2.46.unicode-src.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/unsis/nsis-2.46.5-Unicode-src.zip) Oddly, or maybe not, its needs a fix or two - Scons vs SCons. We also have to get a zlib.dll 
+
+### Download
+  As of 2018-Jun-21, I can't build nsis on linux. We can copy a working copy and stitch together (debian 64 only)
+```sh
+$ wget https://shoes.mvmanila.com/public/shoesdeps/nsis/makensis.gz
+$ wget https://shoes.mvmanila.com/public/shoesdeps/nsis/usr-share-nsis.tgz
+```
+```sh
+$ sudo -s
+[sudo] password for ccoupe: 
+mintvm proj # gunzip makensis.gz
+mintvm proj # chmod +x makensis
+mintvm proj # cp makensis /usr/local/bin
+mintvm proj # cp usr-share-nsis.tgz /usr/share/
+mintvm proj # cd /usr/share/
+mintvm share # tar zxf usr-share-nsis.tgz
+```
+Go back to the shoes3 directory with the built Shows for windows in xwin7/ and do
+'rake package` and makensis is run (it takes a while to compress things). When finished you should have 20+MB shoes-3.3.x-gtk3-32.exe in the pkg/ directory. Copy that to your windows system or download site.
+ 
+### Build NSIS from source
+Download the source [from here](https://code.google.com/archive/p/unsis/downloads). [I picked nsis-2.46.unicode-src.zip](https://storage.googleapis.com/google-code-archive-downloads/v2/code.google.com/unsis/nsis-2.46.5-Unicode-src.zip) Oddly, or maybe not, it needs a fix or two - Scons vs SCons. 
 
 ```sh
 $ mkdir nsis
@@ -348,4 +369,6 @@ $ sudo apt-get install scons
 $ chmod +755 *
 $ mv Scons SCons
 $ scons -h
+$ scons SKIPSTUBS=all SKIPPLUGINS=all SKIPUTILS=all SKIPMISC=all NSIS_CONFIG_CONST_DATA=no UNICODE=yes PREFIX=/home/ccoupe/proj/nsis/nsis-2.46 install-compiler
 ```
+That "should work" -- it doesn't. 
