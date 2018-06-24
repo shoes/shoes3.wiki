@@ -374,8 +374,18 @@ $ scons SKIPSTUBS=all SKIPPLUGINS=all SKIPUTILS=all SKIPMISC=all NSIS_CONFIG_CON
 ```
 That "should work" -- it doesn't. 
 
+[Update] Cool! 
+https://gist.github.com/artynet/ccb10628e04492b676ed4fb97fbf6850
+https://gist.github.com/artynet/188bb34cfc94acdb554d283a3502770a
+
+Those instructions still fail for 2.46 with unicode patch but they do work
+for 3.03 which is very recent release. Time to move past 2.46?
+
 ## Notes
-1. Yes you can use RVM to install the ruby used to build the xwin7 target. It's not a lot easier or faster because you have to figure out how to pass the `-C --enable-shared --enable-load-relative --no-doc` flags. 
+1. Yes you can use RVM to install the ruby used to build the xwin7 target. It is a Really Good Idea to build
+the ruby you want inside Shoes. - that way you control whats in it. RVM to run rake, your own for the build (the custom-yaml Ruby points to the /usr/local one, not the RVM on)
+ 
+RVM: you have to figure out how to pass the `-C --enable-shared --enable-load-relative --no-doc` flags which almost always means 'do it again' and you have to dink with the .bashrc/.bash_profile fiends. 
 
 2. Someone should figure out how to really build nsis-2.45-unicode.
 
@@ -384,4 +394,5 @@ That "should work" -- it doesn't.
 4. Qt has a Windows install maker. It works and there's some code in the rake files to use it. It only runs on Windows which is just too annoying. 
 
 4. Someone should figure out how to build NSIS-3.x and fix Shoes to use it.
+It builds. Now what?
 
