@@ -394,5 +394,8 @@ RVM: you have to figure out how to pass the `-C --enable-shared --enable-load-re
 4. Qt has a Windows install maker. It works and there's some code in the rake files to use it. It only runs on Windows which is just too annoying. 
 
 4. Someone should figure out how to build NSIS-3.x and fix Shoes to use it.
-It builds. Now what?
+It builds. It works with existing nsis scripts in Shoes. 
+```
+scons PREFIX=/home/ccoupe/Projects/nsis/nsis3 ZLIB_W32=/home/ccoupe/Projects/nsis/Zlib-1.2.11-win32-x86 VERSION=3.03 UNICODE=yes NSIS_MAX_STRLEN=8192 install
 
+```
