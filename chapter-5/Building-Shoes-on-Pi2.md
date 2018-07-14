@@ -1,74 +1,175 @@
-This was almost too easy
+The pi is just a Linux box. It's **a bit slow** for big compiles but it's just Linux. In this case, its Raspbian (Stretch) from June 2018.  Things like package names and library names do change and you have to find them if and when these instructions fail. I have a Pi3B that boots off of a USB SSD so its about as fast as I can buy.
 
-My new Raspberry Pi 2, using Raspbian already has ruby 1.9.3 and git installed. Gcc is Debian 4.6.3-14+rpi1. 
+Overview
+1. Get RVM working
+2. Build another Ruby
+3. Shoes source and gems
+4. Build Shoes
 
-I mounted the Shoes directory with NFS but it you want to download it from git
-* `git clone https://github.com/Shoes3/shoes3.git`
-* `cd shoes3`
-
-While 1.9.3 is usable with Shoes3.2, it doesn't have rake. Might as well install rvm and Ruby 2.1.5 and a recent Rubygems version. 
-
-Rvm 
-`gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3`
-`\curl -sSL https://get.rvm.io | bash -s stable`
-
-logout and log back in and make sure ~/.rvm is in your PATH. Then do
-`rvm install 2.1.5 -C --enable-load-relative`
-which will trundle off and download some ruby dependencies before starting the build. 
-
- > Installing required packages: gawk, libreadline6-dev, libssl-dev, libyaml-dev, libsqlite3-dev, sqlite3, autoconf, libgdbm-dev, libncurses5-dev, automake, libtool, bison, libffi-dev
-
-Thank you RVM!
-
-It will then proceed to downloading the ruby source, configure it (a slow process), compiling it (slower process). That was plenty of time to get another terminal open and install the Shoes dependencies at the same time.
-`sudo apt-get install libgtk-3-dev libgif4-dev libjpeg8-dev`
-When they both finish I can build Loose Shoes. Just cd into the Shoes source directory
-and 'rake'. That's it. `./dist/shoes` and it its running.
-
-## Shoes you can distribute
-The above instruction builds a Loose Shoes which you can't distribute. Building a **Tight** Shoes is a little more
-work. For Shoes 3.3.0 I chose to stop cross compiling (a pi2 is about the same speed as as the qemu arm chroot but uses an older debian wheezy with a pretty old gcc cross compiler)
-
-Two (long) steps. Build ruby and gems. Build Shoes. 
-### Build ruby
-
-Note: the package names vary between distribution and versions so you have to figure that. Add libcroco3-dev and librsvg2-dev (which drags in libxml2-dev)
-
-This particular sd card has raspbian 4.1.7-v7+ (debian jessie) and doesn't have rvm but it does have ruby 2.1.5p273 in /usr/bin. You'll need it to build Ruby from source. I want the 2.1.8 ruby in /usr/local/bin and /usr/local/bin and I want to set some options so I download ruby-2.1.8.tar.gz, expanded it, cd into ruby-2.1.8 and run this script
+## Get RVM working
+I like RVM - it's smart and it installs Ruby dependencies and that alone is worth the effort to install RVM.
+```txt
+gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
+\curl -sSL https://get.rvm.io | bash -s stable
 ```
+Logout and log back in and make sure ~/.rvm is in your PATH. Modify .bashrc and .bash_profile if needed.
+Now we install an RVM ruby, our way.
+```
+$ rvm install 2.3.7  -C --enable-load-relative --enable-shared
+Updating system...
+Installing required packages: gawk, autoconf, automake, bison, libffi-dev, libgdbm-dev, libncurses5-dev, libsqlite3-dev, libtool, libyaml-dev, sqlite3, libgmp-dev, libreadline-dev, libssl1.0-dev
+Requirements installation successful.
+Installing Ruby from source to: /home/pi/.rvm/rubies/ruby-2.3.7, this may take a while depending on your cpu(s)...
+ruby-2.3.7 - #downloading ruby-2.3.7, this may take a while depending on your connection...
+
+     a long time later ...
+
+ruby-2.3.7 - #making binaries executable..
+ruby-2.3.7 - #downloading rubygems-2.7.7
+  % Total    % Received % Xferd  Average Speed   Time    Time     Time  Current
+                                 Dload  Upload   Total   Spent    Left  Speed
+100  894k  100  894k    0     0  1416k      0 --:--:-- --:--:-- --:--:-- 1415k
+No checksum for downloaded archive, recording checksum in user configuration.
+ruby-2.3.7 - #extracting rubygems-2.7.7....................................................................................................................................................................................................................................
+ruby-2.3.7 - #removing old rubygems........
+ruby-2.3.7 - #installing rubygems-2.7.7................................
+ruby-2.3.7 - #gemset created /home/pi/.rvm/gems/ruby-2.3.7@global
+ruby-2.3.7 - #importing gemset /home/pi/.rvm/gemsets/global.gems...................................................
+ruby-2.3.7 - #generating global wrappers.......
+ruby-2.3.7 - #gemset created /home/pi/.rvm/gems/ruby-2.3.7
+ruby-2.3.7 - #importing gemsetfile /home/pi/.rvm/gemsets/default.gems evaluated to empty gem list
+ruby-2.3.7 - #generating default wrappers.......
+ruby-2.3.7 - #adjusting #shebangs for (gem irb erb ri rdoc testrb rake).
+Install of ruby-2.3.7 - #complete 
+Ruby was built without documentation, to build it run: rvm docs generate-ri
+```
+## Build our Ruby
+
+The way Shoes is built for distribution, strongly suggests (aka requires) that you use a second ruby for Shoes. Yes, it is slow to build Ruby on the Pi. But, it's not hard. We need a place to store the new ruby and a place for the source code. I used ~/shoesdeps/pi3 and ~/shoesdeps/src
+Download [Ruby 2.3.7](https://www.ruby-lang.org/en/downloads/)ruby 2.3.7 (not one of the 2.4 or 2.5 - Shoes can't use them). Move the tar ball into  that `src' and untar it. Get the latest [rubygems](https://rubygems.org/pages/download) too.  You should have:
+```txt
+pi@pi3:~ $ ls -l shoesdeps/src
+total 18368
+-rwxr-xr-x  1 pi pi      197 Jul  6 00:48 pi3-ruby.sh
+drwxr-xr-x 26 pi pi    12288 Jul  6 02:49 ruby-2.3.7
+-rw-r--r--  1 pi pi 17859100 Jul  6 01:20 ruby-2.3.7.tar.gz
+drwxr-xr-x  8 pi pi     4096 May 17 19:18 rubygems-2.7.7
+-rw-r--r--  1 pi pi   915847 Jul  6 01:22 rubygems-2.7.7.tgz
+```
+The contents of pi3-ruby.sh is:
+```txt
 #! /bin/bash
-# copy this to the ruby dir or soft link it.
-# execute it instead of ./configure
-export dest="/usr/local"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
+export dest=~/shoesdeps/pi3
 ./configure \
   --enable-shared \
   --enable-load-relative \
   --disable-install-doc \
   --without-tk --without-tcllib --without-tcltk \
-  --prefix="${dest}"
+  --prefix=${dest}
 ```
-then `make` and `sudo make install` if everything is configured properly in the ruby build. It will take you one or two times and each make can take quite some time - I'm using a class 10 SDHC chip for the raspbian and an external usb to hold the files. Still takes a long time.
+cd into ruby-2.3.7 and do `../pi3-ruby.sh` - that runs the configure step for ruby. It takes a while. Now do `make` and after a very long while, `make install`  That puts the new ruby in ~/shoesdeps/pi3
+```txt
+pi@pi3:~ $ ls shoesdeps/pi3
+bin  include  lib  share
+```
+Gems are a bit trickier. cd into shoesdeps/src/rubygems-2.7.7 (or the version you downloaded). We're going to use our new ruby to update its gem version. 
+```txt
+~/shoesdeps/pi3/bin/ruby setup.rb --no-rdoc --no-ri
+```
+You just tested the new ruby! --help works too ;-)
 
-We don't **have** to update bash files to include /usr/local/bin in the $PATH but it's in my PATH. 
-```
-$ /usr/local/bin/ruby -v
-ruby 2.1.8p440 (2015-12-16 revision 53160) [armv7l-linux-eabihf]
-```
-Not the most complete test but it's good enough for now. Now we need to update /usr/local/bin/gem which is horribly out of date. Before we do that, lets make sure we don't build gem doc (they'll end up bloating Shoes with stuff the user can't get to).  Since gems are user local in this case, we can create ~/.gemrc and add this line:
-```
-gem: --no-document # skip installation of all documentation.
-```
+## Get Shoes source and gems
+Now we need a place for Shoes and the Gems that Shoes needs. I do this in ~/Projects/shoes3 and ~/Projects/gems/rb23. Note that rb23 is for gems compiled with and for ruby 2.3.x. One could image there is a rb22 in there from older versions of Shoes. 
 
-Update the gems and hope for the best with no-doc since it's a sudo operation.
+### Git clone
+```txt
+git clone https://github.com/shoes/shoes3.git
 ```
-sudo gem update --system 
+### NFS mount
+I mount the ~/Projects directory with NFS which is some additional work and has cautions. Obviously you need and NFS server that exports that directory. 
+```txt
+$ sudo apt-get install nfs-common -y
+$ sudo mount -t nfs 192.168.1.2:/Projects Projects
 ```
-Well that didn't work as well a I wanted. It installed gem docs for working with gems. Rubygems ersion 2.5.1 - we'll just have to proceed on.
+Works for me - you would use your IP number and names. For the long term, we need to modify /etc/fstab to mount the NSF directory at boot time. This requires systemd on my version of raspbian. At the end of /etc/fstab I have these two lines.
+```txt
+# nfs mount
+192.168.1.2:/Projects /home/pi/Projects nfs     noauto,x-systemd.automount,noatime,nolock,bg,nfsvers=4,intr,tcp,actimeo=1800    0       0
+```
+That x-systemd.automount parameter is important. 
 
-We need to install the Shoes gems with that new ruby. Nokogiri is the most annoying, so we will do that first. Note that will may play sneaky games with gems after we build them.
+### Build Gems
+There are many options when dealing with Gems included with Shoes. The very easiest is to get them from someone who has done the work already. Pick [rpigems.tgz](https://shoes.mvmanila.com/public/gems/), move it to ~/Projects/gems/ and untar it. 
+
+The harder way is to use our ruby to install and build them and then extract them into the ~Projects/gems/rb23 space That is documented later
+
+### Build Shoes. 
+cd into shoes3 and create a rpi-custom.yaml file. That file tells rake where you put all the bits and pieces. Mine looks like:
+```txt
+Ruby: /home/pi/shoesdeps/pi3 
+Deps: 
+Gemloc: /home/pi/Projects/gems/rb23
+Extloc: /home/pi/Projects/gems/rb23
+Gems:
+InclGems:
+  - chipmunk-6.1.3.4
+  - sqlite3-1.3.13
+  - nokogiri-1.8.0
+  - mini_portile2-2.2.0
+  - byebug-9.0.6
+  - rb-readline-0.5.4
+  - ffi-1.9.18
+  # picky needs:
+  - activesupport-5.1.2
+  - concurrent-ruby-1.0.5
+  - i18n-0.8.6
+  - multi_json-1.12.1
+  - picky-4.31.3
+  - rack_fast_escape-2009.06.24
+  - thread_safe-0.3.6
+  - tzinfo-1.2.3
+  - url_escape-2009.06.24
+  - yajl-ruby-1.3.0
+  # typhoeus
+  - ethon-0.10.1
+  - typhoeus-1.1.2
+Debug: false 
+Deprecations: true 
 ```
+Note that those gem names include a version number. You will get errors if the yaml doesn't match your gems. Don't worry, it will tell you it can't find it. 
+```
+$ rake -T
+$ rake linux:setup:rpi
+$ rake
+```
+### Gems the hard way. 
+
+Basically we use Ruby to install gems, then we copy the gems. Then we tell Ruby to un-install them. This tedious on any system but the pi more tedious. Decide which Ruby. I like to use the RVM ruby for this because it's less likely to cause a problem with the ruby in ~/shoesdeps/pi3  Its possible that your $PATH is not setup correctly by RVM - mine isn't. 
+
+Try a simple gem first, chipmunk and lets see where things are installed. 
+```
+$ ~/.rvm/rubies/ruby-2.3.7/bin/gem install chipmunk --no-doc
+Fetching: chipmunk-6.1.3.4.gem (100%)
+ERROR:  While executing gem ... (Gem::FilePermissionError)
+    You don't have write permissions for the /var/lib/gems/2.3.0 directory.
+```
+Hmmm. sudo is a pain for what we need to do. Doesn't work either - Raspbian has the header files in the wrong place or didn't include them. We can use our Ruby. 
+```
+pi@pi3:~ $ ~/shoesdeps/pi3/bin/gem install chipmunk --no-doc
+Fetching: chipmunk-6.1.3.4.gem (100%)
+Building native extensions. This could take a while...
+Successfully installed chipmunk-6.1.3.4
+1 gem installed
+```
+That works - and compiling is still slow on the pi. Do not forget the --no-doc unless you really like slow. Repeat for the other gems - some will drag in the dependent gems. Write down all the version numbers because they may be different. `~/shoesdeps/pi3/bin/gem list -l` can help. Repeat for sqlite3, nokogiri, rb-readline, byebug, 
+
+
+ Since this version of Raspbian ships with ruby 2.3.3 that's close enough. Lets use that.
+
+
+
+First you want a symbolic link 
+
 sudo gem install nokogiri
 ```
 Version 1.6.7.1. It takes a lot of time to build from source on any system and even longer on a pi2 - unfortunately it's tied to the libxml2 version it was built with and it install the damn docs.
