@@ -204,9 +204,9 @@ nokogiri      nokogiri-1.8.4             x
               mini_portile2-2.3.0        x
 rb-readline   rb-readline-0.0.5          x
 byebug        byebug-10.0.2              x
+ffi           ffi-1.9.25                 x
 yajl-ruby     yajl-ruby-1.4.0            x
 ethon         ethon-0.11.0               x
-              ffi-1.9.25                 x
 typhoeus      typhoeus-1.3.0             x
 picky         picky-4.31.3               x
               concurrent-ruby-1.0.5      x
