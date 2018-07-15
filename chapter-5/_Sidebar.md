@@ -17,3 +17,4 @@ In This Section:
 * [[OSX 10.6 Dependencies]]
 * [[Caution Using brew 10.6]]
 * [[Build-MinGW-with-OSX]]
+* [[NSIS Installer for Windows]]
