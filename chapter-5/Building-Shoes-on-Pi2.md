@@ -12,7 +12,9 @@ I like RVM - it's smart and it installs Ruby dependencies and that alone is wort
 gpg --keyserver hkp://keys.gnupg.net --recv-keys 409B6B1796C275462A1703113804BB82D39DC0E3
 \curl -sSL https://get.rvm.io | bash -s stable
 ```
-Logout and log back in and make sure ~/.rvm is in your PATH. Modify .bashrc and .bash_profile if needed.
+Logout and log back in and make sure ~/.rvm is in your PATH. Modify .bashrc and .bash_profile if needed. NOTE:
+rvm did not set my $PATH correctly and I'm very reluctant to change the user 'pi' bash setup. 
+
 Now we install an RVM ruby, our way.
 ```
 $ rvm install 2.3.7  -C --enable-load-relative --enable-shared
@@ -103,6 +105,11 @@ There are many options when dealing with Gems included with Shoes. The very easi
 
 The harder way is to use our ruby to install and build them and then extract them into the ~Projects/gems/rb23 space That is documented later
 
+### Get Shoes libraries
+```txt
+sudo apt-get install makeself libgtk-3-dev libyaml-dev librsvg2-dev libjpeg-dev libgif-dev
+```
+
 ### Build Shoes. 
 cd into shoes3 and create a rpi-custom.yaml file. That file tells rake where you put all the bits and pieces. Mine looks like:
 ```txt
@@ -136,15 +143,40 @@ InclGems:
 Debug: false 
 Deprecations: true 
 ```
-Note that those gem names include a version number. You will get errors if the yaml doesn't match your gems. Don't worry, it will tell you it can't find it. 
+Note that those gem names include a version number. You will get errors if the yaml doesn't match your gems. Don't worry, it will tell you if it cant find it. 
+
+There is a useful option to the rakefiles: If you set an environment variable `export NFS_ALTP=/home/pi/build/` the the compiled output goes there. This is handy when writing to NFS or CIFS is slow.  I use it on the pi. The trailing slash is important. 
 ```
+export NFS_ALTP=/home/pi/build/
 $ rake -T
 $ rake linux:setup:rpi
 $ rake
 ```
+That final rake is going to copy the gems and ruby, compile a bunch of source code and link it. If there are no fatal errors the end will look similar to this.
+```txt
+new_link: arg=/home/pi/build/rpi/shoes
+gcc -o /home/pi/build/rpi/shoes-bin /home/pi/build/rpi/tmp/main.o  -L/home/pi/build/rpi -lshoes -L/home/pi/build/rpi  -lgif -ljpeg -lyaml  -rdynamic -Wl,-export-dynamic -L/home/pi/shoesdeps/pi3/lib -lruby -L/usr/lib/arm-linux-gnueabihf -lrt -ldl -lcrypt -lm  -lcairo -lpango-1.0 -lgobject-2.0 -lglib-2.0  /usr/lib/arm-linux-gnueabihf/librsvg-2.so
+echo 'cd "$OLDPWD"
+LD_LIBRARY_PATH=$APPPATH $APPPATH/shoes-bin "$@"' >> /home/pi/build/rpi/shoes
+echo 'cd "$OLDPWD"
+LD_LIBRARY_PATH=$APPPATH gdb $APPPATH/shoes-bin "$@"' >> /home/pi/build/rpi/debug
+pi@pi3:~/Projects/shoes3 $ 
+```
+Notice where the ouput is - /home/pi/build/rpi/shoes because I used the NFS_ALTP trick. That's how to run your Shoes.
+
+If you wanted (try it) package up Shoes `rake package` and after a lot of output you'll get something like
+```txt
+ $ ls -lh ~/build/pkg/
+drwxr-xr-x 6 pi pi 4.0K Jul 14 21:10 shoes-3.3.7-gtk3-armhf
+-rwxr-xr-x 1 pi pi  13M Jul 14 21:10 shoes-3.3.7-gtk3-armhf.install
+```
+You could install that just like a downloaded Shoes. 
+
+If you want or need to modify one of the code in Shoes (c or .rb) then make your change and do 'rake' again. It will figure out what files need compiling again. If you want to recompile everything then 'rake clean'. If you want to really start over 'rake clobber' followed by 'rake linux:setup:rpi`
+
 ### Gems the hard way. 
 
-Basically we use Ruby to install gems, then we copy the gems. Then we tell Ruby to un-install them. This tedious on any system but the pi more tedious. Decide which Ruby. I like to use the RVM ruby for this because it's less likely to cause a problem with the ruby in ~/shoesdeps/pi3  Its possible that your $PATH is not setup correctly by RVM - mine isn't. 
+Basically we use Ruby to install gems, then we copy the gems. Then we tell Ruby to un-install them. This is tedious on any system but the pi is more tedious. Decide which Ruby to use. I like to use the RVM ruby for this step because it's less likely for a mistake to cause a problem with the ruby in ~/shoesdeps/pi3  Its possible that your $PATH is not setup correctly by RVM - mine isn't. 
 
 Try a simple gem first, chipmunk and lets see where things are installed. 
 ```
@@ -161,54 +193,37 @@ Building native extensions. This could take a while...
 Successfully installed chipmunk-6.1.3.4
 1 gem installed
 ```
-That works - and compiling is still slow on the pi. Do not forget the --no-doc unless you really like slow. Repeat for the other gems - some will drag in the dependent gems. Write down all the version numbers because they may be different. `~/shoesdeps/pi3/bin/gem list -l` can help. Repeat for sqlite3, nokogiri, rb-readline, byebug, 
+That works - and compiling is still slow on the pi. Do not forget the --no-doc unless you really like slow. Repeat for the other gems - some will drag in the dependent gems. Write down all the version numbers because they will be different. Repeat for sqlite3, nokogiri, rb-readline, byebug, ffi, yajl-ruby, ethon, typhoeus and picky.
 
-
- Since this version of Raspbian ships with ruby 2.3.3 that's close enough. Lets use that.
-
-
-
-First you want a symbolic link 
-
-sudo gem install nokogiri
+May I recommend you create a worksheet?
+```txt
+gem name      full name                install      copy    remove
+chipmunk      chipmunk-6.1.34            x
+sqlite3       sqlite3-1.3.13             x
+nokogiri      nokogiri-1.8.4             x
+              mini_portile2-2.3.0        x
+rb-readline   rb-readline-0.0.5          x
+byebug        byebug-10.0.2              x
+yajl-ruby     yajl-ruby-1.4.0            x
+ethon         ethon-0.11.0               x
+              ffi-1.9.25                 x
+typhoeus      typhoeus-1.3.0             x
+picky         picky-4.31.3               x
+              concurrent-ruby-1.0.5      x
+              i18n-1.0.1                 x
+              thread_safe-0.3.6          x
+              tzinfo-1.2.5               x
+              activesupport-5.2.0        x
+              multi_json-1.13.1          x
+              url_escape-2009.06.24      x
+              rack_fast_escape-2009.06.24 x
 ```
-Version 1.6.7.1. It takes a lot of time to build from source on any system and even longer on a pi2 - unfortunately it's tied to the libxml2 version it was built with and it install the damn docs.
+Verify your gems are installed in the Ruby you used. `$ ~/shoesdeps/pi3/bin/gem list -l` and that you can get there. `$ ls ~/shoesdeps/pi3/lib/ruby/gems/2.3.0/specifications/` 
 
-Turns out the gemrc should be /usr/local/etc/ and look like this
---- 
-:sources: 
-- http://gems.rubyforge.org/
-- http://gems.github.com
-:benchmark: false
-:update_sources: true
-:bulk_threshold: 1000
-:backtrace: false
-:verbose: true
-gem: --no-document
-```
-So we need to undo some things. Uninstall nokogiri and any other gem we installed by hand. Then we blow away /usr/local/lib/ruby and /usr/local/bin/ruby.  repeat the `sudo make install` in ruby and the `gem update --system`
-Now repeat the nokogiri install. 
+The copy or extract can be done with a Shoes program (CopyGem.rb or a command line script, extract1gem.rb . Both are in your shoes3/gemutils/ directory. Take a look at them and get a feel for what they do. 
 
-`sudo gem install byebug ` (8.2.1) which is way past the 5.0.0 version so expect some trouble.
-`sudo gem install sqlite3`
+Hint: If your gems are installed in a '.' dot dir like .rvm then you need to create a symbolic link to it because the graphic file chooser may not show them.  `cd ~/ ; ln -s ../.rvm/gems/ruby-2.3.7 gemloc`
 
-Note that byebug didn't bring in columnize. 
-We might want sudo `gem install rb-readline` (0.5.3 at this time)
+Make your destination (~/Projects/gems/rb23/ in this example). You can cd into Projects/shoes3 and run `~/shoesdeps/pi3/bin/ruby gemutils/CopyGem.rb` to run the Shoes program to extract the gems. Like the gem install, it will process  the dependent gems for something like 'Picky'. Eventually, you'll get your own rb23 set of pre-built gems and you can change your rpi-custom.yaml to reflect the gem version numbers for your build. 
 
-### Build Tight Shoes
-
-apt-get install makeself
-Create rakefile target 'pi2' and env.rb and task.rb and pi2-custom.yaml. I'm going to clone the x86_64 and the new rake command will be `rake linux:setup:pi2`
-
-We have an old, old, old problem: libgif and libungif and I failed to apg-get install libjpeg8-dev and libgif-dev. Eventually you'll get Shoes to link and then fail trying to copy prebuilt gems. Because we haven't built chipmunk, ftsearch, hpricot and sqlite3. `rake shoesgems` does that and puts them where ever the Gemloc: and ExtLoc: paths you set in pi2-custom.yaml. **Note** It is assumed you have the source for those gems in that directory. I'm going to use the NSF mount because you only have to build the damn things once.
-
-Now we have to get those other gems out of the Ruby we built and into the Gemloc: location and we copy them without the tests and doc and other fluff that might be in the gem. There is a gemutils/extract1gem script included with Shoes. The first arg is the path to the gemspec file in the Ruby you want to copy from. The second command line arg is where to put it. Sqlite is just weird and we don't have to copy it. In fact we want to gem uninstall it from the Ruby. `sudo gem uninstall sqlite3`
-
-Lets do the bad boy, nokogiri.
-```
- ./gemutils/extract1gem.rb /usr/local/lib/ruby/gems/2.1.0/specifications/nokogiri-1.6.7.1.gemspec ../gems/shoes/built/pi2/
-```
-Make sure the names in the Inclgem: section match what you copied. Repeat for mini_portile byebug, and rb-readline. And any other gem you want in your Shoes copy. And then `rake` and hopefully you'll get a shoes built on your pi2 that you can distribute to other pi2 users.  Will it work on a pi-B? Probably.
-
-The build process is slow and slower. I believe it's NFS (writing). The osx build also has that problem which was helped by the ALTP env variable to point to local disk (that usb drive on the pi2) plus rakefile changes. 
- 
+Now, You should uninstall all of the gems **we** installed or caused to be installed. Why? Because, if you leave them in the Ruby the Shoes is going to use (see the rpi-custom.yaml) and you supply a Gemloc: then you'll have duplicates and perhaps you'll confuse Ruby or yourself.  Of course, you'll cross-off the progress on your work sheet and verify the right gems a no long inside ruby and in your rb23 set.
