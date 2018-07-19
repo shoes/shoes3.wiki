@@ -54,7 +54,6 @@ class constraint_layout << Shoes::Slot
 end
 ```
 Of course that example is woefully wrong and incomplete - fixing it is not the question. The question is this API sufficient for writing Layouts? 
-```
 
 References
 iOS AutoLayout Videos
