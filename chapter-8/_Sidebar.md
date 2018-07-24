@@ -8,4 +8,5 @@ In This Section:
 * [[Plot Widget]]
 * [[Menus]]
 * [[Monitors]]
+* [[Layout class]]
 
