@@ -246,9 +246,22 @@ export dest="/home/ccoupe/Projects/shoesdeps/rpi"
 export CC=arm-linux-gnueabihf-gcc
 export CPPFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH=/home/ccoupe/Projects/shoesdeps/rpi/lib/pkgconfig
 ./configure \
   --build=x86_64-linux-gnu \
   --host=arm-linux-gnueabihf \
   --prefix=${dest}
 ```
+The configure runs but the make fails. Might as well switch to building on the PI.
+```sh
+export PKG_CONFIG_PATH=/home/pi/Projects/shoesdeps/rpi/lib/pkgconfig
+export CFLAGS=-I/home/pi/Projects/shoesdeps/rpi/include/libxml2
+./configure --prefix=/home/pi/Projects/shoesdeps/rpi
+
+That fails on make with 
+  CCLD     libcroco-0.6.la
+libtool: warning: library '/home/pi/Projects/shoesdeps/rpi/lib/libxml2.la' was moved.
+/bin/grep: /home/ccoupe/Projects/shoesdeps/rpi/lib/libiconv.la: No such file or directory
+/bin/sed: can't read /home/ccoupe/Projects/shoesdeps/rpi/lib/libiconv.la: No such file or directory
+libtool:   error: '/home/ccoupe/Projects/shoesdeps/rpi/lib/libiconv.la' is not a valid libtool archive
 
