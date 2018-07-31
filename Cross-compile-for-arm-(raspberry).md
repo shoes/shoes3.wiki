@@ -255,13 +255,81 @@ export PKG_CONFIG_PATH=/home/ccoupe/Projects/shoesdeps/rpi/lib/pkgconfig
 The configure runs but the make fails. Might as well switch to building on the PI.
 ```sh
 export PKG_CONFIG_PATH=/home/pi/Projects/shoesdeps/rpi/lib/pkgconfig
-export CFLAGS=-I/home/pi/Projects/shoesdeps/rpi/include/libxml2
 ./configure --prefix=/home/pi/Projects/shoesdeps/rpi
+```
+### [libintl - gettext-0.19.7](https://ftp.gnu.org/pub/gnu/gettext/gettext-0.19.tar.xz)
+This one will cross compile - good because it's really slow on the pi.
 
-That fails on make with 
-  CCLD     libcroco-0.6.la
-libtool: warning: library '/home/pi/Projects/shoesdeps/rpi/lib/libxml2.la' was moved.
-/bin/grep: /home/ccoupe/Projects/shoesdeps/rpi/lib/libiconv.la: No such file or directory
-/bin/sed: can't read /home/ccoupe/Projects/shoesdeps/rpi/lib/libiconv.la: No such file or directory
-libtool:   error: '/home/ccoupe/Projects/shoesdeps/rpi/lib/libiconv.la' is not a valid libtool archive
+arm-gettext.sh
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --prefix=${dest}
+```
+### [giflib-5.1.4](https://sourceforge.net/projects/giflib/files/latest/download)
+arm-gif.sh 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --prefix=${dest}
+```
 
+### bzip-1.0.6
+do this on the pi. `make install PREFIX=/home/pi/Projects/shoesdeps/rpi`
+
+### [freetype-2.9.1](https://sourceforge.net/projects/freetype/files/latest/download)
+We build without harfbuzz. Then we'll comeback and build it again.
+
+arm-freetype.sh 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export LIBPNG_CFLAGS="-I ${dest}/include/libpng16"
+export LIBPNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --enable-shared \
+  --with-harfbuzz=no \
+  --prefix=${dest}
+```
+### [fontconfig-2.11.1]()
+arm-fontconfig.sh 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+#export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+export LIBXML2_CFLAGS="-I${dest}/include/libxml2"
+export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --enable-libxml2 \
+  --prefix=${dest}
+```
+### [harfbuzz-1.7.5]()
+
+fatal error glib.h -- seen this with ??
