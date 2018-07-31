@@ -1,5 +1,6 @@
 Like all Shoes building, cross compiling is mostly about getting the dependencies correct and that can be a lot of effort - several days work if you are documenting as you go.  You can download all the dependencies here and skip down to building Shoes or you can do it the hard way and gain some knowledge. Before you skip, see the requirements.
 
+
 Requirements for cross building
 1. Linux host (I'm using Mint 18.1, based on ubuntu and debian). You can do it with homebrew on OSX OR or use a virtual machine on OSX or Windows and install a nice linux in the VM. 
 2. Ruby installed on host (I use rvm)
@@ -130,9 +131,124 @@ export LDFLAGS="-L${dest}/lib"
 
 Note that the destination is a little different because I like to keep Ruby separate from the other deps.
 After make install you should try your new arm ruby. If it works then you'll have some confidence. On the pi, cd into that nfs mounted directory (/home/ccoupe/Projects/shoesdeps/rpi/ruby237/ in this example)
-```bin/ruby -v``` and ```bin/ruby -e 'puts RUBY_PLATFORM'```
+```sh
+$ ssh pi@pi3
+$ cd Projects/shoesdeps/rpi/ruby237/
+$ bin/ruby -v
+ruby 2.3.7p456 (2018-03-28 revision 63024) [arm-linux-eabihf]
+$ bin/ruby -e 'puts RUBY_PLATFORM'
+arm-linux-eabihf
+```
+
+### Rubygems 2.7.7 
+download and extract into the src directory.
+Lets really test that new arm ruby! We'll use it to update it's gems. For that we need to be logged into the pi and to cd into the untarred archive. Like 
+```sh
+pi@pi3:~/Projects/shoesdeps/rpi/src/rubygems-2.7.7 $ ../../ruby237/bin/ruby setup.rb --no-document
+Bundler 1.16.2 installed
+RubyGems 2.7.7 installed
+Regenerating binstubs
+...... skip lots of output
+RubyGems installed the following executables:
+	/home/pi/Projects/shoesdeps/rpi/ruby237/bin/gem
+	/home/pi/Projects/shoesdeps/rpi/ruby237/bin/bundle
+pi@pi3:~/Projects/shoesdeps/rpi/src/rubygems-2.7.7 $ ../../ruby237/bin/gem -v
+2.7.7
+```
+Success is sweet.  Take a break.
 
 ## Shoes Dependencies
-### atk
-## Shoes
+### [libpng 1.6.35](https://sourceforge.net/projects/libpng
+arm-png.sh 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/home/ccoupe/Projects/shoesdeps/rpi
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH=${dest}/lib/pkgconfig
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --prefix=${dest}
+```
+
+### [libjpeg-9](http://freecode.com/urls/6228c609a20bb6f87b2fef4fd4b6a30c)
+arm-jpeg.sh 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --prefix=${dest}
+```
+### [libiconv-1.15](https://ftp.gnu.org/pub/gnu/libiconv/libiconv-1.15.tar.gz)
+ arm-iconv.sh 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --prefix=${dest}
+```
+### [libxml2-2.9.7](ftp://xmlsoft.org/libxml2/libxml2-2.9.7.tar.gz)
+arm-xml.sh 
+```
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --with-zlib=${dest} \
+  --without-python \
+  --prefix=${dest}
+```
+### glib-2.50.2
+arm-glib.sh 
+```
+#! /bin/bash
+# execute this instead of ./configure
+export dest=/home/ccoupe/Projects/shoesdeps/rpi
+export CC=arm-linux-gnueabihf-gcc
+export CFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --disable-installed-tests \
+  --prefix="${dest}"
+```
+That doesn't work. Login to the pi, cd to the directory and ```$ ./configure --prefix=/home/pi/Projects/shoesdeps/rpi --disable-libmount ``` Yes it will take time to run on the raspberry. `make` and `make install` -- more time. Look for .cache file. 
+
+### [libcroco-0.6.12](http://ftp.gnome.org/pub/GNOME/sources/libcroco)
+arm-croco.sh 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --prefix=${dest}
+```
 
