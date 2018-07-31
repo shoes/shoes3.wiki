@@ -333,3 +333,74 @@ export LIBXML2_LIBS="-L/${dest}/lib -lxml2"
 ### [harfbuzz-1.7.5]()
 
 fatal error glib.h -- seen this with ??
+
+On Pi with PKG_CONFIG_PATH=
+./configure --prefix=/home/pi/Projects/shoesdeps/rpi/
+
+### freetype - pass two
+ran on pi, 
+```./configure --prefix=/home/pi/Projects/shoesdeps/rpi --with-harfbuzz=yes --enable-shared```
+
+### [pixman-0.32.6](https://www.cairographics.org/releases/pixman-0.32.6.tar.gz)
+
+arm-pixman.sh
+```sh 
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/rpi"
+export CC=arm-linux-gnueabihf-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PNG_CFLAGS="-I${dest}/include/libpng16"
+export PNG_LIBS="-L${dest}/lib -lpng16"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=arm-linux-gnueabihf \
+  --prefix=${dest}
+```
+### [cairo-14.12](https://www.cairographics.org/releases/cairo-1.14.12.tar.xz)
+
+do on pi with PKG_CONFIG_PATH set
+```./configure --prefix=/home/pi/Projects/shoesdeps/rpi```
+It takes time.
+
+### [pango-1.40.14](http://ftp.gnome.org/pub/GNOME/sources/pango/1.38/pango-1.40.14.tar.xz)
+
+do on pi with PKG_CONFIG_PATH set
+```./configure --prefix=/home/pi/Projects/shoesdeps/rpi --disable-gtk-doc --disable-installed-tests```
+
+### [atk-2.27.1] (http://ftp.gnome.org/pub/gnome/sources/atk/2.22/atk-2.27.1.tar.xz)
+
+do on pi with PKG_CONFIG_PATH set
+```./configure --prefix=/home/pi/Projects/shoesdeps/rpi ```
+
+### [gdk-pixbuf-2.30.8](https://ftp.gnome.org/pub/gnome/sources/gdk-pixbuf)
+do on pi with PKG_CONFIG_PATH set
+
+```./configure --prefix=/home/pi/Projects/shoesdeps/rpi --disable-man --disable-gtk-doc --disable-always-build-tests --without-libtiff```
+
+Do you want tiff support? I don't think Shoes supports it. Newer versions like gdk-pixbuf-2.36.11 require it.
+
+### [gtk+-3.14.15](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.14/gtk+-3.14.15.tar.xz)
+Here we go. This is what we've been working to do.
+```
+./configure --prefix=/home/pi/Projects/shoesdeps/rpi/ --disable-installed-tests --disable-gtk-doc --disable-man
+```
+Prints out 
+```
+config.status: executing gdk/gdkconfig.h commands
+
+        GTK+ 3.22.27
+        ===========
+
+        GDK backends:         x11
+        X11 extensions:       XKB Xinerama XI2.2 XRANDR XFIXES Composite DAMAGE
+        Print backends:       file lpr
+        Dynamic modules:      yes
+        Included immodules:   none
+        colord support:       no
+        Introspection:        no
+        Debugging:            minimum
+        Documentation:        no
+```
+We probably do want introspection but lets move on anyway because we really just want the .h headers -- we don't ship libgtk3.so with Shoes. If we did, it might be more important.
