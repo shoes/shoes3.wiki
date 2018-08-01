@@ -219,7 +219,7 @@ export LDFLAGS="-L${dest}/lib"
   --without-python \
   --prefix=${dest}
 ```
-### glib-2.52.3
+### [glib-2.52.3](https://ftp.gnome.org/pub/gnome/sources/glib/2.52/)
 This has to be done on the pi. The rest of them should be done there two.
 arm-glib.sh 
 ```
