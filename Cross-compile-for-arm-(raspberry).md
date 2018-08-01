@@ -158,6 +158,7 @@ pi@pi3:~/Projects/shoesdeps/rpi/src/rubygems-2.7.7 $ ../../ruby237/bin/gem -v
 Success is sweet.  Take a break.
 
 ## Shoes Dependencies
+Most of these need to be built on the raspberry pi. Which is slow. The configuration of these is obscure and you will make mistakes. Which is slow. 
 ### [libpng 1.6.35](https://sourceforge.net/projects/libpng
 arm-png.sh 
 ```
@@ -218,24 +219,22 @@ export LDFLAGS="-L${dest}/lib"
   --without-python \
   --prefix=${dest}
 ```
-### glib-2.50.2
+### glib-2.52.3
+This has to be done on the pi. The rest of them should be done there two.
 arm-glib.sh 
 ```
 #! /bin/bash
 # execute this instead of ./configure
 export dest=/home/ccoupe/Projects/shoesdeps/rpi
-export CC=arm-linux-gnueabihf-gcc
 export CFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
 export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
 ./configure \
-  --build=x86_64-linux-gnu \
-  --host=arm-linux-gnueabihf \
-  --disable-installed-tests \
+  --disable-libmount --with-pcre=internal
   --prefix="${dest}"
-```
-That doesn't work. Login to the pi, cd to the directory and ```$ ./configure --prefix=/home/pi/Projects/shoesdeps/rpi --disable-libmount ``` Yes it will take time to run on the raspberry. `make` and `make install` -- more time. Look for .cache file. 
+
+That doesn't work. Login to the pi, cd to the directory and ```$ ./configure --prefix=/home/pi/Projects/shoesdeps/rpi --disable-libmount --with-pcre=internal``` Yes it will take time to run on the raspberry. `make` and `make install` -- more time. Look for .cache file. 
 
 ### [libcroco-0.6.12](http://ftp.gnome.org/pub/GNOME/sources/libcroco)
 arm-croco.sh 
@@ -381,26 +380,23 @@ do on pi with PKG_CONFIG_PATH set
 
 Do you want tiff support? I don't think Shoes supports it. Newer versions like gdk-pixbuf-2.36.11 require it.
 
-### [gtk+-3.14.15](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.14/gtk+-3.14.15.tar.xz)
-Here we go. This is what we've been working to do.
-```
+### [gtk+-3.22.11](https://ftp.gnome.org/pub/gnome/sources/gtk+/3.14/gtk+-3.22.11.tar.xz)
+Here we go. This is what we've been working to do. 3.22.11 is what Raspbian Stretch uses. 3.22.27 has some build problems on the pi. 
+```sh
 ./configure --prefix=/home/pi/Projects/shoesdeps/rpi/ --disable-installed-tests --disable-gtk-doc --disable-man
 ```
-Prints out 
-```
-config.status: executing gdk/gdkconfig.h commands
 
-        GTK+ 3.22.27
-        ===========
-
-        GDK backends:         x11
-        X11 extensions:       XKB Xinerama XI2.2 XRANDR XFIXES Composite DAMAGE
-        Print backends:       file lpr
-        Dynamic modules:      yes
-        Included immodules:   none
-        colord support:       no
-        Introspection:        no
-        Debugging:            minimum
-        Documentation:        no
+Optional: On the pi desktop (or ssh -X into the pi) cd into the rpi/bin and 
 ```
-We probably do want introspection but lets move on anyway because we really just want the .h headers -- we don't ship libgtk3.so with Shoes. If we did, it might be more important.
+pi@pi3:~/Projects/shoesdeps/rpi/bin $ ./gtk3-demo
+Fontconfig error: Cannot load default config file
+```
+Clearly, we can run gtk3 apps.
+
+### [gobject-introspection-1.50.0](https://download.gnome.org/sources/gobject-introspection/1.50)
+Turns out we need this for librsvg. And we need flex
+```sudo apt-get install flex fl-dev```
+configure is ```./configure --prefix=/home/pi/Projects/shoesdeps/rpi/```
+
+### [librsvg-2.41.2](http://ftp.gnome.org/pub/GNOME/sources/librsvg/2.40/librsvg-2.41.2.tar.xz)
+``` ./configure --prefix=/home/pi/Projects/shoesdeps/rpi --disable-introspection --disable-tools ```
