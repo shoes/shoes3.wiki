@@ -44,7 +44,28 @@ patch -p1 <../../MINGW-packages/mingw-w64-zlib/04-fix-largefile-support.patch
 cd contrib/minizip
 git am ../../../../MINGW-packages/mingw-w64-zlib/010-unzip-add-function-unzOpenBuffer.patch
 ```
-We have a failure! Do `git am --abort`. Time to think.
+We have a failure! Do `git am --abort`. Time to think.... We don't need the contrib/minizip so lets proceed and build w/o it or that patch group.  Here's my script:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/msys2"
+export CC=i686-w64-mingw32-gcc
+export CPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export INCLUDE_PATH=${dest}/include
+export LIBRARY_PATH=${dest}/lib
+export BINARY_PATH=${dest}/bin
+# for ver 1.2.8:
+#make -fwin32/Makefile.gcc
+#make install -fwin32/Makefile.gcc SHARED_MODE=1
+# for ver 1.2.11:
+export CHOST="i686-w64-mingw32"
+./configure --prefix=${dest} --shared
+make -j1 all
+```
+and then do a `make install` after that finishes. Check for the Dll and .h file in the correct place.
+
+
 
 ## Ruby
 
