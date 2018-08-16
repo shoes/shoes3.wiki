@@ -164,7 +164,42 @@ export LDFLAGS="-L${dest}/lib"
   --prefix=${dest}
 ```
 
-### 
+### libxml2 - libxml2-sources-2.9.7.tar.gz
+
+The Msys2 build is more complicated than I like. I'm going with my simpler version. Make a note about that and if further builds claim an xml problem we can come back here for a deeper think. 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/msys2"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --with-zlib=${dest} \
+  --without-python \
+  --prefix=${dest}
+```
+
+### libiconv-1.15 mingw-w64-libiconv libiconv-2.dll
+Yet again, I'm going with my simple script instead of the msys2 patches and methods.  If something else goes wrong, this could be part of the problem.  
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/msys2"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+### gettext-0.19.8.1 
+Expect to spend a lot of time getting this correct and a lot of compile time. W/o patches fails to compile: A 'no' where a command should be when linking? ../woe32dll/c++html-styled-ostream.cc. Hmmn that 120-Fix-Woe32 patch seems like it might help. It also looks like the series of patches involved some removal of code. time for another script to do that - taken form msys2 recipe. And that has some errors in the autogen step. I Do Not Like whats happening.
+
+
 ## Ruby
 
 ## Shoes
