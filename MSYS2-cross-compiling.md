@@ -65,8 +65,106 @@ make -j1 all
 ```
 and then do a `make install` after that finishes. Check for the Dll and .h file in the correct place.
 
+### yaml mingw-64-libyaml
+Just a configure, make, make install. With warnings that exes won't work. True, we can't run exe on this system.
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/msys2"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-shared \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix="${dest}"
+```
+### ffi - mingw-w64-libffi
+One patch. Pay attention, it's -p2. Details matter.
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/msys2"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-shared \
+  --enable-static \
+  --prefix=${dest}
+```
 
+### gdbm
+Although Shoes doesn't use this in Ruby and there are alternatives in Ruby, we'll give it the college try. Ignore the whines about installing exe's. 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/msys2"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-shared \
+  --enable-static \
+  --enable-libgdbm-compat \
+  --prefix=${dest}
+```
+### openssl 
+Sigh. Again, I'm going without the wisdom of the msys2 folks and using an older, less tailored openssl-1.0.2k because I know it works with Shoes w/o all the cleverness. You can do something newer is you like. Speaking of clever, openssl has its own build process. 
+```sh
+#! /bin/bash
+# execute it instead of ./Configure
+export dest=/home/ccoupe/Projects/shoesdeps/msys2
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS=-L${dest}/lib
+./Configure \
+  --cross-compile-prefix=i686-w64-mingw32- mingw zlib-dynamic shared \
+  -I${dest}/include \
+  --prefix="${dest}"
+```
+Then make, make install. Both take some time. 
 
+**NOTE:**  We have enough dependencies to build Ruby. You can do that now or later.
+
+### png - mingw-64-libpng
+This happens. A PKGBUILD that want a patch but no patch is given. You'd think that would break the msys2 scripts but
+evidently not. 
+
+Just a configure, make, make install. With warnings that exes won't work. True, we can't run exe on this system.
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/home/ccoupe/Projects/shoesdeps/msys2
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH=${dest}/lib/pkgconfig
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-shared \
+  --prefix=${dest}
+
+### jpeg - jpegsrc.v9.tar.gz
+I'm not going to use the jpeg-turbo that's used by Msys2. Too me, there too much of chance of getting entangled in non-portable hardware issues plus Shoes doesn't do all that much with Jpeg's. An older one like jpeg-9 will do.
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/msys2"
+export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}
+```
+
+### 
 ## Ruby
 
 ## Shoes
