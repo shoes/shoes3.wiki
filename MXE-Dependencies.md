@@ -1,0 +1,81 @@
+cd to where you want things. For me, it's a ~/Projects/shoesdeps which is a nfs export and a samba mount. 
+```sh
+git clone https://github.com/mxe/mxe.git
+cd mxe
+We want to default to just building 32 bit shared libraries - because that's what Shoes on Windows uses. Edit the settings.mk file and add the MXE_TARGETS setting. Mine looks like
+```sh
+# This variable controls the targets that will build.
+#MXE_TARGETS := i686-w64-mingw32.static i686-w64-mingw32.shared x86_64-w64-mingw32.static x86_64-w64-mingw32.shared
+MXE_TARGETS := i686-w64-mingw32.shared
+```
+
+Now build one of the  some smallish dependencies used by Ruby -  zlib and then we can poke around to see what's where.: 
+```sh
+ccoupe@bronco:~/Projects/shoesdeps/mxe$ make zlib
+```
+The first build is going to build the gcc compiler and that takes time. (10 minutes?). Notice that it builds zlib for both the i686-w64-mingw32.shared arch and the build machine, x86_64-pc-linux-gnu, Lets find the dll. 
+```sh
+find . -name 'zlib*'
+./usr/i686-w64-mingw32.shared/bin/zlib1.dll
+./usr/i686-w64-mingw32.shared/include/zlib.h
+./usr/i686-w64-mingw32.shared/installed/zlib
+./usr/i686-w64-mingw32.shared/lib/pkgconfig/zlib.pc
+....
+```
+There it is: the dll, the .h and the .pc . And log files and patches and source tar ball. Celebrate!
+
+Now do the the Ruby deps:  ffi, openssl and bzip.
+```sh
+make libffi
+make openssl
+make bzip2
+ls usr/i686-w64-mingw32.shared/bin/*.dll
+```
+Note: We're going to have to to do gdbm and yaml ourselves. We have choices - we could just compile them and install them (--prefix=/home/ccoupe/) into `Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared` - along with the stuff MXE has done. That also happens to be the value for the `Deps:` entry in the mxe-custom.yaml. 
+
+The other option would be to create a [MXE package](https://mxe.cc/#creating-packages) for gdbm and yaml. That requires learning and testing which we can do by using the first method - brute force.
+$mxe `mkdir shoes; cd shoes` Since I have scripts, tarballs and patches already... 
+
+untar and cd in"  mxe/shoes/gdbm-1.17$ `patch -p1 <../gdbm.patch.1` and then `../cross-gdbm.sh` . That script is
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
+export CC="${dest}/bin/i686-w64-mingw32.shared-gcc"
+#export CC=i686-w64-mingw32-gcc
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-shared \
+  --enable-static \
+  --enable-libgdbm-compat \
+  --prefix=${dest}
+```
+`make` and `make install`.  That uses the mxe built compiler, not the one ubuntu got from apt-get in system space. We do need to verify that the triplet for --host=i686-w64-mingw32 is correct. Looking at the log file for libffi, it's not correct. Change it to 'i686-w64-mingw32.shared' and we put the dll in the wrong place redo the configure, make, make install. Now the script looks like 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
+export arch=i686-w64-mingw32.shared
+export CC="${dest}/bin/${arch}-gcc"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host="${arch}" \
+  --enable-shared \
+  --enable-static \
+  --enable-libgdbm-compat \
+  --prefix=${dest}/${arch}
+```
+That should work once we get to building ruby and then shoes. We could create the MXE equivalent script per their instructions or we could brute force yaml and ruby and test that Windows doesn't hate that ruby. 
+
+### yaml
+Yaml fails to link a test exe. Work to be done. 
+
+### readline
+   mxe can do this. `make readline` .Drags in termcap.
+
+### ruby-2.3.7
