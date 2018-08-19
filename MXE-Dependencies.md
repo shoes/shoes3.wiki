@@ -126,24 +126,7 @@ It's also time to figure out how to integrate MXE into the Shoes workflow. I kno
 
 Perhaps a 'shoesdeps' master project with dependencies for all the regular mxe packages plus my custom packages  like 'shoes_fontconfig'
 
-### libxml2 
-The Nokogiri gem needs the dll from libxml2. There are patches from msys2 for libxml2 but it builds without them. We should use them for an MXE package. For now, this will work:
-```sh
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
-export arch=i686-w64-mingw32.shared
-export CC="${dest}/bin/${arch}-gcc"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
-export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host=i686-w64-mingw32 \
-  --with-zlib=${dest} \
-  --without-python \
-  --prefix=${dest}/${arch}
-```
+
 ### libgif 
 ```sh
 #! /bin/bash
@@ -163,6 +146,9 @@ It Works.
 
 ### sqlite3
 This can be done with an mxe `make sqlite`
+
+### rsvg 
+mxe `make librsvg` . This brings in libxml2, libcroco, and libgsf (?)
 
 ### gtk3
 This just requires an mxe `make gtk3` and some time. That gtk draws in some libraries that haven't been used by Shoes on previous dependency builds. Consider that a positive even if it bloats Shoes a Windows a bit.
