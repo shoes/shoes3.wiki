@@ -73,9 +73,53 @@ export LDFLAGS="-L${dest}/lib"
 That should work once we get to building ruby and then shoes. We could create the MXE equivalent script per their instructions or we could brute force yaml and ruby and test that Windows doesn't hate that ruby. 
 
 ### yaml
-Yaml fails to link a test exe. Work to be done. 
-
+Yaml fails without some patches. This would be a good candidate to learn about the MXE packaging process since the msys2 pacman system has all the details - and the patches. For now, mxe-yaml.sh is:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
+export arch=i686-w64-mingw32.shared
+export CC="${dest}/bin/${arch}-gcc"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/bin -lyaml -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32.shared \
+  --enable-shared \
+  --prefix="${dest}/${arch}"
+```
 ### readline
    mxe can do this. `make readline` .Drags in termcap.
 
 ### ruby-2.3.7
+I like to separate Ruby from the rest of the deps. I'll put it in mxe/ruby237/bin|lib|include and the source (ruby-2.3.7.tar.gz) in mxe/shoes, plus a copy of rubygems-2.7.7.tgz. Un-tar both. Configure ruby-2.3.7 with
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
+export arch=i686-w64-mingw32.shared
+export CC="${dest}/bin/${arch}-gcc"
+export CFLAGS="-I${dest}/include -I${dest}/lib/libffi-3.2.1/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --enable-shared \
+  --enable-load-relative \
+  --disable-install-doc \
+  --without-tk --without-tcllib --without-tcltk \
+  --prefix=/home/ccoupe/Projects/shoesdeps/mxe/ruby237
+```
+Notice the --prefix is not like the others. It failed to find openssl so it didn't get built in to Ruby but it's good enough to test that Ruby on a windows system. 
+```sh
+E:\shoesdeps\mxe\ruby237\bin>ruby.exe -v
+ruby 2.3.7p456 (2018-03-28 revision 63024) [i386-mingw32]
+
+E:\shoesdeps\mxe\ruby237\bin>irb.cmd
+irb(main):001:0> RUBY_PLATFORM
+=> "i386-mingw32"
+irb(main):002:0> quit
+```
+That's good enough for now. Pretty good, in fact. Time to fix the openssl problem. 
