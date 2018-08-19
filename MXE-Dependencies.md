@@ -118,3 +118,43 @@ That's very encouraging!  Time to fix the Ruby openssl problem. is it 1.0.2k vs 
 It's also time to figure out how to integrate MXE into the Shoes workflow. I know some of the other Gtk3 dependencies that MXE builds are not what I would do, e.g.  fontconfig uses expat instead of libxml2. I don't want to modify their fontconfig script and push it to git by mistake.  I don't want to put Ruby in their care either and Shoes has it's own build system that doesn't fit MXE's scheme. Then again, it's already better than what I was doing. 
 
 Perhaps a 'shoesdeps' master project with dependencies for all the regular mxe packages plus my custom packages  like 'shoes_fontconfig'
+
+### libxml2 
+The Nokogiri gem needs the dll from libxml2. There are patches from msys2 for libxml2 but it builds without them. We should use them for an MXE package. For now, this will work:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
+export arch=i686-w64-mingw32.shared
+export CC="${dest}/bin/${arch}-gcc"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --with-zlib=${dest} \
+  --without-python \
+  --prefix=${dest}
+```
+### libgif 
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
+export arch=i686-w64-mingw32.shared
+export CC="${dest}/bin/${arch}-gcc"
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --build=x86_64-linux-gnu \
+  --host=i686-w64-mingw32 \
+  --prefix=${dest}/${arch}
+```
+It Works. 
+
+### gtk3
+This just requires an mxe and some time. `make gtk3`
+
+## Shoes
