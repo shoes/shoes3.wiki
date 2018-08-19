@@ -116,3 +116,5 @@ irb(main):002:0> quit
 That's very encouraging!  Time to fix the Ruby openssl problem. is it 1.0.2k vs 1.1.0i - MXE has libcrypto-1_1.dll and libssl-1_1.dll
 
 It's also time to figure out how to integrate MXE into the Shoes workflow. I know some of the other Gtk3 dependencies that MXE builds are not what I would do, e.g.  fontconfig uses expat instead of libxml2. I don't want to modify their fontconfig script and push it to git by mistake.  I don't want to put Ruby in their care either and Shoes has it's own build system that doesn't fit MXE's scheme. Then again, it's already better than what I was doing. 
+
+Perhaps a 'shoesdeps' master project with dependencies for all the regular mxe packages plus my custom packages  like 'shoes_fontconfig'
