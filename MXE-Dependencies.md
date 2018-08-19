@@ -24,7 +24,9 @@ find . -name 'zlib*'
 ```
 There it is: the dll, the .h and the .pc . And log files and patches and source tar ball. Celebrate!
 
-Now do the the Ruby deps:  ffi, openssl and bzip.
+Now do the the Ruby deps that have mxe packages:  ffi, openssl and bzip.
+
+### libffi, openssl, bzip2
 ```sh
 make libffi
 make openssl
@@ -36,24 +38,11 @@ Note: We're going to have to to do gdbm and yaml ourselves. We have choices - we
 The other option would be to create a [MXE package](https://mxe.cc/#creating-packages) for gdbm and yaml. That requires learning and testing which we can do by using the first method - brute force.
 $mxe `mkdir shoes; cd shoes` Since I have scripts, tarballs and patches already... 
 
-untar and cd in"  mxe/shoes/gdbm-1.17$ `patch -p1 <../gdbm.patch.1` and then `../cross-gdbm.sh` . That script is
-```sh
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
-export CC="${dest}/bin/i686-w64-mingw32.shared-gcc"
-#export CC=i686-w64-mingw32-gcc
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host=i686-w64-mingw32 \
-  --enable-shared \
-  --enable-static \
-  --enable-libgdbm-compat \
-  --prefix=${dest}
-```
-`make` and `make install`.  That uses the mxe built compiler, not the one ubuntu got from apt-get in system space. We do need to verify that the triplet for --host=i686-w64-mingw32 is correct. Looking at the log file for libffi, it's not correct. Change it to 'i686-w64-mingw32.shared' and we put the dll in the wrong place redo the configure, make, make install. Now the script looks like 
+### gdbm
+
+untar and cd in.  
+
+mxe/shoes/gdbm-1.17$ `patch -p1 <../gdbm.patch.1` and then `../cross-gdbm.sh` . That script is
 ```sh
 #! /bin/bash
 # execute it instead of ./configure
@@ -70,7 +59,9 @@ export LDFLAGS="-L${dest}/lib"
   --enable-libgdbm-compat \
   --prefix=${dest}/${arch}
 ```
-That should work once we get to building ruby and then shoes. We could create the MXE equivalent script per their instructions or we could brute force yaml and ruby and test that Windows doesn't hate that ruby. 
+`make` and `make install`.  That uses the mxe built compiler, not the one ubuntu got from apt-get in system space. I changed the host triplet to 'i686-w64-mingw32.shared' because that's what mxe does but I have strong reason to believe it won't make a difference. Then Again, mysterious bugs can have mysterious causes. 
+
+That should work once we get to building ruby and then shoes. We could create the MXE equivalent script per their instructions or we could brute force yaml and Ruby and test that Windows doesn't hate that Ruby. 
 
 ### yaml
 Yaml fails without some patches. This would be a good candidate to learn about the MXE packaging process since the msys2 pacman system has all the details - and the patches. For now, mxe-yaml.sh is:
@@ -112,7 +103,7 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
   --without-tk --without-tcllib --without-tcltk \
   --prefix=/home/ccoupe/Projects/shoesdeps/mxe/ruby237
 ```
-Notice the --prefix is not like the others. It failed to find openssl so it didn't get built in to Ruby but it's good enough to test that Ruby on a windows system. 
+Notice the --prefix is not like the others. It failed to find openssl so it didn't get built in to Ruby but it's good enough to test that Ruby on a windows system:  
 ```sh
 E:\shoesdeps\mxe\ruby237\bin>ruby.exe -v
 ruby 2.3.7p456 (2018-03-28 revision 63024) [i386-mingw32]
@@ -122,4 +113,6 @@ irb(main):001:0> RUBY_PLATFORM
 => "i386-mingw32"
 irb(main):002:0> quit
 ```
-That's good enough for now. Very encouraging, in fact. Time to fix the openssl problem. 
+That's very encouraging!  Time to fix the Ruby openssl problem. is it 1.0.2k vs 1.1.0i - MXE has libcrypto-1_1.dll and libssl-1_1.dll
+
+It's also time to figure out how to integrate MXE into the Shoes workflow. I know some of the other Gtk3 dependencies that MXE builds are not what I would do, e.g.  fontconfig uses expat instead of libxml2. I don't want to modify their fontconfig script and push it to git by mistake.  I don't want to put Ruby in their care either and Shoes has it's own build system that doesn't fit MXE's scheme. Then again, it's already better than what I was doing. 
