@@ -1,19 +1,26 @@
+## MXE
+MXE a [great project](https://mxe.cc) to build the dependent libraries used by Shoes and other FOSS projects for Windows cross compiling. That build process has always been painful with Shoes. MXE can ease that pain and it enables some interesting options for the future.  MXE runs on Linux and OSX. It's not tied to any particular Linux or package manager. 
+
+Of course, MXE has its own set of rules but we get benefits from those rules by giving up some flexibility. 
+
+### Installation
+
 cd to where you want things. For me, it's a ~/Projects/shoesdeps which is a nfs export and a samba mount. 
 ```sh
 git clone https://github.com/mxe/mxe.git
 cd mxe
+```
 We want to default to just building 32 bit shared libraries - because that's what Shoes on Windows uses. Edit the settings.mk file and add the MXE_TARGETS setting. Mine looks like
 ```sh
 # This variable controls the targets that will build.
 #MXE_TARGETS := i686-w64-mingw32.static i686-w64-mingw32.shared x86_64-w64-mingw32.static x86_64-w64-mingw32.shared
 MXE_TARGETS := i686-w64-mingw32.shared
 ```
-
 Now build one of the  some smallish dependencies used by Ruby -  zlib and then we can poke around to see what's where.: 
 ```sh
 ccoupe@bronco:~/Projects/shoesdeps/mxe$ make zlib
 ```
-The first build is going to build the gcc compiler and that takes time. (10 minutes?). Notice that it builds zlib for both the i686-w64-mingw32.shared arch and the build machine, x86_64-pc-linux-gnu, Lets find the dll. 
+The very first build of any MXE package is going to build the gcc cross compilers and that takes time. (10 to 30 minutes). Notice that it builds zlib for both the i686-w64-mingw32.shared arch and the build machine, x86_64-pc-linux-gnu, Lets find the dll. 
 ```sh
 find . -name 'zlib*'
 ./usr/i686-w64-mingw32.shared/bin/zlib1.dll
@@ -24,7 +31,7 @@ find . -name 'zlib*'
 ```
 There it is: the dll, the .h and the .pc . And log files and patches and source tar ball. Celebrate!
 
-Now do the the Ruby deps that have mxe packages:  ffi, openssl and bzip.
+Now lets do some Ruby dependencies that have mxe packages:  ffi, openssl and bzip.
 
 ### libffi, openssl, bzip2
 ```sh
@@ -33,7 +40,7 @@ make openssl
 make bzip2
 ls usr/i686-w64-mingw32.shared/bin/*.dll
 ```
-Note: We're going to have to to do gdbm and yaml ourselves. We have choices - we could just compile them and install them (--prefix=/home/ccoupe/) into `Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared` - along with the stuff MXE has done. That also happens to be the value for the `Deps:` entry in the mxe-custom.yaml. 
+Note: We're going to have to build gdbm and yaml ourselves. We have choices - we could just compile them and install them where MXE puts things. That also happens to be the value for the `Deps:` entry in the mxe-custom.yaml. 
 
 The other option would be to create a [MXE package](https://mxe.cc/#creating-packages) for gdbm and yaml. That requires learning and testing which we can do by using the first method - brute force.
 $mxe `mkdir shoes; cd shoes` Since I have scripts, tarballs and patches already... 
@@ -158,3 +165,5 @@ It Works.
 This just requires an mxe and some time. `make gtk3`
 
 ## Shoes
+
+### Rakefile 
