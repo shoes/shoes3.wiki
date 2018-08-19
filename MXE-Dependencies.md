@@ -1,7 +1,7 @@
 ## MXE
 MXE a [great project](https://mxe.cc) to build the dependent libraries used by Shoes and other FOSS projects for Windows cross compiling. That build process has always been painful with Shoes. MXE can ease that pain and it enables some interesting options for the future.  MXE runs on Linux and OSX. It's not tied to any particular Linux or package manager. 
 
-Of course, MXE has its own set of rules but we get benefits from those rules by giving up some flexibility. 
+Of course, MXE has its own set of rules but we get benefits from those rules by giving up some our notions of what is correct. One gain to be explored in the future is cross building Shoes/Windows on OSX as well as Linux.  It could be just as simple as the linux steps below - Simpler if we do some MXE work. 
 
 ### Installation
 
@@ -142,7 +142,7 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
   --host=i686-w64-mingw32 \
   --with-zlib=${dest} \
   --without-python \
-  --prefix=${dest}
+  --prefix=${dest}/${arch}
 ```
 ### libgif 
 ```sh
@@ -161,8 +161,11 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ```
 It Works. 
 
+### sqlite3
+This can be done with an mxe `make sqlite`
+
 ### gtk3
-This just requires an mxe and some time. `make gtk3`
+This just requires an mxe `make gtk3` and some time. That gtk draws in some libraries that haven't been used by Shoes on previous dependency builds. Consider that a positive even if it bloats Shoes a Windows a bit.
 
 ## Shoes
 
