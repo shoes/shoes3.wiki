@@ -122,4 +122,4 @@ irb(main):001:0> RUBY_PLATFORM
 => "i386-mingw32"
 irb(main):002:0> quit
 ```
-That's good enough for now. Pretty good, in fact. Time to fix the openssl problem. 
+That's good enough for now. Very encouraging, in fact. Time to fix the openssl problem. 
