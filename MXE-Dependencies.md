@@ -126,8 +126,24 @@ It's also time to figure out how to integrate MXE into the Shoes workflow. I kno
 
 Perhaps a 'shoesdeps' master project with dependencies for all the regular mxe packages plus my custom packages  like 'shoes_fontconfig'
 
-
+**Update:** Ruby configure didn't like the openssl-1.1.0i. 1.0.2k has a funky configuration - I had to use the ubuntu installed mingw compiler for 1.0.2 . Happily it can mix with the MXE compiler output. 
+```sh
+#! /bin/bash
+# execute it instead of ./Configure
+export dest=/home/ccoupe/Projects/shoesdeps/mxe/usr
+export arch=i686-w64-mingw32.shared
+export CPPFLAGS="-I${dest}/${arch}/include"
+export LDFLAGS=-L${dest}/${arch}/lib
+./Configure \
+  --cross-compile-prefix=i686-w64-mingw32- mingw zlib-dynamic shared \
+  -I${dest}/${arch}/include \
+  --prefix="${dest}/${arch}"
+```
 ### libgif 
+
+MXE: `make giflib' 
+
+But, if you mistakenly want to do it the harder way: 
 ```sh
 #! /bin/bash
 # execute it instead of ./configure
