@@ -29,20 +29,24 @@ find . -name 'zlib*'
 ./usr/i686-w64-mingw32.shared/lib/pkgconfig/zlib.pc
 ....
 ```
-There it is: the dll, the .h and the .pc . And log files and patches and source tar ball. Celebrate!
+There it is: the dll, the .h and the .pc ! And log files and patches and source tar balls. Celebrate!
+
+It would be good to fix up .bash_rc (or .bash_profile or ..) to put the MXE compilers in the PATH environmental variable as mentioned in the MXE instructions. 
 
 Now lets do some Ruby dependencies that have mxe packages:  ffi, openssl and bzip.
 
 ### libffi, openssl, bzip2
 ```sh
 make libffi
-make openssl
+make MXE_PLUGIN_DIRS=./plugins/examples/openssl1.0 openssl1.0
 make bzip2
 ls usr/i686-w64-mingw32.shared/bin/*.dll
 ```
-Note: We're going to have to build gdbm and yaml ourselves. We have choices - we could just compile them and install them where MXE puts things. That also happens to be the value for the `Deps:` entry in the mxe-custom.yaml. 
+Ruby 2.3.7 can't use the newer openssl-1.1 that MXE ships. MXE does have a Plugin that will  build the older 1.0 version. 
 
-The other option would be to create a [MXE package](https://mxe.cc/#creating-packages) for gdbm and yaml. That requires learning and testing which we can do by using the first method - brute force.
+Note: We have to build gdbm, yaml and Ruby ourselves. We _could_ get MXE to build them with varying degrees of integration into MXE.  Since we don't need to build deps very often, I'm going with little integration. 
+
+
 $mxe `mkdir shoes; cd shoes` Since I have scripts, tarballs and patches already... 
 
 ### gdbm
@@ -53,9 +57,9 @@ mxe/shoes/gdbm-1.17$ `patch -p1 <../gdbm.patch.1` and then `../cross-gdbm.sh` . 
 ```sh
 #! /bin/bash
 # execute it instead of ./configure
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
 export arch=i686-w64-mingw32.shared
-export CC="${dest}/bin/${arch}-gcc"
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr/${arch}"
+export CC="${arch}-gcc"
 export CPPFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/lib"
 ./configure \
@@ -64,7 +68,7 @@ export LDFLAGS="-L${dest}/lib"
   --enable-shared \
   --enable-static \
   --enable-libgdbm-compat \
-  --prefix=${dest}/${arch}
+  --prefix=${dest}
 ```
 `make` and `make install`.  That uses the mxe built compiler, not the one ubuntu got from apt-get in system space. I changed the host triplet to 'i686-w64-mingw32.shared' because that's what mxe does but I have strong reason to believe it won't make a difference. Then Again, mysterious bugs can have mysterious causes. 
 
@@ -75,9 +79,9 @@ Yaml fails without some patches. This would be a good candidate to learn about t
 ```sh
 #! /bin/bash
 # execute it instead of ./configure
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
 export arch=i686-w64-mingw32.shared
-export CC="${dest}/bin/${arch}-gcc"
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr/${arch}"
+export CC="${arch}-gcc"
 export CPPFLAGS="-I${dest}/include"
 export LDFLAGS="-L${dest}/bin -lyaml -L${dest}/lib"
 export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
@@ -85,22 +89,19 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
   --build=x86_64-linux-gnu \
   --host=i686-w64-mingw32.shared \
   --enable-shared \
-  --prefix="${dest}/${arch}"
+  --prefix=${dest}
 ```
 ### readline
    mxe can do this. `make readline` .Drags in termcap.
 
 ### ruby-2.3.7
-I like to separate Ruby from the rest of the deps. I'll put it in mxe/ruby237/bin|lib|include and the source (ruby-2.3.7.tar.gz) in mxe/shoes, plus a copy of rubygems-2.7.7.tgz. Un-tar both. Configure ruby-2.3.7 with
+I like to separate Ruby from the rest of the deps. I'll put it in mxe/ruby237/[bin|lib|include] and the source (ruby-2.3.7.tar.gz) in mxe/shoes, plus a copy of rubygems-2.7.7.tgz. Un-tar both. Configure ruby-2.3.7 with
 ```sh
 #! /bin/bash
 # execute it instead of ./configure
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
 export arch=i686-w64-mingw32.shared
-export CC="${dest}/bin/${arch}-gcc"
-export CFLAGS="-I${dest}/include -I${dest}/lib/libffi-3.2.1/include"
-export LDFLAGS="-L${dest}/lib"
-export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr/${arch}"
+export CC="${arch}-gcc"
 ./configure \
   --build=x86_64-linux-gnu \
   --host=i686-w64-mingw32 \
