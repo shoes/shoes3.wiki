@@ -47,9 +47,9 @@ make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe yaml
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe gdbm
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe ruby
 ```
-That ruby build is pretty quiet for many minutes. All the package builds take time. Believe me, you'll get and error message if something fails.  What to do if there is an error: There are log files for the download phase and the build phase in the mxe log/ directory. 
+That ruby build is pretty quiet for many minutes. All the package builds take time. Believe me, you'll get error messages if something fails.  What to do if there is an error: There are log files for the download phase and the build phase in the mxe log/ directory. 
 
-Download errors can be checksums that don't match or the wrong url. You can delete the downloaded file in pkg/ if you need to try it again. 
+Download errors can be checksums that don't match AND/OR use the wrong url. See the log file. You can delete the downloaded file in pkg/ if you need to try it again. 
 
 Build errors are harder to debug. The log file has a lot of build information to help. You may have to remove artifacts to trigger a rebuild. for example, if you want to rebuild gdbm after you changed the gdbm.mk file:
 ```sh
