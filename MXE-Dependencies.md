@@ -31,145 +31,73 @@ find . -name 'zlib*'
 ```
 There it is: the dll, the .h and the .pc ! And log files and patches and source tar balls. Celebrate!
 
-It would be good to fix up .bash_rc (or .bash_profile or ..) to put the MXE compilers in the PATH environmental variable as mentioned in the MXE instructions. 
+Now would be a good to fix up .bash_rc (or .bash_profile or ..) to put the MXE compilers in the PATH environmental variable as mentioned in the MXE instructions. 
 
-Now lets do some Ruby dependencies that have mxe packages:  ffi, openssl and bzip.
+### Shoes dependencies
 
-### libffi, openssl, bzip2
+When you cloned Shoes from github you got a plugin-mxe subdirectory. It contains the mxe formulas for gdbm, openssl-1.0.2, yaml and ruby. These are not well integrated into MXE but they do make things pretty easy if you follow instructions.  Remember where that plugin-mxe directory is. Now, back in the directory you installed mxe in (~/Projects/shoesdeps/mxe  for me).
 ```sh
-make libffi
-make MXE_PLUGIN_DIRS=./plugins/examples/openssl1.0 openssl1.0
 make bzip2
-ls usr/i686-w64-mingw32.shared/bin/*.dll
+make libffi
+make gtk3
+make librsvg
+make sqlite
+make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe openssl1.0
+make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe yaml
+make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe gdbm
+make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe ruby
 ```
-Ruby 2.3.7 can't use the newer openssl-1.1 that MXE ships. MXE does have a Plugin that will  build the older 1.0 version. 
+That ruby build is pretty quiet for many minutes. All the package builds take time. Believe me, you'll get and error message if something fails.  What to do if there is an error: There are log files for the download phase and the build phase in the mxe log/ directory. 
 
-Note: We have to build gdbm, yaml and Ruby ourselves. We _could_ get MXE to build them with varying degrees of integration into MXE.  Since we don't need to build deps very often, I'm going with little integration. 
+Download errors can be checksums that don't match or the wrong url. You can delete the downloaded file in pkg/ if you need to try it again. 
 
-
-$mxe `mkdir shoes; cd shoes` Since I have scripts, tarballs and patches already... 
-
-### gdbm
-
-untar and cd in.  
-
-mxe/shoes/gdbm-1.17$ `patch -p1 <../gdbm.patch.1` and then `../cross-gdbm.sh` . That script is
+Build errors are harder to debug. The log file has a lot of build information to help. You may have to remove artifacts to trigger a rebuild. for example, if you want to rebuild gdbm after you changed the gdbm.mk file:
 ```sh
-#! /bin/bash
-# execute it instead of ./configure
-export arch=i686-w64-mingw32.shared
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr/${arch}"
-export CC="${arch}-gcc"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host="${arch}" \
-  --enable-shared \
-  --enable-static \
-  --enable-libgdbm-compat \
-  --prefix=${dest}
+ccoupe@bronco:~/Projects/shoesdeps/mxe$ rm usr/i686-w64-mingw32.shared/installed/gdbm 
+ccoupe@bronco:~/Projects/shoesdeps/mxe$ make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe gdbm
+[plugin]      /home/ccoupe/Projects/shoes3/plugin-mxe/
+[build]       gdbm                   i686-w64-mingw32.shared
+[done]        gdbm                   i686-w64-mingw32.shared
+              12220 KiB      0m15.360s
 ```
-`make` and `make install`.  That uses the mxe built compiler, not the one ubuntu got from apt-get in system space. I changed the host triplet to 'i686-w64-mingw32.shared' because that's what mxe does but I have strong reason to believe it won't make a difference. Then Again, mysterious bugs can have mysterious causes. 
 
-That should work once we get to building ruby and then shoes. We could create the MXE equivalent script per their instructions or we could brute force yaml and Ruby and test that Windows doesn't hate that Ruby. 
+### Building Shoes
 
-### yaml
-Yaml fails without some patches. This would be a good candidate to learn about the MXE packaging process since the msys2 pacman system has all the details - and the patches. For now, mxe-yaml.sh is:
+You need a mxe-custom.yaml file to tell Shoes where the dependencies are and what gems you want. Mine looks like:
 ```sh
-#! /bin/bash
-# execute it instead of ./configure
-export arch=i686-w64-mingw32.shared
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr/${arch}"
-export CC="${arch}-gcc"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/bin -lyaml -L${dest}/lib"
-export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host=i686-w64-mingw32.shared \
-  --enable-shared \
-  --prefix=${dest}
+Deps: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared
+Ruby: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared
+Gemloc: /home/ccoupe/Projects/gems/rb23
+InclGems:
+  - chipmunk*
+  - sqlite3*
+  - nokogiri*
+  - mini_portile2*
+  - byebug*
+  - rb-readline*
+  - win32-shortcut*
+  - ffi*
+  # picky needs:
+  - activesupport*
+  - concurrent-ruby*
+  - i18n*
+  - multi_json*
+  - picky*
+  - rack_fast_escape*
+  - thread_safe*
+  - tzinfo*
+  - url_escape*
+  - yajl-ruby*
+  # typhoeus
+  - ethon*
+  - typhoeus*
+  # because
+  #- bloopsaphone-0.4
+MS-Theme: true 
+Debug: true
+Deprecations: true 
+Installer: nsis
+InstallerLoc: /home/ccoupe/Projects/nsis/nsis3/bin/makensis
 ```
-### readline
-   mxe can do this. `make readline` .Drags in termcap.
 
-### ruby-2.3.7
-I like to separate Ruby from the rest of the deps. I'll put it in mxe/ruby237/[bin|lib|include] and the source (ruby-2.3.7.tar.gz) in mxe/shoes, plus a copy of rubygems-2.7.7.tgz. Un-tar both. Configure ruby-2.3.7 with
-```sh
-#! /bin/bash
-# execute it instead of ./configure
-export arch=i686-w64-mingw32.shared
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr/${arch}"
-export CC="${arch}-gcc"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host=i686-w64-mingw32 \
-  --enable-shared \
-  --enable-load-relative \
-  --disable-install-doc \
-  --without-tk --without-tcllib --without-tcltk \
-  --prefix=/home/ccoupe/Projects/shoesdeps/mxe/ruby237
-```
-Notice the --prefix is not like the others. It failed to find openssl so it didn't get built in to Ruby but it's good enough to test that Ruby on a windows system:  
-```sh
-E:\shoesdeps\mxe\ruby237\bin>ruby.exe -v
-ruby 2.3.7p456 (2018-03-28 revision 63024) [i386-mingw32]
-
-E:\shoesdeps\mxe\ruby237\bin>irb.cmd
-irb(main):001:0> RUBY_PLATFORM
-=> "i386-mingw32"
-irb(main):002:0> quit
-```
-That's very encouraging!  Time to fix the Ruby openssl problem. is it 1.0.2k vs 1.1.0i - MXE has libcrypto-1_1.dll and libssl-1_1.dll
-
-It's also time to figure out how to integrate MXE into the Shoes workflow. I know some of the other Gtk3 dependencies that MXE builds are not what I would do, e.g.  fontconfig uses expat instead of libxml2. I don't want to modify their fontconfig script and push it to git by mistake.  I don't want to put Ruby in their care either and Shoes has it's own build system that doesn't fit MXE's scheme. Then again, it's already better than what I was doing. 
-
-Perhaps a 'shoesdeps' master project with dependencies for all the regular mxe packages plus my custom packages  like 'shoes_fontconfig'
-
-**Update:** Ruby configure didn't like the openssl-1.1.0i. 1.0.2k has a funky configuration - I had to use the ubuntu installed mingw compiler for 1.0.2 . Happily it can mix with the MXE compiler output. 
-```sh
-#! /bin/bash
-# execute it instead of ./Configure
-export dest=/home/ccoupe/Projects/shoesdeps/mxe/usr
-export arch=i686-w64-mingw32.shared
-export CPPFLAGS="-I${dest}/${arch}/include"
-export LDFLAGS=-L${dest}/${arch}/lib
-./Configure \
-  --cross-compile-prefix=i686-w64-mingw32- mingw zlib-dynamic shared \
-  -I${dest}/${arch}/include \
-  --prefix="${dest}/${arch}"
-```
-### libgif 
-
-MXE: `make giflib' 
-
-But, if you mistakenly want to do it the harder way: 
-```sh
-#! /bin/bash
-# execute it instead of ./configure
-export dest="/home/ccoupe/Projects/shoesdeps/mxe/usr"
-export arch=i686-w64-mingw32.shared
-export CC="${dest}/bin/${arch}-gcc"
-export CPPFLAGS="-I${dest}/include"
-export LDFLAGS="-L${dest}/lib"
-export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
-./configure \
-  --build=x86_64-linux-gnu \
-  --host=i686-w64-mingw32 \
-  --prefix=${dest}/${arch}
-```
-It Works. 
-
-### sqlite3
-This can be done with an mxe `make sqlite`
-
-### rsvg 
-mxe `make librsvg` . This brings in libxml2, libcroco, and libgsf (?)
-
-### gtk3
-This just requires an mxe `make gtk3` and some time. That gtk draws in some libraries that haven't been used by Shoes on previous dependency builds. Consider that a positive even if it bloats Shoes a Windows a bit.
-
-## Shoes
-
-### Rakefile 
+Note if you need makensis see the wiki article about how to build it.
