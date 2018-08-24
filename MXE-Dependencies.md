@@ -42,6 +42,7 @@ make libffi
 make gtk3
 make librsvg
 make sqlite
+make giflib
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe openssl1.0
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe yaml
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe gdbm
