@@ -35,7 +35,7 @@ Now would be a good to fix up .bash_rc (or .bash_profile or ..) to put the MXE c
 
 ### Shoes dependencies
 
-When you cloned Shoes from github you got a plugin-mxe subdirectory. It contains the mxe formulas for gdbm, openssl-1.0.2, yaml and ruby. These are not well integrated into MXE but they do make things pretty easy if you follow instructions.  Remember where that plugin-mxe directory is. Now, back in the directory you installed mxe in (~/Projects/shoesdeps/mxe  for me).
+When you cloned Shoes from github you got a plugin-mxe subdirectory. It contains the mxe formulas for gdbm, openssl-1.0.2, yaml and ruby. These are not well integrated into MXE but they do make things pretty easy.   Remember where that plugin-mxe directory is. Now, back in the directory you installed mxe in (~/Projects/shoesdeps/mxe  for me) an do `make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe shoesdeps` and watch the terminal.  You can install the packages individually if you like:
 ```sh
 make bzip2
 make libffi
@@ -48,7 +48,7 @@ make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe yaml
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe gdbm
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe ruby
 ```
-That ruby build is pretty quiet for many minutes. All the package builds take time. Believe me, you'll get error messages if something fails.  What to do if there is an error: There are log files for the download phase and the build phase in the mxe log/ directory. 
+The Ruby build is pretty quiet for many minutes. All the package builds take time. Believe me, you'll get error messages if something fails.  What to do if there is an error: There are log files for the download phase and the build phase in the mxe log/ directory. 
 
 Download errors can be checksums that don't match AND/OR use the wrong url. See the log file. You can delete the downloaded file in pkg/ if you need to try it again. 
 
@@ -101,4 +101,4 @@ Installer: nsis
 InstallerLoc: /home/ccoupe/Projects/nsis/nsis3/bin/makensis
 ```
 
-Note if you need makensis see the wiki article about how to build it.
+**Note**: If you need makensis for cross building (you probably do) see the Shoes wiki article about how to build it for cross compiling. **Also note** the existing src/nsis.mk builds the Windows exe version of nsis, not the one that runs on Linux.
