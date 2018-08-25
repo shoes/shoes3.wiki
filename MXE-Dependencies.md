@@ -100,5 +100,18 @@ Deprecations: true
 Installer: nsis
 InstallerLoc: /home/ccoupe/Projects/nsis/nsis3/bin/makensis
 ```
+The Shoes target, 'mxe' uses the mxe cross compiler to build Shoes for Windows.
+```
+rake linux:setup:xme
+rake
+```
+shoes.exe and cshoes.exe are in the mxe directory. 
 
-**Note**: If you need makensis for cross building (you probably do) see the Shoes wiki article about how to build it for cross compiling. **Also note** the existing src/nsis.mk builds the Windows exe version of nsis, not the one that runs on Linux.
+### NSIS installer.
+
+This is clever. MXE is very clever. In the mxe directory, `make nsis` builds the native Linux (makensis) and the big bad exe. We can try the linux version by changing our InstallerLoc: setting in the mxe-custom.yaml. Mine looks like
+```
+InstallerLoc: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared/bi
+n/makensis
+```
+A `rake package` will trundle off and create a Shoes installer, which only runs on Windows, of course.
