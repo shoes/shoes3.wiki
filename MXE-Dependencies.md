@@ -35,7 +35,11 @@ Now would be a good to fix up .bash_rc (or .bash_profile or ..) to put the MXE c
 
 ### Shoes dependencies
 
-When you cloned Shoes from github you got a plugin-mxe subdirectory. It contains the mxe formulas for gdbm, openssl-1.0.2, yaml and ruby. These are not well integrated into MXE but they do make things pretty easy.   Remember where that plugin-mxe directory is. Now, back in the directory you installed mxe in (~/Projects/shoesdeps/mxe  for me) an do `make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe shoesdeps` and watch the terminal.  You can install the packages individually if you like:
+When you cloned Shoes from github you got a plugin-mxe subdirectory. It contains the mxe formulas for gdbm, openssl-1.0.2, yaml and ruby. These are not _well_ integrated into MXE but they do make things pretty easy.   Remember where that plugin-mxe directory is. Now, back in the directory you installed mxe in (~/Projects/shoesdeps/mxe  for me) and do 
+```sh
+make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe shoesdeps
+``` 
+and watch the terminal. Thats it.  You can install the packages individually if you like:
 ```sh
 make bzip2
 make libffi
@@ -47,8 +51,9 @@ make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe openssl1.0
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe yaml
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe gdbm
 make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe ruby
+make nsis
 ```
-The Ruby build is pretty quiet for many minutes. All the package builds take time. Believe me, you'll get error messages if something fails.  What to do if there is an error: There are log files for the download phase and the build phase in the mxe log/ directory. 
+The Ruby build is pretty quiet for many minutes as is the gtk3 and nsis builds.  In fact, all the package builds take time. Believe me, you'll get error messages if something fails.  What to do if there is an error: There are log files for the download phase and the build phase in the mxe log/ directory. 
 
 Download errors can be checksums that don't match AND/OR use the wrong url. See the log file. You can delete the downloaded file in pkg/ if you need to try it again. 
 
@@ -110,8 +115,7 @@ shoes.exe and cshoes.exe are in the mxe directory.
 ### NSIS installer.
 
 This is clever. MXE is very clever. In the mxe directory, `make nsis` builds the native Linux (makensis) and the big bad exe. We can try the linux version by changing our InstallerLoc: setting in the mxe-custom.yaml. Mine looks like
-```
-InstallerLoc: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared/bi
-n/makensis
+```sh
+InstallerLoc: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared/bin/makensis
 ```
 A `rake package` will trundle off and create a Shoes installer, which only runs on Windows, of course.
