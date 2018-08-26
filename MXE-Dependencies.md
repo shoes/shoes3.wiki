@@ -35,9 +35,26 @@ Now would be a good to fix up .bash_rc (or .bash_profile or ..) to put the MXE c
 
 ### Shoes dependencies
 
-When you cloned Shoes from github you got a plugin-mxe subdirectory. It contains the mxe formulas for gdbm, openssl-1.0.2, yaml and ruby. These are not _well_ integrated into MXE but they do make things pretty easy.   Remember where that plugin-mxe directory is. Now, back in the directory you installed mxe in (~/Projects/shoesdeps/mxe  for me) and do 
+When you cloned Shoes from github you got a plugin-mxe subdirectory. It contains the mxe formulas for gdbm, openssl-1.0.2, yaml and ruby. Remember where that plugin-mxe directory is. We need to do one other thing to improve life and tell settings.mk about our plugin directory. Edit settings.mk and add a line:
 ```sh
-make MXE_PLUGIN_DIRS=~/Projects/shoes3/plugin-mxe shoesdeps
+# This variable controls which plugins are in use.
+# See plugins/README.md for further information.
+#override MXE_PLUGIN_DIRS += plugins/apps plugins/native
+override MXE_PLUGIN_DIRS += plugins/native /home/ccoupe/Projects/shoes3/plugin-mxe
+```
+Of course your location will be different. 
+
+**OSX Note 1:** Gettext locations can get confused between Apples version and Homebrew's version. Set the path before you build anything using gettext. In our case we need it in order to build some of the shoes deps. Sigh. 
+```export PATH=/usr/local/opt/gettext/bin:$PATH```
+
+**OSX Note 2:** If you are using homebrew it may have installed the very latest automake/conf/tools and it may be _too_ new for some packages (gdbm for one). The fine folks at MXE actually have an older version you can build an use inside mxe. After the above edit for MXE_PLUGIN_DIRS do 
+```sh
+make autoconf
+make automake
+```
+Now it's going to get simple. Watch:
+```sh
+make shoesdeps
 ``` 
 and watch the terminal. Thats it.  You can install the packages individually if you like:
 ```sh
@@ -105,17 +122,22 @@ Deprecations: true
 Installer: nsis
 InstallerLoc: /home/ccoupe/Projects/nsis/nsis3/bin/makensis
 ```
-The Shoes target, 'mxe' uses the mxe cross compiler to build Shoes for Windows.
+The Shoes target, 'mxe' uses the mxe cross compiler to build Shoes for Windows. Note: there is an mxe target for OSX as well as Linux. They will share the same mxe-custom-yaml. Practically, you can't do both (and why would you want to) ?
+```sh
+rake linux:setup:mxe
+rake
 ```
-rake linux:setup:xme
+OR
+```sh
+rake osx:setup:mxe
 rake
 ```
 shoes.exe and cshoes.exe are in the mxe directory. 
 
 ### NSIS installer.
 
-This is clever. MXE is very clever. In the mxe directory, `make nsis` builds the native Linux (makensis) and the big bad exe. We can try the linux version by changing our InstallerLoc: setting in the mxe-custom.yaml. Mine looks like
+This is clever. MXE is very clever. In the mxe directory, `make nsis` builds the native Linux (makensis) and the big bad makensis.exe. We can use the linux or osx version by changing our InstallerLoc: setting in the mxe-custom.yaml. Mine looks like
 ```sh
 InstallerLoc: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared/bin/makensis
 ```
-A `rake package` will trundle off and create a Shoes installer, which only runs on Windows, of course.
+A `rake package` will trundle off and create a Shoes installer, which only runs on Windows of course.
