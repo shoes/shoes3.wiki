@@ -122,14 +122,14 @@ Deprecations: true
 Installer: nsis
 InstallerLoc: /home/ccoupe/Projects/nsis/nsis3/bin/makensis
 ```
-The Shoes target, 'mxe' uses the mxe cross compiler to build Shoes for Windows. Note: there is an mxe target for OSX as well as Linux. They will share the same mxe-custom-yaml. Practically, you can't do both (and why would you want to) ?
+The Shoes target, 'mxe' uses the mxe cross compiler to build Shoes for Windows. Note: there is an mxe_osx target for OSX which does the same thing (given an mxe_osx-custom.yaml)
 ```sh
 rake linux:setup:mxe
 rake
 ```
 OR
 ```sh
-rake osx:setup:mxe
+rake osx:setup:mxe_osx
 rake
 ```
 shoes.exe and cshoes.exe are in the mxe directory. 
