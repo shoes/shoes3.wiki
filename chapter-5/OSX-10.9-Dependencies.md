@@ -1,5 +1,15 @@
 In order to build Shoes for old versions of OSX you need dependent libraries that are properly compiled. This is hard to do if, for example you want to build Shoes 10.9 from 10.10 or 10.11.  The homebrew package manager is not up to that task. Trust me. So, we're going to do something similar to Windows - Build them ourselves. We do that in Linux too if we are building Shoes for distribution but in that situation apt-get work fine. 
 
+We can use a VM and install 10.9 and xcode in, build the libraries and copy them to out build make - thats the old way documented later
+## New Way
+* Install Xcode and xcode command line tools.
+* Install homebrew for some build tools. See Minosx instructions.
+* Create a place for 10.10 dependencies.
+* Compile Ruby and it's dependencies and install into our place
+* Build the rest of the dependencies. 
+
+
+## Old Way - VM
 ### Basic Idea:
 * Get 10.9, Xcode and xcode command line tools installed in a VM in Parallels (or OracleBox - it can be done). 
 * install homebrew for a few dependencies.
