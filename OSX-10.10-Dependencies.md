@@ -124,10 +124,66 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 ./configure \
   --prefix="$dest"
 ```
+### [curl-7.61.1](https://curl.haxx.se/download/curl-7.61.1.tar.bz2)
+Danger Will Robinson!
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/curl.rb 
+Configure with osx-curl.sh
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/usr/local"
+export CFLAGS="-I${dest}/include" 
+export LDFLAGS="-L${dest}/lib"
+./configure \
+  --enable-silent-rules \
+  --disable-ldap \
+  --disable-telnet \
+  --disable-tfp \
+  --disable-pop3 \
+  --disable-imap \
+  --disable-smb \
+  --disable-smtp \
+  --disable-gopher \
+  --disable-manual \
+  --enable-pthreads \
+  --disable-unix-sockets \
+  --prefix=${dest}
+```
+`make` and `make install`
+
+### [fribidi-1.0.5](https://github.com/fribidi/fribidi/releases/download/v1.0.5/fribidi-1.0.5.tar.bz2)
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/fribidi.rb
+Configure script:
+```sh
+#! /bin/bash
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --enable-shared \
+  --disable-debug \
+  --disable-dependency-tracking \
+  --prefix="$dest"
+```
+`make` and `make install`
+
+### bzip2-1.0.6
+This one is funny/difficult. Most likely, Shoes should NOT include the dylib.
+
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/bzip2.rb
+## Extra credit
+We could do gtk3. Shoes doesn't use it on osx (yet, if ever, but...). There are more deps
+### atk
+### epoxy
+### hicolor-icon-theme
+### gtk3
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/gtk+3.rb
+
 ### WARNING 
 fix yosemite/env.rb to use  pkg-config with prefix from custom.yaml
-check yosemite env.rb and tasks.rb otool copies needed files. 
-
+check yosemite env.rb and that tasks.rb otool dance copies needed files. 
+We may need to build bzip2 (libbz2.dylib)
 
 ## Old Way - VM
 ### Basic Idea:
