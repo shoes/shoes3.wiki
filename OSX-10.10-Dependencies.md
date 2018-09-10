@@ -37,9 +37,97 @@ bzip - copy lib from 10.10-1
 ### fontconfig -pass 2
 probably not needed. doesn't hurt to do again.
 ### pixman-0.34.0
-fails linking in tests. Install does copy dylibs and .h files.
+fails linking in tests. `make install` does copy dylibs and .h files.
+known bug in osx 10.13 clang - see 
+  https://github.com/Homebrew/homebrew-core/blob/master/Formula/pixman.rb
+  https://bugs.freedesktop.org/attachment.cgi?id=137100
+### cairo-1.15.12 
+note: homebrew uses 1.14.12
+### pango-1.42.4
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/pango.rb for another viewpoint.
+### gdk-pixbuf-2.38.0
+Sigh... Meson and Ninja 
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/gdk-pixbuf.rb
+We need that patch, In ~/shoesdeps/src, do
+```sh
+`brew install meson`
+wget https://raw.githubusercontent.com/Homebrew/formula-patches/3d39ffd/gdk-pixbuf/meson-patches.diff
+cd gdk-pixbuf-2.38.0
+patch -p1 <../meson-patches.diff
+```
+For Shoes we need slightly different settings. I configured by running this script (osx-gdk.sh)
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+mkdir -p build
+cd build
+meson \
+ --prefix=${dest} \
+ -Dx11=false -Ddocs=false -Dinstalled_tests=false \
+ -Dman=false -Dgir=false -Dtiff=false -Drelocatable=false \
+ -Dnative_windows_loaders=false
+ninja -v
+```
+To install, `cd build` and `ninja install`
+### [libcroco-0.6.12](https://download.gnome.org/sources/libcroco/0.6/libcroco-0.6.12.tar.xz)
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --disable-dependency-tracking \
+  --disable-gtk-doc-html \
+  --disable-Bsymbolic \
+  --prefix=${dest}
+```
+`make` and `make install`
+### [librsvg-2.42.2](https://download.gnome.org/sources/librsvg/2.42/librsvg-2.42.2.tar.xz)
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/librsvg.rb
+More fun..
+`brew install rust`
+Our configure script:
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --disable-dependency-tracking \
+  --disable-Bsymbolic \
+  --disable-introspection \
+  --disable-tools \
+  --prefix=${dest}
+```
+`make` will also build a lot of rust dependencies and takes some time.
+`make install`
 
-### yosemite/env.rb to use  pkg-config with prefix from custom.yaml
+### sqlite3
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/sqlite.rb
+While there are a lot of interesting things that sqlite could be configured with, Shoes
+uses the defaults. Configure with osx-sql.sh
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --prefix="$dest"
+```
+### WARNING 
+fix yosemite/env.rb to use  pkg-config with prefix from custom.yaml
+check yosemite env.rb and tasks.rb otool copies needed files. 
+
 
 ## Old Way - VM
 ### Basic Idea:
