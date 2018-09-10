@@ -3,11 +3,43 @@ In order to build Shoes for old versions of OSX you need dependent libraries tha
 We can use a VM and install 10.9 and xcode in, build the libraries and copy them to out build make - thats the old way documented later
 ## New Way
 * Install Xcode and xcode command line tools.
+* Install the 10.10 Xcode SDK.
 * Install homebrew for some build tools. See Minosx instructions.
 * Create a place for 10.10 dependencies.
 * Compile Ruby and it's dependencies and install into our place
-* Build the rest of the dependencies. 
+* Build the rest of the dependencies and force the compiler to generate code for 10.10
 
+I'm going to puts things in ~/shoesdeps/10.10-2/  That dash-2 is my second attempt. It's just a name. 
+```
+cd 
+mkdir -p shoesdeps/src
+mkdir -p shoesdeps/10.10-2
+```
+### gdbm-1.8
+### libffi-3.2.1
+### yaml-1.7
+### openssl-1.0.2k
+### ruby-2.3.7
+### rubygems-2.7.7
+`ccoupe@mini:~/shoesdeps/src/rubygems-2.7.7$ ../../10.10-2/bin/ruby setup.rb --no-doc`
+### libiconv-1.15
+### gettext-0.19.8.1
+### libpng-1.6.35
+### giflib-5.1.4
+### jpeg-9
+### libxml2-
+### freetype - pass 1
+### fontconfig - pass 1
+### harfbuzz
+### freetype - pass 2
+bzip - copy lib from 10.10-1 
+
+### fontconfig -pass 2
+probably not needed. doesn't hurt to do again.
+### pixman-0.34.0
+fails linking in tests. Install does copy dylibs and .h files.
+
+### yosemite/env.rb to use  pkg-config with prefix from custom.yaml
 
 ## Old Way - VM
 ### Basic Idea:
