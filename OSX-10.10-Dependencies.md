@@ -172,11 +172,25 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
 This one is funny/difficult. Most likely, Shoes should NOT include the dylib.
 
 see https://github.com/Homebrew/homebrew-core/blob/master/Formula/bzip2.rb
+
 ## Extra credit
-We could do gtk3. Shoes doesn't use it on osx (yet, if ever, but...). There are more deps
-### atk
+We could do gtk3. Shoes doesn't use it on osx (yet, if ever, but...). There are more deps, sigh.
+Note, meson wants to use gobject-introspection (Shoes doesn't use that capability) but we need it
+to build the deps, so...
+`brew install gobject-introspection`
+
+We also need to _build_ gobject-introspection for 10.10 and this causes a problem. We need to do this as
+a cross compile so the correct python has the correct setup. Extra Credit Indeed. 
+### 
+
+### [atk-2.30.0](https://download.gnome.org/sources/atk/2.30/atk-2.30.0.tar.xz)
+see https://github.com/Homebrew/homebrew-core/blob/master/Formula/atk.rb
+Another meson/ninja configure - troublesome.
+
 ### epoxy
+
 ### hicolor-icon-theme
+
 ### gtk3
 see https://github.com/Homebrew/homebrew-core/blob/master/Formula/gtk+3.rb
 
@@ -194,15 +208,15 @@ We may need to build bzip2 (libbz2.dylib)
 * Copy /usr/local from the VM to a directory that OSX 10.x can build 10.9 from. (Down-version build)
 Sounds simple. It isn't - way too many ways to do it wrong. I've found them. 
 
-## OSX 10.9 install in OracleBox.
+## OSX 10.10 install in Oracle VirtualBox.
 
 This is a giant pain in the ass! Give yourself 40GB of disk space and a couple of days. Maybe more.
 Even more time if you want to mount an NFS disk. You might as well create two VM's 'test' and 'develop'.
-Test doesn't need the NFS stuff or the Xcode. 20GB is fine for a Test VM.
+Test doesn't need the NFS stuff or the Xcode install. 20GB is fine for a Test VM.
 
-### get an 10.9 iso
+### get an 10.10 iso
 
-Because I use the free beer OracleBox version there are hackintosh hurdles. One google word: Niresh
+I can download the Yosemite installer from the App Store because they know I had Yosemite on the previous machine. (option-click on Purchased). Other people will have to find a pirated iso download - If so then follow their instructions to install it. My situation is different, I'm following [these instructions](https://blog.frd.mn/install-os-x-10-10-yosemite-in-virtualbox/) and/or [these](http://sqar.blogspot.com/2014/10/installing-yosemite-in-virtualbox.html)
 
 ### install xcode and command line tools
 
