@@ -218,6 +218,8 @@ Test doesn't need the NFS stuff or the Xcode install. 20GB is fine for a Test VM
 
 I can download the Yosemite installer from the App Store because they know I had Yosemite on the previous machine. (option-click on Purchased). Other people will have to find a pirated iso download - If so then follow their instructions to install it. My situation is different, I'm following [these instructions](https://blog.frd.mn/install-os-x-10-10-yosemite-in-virtualbox/) and/or [these](http://sqar.blogspot.com/2014/10/installing-yosemite-in-virtualbox.html)
 
+As suggested, I had resource busy errors. Using Disk Utility to mount/unmount from Finder worked. The installation into the VM had error messages (pwr management chip) on the boot console but it appears to install.
+
 ### install xcode and command line tools
 
 This takes longer than installing OSX! Gawd awful slow.  You'll need an Apple ID to get it. I have one because I'm using a real Mac.  I decided to get Xcode 6.1.1 and the relevant command line tools. It's the last Xcode (Dec 1, 2014) that I'm sure was building Shoes properly for 10.9 (darwin13)
