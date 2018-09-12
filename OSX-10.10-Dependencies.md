@@ -1,20 +1,29 @@
-In order to build Shoes for old versions of OSX you need dependent libraries that are properly compiled. This is hard to do if, for example you want to build Shoes 10.9 from 10.10 or 10.11.  The homebrew package manager is not up to that task. Trust me. So, we're going to do something similar to Windows - Build them ourselves. We do that in Linux too if we are building Shoes for distribution but in that situation apt-get work fine. 
+In order to build Shoes for old versions of OSX you need dependent libraries that are properly compiled. This is hard to do if, for example you want to build Shoes for 10.10 from 10.13.  The homebrew package manager is not up to that task. Trust me (unless you know how to install multiple homebrews and are willing to figure it out). So, we're going to do something similar to Windows - Build them ourselves. We do that in Linux too if needed. 
 
-We can use a VM and install 10.9 and xcode in, build the libraries and copy them to out build make - thats the old way documented later
+We can use a VM and install 10.10 (Yosemite) and xCode in the VM and build the libraries and copy them to our Shoes build on 10.13 can access them - that's Old Way documented further down. 
+
+OSX is very picky about versions and there are a lot versions to watch out for as a developer. First is the OS - 10.10 or 10.13 for example.  Then there is the Xcode version and the SDK version. The Xcode version determines the _default_ compiler output (x86_64-darwin14 for Yosemite and x86_64-darwin17 for High Sierra). Note the word _default_. Generally you shouldn't mix libraries from one with another. 
+
+You can compile down, say from 10.13 to 10.10 as long as you keep all the libraries correct. OSX has Unix roots and there is a /usr/lib in the running system (10.13 for me) and libraries will load from there unless told otherwise. When you install the 10.10 SDK in xCode you can get those "default system libraries". 
+
+We also need an easier way to install and manage packages and Homebrew is pretty good but it only works for the running system. 
+
 ## New Way
 * Install Xcode and xcode command line tools.
 * Install the 10.10 Xcode SDK.
-* Install homebrew for some build tools. See Minosx instructions.
+* Install homebrew for some build tools. See minosx instructions.
 * Create a place for 10.10 dependencies.
+I'm going to puts things in ~/shoesdeps/10.10-2/  We also need to copy some libraries from the 10.10 SDK/usr/lib
 * Compile Ruby and it's dependencies and install into our place
 * Build the rest of the dependencies and force the compiler to generate code for 10.10
 
-I'm going to puts things in ~/shoesdeps/10.10-2/  That dash-2 is my second attempt. It's just a name. 
 ```
 cd 
 mkdir -p shoesdeps/src
 mkdir -p shoesdeps/10.10-2
 ```
+### bzip2
+### xv
 ### gdbm-1.8
 ### libffi-3.2.1
 ### yaml-1.7
@@ -201,7 +210,7 @@ We may need to build bzip2 (libbz2.dylib)
 
 ## Old Way - VM
 ### Basic Idea:
-* Get 10.9, Xcode and xcode command line tools installed in a VM in Parallels (or OracleBox - it can be done). 
+* Get 10.10, Xcode and xcode command line tools installed in a VM in Parallels or Oracle's VirtualBox 
 * install homebrew for a few dependencies.
 * Compile Ruby and it's dependencies and install into /usr/local. 
 * Build Shoes and test it in 10.9 VM. Test that it works in 10.x
@@ -222,11 +231,11 @@ As suggested, I had resource busy errors. Using Disk Utility to mount/unmount fr
 
 ### install xcode and command line tools
 
-This takes longer than installing OSX! Gawd awful slow.  You'll need an Apple ID to get it. I have one because I'm using a real Mac.  I decided to get Xcode 6.1.1 and the relevant command line tools. It's the last Xcode (Dec 1, 2014) that I'm sure was building Shoes properly for 10.9 (darwin13)
+This takes longer than installing OSX! Gawd awful slow.  You'll need an Apple ID to get it. I have one because I'm using a real Mac. 
 
 ### get NFS or CIFS (samba) working in the VM and host.
 
-It is very helpful (critical!) to get a decent way of moving files between your virtual machine and the VM host or some other system. 
+It is very helpful (critical?) to get a decent way of moving files between your virtual machine and the VM host or some other system. 
 
 ### get the base set up
 
