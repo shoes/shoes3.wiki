@@ -9,51 +9,310 @@ You can compile down, say from 10.13 to 10.10 as long as you keep all the librar
 We also need an easier way to install and manage packages and Homebrew is pretty good but it only works for the running system. 
 
 ## New Way
-* Install Xcode and xcode command line tools.
-* Install the 10.10 Xcode SDK.
-* Install homebrew for some build tools. See minosx instructions.
-* Create a place for 10.10 dependencies.
-I'm going to puts things in ~/shoesdeps/10.10-2/  We also need to copy some libraries from the 10.10 SDK/usr/lib
-* Compile Ruby and it's dependencies and install into our place
-* Build the rest of the dependencies and force the compiler to generate code for 10.10
-
+You do need a OSX 10.10 machine, real or Virtual. You need it to test that everything is OK. Sadly, OSX stamps libruby.dylib with the _build_ machine version numbers so we have to build Ruby on 10.10 or fix the Ruby install scripts. You also need a way to copy files to and from the Virtual Machine. You may also need the VM and ruby to build any gems you want. 
+### Setup 10,10 machine.
+#### Install OSX 10.10. 
+  Get NFS setup first. Change your user-id to match the nfs server so you can write to the server.
+#### Install Xcode and xcode command line tools.
+  xcode 7.2.1
+#### Install homebrew for some build tools. 
+I separate Ruby and the other dependent libs for several reasons.  
 ```
 cd 
-mkdir -p shoesdeps/src
-mkdir -p shoesdeps/10.10-2
+mkdir -p ~/shoesdeps/src
+mkdir -p ~/shoesdeps/10.10-1
+mkdir -p ~/extralibs-10-1 
 ```
-### bzip2
-### xv
-### gdbm-1.8
-### libffi-3.2.1
-### yaml-1.7
-### openssl-1.0.2k
-### ruby-2.3.7
-### rubygems-2.7.7
-`ccoupe@mini:~/shoesdeps/src/rubygems-2.7.7$ ../../10.10-2/bin/ruby setup.rb --no-doc`
-### libiconv-1.15
-### gettext-0.19.8.1
-### libpng-1.6.35
-### giflib-5.1.4
-### jpeg-9
-### libxml2-
-### freetype - pass 1
-### fontconfig - pass 1
-### harfbuzz
-### freetype - pass 2
-bzip - copy lib from 10.10-1 
+#### gdbm-1.18
+```sh
+#! /bin/bash
+export dest="/Users/ccoupe/shoesdeps/10.10-1"
+./configure \
+  --enable-shared \
+  --enable-libgdbm-compat \
+  --without-readline \
+  --prefix=${dest}
+```
+`make` and `make install`. Check that the gdbm dylibs are where you expect them to be. 
+#### libffi-3.2.1
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest="/Users/ccoupe/shoesdeps/10.10-1"
+./configure \
+  --prefix=${dest}
+```
+#### libyaml-0.1.7
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-1
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --enable-shared \
+  --prefix="$dest"
+```
+#### openssl-1.0.2
+Ruby 2.3.x wants openssl 1.0.2. Known requirement. Ruby does not like Apples openssl.  I used 1.0.2k but 'p' also compiles. 
+```sh
+./Configure darwin64-x86_64-cc \
+ shared zlib-dynamic \
+--prefix=/Users/ccoupe/shoesdeps/10.10-1 
+```
+#### Ruby-2.3.7
+```sh
+#! /bin/bash
+export dest=/Users/ccoupe/shoesdeps/10.10-1
+export CPPFLAGS="-I${dest}/include"
+export LDFLAGS="-L${dest}/lib"
+export PKG_CONFIG_PATH="/Users/ccoupe/shoesdeps/10.10-1/lib/pkgconfig"
+./configure \
+  --enable-shared \
+  --enable-load-relative \
+  --disable-install-doc \
+  --without-tk --without-tcllib --without-tcltk \
+  --prefix="/Users/ccoupe/shoesdeps/ruby237"
+```
+make and make install, of course. Note: This puts ruby, the include files and libs in a different directory than the deps, aka ${dest}
 
+#### Rubygems-2.7.7
+We can test ruby and update the gems at the same time. Untar the rubygems-2.7.7.tgz, cd into it and use the new ruby to run the setup.rb. For me, `../../ruby237/bin/ruby setup.rb --no-doc`
+
+#### extralibs
+There are a few 10.10 libraries from Apple that we can't build but we need a copy of them on the build machine. I call these the 'extralibs'. Copy these from /usr/lib on the 10.10 machine:
+```sh
+libbz2.1.0.dylib	        libexpat.1.dylib	        liblzma.5.dylib
+libc++.1.dylib		libiconv.2.dylib	        libpcre.0.dylib
+libc++abi.dylib		libicucore.A.dylib	libresolv.9.dylib
+```
+#### Move Ruby, it's dependencies and extralibs
+  If you intend to do most of the work with out having to deal with a VM, then you need to copy Ruby, the deps and the extralibs from the VM to the main Build machine. 
+### Finish the ruby dependencies. 
+```sh
+cd 
+mkdir -p ~/shoesdeps/src
+mkdir -p ~/shoesdeps/10.10-2
+```
+Copy the files from the 10.10 VM (if you have one and you should - please).
+cd shoesdeps
+cp -R path-to-10.10/ruby237 .
+mkdir 10.10-2
+cp -R path-to-10.10-1/* 10.10-2
+cp -R path-to-extralibs/* 10.10-2
+```
+You can test it to make sure it's working. 
+```sh
+ccoupe@mini:~/shoesdeps$ which ruby
+/Users/ccoupe/.rvm/rubies/ruby-2.3.7/bin/ruby
+ccoupe@mini:~/shoesdeps$ ruby -e "puts RUBY_PLATFORM"
+x86_64-darwin17
+ccoupe@mini:~/shoesdeps$ ./ruby237/bin/ruby -e "puts RUBY_PLATFORM"
+x86_64-darwin14
+```
+darwin14 means OSX 10.10. Now we can build everything else with that bit of knowledge. This would be a good time to take a break. 
+
+### why not use Homebrew for everything?
+Homebrew on 10.13 creates x86_64-darwin17 libraries. We want x86_64-darwin14. OSX 10.10 won't run 17, only 14. How do you know what a library was build with/for?
+```sh
+ccoupe@mini:~/shoesdeps$ otool -l ruby237/lib/libruby.2.3.dylib | grep -A3 LC_VERSION
+      cmd LC_VERSION_MIN_MACOSX
+  cmdsize 16
+  version 10.10
+      sdk 10.10
+```
+That version field is critical. The sdk may change, as you'll see. 
+### bzip2 aka libbz2.dylib
+I'm not going to build this. I'll rely on copy we got from 10.10 via extralibs. If you were going to build it, do it know. 
+### xv aka liblzma.dylib
+I'm not going to build this. I'll rely on copy we got from 10.10 via extralibs. If you were going to build it, do it know. 
+### libiconv-1.15
+**DO NOT** build libiconv for OSX. Just Don't. Why use the copy from extralibs? Because you'll have to build a bunch of other stuff (in extralibs) that you don't have the source or patience to deal with. 
+### gettext-0.19.8.1
+```sh
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --prefix=${dest}
+```
+### libpng-1.6.35
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+### giflib-5.1.4
+```sh
+#! /bin/bash
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+### jpeg-8
+Don't use jpeg-9. You have been warned.
+```sh
+#! /bin/bash
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+./configure \
+  --prefix=${dest}
+```
+### libxml2-2.9.2
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+./configure \
+  --without-python \
+  --prefix=${dest}
+```
+### glib-2.58.0
+```sh
+#! /bin/bash
+# execute this instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export LIBFFI_CFLAGS="-I${dest}/lib/libffi-3.2.1/include"
+export LIBFFI_LIBS="-L${dest}/lib/ -lffi"
+./configure \
+  --with-libiconv=native \
+      --disable-maintainer-mode \
+      --disable-dependency-tracking \
+      --disable-silent-rules \
+      --disable-dtrace \
+      --disable-libelf \
+      --enable-static \
+  --prefix="${dest}"
+```
+This is a fairly recent glib - it's dependency of fairly recent pango and gtk3 and other things. 
+
+Note:  If you insisted on building libiconv yourself even after be warned not to, the you might want to set '--with-libiconv=gnu` or delete the line and see what happens hours later. 
+### freetype - pass 1
+We have to resolve a circular dependency involving freetype, harfbuzz and fontconfig.
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --with-harfbuzz=no \
+  --enable-shared \
+  --prefix=${dest}
+```
+### fontconfig - pass 1
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+#export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+./configure \
+  --prefix=${dest}
+```
+### harfbuzz
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --prefix=${dest}
+```
+### freetype - pass 2
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export BZIP2_LIBS="-L${dest}/lib -lbz2"
+export HARFBUZZ_CFLAGS="-I${dest}/include/harfbuzz"
+export HARFBUZZ_LIBS="-L${dest}/lib -lharfbuzz -lharfbuzz-subset"
+./configure \
+  --enable-shared \
+  --prefix=${dest}
+```
 ### fontconfig -pass 2
-probably not needed. doesn't hurt to do again.
+```sh
+#! /bin/bash
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+#export FREETYPE_CFLAGS="-I${dest}/include/freetype2"
+./configure \
+  --prefix=${dest}
+```
 ### pixman-0.34.0
-fails linking in tests. `make install` does copy dylibs and .h files.
-known bug in osx 10.13 clang - see 
+```sh
+#! /bin/bash
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --prefix=${dest}
+```
+This fails linking in tests. We don't need no tests! `make install` does copy dylibs and .h files and that's all we want. A known bug in osx 10.13 clang - see 
   https://github.com/Homebrew/homebrew-core/blob/master/Formula/pixman.rb
   https://bugs.freedesktop.org/attachment.cgi?id=137100
 ### cairo-1.15.12 
-note: homebrew uses 1.14.12
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --disable-dependency-tracking \
+  --enable-gobject=yes \
+  --enable-svg=yes \
+  --enable-quartz-image \
+  --enable-xcb=no \
+  --enable-xlib=no \
+  --enable-xlib-xrender=no \
+  --prefix=${dest}
+```
+Note: This a recent cairo. 
 ### pango-1.42.4
-see https://github.com/Homebrew/homebrew-core/blob/master/Formula/pango.rb for another viewpoint.
+```sh
+#! /bin/bash
+# execute it instead of ./configure
+export PATH="/usr/local/opt/gettext/bin:$PATH"
+export dest=/Users/ccoupe/shoesdeps/10.10-2
+export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+./configure \
+  --with-cairo \
+  --without-xft \
+  --enable-introspection=no \
+  --disable-debug --disable-gtk-doc \
+  --prefix=${dest}
+```
+This one is recent and a pain. Note the use of the PATH setting to get the homebrew installed gettext.
+See https://github.com/Homebrew/homebrew-core/blob/master/Formula/pango.rb for another viewpoint.
+
 ### gdk-pixbuf-2.38.0
 Sigh... Meson and Ninja 
 see https://github.com/Homebrew/homebrew-core/blob/master/Formula/gdk-pixbuf.rb
@@ -67,7 +326,6 @@ patch -p1 <../meson-patches.diff
 For Shoes we need slightly different settings. I configured by running this script (osx-gdk.sh)
 ```sh
 #! /bin/bash
-# execute it instead of ./configure
 export dest=/Users/ccoupe/shoesdeps/10.10-2
 export CPPFLAGS="-mmacosx-version-min=10.10 -I${dest}/include"
 export LDFLAGS="-mmacosx-version-min=10.10 -L${dest}/lib"
@@ -134,7 +392,6 @@ export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
   --prefix="$dest"
 ```
 ### [curl-7.61.1](https://curl.haxx.se/download/curl-7.61.1.tar.bz2)
-Danger Will Robinson!
 see https://github.com/Homebrew/homebrew-core/blob/master/Formula/curl.rb 
 Configure with osx-curl.sh
 ```sh
@@ -183,7 +440,7 @@ This one is funny/difficult. Most likely, Shoes should NOT include the dylib.
 see https://github.com/Homebrew/homebrew-core/blob/master/Formula/bzip2.rb
 
 ## Extra credit
-We could do gtk3. Shoes doesn't use it on osx (yet, if ever, but...). There are more deps, sigh.
+We _could_ do gtk3. Shoes doesn't use it on osx (yet, if ever, but...). There are more deps, sigh.
 Note, meson wants to use gobject-introspection (Shoes doesn't use that capability) but we need it
 to build the deps, so...
 `brew install gobject-introspection`
@@ -203,11 +460,13 @@ Another meson/ninja configure - troublesome.
 ### gtk3
 see https://github.com/Homebrew/homebrew-core/blob/master/Formula/gtk+3.rb
 
-### WARNING 
-fix yosemite/env.rb to use  pkg-config with prefix from custom.yaml
-check yosemite env.rb and that tasks.rb otool dance copies needed files. 
-We may need to build bzip2 (libbz2.dylib)
-
+### How to test?
+  Build Shoes and try to run it from the command line. Reasonable error messages will appear if things go wrong.
+$ rake osx:setup:yosemite
+$ rake
+$ .cshoes
+$ rake clobber is needed to rebuild everything and changes in dependencies and/or gems means everything needs to be rebuilt.
+ 
 ## Old Way - VM
 ### Basic Idea:
 * Get 10.10, Xcode and xcode command line tools installed in a VM in Parallels or Oracle's VirtualBox 
