@@ -144,11 +144,12 @@ export XLDFLAGS='-mmacosx-version-min=10.10'
   --disable-install-doc \
   --without-tk --without-tcllib --without-tcltk \
   --prefix="/Users/ccoupe/shoesdeps/ruby237-14"
-
+```
 Ruby needs to be built against the 10.10 SDK. (10.11 in the example) and the -isysroot does that. The XLDFLAGS is an undocumented way to get libruby.2.3.0.dylib and all the .bundles stamped as 10.10. The --build and --target are used to set the name of the lib/ruby/2.3.0/x86_64-darwin14/ that contains the .bundle (.so in linux). It does produce a working Shoes for OSX 10.10 (Yosemite)
 
-How do you build gems with that Ruby on 10.13?  That is a very good question. Think about where you'd put them?
+Don't forget to update rubygems!
 
+How do you build gems with that Ruby on 10.13?  That is a very good question. Think about where you'd put them?
 
 ### bzip2 aka libbz2.dylib
 I'm not going to build this. I'll rely on copy we got from 10.10 via extralibs. If you were going to build it, do it know. 
