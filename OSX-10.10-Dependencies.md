@@ -1,12 +1,12 @@
 In order to build Shoes for old versions of OSX you need dependent libraries that are properly compiled. This is hard to do if, for example you want to build Shoes for 10.10 from 10.13.  The homebrew package manager is not up to that task. Trust me (unless you know how to install multiple homebrews and are willing to figure it out). So, we're going to do something similar to Windows - Build them ourselves. We do that in Linux too if needed. 
 
-We can use a VM and install 10.10 (Yosemite) and xCode in the VM and build the libraries and copy them to our Shoes build on 10.13 can access them - that's Old Way documented further down. 
+We can use a VM and install 10.10 (Yosemite) and xCode in the VM and build the libraries and copy them to our 10.13 system where the Shoes build can access them - that's the OLD WAY and certainly usable. We could 
 
 OSX is very picky about versions and there are a lot versions to watch out for as a developer. First is the OS - 10.10 or 10.13 for example.  Then there is the Xcode version and the SDK version. The Xcode version determines the _default_ compiler output (x86_64-darwin14 for Yosemite and x86_64-darwin17 for High Sierra). Note the word _default_. Generally you shouldn't mix libraries from one with another. 
 
 You can compile down, say from 10.13 to 10.10 as long as you keep all the libraries correct. OSX has Unix roots and there is a /usr/lib in the running system (10.13 for me) and libraries will load from there unless told otherwise. When you install the 10.10 SDK in xCode you can get those "default system libraries". 
 
-We also need an easier way to install and manage packages and Homebrew is pretty good but it only works for the running system. 
+We also need an easier way to install and manage packages. Homebrew is pretty good but it only works for the running system and doesn't know about building down. 
 
 ## New Way
 You do need a OSX 10.10 machine, real or Virtual. You need it to test that everything is OK. Sadly, OSX stamps libruby.dylib with the _build_ machine version numbers so we have to build Ruby on 10.10 or fix the Ruby install scripts. You also need a way to copy files to and from the Virtual Machine. You may also need the VM and ruby to build any gems you want. 
@@ -112,7 +112,9 @@ x86_64-darwin14
 darwin14 means OSX 10.10. Now we can build everything else with that bit of knowledge. This would be a good time to take a break. 
 
 ### why not use Homebrew for everything?
-Homebrew on 10.13 creates x86_64-darwin17 libraries. We want x86_64-darwin14. OSX 10.10 won't run 17, only 14. How do you know what a library was build with/for?
+Homebrew on 10.13 creates x86_64-darwin17 libraries. We want x86_64-darwin14. OSX 10.10 won't run 17, only 14. 
+
+How do you know what a library was build with/for?
 ```sh
 ccoupe@mini:~/shoesdeps$ otool -l ruby237/lib/libruby.2.3.dylib | grep -A3 LC_VERSION
       cmd LC_VERSION_MIN_MACOSX
@@ -121,6 +123,33 @@ ccoupe@mini:~/shoesdeps$ otool -l ruby237/lib/libruby.2.3.dylib | grep -A3 LC_VE
       sdk 10.10
 ```
 That version field is critical. The sdk may change, as you'll see. 
+
+### Is it possible to do everything in 10.13 ?
+
+I think so. Consider this configure for Ruby.
+```sh
+#! /bin/bash
+export dest="/Users/ccoupe/shoesdeps/10.10-2"
+SDK="/Applications/Xcode.app/Contents/Developer/Platforms/MacOSX.platform/Developer/SDKs/MacOSX10.11.sdk"
+export CPPFLAGS="-mmacosx-version-min=10.10 -isysroot ${SDK} -I${dest}/include"
+export LDFLAGS="-mmacosx-version-min=10.10 -isysroot ${SDK} -L${dest}/lib"
+export PKG_CONFIG_PATH="${dest}/lib/pkgconfig"
+export XLDFLAGS='-mmacosx-version-min=10.10'
+#export MACOSX_DEPLOYMENT_TARGET=10.10 # doesn't work
+./configure \
+  --enable-shared \
+  --enable-load-relative \
+  --build=x86_64-darwin14 \
+  --target=x86_64-darwin14 \
+  --disable-install-doc \
+  --without-tk --without-tcllib --without-tcltk \
+  --prefix="/Users/ccoupe/shoesdeps/ruby237-14"
+
+Ruby needs to be built against the 10.10 SDK. (10.11 in the example) and the -isysroot does that. The XLDFLAGS is an undocumented way to get libruby.2.3.0.dylib and all the .bundles stamped as 10.10. The --build and --target are used to set the name of the lib/ruby/2.3.0/x86_64-darwin14/ that contains the .bundle (.so in linux). It does produce a working Shoes for OSX 10.10 (Yosemite)
+
+How do you build gems with that Ruby on 10.13?  That is a very good question. Think about where you'd put them?
+
+
 ### bzip2 aka libbz2.dylib
 I'm not going to build this. I'll rely on copy we got from 10.10 via extralibs. If you were going to build it, do it know. 
 ### xv aka liblzma.dylib
