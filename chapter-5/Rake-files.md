@@ -1,28 +1,64 @@
 ## Internals
+
+We start everything with the Rakefile. It will load additional files as needed. Those files are in a directory called 'make' and organized by <build_host>/<target>/<phase>.rb 
+
+So `make/linux/xrpi/setup.rb' is the setup phase of the xrpi target for the linux build host and 'make/darwin/yosemite/tasks.rb contains the needed things for building libshoes.dylib and shoes-bin from a OSX host. 
+
+### env.rb
+This reads the xxxx-custom-yaml and defines constants (see below). Mostly likely, it will call pkg-config 7 or 8 number of times to get all the compile and link info for major sub-systems like ruby, cairo and more.  In order to use RbConfig:: values of the **target ruby** we'll need to load switch_ruby.
+
+env.rb gets loaded for almost every rake task.
+
+### make/switch_ruby.rb
+Some env.rb files will include this. The Ruby that is running Rake is not the Ruby we want to get information about. This deletes the current RbConfig and friends and replaces it with the target ruby Rbconfig. It also decouples ruby versions. That's a good thing and this is a hack.
+
+### tasks.rb
+Primarily, the has three functions. new_so() - to build libshoes.so|dll|dylib and new_link() to build the executable. OSX is a bit confusing because it needs post_link processings. There is also a function to package up the build with an installer. Plus a few more functions we'll skip for tutorial purposes. 
+
+For better or for worse, these functions are actually methods of a 'Builder' class. 
+
+### setup.rb
+This is run once to create the zzsetup.done target. Typically it copies ruby and dependent libraries, includes files as well as the shoes statics and sample directories. 
+
+### make/gems.rb
+This copies the requested pre-built gems as part of the setup phase. There are other function that maybe used by older code or auxiliary programs. 
+ 
+### stubs.rb 
+  This is really only used for Windows targets and very rarely used. It's the build of 'stub.exe' used to create shoes.exe and cshoes.exe launchers. It's worth reading the code to understand how Shoes starts but you'd have to a have a really compelling reason to modify it and recompile. It is not part of the normal build cycle.
+
+### make/subsys.rb
+
+This generates the dependency file tasks to compile all the .c and .m file and keep track of what needs building. The higher level dependencies are in the Rakefile file.
+
+## Constants
+It wouldn't be  Make-like without UPPERCASE. Sady, in rake - those are constants. These are the major ones
 ```
 Constant	From	            Purpose
 		
-APP	        Rakefile	       General hash, used everywhere
-NAME	        app.yaml	
-APPNAME	        app.yaml	
-SONAME	        Rakefile	'shoes’ in libshoes.so – make/build/target/tasks.rb
-APPARGS	        Rakefile	unused, hacketyhack?
+APP	        Rakefile	             General hash, used everywhere
+NAME	        app.yaml	               'shoes'
+APPNAME	        app.yaml	               'Shoes'
+SONAME	        Rakefile	               'shoes’ in libshoes.so – make/build/target/tasks.rb
+APPARGS	        Rakefile	                unused, hacketyhack?
 RUBY_SO	        Rakefile	
-RUBY_V	        Rakefile	use APP[‘RUBY_V’]
-SHOES_RUBY_ARCH	Rakefile	use APP['SHOES_RUBY_ARCH']
-CROSS	        Rakefile	target selected when true
-TOP_DIR	        Rakefile	top of target – clobber this
-TGT_DIR	        Rakefile	top of target where libs live, build/clean this
-APP['Bld_Tmp']	Rakefile	'tmp’ where objects and status files live
-APP['Bld_Pre']	[NFS_ALTP]	env var. Abs path leading to TOP_DIR – optional build out of tree
-TGT_ARCH	build_target file	name of selected target, used often
-builder	        Rakefile	controls which general task.rb to call
-NAMESPACE	Rakefile	controls display options
+RUBY_V	        Rakefile	                use APP[‘RUBY_V’]
+SHOES_RUBY_ARCH	Rakefile	                use APP['SHOES_RUBY_ARCH']
+CROSS	        Rakefile	                target selected when true
+TOP_DIR	        Rakefile	                top of target – clobber this
+TGT_DIR	        Rakefile	                top of target where libs live, build/clean this
+APP['Bld_Tmp']	Rakefile	               'tmp’ where objects and status files live
+APP['Bld_Pre']	[NFS_ALTP]	                env var. Abs path leading to TOP_DIR – optional build out of tree
+TGT_ARCH	build_target file	        name of selected target, used often
+builder	        Rakefile	                controls which general task.rb to call
+NAMESPACE	Rakefile	                controls display options
 SOLOCS	        make/<build>/<tarket>/env.rb	hash of libraries to copy (in make/build/target/setup.rb
 DLEXT	        make/<build>/<tarket>/env.rb	.so, .dll, .dylib
 LINUX_CFLAGS	make/<build>/<tarket>/env.rb	collection of -D and -I cflags
 LIBUX_LIBS	make/<build>/<tarket>/env.rb	collection of -L <lib-path> -llib
-LINUX_LDFLAG    Smake/<build>/<tarket>/env.rb	extra link info
+LINUX_LDFLAG    make/<build>/<tarket>/env.rb	extra link info
+CC              make/<build>/<tarket>/env.rb    'C' compiler - may not be a simple gcc or clang.
+STRIP           make/<build>/<tarket>/env.rb    strip command to remove debug symbols 
+RANLIB          make/<build>/<tarket>/env.rb    program to create simple libraries from objects.
 ```
 
 
