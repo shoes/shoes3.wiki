@@ -1,104 +1,83 @@
-Shoes 3.2.22 introduced a new way to set the paths and local options for building.  So far, this only used for building on Windows (for Windows) or building on Linux for Windows. Those are rake file targets 'win7' and 'xwin7'. You specify your unique setting in win7-custom.yaml or xwin7-custom.yaml.
+Shoes 3.2.22 introduced a new way to set the paths and local options for building Shoes targets.  These yaml files are used for all the mainstream builds and many of the ones that aren't mainstream. If you are used to modifying a configure script to build software than you'll recognized what's happening here. Only minlin, minbsd and minosx can work without a custom.yaml and sometimes they could use one too.
 
 You can still modify the env.rb if you want but that turns out to be problem if two developers are pushing env.rb changes to github - he keeps his dependencies in C:\Sandbox and I keep mine in E:\shoesdepss\mingw. Or I have two dependencies locations (I do) and he has two different Ruby's. Any change made to env.rb has to be undone by the other party. Wasteful and annoying. So we invented *-custom.yaml which are little files that aren't sent or synchronized with github. It's your local settings that get plugged into env.rb. 
 
-Here's my win7-custom.yaml:
-```
-Deps: E:/shoesdeps/mingw
-Ruby: C:/Ruby21
-MS-Theme: true 
-```
-and my xwin7-custom.yaml
-```
-Deps: /home/ccoupe/Projects/shoesdeps/mingw
-Ruby: /home/ccoupe/Projects/shoesdeps/mingw/usr/local
-MS-Theme: true 
-Debug: false
-```
-They both happen to build the same thing from the same deps but that is **my setup**. Now my setup isn't part of env.rb. If I want to build with all the debugging info included, I can set my custom.yaml to do that and no one knows or has to undo my changes to env.rb.
-
-`Deps: ` should be the full path name to where you unziped ShoesDeps.zip (where the bin, etc, include, lib, share folders are)
-
-`Ruby: `should be the full path name to the Ruby toplevel folder (has bin, include, lib inside) that you want **copied** in the build. This **may not be** the location of the Ruby that it running the rake (the build) They can be two different Rubies. In the xwin7 case they **have to be** different.
-
-`Debug: `Is 'true' or 'false'. If your *-custom.yaml doesn't have a Debug entry then it's going to assume 'false'
-
-`MS-Theme: `is 'true' or 'false' (default is false). This setting only works for win7 and xwin7 builds. If set to false (default) the resulting Shoes will have the Look and Feel of earlier Shoes 3.2. If set to true it uses the new with 3.2.22 theme engine. 
-
-### ENV priority
-
-In the command line or a shell script or .bat you can set the environment variable ENV_CUSTOM with the path to the the .yaml file to use. If set it will be used instead of 'win7-custom.yaml' (or 'xwin7-custom.yaml').
-Be careful and understand what you're doing if you use this option. I can _imagine_ a few cases where it might be used - I can think of better ways, too. 
-
-### custom-yaml for other platforms
-
-This turned out to be half decent idea and has been implemented for all the Tight Shoes builds (mavericks, x86_64_linux, xi686_linux, and expanded to cover other developer/platform parameters. Quite a few other parameters. Like the gems to include in Shoes and where they are located and which version of GTK to use. Let's show what's being used in 3.2.25. This is my xwin7-custom.yaml
-```
-Deps: /home/ccoupe/Projects/shoesdeps/mingw
-Ruby: /home/ccoupe/Projects/shoesdeps/mingw/usr/local
-Gemloc: /home/ccoupe/Projects/gems/shoes
-Extloc: /home/ccoupe/Projects/gems/shoes
-Exts:
-  - ftsearch
-  - chipmunk
-Gems:
-  - hpricot
-  - sqlite3
+Here's the mxe-custom.yaml - that is the cross compile on Linux (or OSX) to produce Shoes/Windows. It uses dependencies and compilers built by the MXE tools. See [[MXE Dependencies]]
+```sh
+Deps: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared
+Ruby: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared
+Gemloc: /home/ccoupe/Projects/gems/rb23
 InclGems:
-  - sqlite3
-  - nokogiri-1.6.6.2-x86-mingw32
-  - mini_portile-0.6.2
-  - byebug-5.0.0
-  - columnize-0.9.0
-  - rb-readline-0.5.2
+  - chipmunk*
+  - sqlite3*
+  - nokogiri*
+  - mini_portile2*
+  - byebug*
+  - rb-readline*
+  - win32-shortcut*
+  - ffi*
+  # picky needs:
+  - activesupport*
+  - concurrent-ruby*
+  - i18n*
+  - multi_json*
+  - picky*
+  - rack_fast_escape*
+  - thread_safe*
+  - tzinfo*
+  - url_escape*
+  - yajl-ruby*
+  # typhoeus
+  - ethon*
+  - typhoeus*
+  # because
+  #- bloopsaphone-0.4
 MS-Theme: true 
-Debug: false
-GtkVersion: 3
+Debug: true
+Deprecations: true 
+Installer: nsis
+#InstallerLoc: /home/ccoupe/Projects/nsis/nsis3/bin/makensis
+InstallerLoc: /home/ccoupe/Projects/shoesdeps/mxe/usr/i686-w64-mingw32.shared/bin/makensis
 ```
-Notice the file paths are absolute because it's important. If you're thinking of building you own Shoes and you don't care about sqlite3, chipmunk, byebug then don't include them in yours. You haven't changed any thing at github - those are your local settings.  If you want to include a new gem in your Shoes, then you add it here (after building it and copying it to that GemLoc: place - there are wiki articles about that)
+`Deps: ` should be the full path name to where you unziped ShoesDeps.zip (where the bin, etc, include, lib,  and share folders are). Of if you build the deps and ruby your self, then point to theme here. 
 
-Notice the differences with mavericks-custom.yaml
-```
-Deps: /usr/local
-Zlib: /usr/local/opt/zlib/lib
-Gemloc: /Users/ccoupe/Projects/gems/shoes
-Extloc: /Users/ccoupe/Projects/gems/shoes
-Exts:
-  - ftsearch
-  - chipmunk
-Gems:
-  - hpricot
-  - sqlite3
-InclGems:
-  - mini_portile-0.6.2
-  - nokogiri-1.6.6.2
-  - sqlite3
-  - byebug-5.0.0
-  - columnize-0.9.0
-  - rb-readline-0.5.2
+`Ruby: `should be the full path name to the Ruby toplevel folder (has bin, include, lib inside) that you want **copied** in the build. This **may not be** the location of the Ruby that it running the rake (the build) They can be two different Rubies. Often they must be different. 
+
+Gemloc: Points to the directory that holds the premcompiled gems to include in Shoes. Normally you would gets these gems by downloading them because it's trouble some to build them your self on Windows. But if you have to build them you can do it if you have a machine running the target OS, with the build tools installed and a way to copy things between the target machine and the build machine. See [[missing]]  Note the gems directory pointed to looks like
+`#{gemloc}/built/#{target}` where target is mxe,yosemite,rpi or 12 other targets. 
+
+InclGems: is a Yaml list of partial gem names to copy from Gemloc:  Use `*` sparingly. 
+
+`Debug: `Is 'true' or 'false'. If your *-custom.yaml doesn't have a Debug entry then it's going to assume 'false'. False strips off the debugging symbols in the target. 
+
+ Deprecations: when true turns off warning messages about using old API's.  After that we get to settings that only apply to certain targets.  
+
+### Windows
+`MS-Theme: `is 'true' or 'false' (default is false). This setting only works for Windows targets. If set to false (default) the resulting Shoes will have the Look and Feel of earlier Shoes 3.2. If set to true it uses the new with 3.2.22 theme engine. True is a good choice.
+
+Installer: nsis
+The only other choice is 'qtifw`
+
+InstallerLoc: 
+This is the absolute path to where nsis.exe is on your system. In the example above, it's a special nsis that runs on Linux but creates and exe. Be careful with paths that have spaces - it takes skill to get (Program Files (x86) escaped properly as a yaml string. Perhaps: ```InstallerLoc: \"C:Program Files (x86)\\NSIS\\Unicode\\makensis.exe\"```
+ 
+`InstallerLoc: C:/Qt/QtIFW2.0.5/bin/binarycreator' is another example. Notice the difference? Skillz indeed!
+
+### another example
+here is a snip darwin14-custom.yaml,  a cross compiled (on Linux, for Shoes OSX)
+```sh
+Deps: /home/ccoupe/Projects/shoesdeps/10.10-3
+Ruby: /home/ccoupe/Projects/shoesdeps/darwin14/ruby237
+Gemloc: /home/ccoupe/Projects/gems/rb23
+...snip...
 Debug: true
 CFLAGS: -DNEW_RADIO
+Deprecations: true
+ToolPrefix: /home/ccoupe/Projects/osxcross/target/bin/x86_64-apple-darwin14- 
+CC: clang
+RANLIB: ranlib
+STRIP: strip
+OTOOL: otool
+INTOOL: install_name_tool
 ```
-and x86_64-linux-custom.yaml
-```
-Ruby: /usr/local
-Deps: 
-Gemloc: /home/ccoupe/Projects/gems/shoes
-Extloc: /home/ccoupe/Projects/gems/shoes
-Exts:
-  - ftsearch
-  - chipmunk
-Gems:
-  - sqlite3
-  - hpricot
-InclGems: 
-  - sqlite3
-  - mini_portile-0.6.2
-  - nokogiri-1.6.6.2
-  - byebug-5.0.0
-  - columnize-0.9.0
-  - rb-readline-0.5.2
-Debug: false
-Gtk:  gtk+-2.0
-```
-You do have to read the env.rb to see how the custom.yaml is processed for your platform of interest. Notice there is some consistency across Platforms but it's actually unique to the env.rb that reads it.  
+darwin14 is the ABI name for OSX Yosemite or OSX 10.10. It needs different things than a windows build.  Note that Deps and Ruby point to two different places. But gems are the same place `/home/ccoupe/Projects/gems/rb23/built/darwin14` after expansion. This target needs to know where all the build tools are and their names. 
