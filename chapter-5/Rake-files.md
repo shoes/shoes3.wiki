@@ -1,4 +1,30 @@
-## Basics
+## Internals
+```
+Constant	From	            Purpose
+		
+APP	        Rakefile	       General hash, used everywhere
+NAME	        app.yaml	
+APPNAME	        app.yaml	
+SONAME	        Rakefile	'shoes’ in libshoes.so – make/build/target/tasks.rb
+APPARGS	        Rakefile	unused, hacketyhack?
+RUBY_SO	        Rakefile	
+RUBY_V	        Rakefile	use APP[‘RUBY_V’]
+SHOES_RUBY_ARCH	Rakefile	use APP['SHOES_RUBY_ARCH']
+CROSS	        Rakefile	target selected when true
+TOP_DIR	        Rakefile	top of target – clobber this
+TGT_DIR	        Rakefile	top of target where libs live, build/clean this
+APP['Bld_Tmp']	Rakefile	'tmp’ where objects and status files live
+APP['Bld_Pre']	[NFS_ALTP]	env var. Abs path leading to TOP_DIR – optional build out of tree
+TGT_ARCH	build_target file	name of selected target, used often
+builder	        Rakefile	controls which general task.rb to call
+NAMESPACE	Rakefile	controls display options
+SOLOCS	        make/<build>/<tarket>/env.rb	hash of libraries to copy (in make/build/target/setup.rb
+DLEXT	        make/<build>/<tarket>/env.rb	.so, .dll, .dylib
+LINUX_CFLAGS	make/<build>/<tarket>/env.rb	collection of -D and -I cflags
+LIBUX_LIBS	make/<build>/<tarket>/env.rb	collection of -L <lib-path> -llib
+LINUX_LDFLAG    Smake/<build>/<tarket>/env.rb	extra link info
+```
+
 
 You have to install the dependencies for your platform first but can should skim this first so you'll know what to do after those dependencies are setup. 
 
