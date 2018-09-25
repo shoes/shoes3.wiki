@@ -27,3 +27,6 @@ You might use this facility if you don't want to talk to github (or it's behavin
 ### digits
 
 For example `revision: 9876` just sets the number. No auto incrementing. No online connection. Just set the number. 
+
+## OSX
+For OSX, a lot of the Contents/info.plist comes from app.yaml and machinations on it. 
