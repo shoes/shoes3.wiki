@@ -3,7 +3,7 @@ needs to be told some things (many things actually) because it doesn't explore y
 
 ## Internals
 
-We start everything with the Rakefile. It will load additional .rb files as needed. Those files are in a directory called 'make' and organized by <build_os>/<target>/<phase>.rb 
+We start everything with the Rakefile. It will load additional .rb files as needed. Those files are in a directory called 'make' and organized by {build_os}/{target}/{phase}.rb 
 
 So `make/linux/xrpi/setup.rb' is the setup phase of the xrpi target for the linux build host and 'make/darwin/yosemite/tasks.rb contains the needed things for building libshoes.dylib and shoes-bin from a OSX host for an OSX target. 
 
