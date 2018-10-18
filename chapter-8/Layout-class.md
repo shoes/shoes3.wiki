@@ -50,6 +50,7 @@ that hash keys are symbols. :width and :height for example. Be cautious. There m
     button "Press Me:, name: 'widget-1'
     para "User Info Demo", name: 'widget-2'
   end
+```
 :name is not a Shoes style but in the add method you can get it ```name = attributes && attributes[:name]```. This is a feature. As a layout _author_, you can use this to establish a protocol with your layout _user_. 
 
 At some point, either here in add() or in finialize() you need to ```widget.move x,y``` to the proper place in your layout. Until then, Shoes thinks this is flow slot. It's the `move` that tells Shoes not to manage it and just leave it where it is. We depend this feature. 
@@ -68,6 +69,7 @@ This will be called when the layout user issues a 'finish' method call. If you d
 DO NOT iterate over the attributes/style hash. It has keys that will crash Shoes it you try. Even inspect can crash Shoes. 
 
 ## Default Layout.
+At some point Shoes may include an internal layout manager when you don't provide your own layout manager class. That day is not here.
 
 ### Previous Thoughts
 One way to approach the whole layout issue would be to have something like the user defined Shoes Widget only for slots. `class MyLayout < Shoes::Slot` You would get all the slot methods add,clear,replace,hide to intercept if needed as well as contents array.  The class author would need to supply a method for shoes_place_decide() to call for (re)sizing.
