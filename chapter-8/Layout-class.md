@@ -35,6 +35,7 @@ class MyLayout
   def finish()
   end
 end
+```
 ### initialize(args...)
 This is the standard Ruby initialize for your class. Arguments can be what ever you like.
 
