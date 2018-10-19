@@ -16,10 +16,12 @@ end
 The manager: hash argument should include an object. Shoes will call methods of that object/class at certain points. In computer terminology that means there is a **protocol** to follow. What the methods _do_ depends on what the author wants. Shoes just requires they exist with the proper arguments and return the correct value.
 ```ruby
 class MyLayout
+  attr_accessor :canvas
   def initialize()
   end
 
   def setup(canvas, attributes)
+    @canvas = canvas
   end
 
   def add(canvas, widget, attributes)
@@ -32,10 +34,11 @@ class MyLayout
   def clear()
   end
 
-  def resize(width,height,final=true)
+  def size(canvas, pass)
   end
 
   def finish()
+    @canvas.show
   end
 end
 ```
@@ -44,7 +47,9 @@ This is the standard Ruby initialize for your class. Arguments can be what ever 
 
 ### setup(canvas, attributes)
   This is called after the layout slot's canvas has been created. The attributes argument is the styles hash. Note
-that hash keys are symbols. :width and :height for example. Be cautious. There may or may not be the key you want and the value may not be what you expect. For instance if the user didn't specify a width or height you may want to set some default 
+that hash keys are symbols. :width and :height for example. Be cautious. There may or may not be the key you want and the value may not be what you expect. The canvas width is often 0 (zero) heights are often 0 (zero)
+
+It is highly recommended to keep a copy of the canvas argument. The finish() callback will thank you.
 
 ### add(canvas, widget, attributes)
   This method is called _after_ the widget has been added to the layout canvas/slot contents array. Attributes that the user supplied are available. Note: you can send in an style argument that Shoes doesn't define but you can use, for example, 
@@ -65,13 +70,16 @@ numeric position in the contents array to the canvas. You can return nil if you 
 ### clear()
 This method is called when all contents have gone away - when the slot/canvas has been deleted. An orderly Shoes quit will call this. You probably don't want to do anything here, but if you opened a SQL data base in initialize() or setup() you'd want to close it here.
 
-### resize(canvas, pass)
+### size(canvas, pass)
 
-This method can  be called for several situations. It will be called after Shoes has added the layout canvas and the layout {block} has run and widgets added by the block. This is pass == 0. 
- when something causes a resize (final=true). Typically it would be because the user of the program cause some sort of 
+This method can  be called for several situations. It will be called after Shoes has added the layout canvas and the layout {block} has run and widgets added by the block. This is when  pass == 0. 
+
+Pass == 1 or higher is called when Shoes has resized your layout by shrinking or expanding, vertically or horizontally. This could happen if the window was resize of the user of your layout wants to change it's size.
 
 ### finish()
-This will be called when the layout _user_ issues a 'finish' method call. If you do all the layout in add()/remove()  then this method can be empty. However, if your layout requires knowing when to compute and move() all the widgets in the layout you would do that here. See the resize method. They often work together. 
+This will be called when the layout _user_ issues a 'finish' method call. If you do all the layout in add()/remove()  then this method can be short. However, if your layout requires knowing when to compute and move() all the widgets in the layout you would do that here. See the size method and setup methods. They often need to work together
+
+Note the layout is hidden until you call @canvas.show. It 
 
 ### DO NOT ITERATE ATTRIBUTES
 DO NOT iterate over the attributes/style hash. It has keys that will crash Shoes it you try. Even inspect can crash Shoes. 
