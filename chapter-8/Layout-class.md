@@ -12,6 +12,9 @@ Shoes.app do
   end
 end
 ```
+
+Currently, **Shoes** does not compute the size of the widgets inside the layout and has no way for you to pass that information to Shoes. Therefore, unlike flows and stacks, user layouts must specify height and width.  They can be resized after creation.
+
 ## Layout Protocol
 The manager: hash argument should include an object. Shoes will call methods of that object/class at certain points. In computer terminology that means there is a **protocol** to follow. What the methods _do_ depends on what the author wants. Shoes just requires they exist with the proper arguments and return the correct value.
 ```ruby
@@ -72,9 +75,10 @@ This method is called when all contents have gone away - when the slot/canvas ha
 
 ### size(canvas, pass)
 
-This method can  be called for several situations. It will be called after Shoes has added the layout canvas and the layout {block} has run and widgets added by the block. This is when  pass == 0. 
+This method can be called for several situations. It will be called after Shoes has added the layout canvas and the layout {block} has run and widgets added by the block. This is when  pass == 0. Odds are, there is nothing you want to do for pass == 0
 
-Pass == 1 or higher is called when Shoes has resized your layout by shrinking or expanding, vertically or horizontally. This could happen if the window was resize of the user of your layout wants to change it's size.
+Pass == 1 or higher is called when Shoes wants to paint - which is frequently. To avoid performance problems Shoes attempts to only call when the size changes.  For many layout situations this might be the correct time to do an internal call to finish() for drawing contents in the new locations.
+
 
 ### finish()
 This will be called when the layout _user_ issues a 'finish' method call. If you do all the layout in add()/remove()  then this method can be short. However, if your layout requires knowing when to compute and move() all the widgets in the layout you would do that here. See the size method and setup methods. They often need to work together
@@ -85,9 +89,9 @@ Note the layout is hidden until you call @canvas.show. It
 DO NOT iterate over the attributes/style hash. It has keys that will crash Shoes it you try. Even inspect can crash Shoes. 
 
 ## Default Layout.
-At some point Shoes may include an internal layout manager when you don't provide your own layout manager class. That day is not here.
+At some point Shoes may include an internal layout manager when you don't provide your own layout manager class. That day is not here yet.
 
-### Previous Thoughts
+## Previous Thoughts
 One way to approach the whole layout issue would be to have something like the user defined Shoes Widget only for slots. `class MyLayout < Shoes::Slot` You would get all the slot methods add,clear,replace,hide to intercept if needed as well as contents array.  The class author would need to supply a method for shoes_place_decide() to call for (re)sizing.
 
 From the user perspective, and borrowing from Android constraint layout 
