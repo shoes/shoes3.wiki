@@ -66,6 +66,8 @@ It is highly recommended to keep a copy of the canvas argument. The finish() cal
 
 At some point, either here in add() or in finialize() you need to ```widget.move x,y``` to the proper place in your layout. Until then, Shoes thinks this is flow slot. It's the `move` that tells Shoes not to manage it and just leave it where it is. We depend this feature. 
 
+Note: In Shoes a background is a widget and it's in the canvas.contents array. Your add method will not be called when a background is added. Because you shouldn't move it around. It does that by itself. 
+
 ### remove(canvas, widget, position)
 This is called before the widget is deleted from the canvas/slot at the given position. The position is probably the 
 numeric position in the contents array to the canvas. You can return nil if you don't want it deleted. That's not user friendly but it's your layout. Explicitly, ```return true``` is recommended. 
