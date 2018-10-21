@@ -44,7 +44,6 @@ class MyLayout
   end
 
   def finish()
-    @canvas.show
   end
 
   def rules(arg)
