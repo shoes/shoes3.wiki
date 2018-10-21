@@ -101,7 +101,7 @@ At some point there will be a way to set a layout for a Shoes.app (it's only a '
 ## Internal Layouts
 At some point Shoes may include some new internal layout managers written in C. Instead of a layout class object they would be identified by a ruby symbol. For example ```@ml = layout use: :Vfl, width: 500, height: 300``` This does not conflict with a user supplied Class named 'Vfl'. Two different things. 
 
-The internal layouts follow the protocol above (probably)
+Another possibility would be to use platform specific layouts. 
 
 ## Previous Thoughts
 One way to approach the whole layout issue would be to have something like the user defined Shoes Widget only for slots. `class MyLayout < Shoes::Slot` You would get all the slot methods add,clear,replace,hide to intercept if needed as well as contents array.  The class author would need to supply a method for shoes_place_decide() to call for (re)sizing.
