@@ -1,4 +1,4 @@
-This is an idea for Shoes 3.3.8 or beyond.
+**API changed Oct, 23 2018.** 
 
 We define a new Shoes slot like 'thing' called 'layout' so we have flow, stack and layout. layout has many of the methods and style settings that flow does but it adds a couple of new ones and doesn't implement others. The goal is to provide a way to provide user written (Shoes/Ruby) layouts. We also intend to provide one or more other built in new layout schemes written in C.
 
@@ -101,63 +101,81 @@ At some point there will be a way to set a layout for a Shoes.app (it's only a '
 ## Internal Layouts
 At some point Shoes may include some new internal layout managers written in C. Instead of a layout class object they would be identified by a ruby symbol. For example ```@ml = layout use: :Vfl, width: 500, height: 300``` This does not conflict with a user supplied Class named 'Vfl'. Two different things. 
 
-Another possibility would be to use platform specific layouts. 
+There is a VFL parser in Shoes 3.3.8 -r3272. 
 
-## Previous Thoughts
-One way to approach the whole layout issue would be to have something like the user defined Shoes Widget only for slots. `class MyLayout < Shoes::Slot` You would get all the slot methods add,clear,replace,hide to intercept if needed as well as contents array.  The class author would need to supply a method for shoes_place_decide() to call for (re)sizing.
-
-From the user perspective, and borrowing from Android constraint layout 
 ```ruby
-require `shoes/contraints`
-Shoes.app do
+class Sample
+  attr_accessor :widgets, :canvas
+  
+  def initialize()
+    @widgets = {}
+  end
+  
+  def setup(canvas, attr)
+    @canvas = canvas
+  end
+  
+  def add(canvas, widget, attrs)
+    name = attrs && attrs[:name]
+    @widgets[name] = widget
+  end
+  
+  def contents
+    return @widgets
+  end
+  
+  def remove(canvas, widget, pos)
+    return true
+  end
+
+  def size(canvas, pass)
+  end
+  
+  def clear()
+  end
+  
+  def finish()
+  end
+end
+
+Shoes.app width: 350, height: 400, resizeable: true do
   stack do
-    para "Demo"
-    @cl = constraint_layout width: 300, height: 200 do
-       b1 = button "one", width: 40
-       b2 = button "two", width: 80, height: 30
-       self.topleftpos b1,20,10
-       self.radius b1,b2,120
+    para "Test vfl parser"
+    @cls = Sample.new()
+    @lay = layout use: @cls, width: 300, height: 300 do
+      para "OverConstrained", name: 'para1'
+      edit_line "one", name: 'el1'
+      button "two", name: 'but1'
+      button "three", name: "but2"
+      button "four", name: "but3"
     end
-    para "after"
-  end
+    @lay.start {
+      metrics = {
+        el1: 80.7, # what does this mean?
+      }
+      lines = [
+        "H:|-[para1(but1)]-[but1]-|",
+        "H:|-[el1(but2)]-[but2]-|",
+        "H:[but3(but2)]-|",
+        "V:|-[para1(el1)]-[el1]-|",
+        "V:|-[but1(but2,but3)]-[but2]-[but3]-|"
+      ]
+      if @lay.vfl_parse lines: lines, views: @cls.contents, metrics: metrics
+        constraints = @lay.vfl_constraints
+        # display only!
+        constraints.each { |c| $stderr.puts c.inspect }
+        @lay.finish constraints 
+      end
+    }
+ end
+  para "After layout"
 end
 ```
-shoes/constraints:
-```ruby
-class constraint_layout << Shoes::Slot
-  attr_accessor :width, :height, :contraints
-  def initialize(hashargs)
-    @constraints = {}
-  end
-  
-  def topleftpos (widget,top,left)
-    # initial position
-    @constraints[widget] = [:fixed, top, left]
-    widget.move_to(top,left)
-  end
+`vfl.parse accepts a hash with 3 symbol keys, 'lines', 'views', and 'metrics'. This standard terminology for autolayout and friends. The views arg is hash of names to shoes elements/widgets. These names are used in the VFL lines. Most vfl examples on the call them 'views' so we do too. `lines' is an Array of strings. Metrics is a hash of view name to a double. Unsure what that does. 
 
-  def radius(wid1, wid2, degrees)
-    # initial position
-    @contraints[wid1] = [:radial ,wid2, degree]
-    ntop,nleft = compute_radial(wid1, degrees)
-    wid2.move_to(ntop,nleft)
-  end
-  
-  # called from inside Shoes:
-  def resize(new_x, new_y, new_w, new_h)
-    recompute_all_xy(new_x, new_y, new_w, new_h)
-    @constraints.each do |wid, ary|
-      case ary[0]
-      when :fixed
-        x = @widgets[wid].x
-        y = @widgets[wid].y
-        wid.move_to(x,y)
-      when :radial 
-    end
-  end
-end
-```
-Of course that example is woefully wrong and incomplete - fixing it is not the question. The question is this API sufficient for writing Layouts? 
+The constraints retrieved from `vfl_constraints` is a Ruby array of constraint hashes. The 5 lines above generated 20 constraints. The mapping of the strings and things into something you could use with the cassowary-ruby gem is to be discovered by someone clever. 'Super' probably means the canvas (ie the Shoes layout space).
+
+
 
 ## References
 ### AutoLayout 
