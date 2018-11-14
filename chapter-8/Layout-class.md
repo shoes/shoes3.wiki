@@ -1,3 +1,4 @@
+** Nov 13, 2018 - Add GridLayout Example **
 **API changed Oct, 23 2018.** 
 
 We define a new Shoes slot like 'thing' called 'layout' so we have flow, stack and layout. layout has many of the methods and style settings that flow does but it adds a couple of new ones and doesn't implement others. The goal is to provide a way to provide user written (Shoes/Ruby) layouts. We also intend to provide one or more other built in new layout schemes written in C.
@@ -94,6 +95,104 @@ DO NOT iterate over the attributes/style hash. It has keys that will crash Shoes
 
 ### rules(arg)
 This method is called when the user calls the layout rules(arg). Like finish() this a pass-thru call from the layout to the class representing the layout. It's a Shoes thing. The arg is undefined at this point. It could be an xml string or file containing layout instructions or something like that.
+
+## GridLayout - an example
+
+This is known as the grid or gridbag layout in Java, Gtk and others. Now it can be done in Shoes!
+![grid2](https://user-images.githubusercontent.com/222691/48459566-e72eb800-e787-11e8-8d34-a4605b97032f.png)
+
+```ruby
+# Tests/layout/l4.rb - grid layout
+
+class GridLayout
+
+  attr_accessor :ncol, :nrow, :colsz, :rowsz, :widgets, :hpad, :vpad
+
+  def initialize(attr = {})
+    @ncol = 0
+    @nrow = 0
+    @colsz = 0
+    @rowsz = 0
+    @widgets = []
+    @hpad = attr[:hpad] ? attr[:hpad] : 1
+    @vpad = attr[:vpad] ? attr[:vpad] : 1
+  end
+  
+  def setup(canvas, attr)
+  end
+
+  def add(canvas, ele, attr)
+    col = attr[:col] ? attr[:col]-1 : 0
+    row = attr[:row] ? attr[:row]-1 : 0
+    rspan = attr[:rspan] 
+    cspan = attr[:cspan] 
+    @ncol = [@ncol, col + (cspan ? cspan : 1)].max
+    @nrow = [@nrow, row + (rspan ? rspan : 1)].max
+    widgets << {ele: ele, col: col, row: row, cspan: cspan, rspan: rspan}
+   end
+  
+  def remove
+  end
+  
+  def clear
+  end
+    
+  def size (canvas, pass)
+    return if pass == 0
+    @rowsz = (canvas.height / @nrow).to_i
+    @colsz = (canvas.width / @ncol).to_i
+    @widgets.each do |entry| 
+      x = entry[:col] * @colsz + @hpad
+      y = entry[:row] * @rowsz + @vpad
+      widget = entry[:ele]
+      widget.move(x, y)
+      if entry[:cspan]
+        w = entry[:cspan] * @colsz - @hpad
+        if widget.width != w 
+          widget.style width: w
+        end
+      end
+      if entry[:rspan]
+        h = entry[:rspan] * @rowsz - @vpad
+        if widget.height != h
+          widget.style height: h
+        end
+      end
+    end
+  end
+  
+  def finish
+  end
+      
+end  
+
+Shoes.app width: 400, height: 400 do 
+  stack do
+    para "Before Grid"
+    grid = GridLayout.new  vpad: 5, hpad: 3
+    @lay = layout use: grid, width: 300, height: 305 do
+      background aliceblue
+      button "one", col: 1, row: 1, cspan: 2, rspan: 1 
+      button "two", col: 3, row: 1, cspan: 2, rspan: 2
+      para "Long String of characters", col: 2, row: 5, cspan: 2
+      button "three", col: 2, row: 3, cspan: 1
+      svg "#{DIR}/samples/good/paris.svg", width: 10, height: 10, col: 3, row: 3, rspan: 2,
+        cspan: 3
+      image "http://shoesrb.com/img/shoes-icon.png", row: 5, col: 4, cspan: 2, rspan: 2
+      edit_line "foobar", row: 7, col: 1, cspan: 2
+    end
+    flow do
+      button "+" do
+        @lay.style width: (@lay.width * 1.1).to_i
+      end
+      button "-" do
+        @lay.style width: (@lay.width * 0.9).to_i
+      end
+    end
+  end
+end
+```
+It's fun to play with and discover the rules. There's a lot going on in that short section of code. For instance, column and row numbers start with 1 not 0. Because that seems normal to me when talking about rows and columns. You can change it in two lines. Find them.  If you do not include a cspan or rspan then the widget goes with the native size. That behavior is interesting when it comes to para. 
 
 ## App level
 At some point there will be a way to set a layout for a Shoes.app (it's only a 'use:' arg to the Shoes.app hash with some additional plumbing. 
