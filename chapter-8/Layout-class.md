@@ -1,4 +1,4 @@
-** Nov 13, 2018 - Add GridLayout Example **
+**Nov 13, 2018 - Add GridLayout Example.**
 **API changed Oct, 23 2018.** 
 
 We define a new Shoes slot like 'thing' called 'layout' so we have flow, stack and layout. layout has many of the methods and style settings that flow does but it adds a couple of new ones and doesn't implement others. The goal is to provide a way to provide user written (Shoes/Ruby) layouts. We also intend to provide one or more other built in new layout schemes written in C.
