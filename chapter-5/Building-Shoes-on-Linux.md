@@ -35,7 +35,7 @@ rvm list
 ```
 Which tell us we don't any Rubies in rvm. We want 2.4 with some options. 
 ```
-rvm install 2.2.4 -C --enable-load-relative
+rvm install 2.3.7 -C --enable-load-relative
 ```
 That asks for your sudo password and then apt-get installs all kinds of dependent libraries
 and then it compiles Ruby - takes 10 minutes to so but it informs you of progress. Lets see what we have
@@ -76,20 +76,30 @@ sudo apt-get install git
 git clone https://github.com/Shoes3/shoes3.git
 cd shoes3
 ```
-It should build with a simple 'rake' and it does. Invoke it with 
-`dist/shoes` because that's where Loose Shoes lives Until you do `rake install` it and you probably don't want to install it.
+Shoes uses a two step build, similar to './configure' and 'make' in spirit. `rake -T` lists the tasks. We want
+`rake setup:minlin` or `rake setup` for the minlin target. 
+
+Then shoes can be (re)built with a simple `rake`.
+Invoke shoes with 
+`minlin/shoes` because that's where Loose Shoes lives Until you do `rake install` it and you probably don't want to install this one. 
 
 Since Loose Shoes only uses the gems installed in the rvm Ruby you'll probably want to add some gems to that ruby
 ```
-gem install sqlite3
-gem install nokogiri
+gem install ffi --no-doc
+gem install sqlite3 --no-doc
+gem install nokogiri --no-doc
+gem install chipmunk --no-doc
+gem install byebug --no-doc
+gem install yajl-ruby --no-doc
+gem install picky --no-doc
 ```
-Yes nokogiri does take some time to build. Lets test with a `dist/shoes samples/good-cardflip.rb` and `dist/shoes samples/good-cardflip.rb` We do get a message on the terminal that 'vlc not at standard location' which is Shoes 3.3.1 beta saying you don't have VLC installed. It's optional unless you want Video/Audio widgets in Shoes.
+Yes nokogiri does take some time to build.  Test with a simple `minlin/shoes` and you should get the splash screen. It it's and empty screen, try alt-/ to get the Shoes console/log which should have some helpful error messages.
+Quit and test with a `minlin/shoes samples/good-cardflip.rb` ` We do get a message on the terminal that 'vlc not at standard location' which is Shoes 3.3.1 beta saying you don't have VLC installed. It's optional unless you want Video/Audio widgets in Shoes.
 
 ```
 sudo apt-get install vlc
 ```
-That's the end of the lesson. You can even use `gdb dist/shoes` and set breakpoints because Loose Shoes has the symbols. 
+That's the end of that lesson. You can even use `gdb minlin/shoes` and set breakpoints because Loose Shoes has the symbols. 
 
 
 ## Build Tight Shoes
