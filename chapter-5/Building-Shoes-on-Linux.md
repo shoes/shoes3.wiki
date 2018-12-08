@@ -133,7 +133,7 @@ After installing RVM
 `rvm install ruby-2.3.7 -C -enable-load-relative`
 
 3. Install C development dependencies:
-`sudo dnf install -y giflib-devel cairo-devel pixman-devel pango-devel libjpeg-turbo-devel gtk2-devel libcurl-devel librsvg2-devel ruby-devel`
+`sudo dnf install -y giflib-devel cairo-devel pixman-devel pango-devel libjpeg-turbo-devel gtk2-devel libcurl-devel librsvg2-devel giflib-devel ruby-devel`
 
 4. Setup environment:
 ```
