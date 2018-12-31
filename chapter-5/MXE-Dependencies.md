@@ -84,7 +84,7 @@ ccoupe@bronco:~/Projects/shoesdeps/mxe$ make MXE_PLUGIN_DIRS=~/Projects/shoes3/p
               12220 KiB      0m15.360s
 ```
 **Note 3**
-If you run into trouble building pango: There maybe conflicting options on versions and patches. The plugin's pango.mk says 1.40.14 but there may be a pango in mxe/pkg. Remove the one in pkg and the pango patch files in mxe/pkg and then try again.
+If you run into trouble building pango: There maybe conflicting options on versions and patches. The plugin's pango.mk says 1.40.14 but there may be a pango in mxe/src. Remove the one in pkg and the pango patch files in mxe/src and then try again.
 
 ### Building Shoes
 
