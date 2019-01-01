@@ -33,10 +33,6 @@ Vagrant.configure("2") do |config|
   config.vm.define "osx" do |osx|
     osx.vm.box = "shoes3/darwin14"
   end
-  config.vm.define "bsd" do |bsd|
-    #bsd.vm.box = "generic/freebsd11"
-    bsd.vm.box = "roboxes/freebsd11"
-  end
   config.vm.provider "virtualbox" do |vb|
     # vb.gui = true
     # Customize the amount of memory on the VM:
