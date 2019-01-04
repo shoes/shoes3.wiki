@@ -6,9 +6,8 @@ A word of caution, please. You can **build** say, Shoes for OSX but you can't **
 ## Install Vagrant
 Windows users - [Please Read.](https://www.sitepoint.com/getting-started-vagrant-windows/)
 ### Virtualbox 
-Go to Oracle's site and download VirtualBox. 
-install extensions pack if available. 
-install GuestAdditions - note for BSD
+Go to [Oracle's site](https://www.virtualbox.org/wiki/Downloads) and download VirtualBox. 
+Get the extensions pack if available. 
 
 ### Vagrant
 Go to [Vagrant's](https://www.vagrantup.com/) site and download and install Vagrant.
