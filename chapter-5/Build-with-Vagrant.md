@@ -47,7 +47,7 @@ You're almost done.
 Now just `vagrant ssh win` or `osx` or whichever box you brought up. **Note:** Windows users - you probably have to do the putty thing here.  You should get a prompt, and be in /home/vagrant. Congratulations! You're terminal is in a Linux box now. Connect to the shared directory: `cd /vagrant`, `ls`. Looks like your shoes3 directory doesn't it? 
 
 Because you are running Linux you'll get the Linux list of tasks from `rake -T` Note: the task or target names may not match the name of the vagrant box - but it's close enough for a good guess.
-```ruby```
+```ruby
 rake setup:lin64
 rake
 rake package
