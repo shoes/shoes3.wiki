@@ -8,7 +8,7 @@ In This Section:
 * [[App.yaml secrets]]
 * [[Custom.yaml]]
 * [[Gems for Shoes]]
-  [[Build with Vagrant]]
+* [[Build with Vagrant]]
 * [[Building Shoes on Linux]]
 * [[Building Shoes on Pi2]]
 * [[Mingw Dependencies]]
