@@ -15,7 +15,7 @@ Go to [Vagrant's](https://www.vagrantup.com/) site and download and install Vagr
 1. Install git if you don't have it.
 2. Clone the Shoes3 repository `git clone https://github.com/shoes/shoes3.git` if you haven't already. Change directory into the shoes3 directory. 
 3. If you cloned Shoes, you should have a working Vagrantfile so skip the next step.
-4. Option: Create a Vagrantfile. I'd copy this one and save as shoes3/Vagrantfile
+4. Optional: Create a Vagrantfile. I'd copy this one and save as shoes3/Vagrantfile
 ```ruby
 Vagrant.configure("2") do |config|
   config.vm.define "empty" do |empty|
@@ -42,7 +42,7 @@ end
 ```
 You're almost done. 
 ### Build Shoes with a vagrant box
-`vagrant up win` or 'lin' or 'osx' or 'rpi'  That downloads a Vagrant box, installs it into VirtualBox, starts the VM and creates a shared folder of you current directory (shoes3 - right?). It takes a while to download the box if this is the first time and it takes a few minutes to get the VM started. Any errors will be highlighted. 
+`vagrant up win` or `lin` or `osx` or `rpi`  That downloads a Vagrant box, installs it into VirtualBox, starts the VM and creates a shared folder of you current directory (shoes3 - right?). It takes a while to download the box if this is the first time and it takes a few minutes to get the VM started. Any errors will be highlighted. 
 
 Now just `vagrant ssh win` or `osx` or whichever box you brought up. **Note:** Windows users - you probably have to do the putty thing here.  You should get a prompt, and be in /home/vagrant. Congratulations! You're terminal is in a Linux box now. Connect to the shared directory: `cd /vagrant`, `ls`. Looks like your shoes3 directory doesn't it? 
 
