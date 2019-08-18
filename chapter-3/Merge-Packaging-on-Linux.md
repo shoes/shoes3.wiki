@@ -8,9 +8,34 @@ The result is a single application file that **doesn't** depend of Shoes being i
 
 It's like Flatpack or Snap,  only simpler.  That said, AppImage is not all that forgiving - there are rules and it's easy to break the rules and Shoes doesn't really have the correct information. Shoes will build the appimage but more importantly, Shoes provides the scripts and data for you to package without the GUI. That way you can modify the data files to fit the rules, as best you can and (re)package from the command line until you and the app store maintainer are happy. There are several common download sites for appimages or you can distribute from your own website or both.
  
-[appimage link]()
+[TODO: appimage links]()
 
+You can use the Cobbler->Package->AppImage to build the needed files and it will attempt to package them. Once you have the yaml file from Shoes and the optional appdata.xml file you can (re)package from a simple script or you can use the GUI again. For example: my sample app, Ytm has a ytm.yaml I built with the GUI. The RUBY constant DIR points to where Shoes is on my system, quite Likely it is `"#{ENV['HOME']}/.shoes/walkabout"` for you. You'll also need to set the require path `"#{DIR}/lib/package/merge-appimage"` might work.  The yaml location is your choice. 
+```sh
+#! /usr/bin/env ruby
+require 'yaml'
+opts = YAML.load_file("../ytm/ytm.yaml")
+DIR='/home/ccoupe/Projects/shoes3/xlin64'
+require "/home/ccoupe/Projects/shoes3/lib/package/merge-appimage"
+PackShoes::merge_appimage(opts) {|msg| puts msg }
+```
+If it's not obvious yet, everything is being done with ruby and the appimagetool. You can examine the ruby to see what's really going on. 
 
+The yaml file contains the required fields from the GUI wizard which you'll probably modify by hand or by GUI and you see fit. Inside the yaml is a `usexml` boolean and if set to `true, then `appimagetool` will want an AppStream xml file. I suggest your first try should not use the AppStream XML. Get a working packaged program to packaging and then you can deal with the AppStream xml. 
+
+### Menus
+
+AppImage uses a .desktop file created by the Shoes code so the package app will show up in the users desktop menus. It's possible you or your end user or your Linux distro provides AppImage integration automatically. It's a neat thing to have but sometimes you don't want it (repeated testing is one reason - you have to delete the old menu by a right click, but there are other reasons too). The no_integrate option can be set to `true` in the yaml file.
+
+[links to XDG sites](url)
+
+### AppStream AppData
+
+You need to install the appstreamcli and  appimage-util programs to process the xml appdata. These may be difficult to find. Ubuntu/Mint has them (separate packages, of course) but you have to search around to find them. 
+
+It's been simple so far (really!). When you get to the xml you'll have to deal with some issues you may not have thought about (and the xml is really finicky).  You need a website. You shouldn't use shoes.rb or mvmanila.com because we know nothing about your app. `Example.com` would work but doesn't look very professional does it? Are you going to publish the appimage in a public store or repository? If so, you want it look good in the store, right? Is the icon good looking? Big enough? Memorable? You can have screen shots as part of the appimage so store browsers can peek at your app. You'll need a place to download those from (your website perhaps) appstream-util will look to see. You'll want a more useful description than 'Built by Shoes'.  This one reason you really need to do the packaging by a tiny script like I showed above - lot's of testing and thinking.
+
+# older packaging method
 There is a downside to all this goodness. You will have to do some more work and more importantly you can't package across platforms with merge packaging. If you want to make a Debian .deb, you need to do that on a Linux system running Shoes. 
 
 ## Command Line or GUI?
