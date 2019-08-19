@@ -1,8 +1,8 @@
 # Merge Packaging for Linux
 
-This is the way to build and package an application that hides Shoes-ness as much as possible. It's called Merge because it copies your app and files into a copy of Shoes and arranges to your app to start instead of shoes.rb (the splash screen). Then we create an installer for that combination. We use the AppImage format because it's much easier for you and Shoes to deal with. 
+This is the way to build and package an application that hides Shoes-ness as much as possible. It's called Merge because it copies your app and files into a copy of Shoes and arranges to your app to start instead of shoes.rb (the splash screen). Then we create an installer for that combination. We use the AppImage format because it's much easier for you and Shoes to deal with compared to Flatpack, Snap or the older deb and rpm.
 
-The result is a single application file that **doesn't** depend of Shoes being installed somewhere.
+The result is a single application file that **doesn't** depend of Shoes being separately installed. 
 
 ## AppImage
 
