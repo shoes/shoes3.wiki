@@ -31,7 +31,10 @@ AppImage uses a .desktop file created by the Shoes code so the package app will 
 
 ### AppStream AppData
 
-You need to install the appstreamcli and  appimage-util programs to process the xml appdata. These may be difficult to find. Ubuntu/Mint has them (separate packages, of course) but you have to search around to find them. 
+You need to install the appstreamcli and  appimage-util programs to process the xml appdata. These may be difficult to find. Ubuntu/Mint has them (separate packages, of course) but you have to search around to find them. On raspbian, `sudo apt install appstream appstream-util` worked for me.
+
+      download https://github.com/AppImage/AppImageKit/releases/download/12/appimagetool-armhf.AppImage
+
 
 It's been simple so far (really!). When you get to the xml you'll have to deal with some issues you may not have thought about (and the xml is really finicky).  You need a website. You shouldn't use shoes.rb or mvmanila.com because we know nothing about your app. `Example.com` would work but doesn't look very professional does it? Are you going to publish the appimage in a public store or repository? If so, you want it look good in the store, right? Is the icon good looking? Big enough? Memorable? You can have screen shots as part of the appimage so store browsers can peek at your app. You'll need a place to download those from (your website perhaps) appstream-util will look to see. You'll want a more useful description than 'Built by Shoes'.  This one reason you really need to do the packaging by a tiny script like I showed above - lot's of testing and thinking.
 
