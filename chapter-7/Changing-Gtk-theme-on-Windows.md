@@ -1,4 +1,4 @@
-If you are willing to poke around inside the Shoes installation and you have the Windows permissions to do so, you can change the theme. You copy a **gtk3** compatible theme into your installed shoes - e.g: `C:\Program Files (x86)\Shoes\share\themes` and then you edit `C:\Program Files (x86)\Shoes\etc\gtk-3.0\settings.ini to comment out it's current setting and add your own. 
+If you are willing to poke around inside the Shoes installation and you have the Windows permissions to do so, you can change the theme. You copy a **gtk3** compatible theme into your installed shoes - e.g: `C:\Program Files (x86)\Shoes\share\themes` and then you edit `C:\Program Files (x86)\Shoes\etc\gtk-3.0\settings.ini` to comment out it's current setting and add your own. 
 
 For example, this theme [FlatStudio](https://www.gnome-look.org/p/1013733/) - if you download that (tar.gz) and expand it you'll see there are 4 Themes FlatStudio, FlatStudioDark, FlatStudioLight, FlatStudioGray. Pick one of those folders (FlatStudio for example) and copy it into your installed Shoes share\themes folder. Then edit etc\gtk-3.0\settings.ini so it looks similar to this:
 ```text
