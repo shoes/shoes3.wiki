@@ -16,3 +16,6 @@ No Shoes. be they Loose or Tight will package up the gems your script needs. It 
 That last paragraph is not current with Shoes 3.2.23. It is _possible_ to distribute pre-built binary gems (all platforms) if and **only If** you can build them (somewhere). This violates almost everything done in the last few years to complexify ruby gems.
 
 Nokogiri is a fine example (it's now included with Shoes so our process can work).  If you can navigate the nokogiri build process, you can create a nokogiri precompiled binary gem - For Windows and just Windows and it's a huge gem, larded up with things Shoes doesn't need or could use. Precompiled for OSX ? No. Linux binaries? No. ARM ? No. MIPS? All possible but why bother if you believe everybody has Ruby and Dev tools installed?  A perfectly reasonable assumption for Ruby Gem writers. Nokogiri also requires building the Windows code on Linux or OSX - won't do it on Windows. Their rake compiler process is conflicts with how Shoes is built - not that Shoes couldn't be fixed but it's a lot to swallow and get nothing Shoes useful for the effort.
+
+Its possible to install gems from files in Windows by command line through executing cshoes.
+cshoes --gem  install 'C:\Program Files (x86)\Shoes\rubyzip-1.3.0.gem'
